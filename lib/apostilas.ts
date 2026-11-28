@@ -476,7 +476,7 @@ export const KITS: Kit[] = [
     subtitulo: "O conto dos Irmãos Grimm (edição de 1857) estudado cena por cena, com mapa para a prova com consulta e dois simulados",
     paginas: 25,
     preco: "R$ 14,90",
-    checkout: "",
+    checkout: "https://pay.kiwify.com.br/k30RmtV",
     resumo: "Para a criança que vai fazer a Olimpíada de Literatura na categoria Mirim, cuja obra é Rapunzel, dos Irmãos Grimm, na edição de 1857. A prova permite consultar o texto, então ganha quem sabe onde está cada coisa: o kit traz o mapa das 8 cenas com a página do texto de referência, os personagens, os detalhes que costumam virar pergunta, vocabulário, leitura guiada, atividades e dois simulados de 25 questões com gabarito comentado. Feito para usar junto com o texto oficial publicado pela olimpíada. Material independente, sem vínculo com a organização.",
     dentro: [
       "Guia para o adulto, plano de estudo de 7 dias e seis estratégias para a prova com consulta",
