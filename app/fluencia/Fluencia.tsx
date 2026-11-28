@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ReceberEmail from "./ReceberEmail";
 import { KITS } from "@/lib/apostilas";
 import { useEffect, useRef, useState } from "react";
 import { useAtlas } from "@/components/Providers";
@@ -410,6 +411,8 @@ export default function Fluencia() {
           </section>
         );
       })()}
+
+      <ReceberEmail perfil={pf.id} ppm={Number(pf.id === "pre" ? porMinuto(r.palavras) : porMinuto(r.texto)) || 0} emailInicial={user?.email || undefined} />
 
       <section className="card diag">
         <h2 style={{ margin: 0 }}>O que fazer agora</h2>

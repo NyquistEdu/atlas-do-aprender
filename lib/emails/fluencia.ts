@@ -1,0 +1,93 @@
+/**
+ * Sequência de e-mails para quem fez o teste de fluência e pediu o resultado por e-mail.
+ * Dia 0: resultado · dia 2: dica 1 · dia 4: dica 2 · dia 6: o programa de 30 dias do perfil.
+ */
+import { base, botao, p, type Email } from "./modelos";
+import { KITS } from "@/lib/apostilas";
+
+export type PerfilId = "pre" | "iniciante" | "fluente";
+export const PERFIS: PerfilId[] = ["pre", "iniciante", "fluente"];
+
+const NOME: Record<PerfilId, string> = { pre: "Pré-leitor", iniciante: "Leitor iniciante", fluente: "Leitor fluente" };
+const SIGNIFICA: Record<PerfilId, string> = {
+  pre: "A criança ainda está aprendendo a juntar as letras e os sons para ler palavras. É uma fase normal da alfabetização. Agora, o que mais ajuda é firmar <b>o som de cada letra</b> e as <b>sílabas</b>, um pouquinho todo dia.",
+  iniciante: "A criança já lê palavras sozinha, mas ainda lê o texto devagar ou tropeçando. Isso é normal: ela já sabe decodificar. Agora o que mais ajuda é <b>ganhar ritmo e segurança</b>, lendo textos curtos várias vezes.",
+  fluente: "A criança já lê com velocidade e precisão. O próximo passo não é ler mais rápido: é <b>ler com expressão</b> e <b>entender cada vez melhor</b> textos de vários tipos.",
+};
+const MEDIDA: Record<PerfilId, string> = { pre: "palavras lidas por minuto na lista de palavras", iniciante: "palavras corretas por minuto no texto", fluente: "palavras corretas por minuto no texto" };
+const PRODUTO: Record<PerfilId, string> = { pre: "primeiras-leituras", iniciante: "leitor-30-dias", fluente: "leitor-fluente" };
+
+const DICAS: Record<PerfilId, [{ assunto: string; titulo: string; corpo: string }, { assunto: string; titulo: string; corpo: string }]> = {
+  pre: [
+    { assunto: "A dica que mais ajuda quem está começando a ler", titulo: "Diga o som, não o nome da letra",
+      corpo: `${p("O nome da letra M é “eme”. Mas o <b>som</b> é “mmm”, de boca fechada. Quando a criança junta “eme” com “a”, sai “emea”. Quando junta “mmm” com “a”, sai “ma”.")}
+${p("Por isso, ao ajudar, fale sempre o <b>som</b>. Uma brincadeira de 5 minutos para hoje:")}
+${p("🔎 <b>Eu vejo uma coisa que começa com…</b> Você diz só o som (“mmm…”) e a criança procura pela casa algo que comece assim: mesa, mão, mamão. Depois vocês trocam de papel.")}
+${p("Sons que dá para esticar (M, L, S, F, V, N) são os mais fáceis para começar.")}` },
+    { assunto: "Como ajudar a juntar as sílabas (sem adivinhar)", titulo: "Esticar e juntar",
+      corpo: `${p("Para ler “mala”, a criança estica os sons sem parar entre eles: <b>“mmmaaa… lllaaa… mala!”</b>. Passe o dedo embaixo das letras enquanto ela estica.")}
+${p("Duas armadilhas comuns:")}
+${p("• <b>Adivinhar pela figura.</b> Se ela olha o desenho e “chuta”, cubra o desenho e peça que leia as letras.<br>• <b>Palavras difíceis cedo demais.</b> Comece só com palavras feitas de letras que ela já conhece. Ler de verdade, mesmo que seja “pipa” e “mala”, dá muito mais confiança.")}
+${p("Quando ela errar, espere 3 segundos, aponte a sílaba e pergunte: “qual é o som desta?”.")}` },
+  ],
+  iniciante: [
+    { assunto: "O jeito mais simples de ganhar velocidade na leitura", titulo: "Leitura repetida: o mesmo texto, três vezes",
+      corpo: `${p("Para quem já lê palavras, o que mais faz a leitura ganhar ritmo é <b>ler o mesmo texto curto várias vezes</b>. Em 10 minutos:")}
+${p("1. <b>Você lê</b> em voz alta, com calma e expressão, e a criança acompanha com o dedo.<br>2. <b>Vocês leem juntos</b>, no mesmo ritmo.<br>3. <b>Ela lê sozinha.</b>")}
+${p("Na terceira leitura, quase sempre ela lê mais rápido e com menos erros, e percebe isso. Essa sensação de “eu consigo” é metade do caminho.")}
+${p("Bons textos para começar: parlendas, trava-línguas, bilhetes e contos bem curtos, de 30 a 60 palavras.")}` },
+    { assunto: "Como corrigir sem desanimar a criança", titulo: "Corrigir sem desanimar",
+      corpo: `${p("Interromper a cada erro quebra o ritmo e a vontade. Experimente assim:")}
+${p("• <b>Espere 3 segundos.</b> Muitas vezes ela mesma corrige.<br>• <b>Aponte, não fale a resposta:</b> “olhe de novo esta palavra”.<br>• <b>No fim da frase</b>, leia de novo a parte que errou, junto com ela.")}
+${p("E meça o progresso de um jeito leve: <b>uma vez por semana</b>, cronometre 1 minuto de leitura de um texto novo e anote as palavras corretas. Ver o número subir motiva mais do que qualquer elogio.")}` },
+  ],
+  fluente: [
+    { assunto: "Ler bem não é ler rápido", titulo: "Leitura em eco e a pontuação na voz",
+      corpo: `${p("Quem já lê com velocidade às vezes acelera e atropela os pontos. A leitura fica rápida, mas sem sentido. O próximo passo é a <b>expressão</b>.")}
+${p("🎙️ <b>Leitura em eco:</b> você lê uma frase com expressão e a criança repete do mesmo jeito. Diálogos, gibis e poemas são ótimos para isso.")}
+${p("Combinem os sinais: <b>ponto final</b>, a voz desce e para; <b>vírgula</b>, pausa curtinha; <b>interrogação</b>, a voz sobe no fim; <b>exclamação</b>, mais emoção; <b>travessão</b>, mude a voz, alguém está falando.")}` },
+    { assunto: "Três perguntas para depois de qualquer leitura", titulo: "Três perguntas que ensinam a entender",
+      corpo: `${p("Depois de ler, em vez de “gostou?”, faça três perguntas diferentes:")}
+${p("1. <b>Está no texto:</b> a resposta está escrita (“onde o cachorro estava?”). Se ela não lembrar, peça que volte e encontre.<br>2. <b>Pense e explique:</b> a resposta não está escrita, mas dá para concluir (“por que ele fez isso?”). Pergunte: “como você sabe?”.<br>3. <b>E você?:</b> a opinião dela, sempre com um porquê.")}
+${p("Em poucas semanas, ela começa a fazer essas perguntas sozinha enquanto lê. É isso que forma um leitor de verdade.")}` },
+  ],
+};
+
+export function emailResultado(perfil: PerfilId, ppm: number, descadastro: string): Email {
+  const tipo = `flu_resultado_${perfil}`;
+  const kit = KITS.find((k) => k.slug === PRODUTO[perfil]);
+  const previa = `${NOME[perfil]}: o que isso quer dizer e o que fazer agora.`;
+  const corpo = `${p("Aqui está o resultado do teste de fluência que vocês fizeram no Atlas do Aprender:")}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 16px"><tr><td style="background:#FFF8EC;border:2px solid #1d2433;border-radius:14px;padding:16px 18px">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#56607a;margin:0 0 4px;text-transform:uppercase;letter-spacing:.08em;font-weight:700">Perfil</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:24px;font-weight:800;color:#1d2433;margin:0 0 6px">${NOME[perfil]}</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#1d2433;margin:0"><b>${ppm}</b> ${MEDIDA[perfil]}</p></td></tr></table>
+${p(SIGNIFICA[perfil])}
+${p("Guarde este número: ele é o ponto de partida. O mais importante é comparar a criança com ela mesma, daqui a algumas semanas.")}
+${p("Nos próximos dias, vou mandar <b>duas dicas práticas</b> para este perfil, coisas de 10 minutos que vocês podem fazer em casa.")}
+${kit ? p(`Se preferir começar já com um plano pronto, o <b>${kit.titulo.split(" · ")[0]}</b> tem 30 dias de atividades para este momento, com medições semanais.`) + botao("Conhecer o programa", `/apostilas/${kit.slug}`, tipo) : ""}`;
+  return { assunto: `Resultado do teste de fluência: ${NOME[perfil]}`, previa, html: base({ tipo, previa, kicker: "o resultado chegou", titulo: `Perfil: ${NOME[perfil]}`, corpo, descadastro }) };
+}
+
+export function emailDica(perfil: PerfilId, n: 1 | 2, descadastro: string): Email {
+  const d = DICAS[perfil][n - 1];
+  const tipo = `flu_dica${n}_${perfil}`;
+  const previa = d.titulo;
+  return { assunto: d.assunto, previa, html: base({ tipo, previa, kicker: `dica ${n} de 2`, titulo: d.titulo, corpo: d.corpo, descadastro }) };
+}
+
+export function emailOferta(perfil: PerfilId, descadastro: string): Email | null {
+  const kit = KITS.find((k) => k.slug === PRODUTO[perfil]);
+  if (!kit?.checkout) return null;
+  const tipo = `flu_oferta_${perfil}`;
+  const nome = kit.titulo.split(" · ")[0];
+  const previa = `Um plano de 30 dias, 15 minutos por dia, para o perfil ${NOME[perfil]}.`;
+  const itens = kit.dentro.slice(0, 4).map((x) => `• ${x}`).join("<br>");
+  const corpo = `${p("Nos últimos dias, mandei duas dicas para o perfil <b>" + NOME[perfil] + "</b>. Se vocês já estão colocando em prática, ótimo: continuem!")}
+${p(`Para quem quer um caminho pronto, sem precisar pensar no que fazer cada dia, eu criei o <b>${nome}</b>: ${kit.subtitulo.charAt(0).toLowerCase() + kit.subtitulo.slice(1)}.`)}
+${p(itens)}
+${p(`É um PDF para imprimir, por <b>${kit.preco}</b>, com licença para todas as crianças da casa. No dia 30, vocês refazem o teste no site e comparam.`)}
+${botao(`Ver o ${nome}`, `/apostilas/${kit.slug}`, tipo)}
+${p('<span style="color:#56607a;font-size:14px">E se não for a hora, tudo bem. Refaça o teste daqui a um mês para ver o quanto a criança avançou: o teste continua gratuito.</span>')}`;
+  return { assunto: `Um plano de 30 dias para o ${NOME[perfil].toLowerCase()}`, previa, html: base({ tipo, previa, kicker: "para os próximos 30 dias", titulo: `${nome}: 15 minutos por dia`, corpo, descadastro }) };
+}

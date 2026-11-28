@@ -78,6 +78,15 @@ export default function Privacidade() {
         e você também pode mudar a escolha na página “E-mails do Atlas”. Nunca vendemos nem compartilhamos o seu e-mail.
       </p>
 
+      <h3 className="ini-h">Resultado do teste de fluência por e-mail</h3>
+      <p>
+        No fim do teste de fluência, você pode pedir o resultado por e-mail, mesmo sem conta. Nesse caso, guardamos só o
+        e-mail, o perfil de leitura (pré-leitor, leitor iniciante ou leitor fluente), o número de palavras por minuto e a
+        data do seu consentimento. O nome da criança não é enviado. Você recebe o resultado na hora e, nos dias
+        seguintes, até três e-mails: duas dicas para o perfil e a apresentação do programa de 30 dias indicado para ele.
+        Os e-mails saem pelo Brevo e todos têm um link para parar de receber com um clique.
+      </p>
+
       <h3 className="ini-h">Pedido de planejamento gratuito</h3>
       <p>
         Quem pede um planejamento informa nome, e-mail, WhatsApp, cidade, dados sobre a rotina da família, sobre a criança

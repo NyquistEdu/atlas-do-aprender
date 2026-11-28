@@ -5,8 +5,10 @@ export const dynamic = "force-dynamic";
 async function descadastrar(t: string | null) {
   const db = admin();
   if (!db || !t || !/^[0-9a-f-]{36}$/i.test(t)) return false;
-  const { data } = await db.from("preferencias_email").update({ quer: false, atualizado_em: new Date().toISOString() }).eq("token", t).select("user_id");
-  return !!data?.length;
+  const agora = new Date().toISOString();
+  const { data } = await db.from("preferencias_email").update({ quer: false, atualizado_em: agora }).eq("token", t).select("user_id");
+  const { data: lead } = await db.from("leads_fluencia").update({ quer: false, atualizado_em: agora }).eq("token", t).select("id");
+  return !!data?.length || !!lead?.length;
 }
 
 const pagina = (ok: boolean) => new Response(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E-mails do Atlas</title></head>

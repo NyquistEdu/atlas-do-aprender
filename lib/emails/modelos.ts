@@ -18,19 +18,19 @@ const utm = (href: string, tipo: string) => {
 const F = "font-family:'Atkinson Hyperlegible',Arial,Helvetica,sans-serif;";
 const T = "font-family:'Bricolage Grotesque',Arial,Helvetica,sans-serif;font-weight:800;letter-spacing:-.02em;";
 
-function botao(texto: string, href: string, tipo: string, cor = "#1d2433") {
+export function botao(texto: string, href: string, tipo: string, cor = "#1d2433") {
   return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:18px 0 6px"><tr><td style="background:${cor};border-radius:999px;box-shadow:3px 3px 0 #F2B33D">
 <a href="${utm(href, tipo)}" style="display:inline-block;padding:13px 24px;${F}font-weight:700;font-size:16px;color:#FFF8EC;text-decoration:none;border-radius:999px">${esc(texto)}</a></td></tr></table>`;
 }
-function p(t: string) { return `<p style="${F}font-size:16px;line-height:1.6;color:#1d2433;margin:0 0 14px">${t}</p>`; }
-function bloco(emoji: string, titulo: string, texto: string, href: string, tipo: string) {
+export function p(t: string) { return `<p style="${F}font-size:16px;line-height:1.6;color:#1d2433;margin:0 0 14px">${t}</p>`; }
+export function bloco(emoji: string, titulo: string, texto: string, href: string, tipo: string) {
   return `<tr><td style="padding:0 0 12px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;border:2px solid #1d2433;border-radius:14px"><tr>
 <td width="56" valign="top" style="padding:14px 0 14px 14px;font-size:30px;line-height:1">${emoji}</td>
 <td style="padding:14px 16px 14px 10px"><a href="${utm(href, tipo)}" style="${T}font-size:17px;color:#1d2433;text-decoration:none">${esc(titulo)}</a>
 <p style="${F}font-size:14px;line-height:1.5;color:#56607a;margin:4px 0 0">${texto}</p></td></tr></table></td></tr>`;
 }
 
-function base(o: { tipo: string; previa: string; kicker: string; titulo: string; corpo: string; descadastro: string }) {
+export function base(o: { tipo: string; previa: string; kicker: string; titulo: string; corpo: string; descadastro: string }) {
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(o.titulo)}</title></head>
 <body style="margin:0;padding:0;background:#FFF8EC">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(o.previa)}</div>
