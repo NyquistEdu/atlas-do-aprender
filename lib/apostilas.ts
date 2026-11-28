@@ -483,7 +483,7 @@ export const KITS: Kit[] = [
       "Mapa das 8 cenas com a página do texto de referência, personagens e os detalhes que valem pontos",
       "Vocabulário, leitura guiada em 4 partes, linha do tempo, verdadeiro ou falso e quem disse",
       "Não confunda: o conto e o filme Enrolados",
-      "2 simulados de 25 questões (1.000 pontos cada), gabarito comentado com a página de cada resposta, lista do dia da prova e certificado",
+      "2 simulados de 25 questões no formato da prova (múltipla escolha, verdadeiro ou falso e ligar; 1.000 pontos cada), gabarito comentado com a página de cada resposta, lista do dia da prova e certificado",
     ],
     amostras: ["O mapa das 8 cenas", "Os detalhes que valem pontos", "Simulado", "Estratégias para a prova com consulta"],
     publico: "Categoria Mirim (até 12 anos)",
