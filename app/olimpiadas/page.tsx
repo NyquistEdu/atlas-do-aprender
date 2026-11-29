@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import BaixarComLogin from "@/components/BaixarComLogin";
 import { MATERIAIS, PELA_ESCOLA } from "@/lib/olimpiadas";
+import { KITS } from "@/lib/apostilas";
+
+const KITS_OLIMPIADA = KITS.filter((k) => k.slug === "rapunzel-olimpiada" && k.checkout);
 import ListaOlimpiadas from "./ListaOlimpiadas";
 import { CONTATO } from "@/lib/contato";
 
@@ -21,8 +24,24 @@ export default function Olimpiadas() {
       <ListaOlimpiadas />
 
       <h3 className="sec-t">Materiais do Atlas para a Olimpíada de Literatura</h3>
-      <p className="meta">Apostilas gratuitas para preparar as competições da edição 2026. Material independente, sem ligação com a organização da olimpíada.</p>
+      <p className="meta">Kits e apostilas para preparar as competições. Material independente, sem ligação com a organização da olimpíada.</p>
       <div className="vitrine">
+        {KITS_OLIMPIADA.map((k) => (
+          <article className="produto" key={k.slug} style={{ ["--sc" as string]: "var(--por)" }}>
+            <a href={`/apostilas/${k.slug}`} className="produto-capa" aria-label={`Ver ${k.titulo}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/apostilas/${k.slug}/capa.webp`} alt={`Capa do ${k.titulo}`} width={800} height={1131} loading="lazy" />
+            </a>
+            <div className="produto-info">
+              <div className="tags"><span className="tag mat">Próxima edição</span><span className="tag por">Mirim 29</span></div>
+              <h3>{k.titulo.split(" · ")[0]} · kit de preparação</h3>
+              <p className="meta">conto dos Irmãos Grimm · {k.paginas} páginas · {k.preco}</p>
+              <p style={{ margin: 0 }}>{k.subtitulo}.</p>
+              <ul className="dentro">{k.dentro.slice(1, 5).map((d) => <li key={d}>{d}</li>)}</ul>
+              <div className="row"><a className="btn small" href={`/apostilas/${k.slug}`}>Ver o kit · {k.preco}</a></div>
+            </div>
+          </article>
+        ))}
         {MATERIAIS.map((m) => (
           <article className="produto" key={m.slug} style={{ ["--sc" as string]: "var(--por)" }}>
             <BaixarComLogin href={m.arquivo} nome={m.nomeArquivo} titulo={m.titulo} className="produto-capa" ariaLabel={`Baixar ${m.titulo}`}>
@@ -30,7 +49,7 @@ export default function Olimpiadas() {
               <img src={`/olimpiadas/${m.slug}.webp`} alt={`Capa da apostila ${m.titulo}`} width={566} height={800} loading="lazy" />
             </BaixarComLogin>
             <div className="produto-info">
-              <div className="tags"><span className="tag cie">Gratuito</span><span className="tag por">{m.competicao.split(" · ")[1]}</span></div>
+              <div className="tags"><span className="tag cie">Gratuito · edição 2026</span><span className="tag por">{m.competicao.split(" · ")[1]}</span></div>
               <h3>{m.titulo}</h3>
               <p className="meta">{m.autor} · {m.paginas} páginas</p>
               <p style={{ margin: 0 }}>{m.resumo}</p>
