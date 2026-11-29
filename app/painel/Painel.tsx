@@ -347,6 +347,7 @@ export default function Painel() {
             <div className="card">
               <h3 style={{ margin: 0 }}>🎙️ Teste de fluência</h3>
               <Funil etapas={[["Abriram a página", calc.pg.get("/fluencia") || 0], ["Começaram o teste", calc.tot("fluencia_inicio")], ["Terminaram o teste", calc.tot("fluencia_fim")]]} />
+              <FluenciaPerfis detalhes={dados.detalhes.filter((x) => x.e === "fluencia_fim")} />
               {dados.historico && <p className="pn-hist">Desde o início: <b>{fmt(dados.historico.fluencia_testes)}</b> testes salvos no histórico, de <b>{fmt(dados.historico.fluencia_criancas)}</b> crianças (só famílias com conta salvam).</p>}
             </div>
             <div className="card">
@@ -449,6 +450,32 @@ export default function Painel() {
           <p className="meta pn-nota">Contagem anônima, sem cookies, desde {dados.desde ? new Date(dados.desde + "T12:00:00Z").toLocaleDateString("pt-BR", { timeZone: "UTC" }) : "—"}. Visita conta 1 vez por sessão; downloads e cliques contam cada clique. Vendas e faturamento ficam na Kiwify.</p>
         </>
       )}
+    </div>
+  );
+}
+
+/** Testes de fluência concluídos no período, por perfil, ano escolar e idade (detalhe "1a-iniciante-a2-i7"). */
+function FluenciaPerfis({ detalhes }: { detalhes: { k: string; n: number }[] }) {
+  if (!detalhes.length) return null;
+  const NOMES: Record<string, string> = { pre: "Pré-leitor", iniciante: "Leitor iniciante", fluente: "Leitor fluente" };
+  const somar = (m: Map<string, number>, k: string, n: number) => m.set(k, (m.get(k) || 0) + n);
+  const perfis = new Map<string, number>(), anos = new Map<string, number>(), idades = new Map<string, number>();
+  for (const { k, n } of detalhes) {
+    const [, pf = "", a = "", i = ""] = k.split("-");
+    somar(perfis, NOMES[pf] || "Outro", n);
+    const ano = a.startsWith("a") && a !== "ax" ? `${a.slice(1)}º ano` : "não registrado";
+    somar(anos, ano, n);
+    const idade = i.startsWith("i") && i !== "ix" ? (i === "i12" ? "12 anos ou mais" : i === "i5" ? "5 anos ou menos" : `${i.slice(1)} anos`) : (a ? "não informou" : "não registrado");
+    somar(idades, idade, n);
+  }
+  const ord = (m: Map<string, number>) => [...m.entries()].sort((x, y) => y[1] - x[1]);
+  const bloco = (t: string, m: Map<string, number>) => (
+    <div><p className="meta" style={{ margin: "6px 0 2px" }}>{t}</p>
+      <ul style={{ margin: 0, paddingLeft: 18, fontSize: ".9rem" }}>{ord(m).map(([k, n]) => <li key={k}>{k}: <b>{n}</b></li>)}</ul></div>
+  );
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(140px,1fr))", gap: 8 }}>
+      {bloco("Perfil", perfis)}{bloco("Ano escolar", anos)}{bloco("Idade", idades)}
     </div>
   );
 }

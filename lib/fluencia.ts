@@ -162,6 +162,8 @@ export type Etapa = { lidas: number; erros: Record<number, string>; seg: number 
 export type Resultado = {
   id: string; crianca: string; data: string; nivel: Nivel["id"]; forma: "A" | "B";
   palavras: Etapa; pseudo: Etapa; texto: Etapa; prosodia: number; comp: boolean[];
+  /** Ano escolar informado (1 a 5) e idade (opcional), guardados a partir de nov/2026. */
+  ano?: string; idade?: string;
 };
 
 export const corretas = (e: Etapa) => Math.max(0, e.lidas - Object.keys(e.erros).length);

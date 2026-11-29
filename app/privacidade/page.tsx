@@ -78,6 +78,14 @@ export default function Privacidade() {
         e você também pode mudar a escolha na página “E-mails do Atlas”. Nunca vendemos nem compartilhamos o seu e-mail.
       </p>
 
+      <h3 className="ini-h">Teste de fluência</h3>
+      <p>
+        O teste pergunta o ano escolar da criança e, se você quiser, a idade. Com conta, o resultado, o ano e a idade
+        ficam no histórico da criança, que só você vê. Sem conta, o resultado fica apenas no seu navegador. Em todos os
+        casos, o site soma uma contagem anônima de testes concluídos por nível, perfil de leitura, ano e idade, sem nome,
+        e-mail ou qualquer dado que identifique a família.
+      </p>
+
       <h3 className="ini-h">Resultado do teste de fluência por e-mail</h3>
       <p>
         No fim do teste de fluência, você pode pedir o resultado por e-mail, mesmo sem conta. Nesse caso, guardamos só o

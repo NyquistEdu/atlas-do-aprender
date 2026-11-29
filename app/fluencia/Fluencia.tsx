@@ -43,6 +43,7 @@ const PARTES: { id: ParteId; nome: string; prep: string }[] = [
   { id: "pseudo", nome: "Palavras inventadas", prep: "Agora são palavras que não existem. Avise a criança: “estas palavras são inventadas, leia do jeito que está escrito”. Elas mostram se ela realmente junta as letras e os sons, sem adivinhar. Toque nas que ela errar." },
   { id: "texto", nome: "Texto", prep: "A criança lê o texto em voz alta, sem ler o título. Toque nas palavras que ela errar. Quando o minuto acabar, você vai tocar na última palavra que ela leu. Preste atenção também no jeito de ler: depois vamos perguntar sobre o ritmo e a expressão." },
 ];
+const IDADES = ["5", "6", "7", "8", "9", "10", "11", "12"];
 const ANOS: [string, string][] = [["1", "1º ano"], ["2", "2º ano"], ["3", "3º ano"], ["4", "4º ano"], ["5", "5º ano"]];
 const CHAVE = "atlas-fluencia";
 const vazio = (): Etapa => ({ lidas: 0, erros: {}, seg: 60 });
@@ -72,6 +73,7 @@ export default function Fluencia() {
   const [fase, setFase] = useState<Fase>({ f: "inicio" });
   const [nome, setNome] = useState("");
   const [ano, setAno] = useState("");
+  const [idade, setIdade] = useState("");
   const [forma, setForma] = useState<"A" | "B">("A");
   const [et, setEt] = useState<Record<ParteId, Etapa>>({ palavras: vazio(), pseudo: vazio(), texto: vazio() });
   const [prosodia, setProsodia] = useState(0);
@@ -180,11 +182,12 @@ export default function Fluencia() {
     const r: Resultado = {
       id: novoId(), crianca: nome.trim() || "Criança", data: hojeISO(), nivel: nivel.id, forma,
       palavras: etapas.palavras, pseudo: etapas.pseudo, texto: etapas.texto, prosodia: pros, comp: cp.map((x) => x === true),
+      ano, ...(idade ? { idade } : {}),
     };
     const novo = [...hist, r];
     setHist(novo); gravarHist(novo);
     if (supabase && user) supabase.from("fluencia").insert({ id: r.id, crianca: r.crianca, data: r.data, nivel: r.nivel, forma: r.forma, dados: r }).then(() => {});
-    rastrear("FluenciaConcluida", { tipo: `${r.nivel}${r.forma}-${perfil(r).id}` });
+    rastrear("FluenciaConcluida", { tipo: `${r.nivel}${r.forma}-${perfil(r).id}-a${ano || "x"}-i${idade || "x"}` });
     setFase({ f: "resultado", r });
     topo();
   }
@@ -224,6 +227,10 @@ export default function Fluencia() {
           <div className="f" role="group" aria-label="Ano escolar">
             <span>Em que ano escolar ela está?</span>
             <div className="seg">{ANOS.map(([k, l]) => <button key={k} type="button" aria-pressed={ano === k} onClick={() => setAno(k)}>{l}</button>)}</div>
+          </div>
+          <div className="f" role="group" aria-label="Idade">
+            <span>Quantos anos ela tem? <span className="meta" style={{ fontWeight: 400 }}>(opcional)</span></span>
+            <div className="seg">{IDADES.map((k) => <button key={k} type="button" aria-pressed={idade === k} onClick={() => setIdade(idade === k ? "" : k)}>{k === "12" ? "12 ou mais" : k === "5" ? "5 ou menos" : k}</button>)}</div>
           </div>
           {ano && (
             <div className="f" role="group" aria-label="Versão do teste">
