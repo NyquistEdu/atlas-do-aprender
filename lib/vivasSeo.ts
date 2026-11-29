@@ -64,6 +64,20 @@ export const VIVAS_SEO: VivaSeo[] = [
     ],
   },
   {
+    slug: "juntar-e-tirar", nome: "Juntar e Tirar", materia: "Matemática", ano: "Alfabetização (1º ano)", idade: [5, 7],
+    titulo: "Jogo de adição e subtração online grátis · somar e subtrair até 10 para o 1º ano",
+    descricao: "Jogo grátis de adição e subtração para o 1º ano: quadro de dez com bolinhas, mesa 3D, ônibus da escola na reta numérica, amigos do 10 e problemas para decidir se a conta é de mais ou de menos. Com voz. BNCC EF01MA06, EF01MA07 e EF01MA08.",
+    apostila: "juntar-e-tirar", trilha: "/trilhas/matematica/1-ano#tema-3",
+    intro: "Somar e subtrair começa com as mãos. Nesta Fase Viva a criança coloca e tira bolinhas no quadro de dez, vê a conta acontecer numa mesa 3D e descobre quanto falta para 10. No ônibus da escola, sobe e desce gente a cada parada, e ela responde tocando na reta numérica, pulando para a frente ou para trás. No fim, aprende a ler um probleminha e decidir: a conta é de mais ou de menos?",
+    aprende: ["Juntar dois grupos e acrescentar (adição)", "Tirar e descobrir quanto sobra (subtração)", "Comparar e descobrir quantos a mais", "Guardar o número maior na cabeça e contar o resto", "Os amigos do 10 (pares que somam 10)", "Pular na reta numérica para a frente e para trás", "Decidir se um problema é de mais ou de menos"],
+    bncc: [["EF01MA06", "Construir fatos básicos da adição e utilizá-los em procedimentos de cálculo para resolver problemas."], ["EF01MA07", "Compor e decompor número de até duas ordens, por meio de diferentes adições, com o suporte de material manipulável."], ["EF01MA08", "Resolver e elaborar problemas de adição e de subtração, envolvendo números de até dois algarismos, com os significados de juntar, acrescentar, separar e retirar, com o suporte de imagens e/ou material manipulável."]],
+    faq: [
+      ["Pode contar nos dedos?", "Pode e deve, no começo. Os dedos são um material que a criança sempre tem à mão. Aos poucos, incentive a guardar o número maior na cabeça e contar só o resto nos dedos (6 + 2: sete, oito). Com o tempo, os fatos mais usados ficam de memória."],
+      ["O que são os amigos do 10?", "São os pares de números que juntos fazem 10: 1 e 9, 2 e 8, 3 e 7, 4 e 6, 5 e 5. Saber esses pares de cor ajuda muito nas contas maiores, como 8 + 5 (8 + 2 = 10, e mais 3 dá 13)."],
+      ["Como ajudar a criança a saber se a conta é de mais ou de menos?", "Peça que ela imagine a história: a quantidade aumentou ou diminuiu? Chegou, ganhou e subiu aumentam; comeu, perdeu e desceu diminuem. Representar com objetos ou desenhos antes de fazer a conta ajuda muito."],
+    ],
+  },
+  {
     slug: "divide-ai", nome: "Divide Aí!", materia: "Matemática", ano: "3º ano", idade: [8, 9],
     titulo: "Jogo de divisão online grátis para o 3º ano · repartir e agrupar",
     descricao: "Jogo grátis de divisão para o 3º ano: reparta biscoitos nos pratos em 3D, encha as vans do passeio, descubra o resto e enfrente o chefão. Modo sozinho e modo família. BNCC EF03MA08.",
