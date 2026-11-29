@@ -459,9 +459,11 @@ function FluenciaPerfis({ detalhes }: { detalhes: { k: string; n: number }[] }) 
   if (!detalhes.length) return null;
   const NOMES: Record<string, string> = { pre: "Pré-leitor", iniciante: "Leitor iniciante", fluente: "Leitor fluente" };
   const somar = (m: Map<string, number>, k: string, n: number) => m.set(k, (m.get(k) || 0) + n);
-  const perfis = new Map<string, number>(), anos = new Map<string, number>(), idades = new Map<string, number>();
+  const perfis = new Map<string, number>(), anos = new Map<string, number>(), idades = new Map<string, number>(), niveis = new Map<string, number>();
+  const NIVEL: Record<string, string> = { "1": "1º e 2º ano", "2": "3º ano", "3": "4º e 5º ano" };
   for (const { k, n } of detalhes) {
-    const [, pf = "", a = "", i = ""] = k.split("-");
+    const [nf = "", pf = "", a = "", i = ""] = k.split("-");
+    somar(niveis, NIVEL[nf.charAt(0)] || "outro", n);
     somar(perfis, NOMES[pf] || "Outro", n);
     const ano = a.startsWith("a") && a !== "ax" ? `${a.slice(1)}º ano` : "não registrado";
     somar(anos, ano, n);
@@ -475,7 +477,7 @@ function FluenciaPerfis({ detalhes }: { detalhes: { k: string; n: number }[] }) 
   );
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(140px,1fr))", gap: 8 }}>
-      {bloco("Perfil", perfis)}{bloco("Ano escolar", anos)}{bloco("Idade", idades)}
+      {bloco("Perfil", perfis)}{bloco("Texto usado", niveis)}{bloco("Ano escolar", anos)}{bloco("Idade", idades)}
     </div>
   );
 }
