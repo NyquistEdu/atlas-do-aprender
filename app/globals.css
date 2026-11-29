@@ -361,6 +361,15 @@ details[open]>summary .ver{display:none}
 .pn-track.sm{height:5px;margin-top:3px;max-width:180px}
 .pn-track i{display:block;height:100%;background:var(--mat);border-radius:inherit}
 .pn-table-wrap{overflow-x:auto}
+.pn-dias{display:grid;gap:6px}
+.pn-dia{border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.pn-dia[open]{padding-bottom:12px}
+.pn-dia summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;cursor:pointer;list-style:none;font-size:.95rem}
+.pn-dia summary::-webkit-details-marker{display:none}
+.pn-dia summary span{text-transform:capitalize}
+.pn-dia summary span::before{content:"▸";display:inline-block;width:1em;color:var(--soft);transition:transform .15s}
+.pn-dia[open] summary span::before{transform:rotate(90deg)}
+.pn-dia summary small{font-weight:400;color:var(--soft)}
 .pn-table{width:100%;border-collapse:collapse;font-size:.92rem}
 .pn-table th{text-align:right;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 .pn-table td{text-align:right;padding:8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}

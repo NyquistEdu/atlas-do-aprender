@@ -183,6 +183,49 @@ function Acessos({ paginas, total }: { paginas: [string, number][]; total: numbe
   );
 }
 
+/** O que foi baixado em cada dia: um dia por linha, abrindo a lista de materiais daquele dia. */
+function DownloadsPorDia({ linhas, falta }: { linhas: { d: string; k: string; n: number }[] | null; falta: boolean }) {
+  const [todos, setTodos] = useState(false);
+  const dias = useMemo(() => {
+    const m = new Map<string, Map<string, number>>();
+    (linhas || []).forEach(({ d, k, n }) => {
+      const nome = nomeDetalhe("baixou", k);
+      const dia = m.get(d) || new Map<string, number>();
+      dia.set(nome, (dia.get(nome) || 0) + n);
+      m.set(d, dia);
+    });
+    return [...m.entries()].sort((a, b) => (a[0] < b[0] ? 1 : -1))
+      .map(([d, it]) => ({ d, itens: [...it.entries()].sort((a, b) => b[1] - a[1]), total: soma([...it.values()]) }));
+  }, [linhas]);
+  const vis = todos ? dias : dias.slice(0, 10);
+  const dia = (d: string) => new Date(d + "T12:00:00Z").toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit", timeZone: "UTC" });
+  return (
+    <section className="card">
+      <div className="row" style={{ justifyContent: "space-between", alignItems: "baseline" }}>
+        <h3 style={{ margin: 0 }}>O que foi baixado por dia</h3>
+        {dias.length > 0 && <span className="meta">{fmt(soma(dias.map((x) => x.total)))} downloads em {fmt(dias.length)} {dias.length === 1 ? "dia" : "dias"}</span>}
+      </div>
+      {falta ? (
+        <p className="meta" style={{ margin: 0 }}>Para ver esta lista, rode uma vez no Supabase (SQL Editor › New query › Run) o arquivo <code>supabase/downloads-por-dia.sql</code> e clique em Atualizar.</p>
+      ) : !dias.length ? (
+        <p className="meta" style={{ margin: 0 }}>Nenhum download no período.</p>
+      ) : (
+        <>
+          <div className="pn-dias">
+            {vis.map((x, i) => (
+              <details key={x.d} className="pn-dia" open={i === 0}>
+                <summary><span>{dia(x.d)}</span><b>{fmt(x.total)} <small>{x.total === 1 ? "download" : "downloads"}</small></b></summary>
+                <Ranking itens={x.itens} total={x.total} vazio="" />
+              </details>
+            ))}
+          </div>
+          {dias.length > 10 && <button type="button" className="link-btn" onClick={() => setTodos(!todos)}>{todos ? "Mostrar menos" : `Ver todos os ${dias.length} dias`}</button>}
+        </>
+      )}
+    </section>
+  );
+}
+
 export default function Painel() {
   const { user, carregando } = useAtlas();
   const [dias, setDias] = useState(30);
@@ -191,13 +234,19 @@ export default function Painel() {
   const [buscando, setBuscando] = useState(false);
   const [metrica, setMetrica] = useState<string>("visita");
   const [hora, setHora] = useState("");
+  const [baixados, setBaixados] = useState<{ d: string; k: string; n: number }[] | null>(null);
+  const [faltaBaixados, setFaltaBaixados] = useState(false);
   const admin = !!user?.email && user.email.toLowerCase() === ADMIN_EMAIL;
 
   const buscar = useCallback(async () => {
     if (!supabase || !admin) return;
     setBuscando(true);
-    const { data, error } = await supabase.rpc("painel_dados", { p_dias: dias });
+    const [{ data, error }, b] = await Promise.all([
+      supabase.rpc("painel_dados", { p_dias: dias }),
+      supabase.rpc("painel_downloads", { p_dias: dias }),
+    ]);
     setBuscando(false);
+    setFaltaBaixados(!!b.error); setBaixados(b.error ? null : (b.data as { d: string; k: string; n: number }[]));
     if (error) { setErro(error.message); return; }
     setErro(""); setDados(data as Dados); setHora(new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }));
   }, [admin, dias]);
@@ -391,6 +440,8 @@ export default function Painel() {
               <Ranking itens={calc.juntar(calc.det("baixou")).slice(0, 8)} total={calc.tot("baixou")} vazio="Nenhum download no período." />
             </div>
           </section>
+
+          <DownloadsPorDia linhas={baixados} falta={faltaBaixados} />
 
           <section className="pn-grid3">
             <div className="card">
