@@ -54,7 +54,7 @@ export default function Vitrine() {
   return (
     <>
       <div className="filters">
-        <div className="seg subj" role="group" aria-label="Matéria">
+        <div className="seg subj pilulas" role="group" aria-label="Matéria">
           <button type="button" aria-pressed={!f.m} onClick={() => mudar({ ...f, m: null })}>Todas</button>
           {(Object.keys(MATERIAS) as Materia[]).map((m) => (
             <button key={m} type="button" data-s={m} aria-pressed={f.m === m} onClick={() => mudar({ ...f, m })}>
@@ -65,13 +65,13 @@ export default function Vitrine() {
             Gerais <span className="conta">{conta("gerais", null)}</span>
           </button>
         </div>
-        <div className="seg yr" role="group" aria-label="Série">
+        <div className="seg yr pilulas" role="group" aria-label="Série">
           <button type="button" aria-pressed={!f.y} onClick={() => mudar({ ...f, y: null })}>Todas as séries</button>
           {ANOS.map(([y]) => {
             const n = conta(f.m, y);
             return (
               <button key={y} type="button" aria-pressed={f.y === y} disabled={n === 0} onClick={() => mudar({ ...f, y })} title={n === 0 ? "Ainda não há apostila para esta série" : undefined}>
-                {anoNome(y)}{n > 0 && <span className="conta">{n}</span>}
+                {anoNome(y)}<span className="conta">{n > 0 ? n : "em breve"}</span>
               </button>
             );
           })}
