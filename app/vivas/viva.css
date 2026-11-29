@@ -518,3 +518,15 @@
 .viva-sobre-faq summary{cursor:pointer;font-weight:700}
 .viva-sobre-faq p{margin:6px 0 0}
 .viva-sobre-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;font-weight:700}
+/* Ouvir as Letras */
+.ol-modelo span{color:#c9cfdd;transition:color .2s}
+.ol-modelo span.ok{color:#1d2433}
+.ol-modelo span.agora{color:#c9cfdd;text-decoration:underline 4px #f0a23a;text-underline-offset:6px}
+.ol-teclas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 12px}
+.ol-teclas button{border:3px solid #1d2433;border-radius:14px;background:#fff;font-size:clamp(1.6rem,6vw,2.2rem);font-weight:900;padding:8px 0;box-shadow:0 4px 0 #1d2433;color:#1d2433;cursor:pointer}
+.ol-teclas button:active{transform:translateY(3px);box-shadow:0 1px 0 #1d2433}
+.ol-teclas button.errada{background:#ffd9d4;animation:ol-treme .3s}
+.ol-teclas button:disabled{opacity:.55}
+.ol-letra{font-weight:900;color:#1d2433;font-family:inherit}
+.ol-letra.minus{font-size:clamp(4rem,12vw,5.5rem)}
+@keyframes ol-treme{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}

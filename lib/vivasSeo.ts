@@ -22,6 +22,20 @@ export const VIVAS_SEO: VivaSeo[] = [
     ],
   },
   {
+    slug: "ouvir-as-letras", nome: "Ouvir as Letras", materia: "Português", ano: "Alfabetização (1º ano)", idade: [5, 7],
+    titulo: "Jogo do alfabeto online grátis · letras e seus sons para a alfabetização",
+    descricao: "Jogo grátis para aprender o alfabeto: a criança monta palavras letra por letra no trem 3D, descobre o som do começo das palavras, liga maiúscula e minúscula e separa vogais e consoantes. Com voz para quem ainda não lê. BNCC EF01LP04, EF01LP05 e EF01LP07.",
+    apostila: "ouvir-as-letras", trilha: "/trilhas/portugues/1-ano#tema-2",
+    intro: "Para ler, a criança precisa reconhecer cada letra e saber que som ela representa. Nesta Fase Viva ela ouve a palavra, toca nas letras na ordem certa e vê cada letra virar um vagão do trem. Depois descobre a primeira letra pelo som do começo, liga letras grandes e pequenas, separa vogais e consoantes e procura letras em placas, mochilas e embalagens. Tudo tem figura e voz, então dá para brincar mesmo sem saber ler.",
+    aprende: ["Reconhecer as 26 letras do alfabeto", "Diferenciar o nome da letra (eme) do som que ela representa (mmm)", "Descobrir a primeira letra de uma palavra pelo som do começo", "Relacionar letras maiúsculas e minúsculas, com cuidado com b, d, p e q", "Separar vogais (A, E, I, O, U) e consoantes", "Conhecer as letras curiosas: o H mudo, o K, o W e o Y"],
+    bncc: [["EF01LP04", "Distinguir as letras do alfabeto de outros sinais gráficos."], ["EF01LP05", "Reconhecer o sistema de escrita alfabética como representação dos sons da fala."], ["EF01LP07", "Identificar fonemas e sua representação por letras."], ["EF01LP10", "Nomear as letras do alfabeto e recitá-lo na ordem das letras."], ["EF01LP11", "Conhecer, diferenciar e relacionar letras em formato imprensa e cursiva, maiúsculas e minúsculas."]],
+    faq: [
+      ["Devo ensinar o nome ou o som da letra?", "Os dois, mas para ler o que importa é o som. A letra M se chama eme, mas o som dela é mmm. Quando a criança junta eme com a, sai emea; quando junta mmm com a, sai ma. Ao ajudar, fale sempre o som."],
+      ["Qual a ordem para ensinar as letras?", "Comece pelas vogais e por consoantes de som que dá para esticar, como M, L, S, F, V e N. Depois venha para P, B, T, D, e deixe para o fim as letras de som variável (C, G, R, S entre vogais) e as curiosas (H, K, W, Y, X)."],
+      ["É normal trocar b, d, p e q?", "Sim, é muito comum até uns 7 ou 8 anos, porque são a mesma forma virada. Ajuda falar a palavra-chave de cada uma (b de bola, d de dado), traçar com o dedo e sempre olhar de que lado fica a barriguinha."],
+    ],
+  },
+  {
     slug: "contar-ate-cem", nome: "Contar até Cem", materia: "Matemática", ano: "Alfabetização (1º ano)", idade: [5, 7],
     titulo: "Jogo de contagem até 100 online grátis · dezenas e unidades para o 1º ano",
     descricao: "Jogo grátis para aprender a contar até 100: material dourado em 3D em que 10 cubinhos viram 1 dezena, quadro dos 100, caminhão da feira com caixas de 10 e contagem de 2 em 2, 5 em 5 e 10 em 10. Com voz. BNCC EF01MA04 e EF01MA07.",

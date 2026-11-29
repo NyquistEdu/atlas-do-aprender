@@ -48,6 +48,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "O alfabeto ilustrado, maiúsculas e minúsculas, vogais, consoantes, o som do começo das palavras e as letras curiosas. A criança ouve, fala, vê e traça cada letra, com páginas de traçado de A a Z.",
     dentro: ["Alfabeto ilustrado com 26 figuras", "Traçado de todas as letras, com ponto de início e ordem dos traços", "Cuidado especial com b, d, p e q", "5 revisões diárias, caça-letra, bingo, memória e alfabeto móvel para recortar", "Certificado e gabarito"],
     amostras: ["O alfabeto ilustrado", "As vogais", "Traçar letras", "Revisão diária"],
+    viva: "/vivas/ouvir-as-letras",
   },
   {
     slug: "escrever-o-nome",
