@@ -5,7 +5,7 @@ import { Capa, Estacao, Laboratorio, NoMundo, Treino } from "./Telas";
 
 const TELAS: Tela[] = [
   { n: 1, nome: "Capa", curto: "Capa", icone: "✨" },
-  { n: 2, nome: "Laboratório", curto: "Laboratório", icone: "🧪" },
+  { n: 2, nome: "Oficina", curto: "Oficina", icone: "🧪" },
   { n: 3, nome: "Treino relâmpago", curto: "Treino", icone: "⚡" },
   { n: 4, nome: "A festa dos pares", curto: "Festa", icone: "🧁" },
   { n: 5, nome: "No mundo", curto: "No mundo", icone: "🌍" },
@@ -38,7 +38,7 @@ const PEGADINHAS = [
   { cor: "#f4a6c0", d: "Separar pela cor e pela forma ao mesmo tempo confunde. Escolha uma regra só por vez." },
   { cor: "#a9d3f5", d: "Na fila, o 1º é quem está na frente, perto de onde a fila começa, e não quem chegou por último." },
 ];
-const HABS: Record<string, string> = { regra: "Descobrir a regra", intruso: "Achar o intruso", comparar: "Mais, menos ou igual", ordem: "Ordem e posição", estacao: "Sobra ou falta", mundo: "Matemática de casa", lab: "Laboratório" };
+const HABS: Record<string, string> = { regra: "Descobrir a regra", intruso: "Achar o intruso", comparar: "Mais, menos ou igual", ordem: "Ordem e posição", estacao: "Sobra ou falta", mundo: "Matemática de casa", lab: "Oficina" };
 
 export default function SepararViva() {
   return (
@@ -52,7 +52,7 @@ export default function SepararViva() {
           {t === 5 && <NoMundo />}
           {t === 6 && <Desafio chefe="o Polvo Bagunceiro" emoji="🐙" sub="Com oito braços, ele bagunça tudo! Separe, compare e arrume de novo." questoes={QUESTOES} ouvir />}
           {t === 7 && <Resumo titulo="Separar e Comparar" itens={ITENS} pegadinhas={PEGADINHAS} habs={HABS} totalMissoes={9}
-            links={[["/apostilas/separar-e-comparar", "📘 Apostila Separar e Comparar (grátis, com 24 peças para recortar)"], ["/apostilas/treino-separar-e-comparar", "📝 Treino Diário · Separar e Comparar"], ["/trilhas/matematica/1-ano#tema-2", "🗺️ A fase 2 na trilha de Matemática da Alfabetização"], ["/vivas", "✨ Outras Fases Vivas"]]} />}
+            links={[["/apostilas/separar-e-comparar", "📘 Apostila Separar e Comparar (grátis, com 24 peças para recortar)"], ["/apostilas/treino-separar-e-comparar", "📝 Treino Diário · Separar e Comparar"], ["/trilhas/matematica/1-ano#tema-2", "🗺️ A fase 2 na trilha de Matemática da Alfabetização"], ["/vivas", "✨ Outros Laboratórios"]]} />}
         </>
       )}
     </Shell>

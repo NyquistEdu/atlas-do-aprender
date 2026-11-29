@@ -1,4 +1,4 @@
-/** Alfabeto da Fase Viva "Ouvir as Letras": cada letra, seu som e palavras que começam com ela. */
+/** Alfabeto do Laboratório "Ouvir as Letras": cada letra, seu som e palavras que começam com ela. */
 export type Palavra = { p: string; e: string; l: string };
 export type Letra = { L: string; nome: string; som: string; chave: Palavra; vogal: boolean };
 

@@ -122,7 +122,7 @@ export function Laboratorio() {
     <div className="viva-tela">
       <header className="viva-th">
         <p className="viva-kick">Tela 2 · onde a mão aprende</p>
-        <h2>Laboratório: cubinhos, barras e o quadro dos 100</h2>
+        <h2>Oficina: cubinhos, barras e o quadro dos 100</h2>
       </header>
       <div className="viva-lab">
         <div className="viva-col">

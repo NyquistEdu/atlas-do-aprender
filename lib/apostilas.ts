@@ -22,7 +22,7 @@ export type Apostila = {
   resumo: string;
   dentro: string[];
   amostras: string[]; // legenda de cada página de amostra (pagina-1.webp, pagina-2.webp…)
-  viva?: string; // Fase Viva interativa deste tema (/vivas/...)
+  viva?: string; // Laboratório interativo deste tema (/vivas/...)
   arquivo?: string; // apostila liberada de graça: caminho do PDF em /public (o botão vira "Baixar grátis")
   nomeArquivo?: string;
 };

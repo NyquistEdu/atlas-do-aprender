@@ -1,4 +1,4 @@
-/* ===== Fase Viva ===== */
+/* ===== Laboratórios (antigas Fases Vivas) ===== */
 .viva-pagina{padding-block:16px 48px}
 .wrap-largo{max-width:1280px;margin:0 auto;padding-inline:max(12px,env(safe-area-inset-left,0px));display:grid;gap:12px}
 .viva{
@@ -576,3 +576,10 @@
 .jt-reta button.para{background:#7fd69a}
 .jt-reta button.errada{background:#ffd9d4;animation:ol-treme .3s}
 @keyframes jt-cai{from{transform:translateY(-20px);opacity:0}}
+/* filtro de série na lista de Laboratórios */
+.vivas-filtro{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:-6px}
+.vivas-filtro button{border:2px solid #1d2433;border-radius:999px;background:#fff;color:#1d2433;font-weight:800;padding:8px 14px;cursor:pointer;font-size:.95rem;display:inline-flex;gap:6px;align-items:center}
+.vivas-filtro button small{font-weight:700;color:#56607a;font-size:.8rem}
+.vivas-filtro button[aria-pressed="true"]{background:#1d2433;color:#fff}
+.vivas-filtro button[aria-pressed="true"] small{color:#f6d35b}
+.vivas-filtro button:disabled{opacity:.45;cursor:default;border-style:dashed}

@@ -53,14 +53,14 @@ const nomeDetalhe = (e: string, k: string) => {
   return k;
 };
 const PAGINAS_FIXAS: Record<string, string> = {
-  "/": "Página inicial", "/fluencia": "Teste de fluência", "/olhar-atento": "Olhar Atento", "/vivas": "Fases Vivas (lista)", "/diagnostico": "Diagnóstico",
+  "/": "Página inicial", "/fluencia": "Teste de fluência", "/olhar-atento": "Olhar Atento", "/vivas": "Laboratórios (lista)", "/diagnostico": "Diagnóstico",
   "/apostilas": "Apostilas (lista)", "/trilhas": "Trilhas (lista)", "/planejamento": "Planejamento", "/diario": "Diário", "/entrar": "Entrar",
   "/comunidade": "Comunidade", "/loja": "Loja", "/jogos": "Jogos", "/livros": "Livros", "/olimpiadas": "Olimpíadas", "/meu-plano": "Meu plano",
   "/mao-na-massa": "Mão na massa", "/guia": "Guia", "/duvidas": "Dúvidas", "/comece": "Comece aqui", "/privacidade": "Privacidade", "/mural": "Mural", "/tematicas": "Temáticas",
 };
 const nomePagina = (k: string) => {
   if (PAGINAS_FIXAS[k]) return PAGINAS_FIXAS[k];
-  const v = k.match(/^\/vivas\/([^/]+)/); if (v) return `Fase Viva · ${VIVAS.find((x) => x.slug === v[1])?.titulo || v[1]}`;
+  const v = k.match(/^\/vivas\/([^/]+)/); if (v) return `Laboratório · ${VIVAS.find((x) => x.slug === v[1])?.titulo || v[1]}`;
   const ap = k.match(/^\/apostilas\/([^/]+)/); if (ap) return `Apostila · ${NOMES[ap[1]] || ap[1]}`;
   const tr = k.match(/^\/trilhas\/([^/]+)\/([^/]+)/); if (tr) return `Trilha · ${({ portugues: "Português", matematica: "Matemática", ciencias: "Ciências" } as Record<string, string>)[tr[1]] || tr[1]} · ${tr[2].replace("-ano", "º ano").replace("1º ano", "Alfabetização")}`;
   return k;
@@ -359,7 +359,7 @@ export default function Painel() {
           </section>
 
           <section className="card">
-            <h3 style={{ margin: 0 }}>✨ Fases Vivas</h3>
+            <h3 style={{ margin: 0 }}>✨ Laboratórios</h3>
             <div className="pn-table-wrap">
               <table className="pn-table">
                 <thead><tr><th>Fase</th><th>Acessos</th><th>Começaram a jogar</th><th>Chegaram ao treino</th><th>Venceram o chefão</th><th>Chefão desde o início*</th></tr></thead>

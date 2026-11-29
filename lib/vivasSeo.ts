@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-/** Texto fixo de cada Fase Viva para quem busca no Google (e para a família entender antes de jogar). */
+/** Texto fixo de cada Laboratório para quem busca no Google (e para a família entender antes de jogar). */
 export type VivaSeo = {
   slug: string; nome: string; titulo: string; descricao: string; materia: string; ano: string; idade: [number, number];
   apostila: string; trilha: string; intro: string; aprende: string[]; bncc: [string, string][]; faq: [string, string][];
@@ -12,7 +12,7 @@ export const VIVAS_SEO: VivaSeo[] = [
     titulo: "Jogo de sílabas e rimas online grátis · consciência fonológica para a alfabetização",
     descricao: "Jogo grátis de consciência fonológica: a criança bate palmas nas sílabas no trem 3D, acha rimas na estação, brinca com parlendas e trava-línguas. Com voz para quem ainda não lê. BNCC EF01LP06 e EF12LP07.",
     apostila: "brincar-com-as-palavras", trilha: "/trilhas/portugues/1-ano#tema-1",
-    intro: "Antes de ler, a criança precisa perceber que as palavras são feitas de pedaços (sílabas) e que algumas terminam com o mesmo som (rimas). Nesta Fase Viva ela escuta cada palavra, bate uma palma para cada sílaba e vê um vagão chegar no trem para cada palma. Na estação das rimas, ajuda o passageiro certo a embarcar. Tudo tem figura e voz, então dá para brincar mesmo sem saber ler.",
+    intro: "Antes de ler, a criança precisa perceber que as palavras são feitas de pedaços (sílabas) e que algumas terminam com o mesmo som (rimas). Neste Laboratório ela escuta cada palavra, bate uma palma para cada sílaba e vê um vagão chegar no trem para cada palma. Na estação das rimas, ajuda o passageiro certo a embarcar. Tudo tem figura e voz, então dá para brincar mesmo sem saber ler.",
     aprende: ["Separar palavras em sílabas batendo palmas (MA-CA-CO)", "Contar quantas sílabas tem uma palavra", "Perceber que o tamanho da palavra não é o tamanho da coisa (BOI e FORMIGUINHA)", "Reconhecer rimas (gato, pato, rato)", "Identificar palavras que começam com o mesmo pedaço (BOla, BOta)", "Brincar com parlendas e trava-línguas da tradição oral"],
     bncc: [["EF01LP06", "Segmentar oralmente palavras em sílabas."], ["EF12LP07", "Identificar e (re)produzir, em cantigas, quadras, parlendas, trava-línguas e canções, rimas, aliterações e o ritmo de fala."]],
     faq: [
@@ -26,7 +26,7 @@ export const VIVAS_SEO: VivaSeo[] = [
     titulo: "Jogo do alfabeto online grátis · letras e seus sons para a alfabetização",
     descricao: "Jogo grátis para aprender o alfabeto: a criança monta palavras letra por letra no trem 3D, descobre o som do começo das palavras, liga maiúscula e minúscula e separa vogais e consoantes. Com voz para quem ainda não lê. BNCC EF01LP04, EF01LP05 e EF01LP07.",
     apostila: "ouvir-as-letras", trilha: "/trilhas/portugues/1-ano#tema-2",
-    intro: "Para ler, a criança precisa reconhecer cada letra e saber que som ela representa. Nesta Fase Viva ela ouve a palavra, toca nas letras na ordem certa e vê cada letra virar um vagão do trem. Depois descobre a primeira letra pelo som do começo, liga letras grandes e pequenas, separa vogais e consoantes e procura letras em placas, mochilas e embalagens. Tudo tem figura e voz, então dá para brincar mesmo sem saber ler.",
+    intro: "Para ler, a criança precisa reconhecer cada letra e saber que som ela representa. Neste Laboratório ela ouve a palavra, toca nas letras na ordem certa e vê cada letra virar um vagão do trem. Depois descobre a primeira letra pelo som do começo, liga letras grandes e pequenas, separa vogais e consoantes e procura letras em placas, mochilas e embalagens. Tudo tem figura e voz, então dá para brincar mesmo sem saber ler.",
     aprende: ["Reconhecer as 26 letras do alfabeto", "Diferenciar o nome da letra (eme) do som que ela representa (mmm)", "Descobrir a primeira letra de uma palavra pelo som do começo", "Relacionar letras maiúsculas e minúsculas, com cuidado com b, d, p e q", "Separar vogais (A, E, I, O, U) e consoantes", "Conhecer as letras curiosas: o H mudo, o K, o W e o Y"],
     bncc: [["EF01LP04", "Distinguir as letras do alfabeto de outros sinais gráficos."], ["EF01LP05", "Reconhecer o sistema de escrita alfabética como representação dos sons da fala."], ["EF01LP07", "Identificar fonemas e sua representação por letras."], ["EF01LP10", "Nomear as letras do alfabeto e recitá-lo na ordem das letras."], ["EF01LP11", "Conhecer, diferenciar e relacionar letras em formato imprensa e cursiva, maiúsculas e minúsculas."]],
     faq: [
@@ -40,11 +40,11 @@ export const VIVAS_SEO: VivaSeo[] = [
     titulo: "Jogo de contagem até 100 online grátis · dezenas e unidades para o 1º ano",
     descricao: "Jogo grátis para aprender a contar até 100: material dourado em 3D em que 10 cubinhos viram 1 dezena, quadro dos 100, caminhão da feira com caixas de 10 e contagem de 2 em 2, 5 em 5 e 10 em 10. Com voz. BNCC EF01MA04 e EF01MA07.",
     apostila: "contar-ate-cem", trilha: "/trilhas/matematica/1-ano#tema-1",
-    intro: "Contar até 100 é muito mais do que decorar a sequência: a criança precisa entender que 10 unidades formam 1 dezena. Nesta Fase Viva ela junta cubinhos de material dourado em 3D e vê 10 deles virarem uma barra, monta números no quadro dos 100 e carrega o caminhão da feira com caixas de 10 laranjas.",
+    intro: "Contar até 100 é muito mais do que decorar a sequência: a criança precisa entender que 10 unidades formam 1 dezena. Neste Laboratório ela junta cubinhos de material dourado em 3D e vê 10 deles virarem uma barra, monta números no quadro dos 100 e carrega o caminhão da feira com caixas de 10 laranjas.",
     aprende: ["Contar quantidades até 100", "Agrupar de 10 em 10: 10 unidades = 1 dezena", "Ler um número pelas dezenas e unidades (34 = 30 + 4)", "Encontrar antecessor e sucessor (antes e depois)", "Comparar números (qual é maior?)", "Contar em saltos de 2, de 5 e de 10"],
     bncc: [["EF01MA04", "Contar a quantidade de objetos de coleções até 100 unidades e apresentar o resultado por registros verbais e simbólicos."], ["EF01MA05", "Comparar números naturais de até duas ordens em situações cotidianas."], ["EF01MA07", "Compor e decompor número de até duas ordens, por meio de diferentes adições, com o suporte de material manipulável."], ["EF01MA10", "Descrever, após o reconhecimento e a explicitação de um padrão, elementos ausentes em sequências de números naturais."]],
     faq: [
-      ["Como ensinar dezena e unidade para criança?", "Use objetos de verdade: palitos amarrados de 10 em 10, caixas de ovos, cubinhos. Quando juntar 10 soltos, troque por um grupo de 10. O material dourado da Fase Viva faz exatamente essa troca na tela."],
+      ["Como ensinar dezena e unidade para criança?", "Use objetos de verdade: palitos amarrados de 10 em 10, caixas de ovos, cubinhos. Quando juntar 10 soltos, troque por um grupo de 10. O material dourado do Laboratório faz exatamente essa troca na tela."],
       ["Com que idade a criança conta até 100?", "Na BNCC, contar coleções até 100 é habilidade do 1º ano (6 a 7 anos). Muitas crianças recitam até 100 antes disso, mas entender dezenas e unidades leva mais tempo e prática."],
       ["Para que serve o quadro dos 100?", "Ele mostra os números de 1 a 100 em linhas de 10. Fica fácil ver padrões: descendo uma linha soma 10, as colunas terminam com o mesmo algarismo, e contar de 10 em 10 vira descer a última coluna."],
     ],
@@ -54,7 +54,7 @@ export const VIVAS_SEO: VivaSeo[] = [
     titulo: "Jogo de classificar, comparar e ordenar online grátis · matemática para a alfabetização",
     descricao: "Jogo grátis para o 1º ano: a criança separa peças 3D por cor, forma e tamanho, acha o intruso, compara quantidades ligando um a um (mais, menos ou igual), descobre quantos faltam e coloca em ordem. Com voz. BNCC EF01MA01, EF01MA03 e EF01MA09.",
     apostila: "separar-e-comparar", trilha: "/trilhas/matematica/1-ano#tema-2",
-    intro: "Antes de fazer contas, a criança precisa aprender a olhar com atenção: o que estas coisas têm de igual? Quem tem mais? Qual vem primeiro? Nesta Fase Viva ela arruma uma gaveta bagunçada de peças em 3D, separando por cor, forma e tamanho, descobre a peça intrusa, liga um a um para ver quem tem mais e coloca torres em ordem. Na festa dos pares, decide se sobra ou falta bolinho para as crianças.",
+    intro: "Antes de fazer contas, a criança precisa aprender a olhar com atenção: o que estas coisas têm de igual? Quem tem mais? Qual vem primeiro? Neste Laboratório ela arruma uma gaveta bagunçada de peças em 3D, separando por cor, forma e tamanho, descobre a peça intrusa, liga um a um para ver quem tem mais e coloca torres em ordem. Na festa dos pares, decide se sobra ou falta bolinho para as crianças.",
     aprende: ["Separar objetos por cor, por forma e por tamanho", "Descobrir a regra de um grupo e achar o intruso", "Comparar quantidades ligando um a um: mais, menos ou igual", "Descobrir quantos a mais e quantos faltam", "Ordenar do menor para o maior", "Usar 1º, 2º e 3º para dizer a posição numa fila"],
     bncc: [["EF01MA01", "Utilizar números naturais como indicador de quantidade ou de ordem em diferentes situações cotidianas."], ["EF01MA03", "Estimar e comparar quantidades de objetos de dois conjuntos, por estimativa e/ou por correspondência (um a um, dois a dois), para indicar “tem mais”, “tem menos” ou “tem a mesma quantidade”."], ["EF01MA09", "Organizar e ordenar objetos familiares ou representações por figuras, por meio de atributos, tais como cor, forma e medida."]],
     faq: [
@@ -68,7 +68,7 @@ export const VIVAS_SEO: VivaSeo[] = [
     titulo: "Jogo de adição e subtração online grátis · somar e subtrair até 10 para o 1º ano",
     descricao: "Jogo grátis de adição e subtração para o 1º ano: quadro de dez com bolinhas, mesa 3D, ônibus da escola na reta numérica, amigos do 10 e problemas para decidir se a conta é de mais ou de menos. Com voz. BNCC EF01MA06, EF01MA07 e EF01MA08.",
     apostila: "juntar-e-tirar", trilha: "/trilhas/matematica/1-ano#tema-3",
-    intro: "Somar e subtrair começa com as mãos. Nesta Fase Viva a criança coloca e tira bolinhas no quadro de dez, vê a conta acontecer numa mesa 3D e descobre quanto falta para 10. No ônibus da escola, sobe e desce gente a cada parada, e ela responde tocando na reta numérica, pulando para a frente ou para trás. No fim, aprende a ler um probleminha e decidir: a conta é de mais ou de menos?",
+    intro: "Somar e subtrair começa com as mãos. Neste Laboratório a criança coloca e tira bolinhas no quadro de dez, vê a conta acontecer numa mesa 3D e descobre quanto falta para 10. No ônibus da escola, sobe e desce gente a cada parada, e ela responde tocando na reta numérica, pulando para a frente ou para trás. No fim, aprende a ler um probleminha e decidir: a conta é de mais ou de menos?",
     aprende: ["Juntar dois grupos e acrescentar (adição)", "Tirar e descobrir quanto sobra (subtração)", "Comparar e descobrir quantos a mais", "Guardar o número maior na cabeça e contar o resto", "Os amigos do 10 (pares que somam 10)", "Pular na reta numérica para a frente e para trás", "Decidir se um problema é de mais ou de menos"],
     bncc: [["EF01MA06", "Construir fatos básicos da adição e utilizá-los em procedimentos de cálculo para resolver problemas."], ["EF01MA07", "Compor e decompor número de até duas ordens, por meio de diferentes adições, com o suporte de material manipulável."], ["EF01MA08", "Resolver e elaborar problemas de adição e de subtração, envolvendo números de até dois algarismos, com os significados de juntar, acrescentar, separar e retirar, com o suporte de imagens e/ou material manipulável."]],
     faq: [
@@ -82,11 +82,11 @@ export const VIVAS_SEO: VivaSeo[] = [
     titulo: "Jogo de divisão online grátis para o 3º ano · repartir e agrupar",
     descricao: "Jogo grátis de divisão para o 3º ano: reparta biscoitos nos pratos em 3D, encha as vans do passeio, descubra o resto e enfrente o chefão. Modo sozinho e modo família. BNCC EF03MA08.",
     apostila: "divide-ai", trilha: "/trilhas/matematica/3-ano#tema-2",
-    intro: "Dividir tem dois sentidos que a criança precisa conhecer: repartir igualmente (quanto fica para cada um?) e agrupar (quantos grupos dá para formar?). Nesta Fase Viva ela reparte biscoitos nos pratos em 3D, descobre o que sobra e decide quantas vans a escola precisa chamar para o passeio, onde o resto faz toda a diferença.",
+    intro: "Dividir tem dois sentidos que a criança precisa conhecer: repartir igualmente (quanto fica para cada um?) e agrupar (quantos grupos dá para formar?). Neste Laboratório ela reparte biscoitos nos pratos em 3D, descobre o que sobra e decide quantas vans a escola precisa chamar para o passeio, onde o resto faz toda a diferença.",
     aprende: ["Repartir em partes iguais (quanto fica para cada um)", "Agrupar (quantos grupos cabem)", "Entender o resto da divisão", "Relacionar divisão e multiplicação", "Resolver problemas em que o resto muda a resposta (as vans do passeio)"],
     bncc: [["EF03MA08", "Resolver e elaborar problemas de divisão de um número natural por outro (até 10), com resto zero e com resto diferente de zero, com os significados de repartição equitativa e de medida."]],
     faq: [
-      ["Como ensinar divisão para criança do 3º ano?", "Comece com objetos: reparta biscoitos ou lápis em pratos, um de cada vez, até acabar. Depois faça o contrário: forme grupos de 3, de 4. Só então passe para a conta. A Fase Viva mostra os dois jeitos lado a lado."],
+      ["Como ensinar divisão para criança do 3º ano?", "Comece com objetos: reparta biscoitos ou lápis em pratos, um de cada vez, até acabar. Depois faça o contrário: forme grupos de 3, de 4. Só então passe para a conta. A Laboratório mostra os dois jeitos lado a lado."],
       ["O que é o resto da divisão?", "É o que sobra quando não dá para repartir mais sem quebrar. 14 biscoitos em 4 pratos: 3 em cada prato e sobram 2. Às vezes o resto pede mais um grupo, como nas vans: 30 crianças em vans de 8 lugares precisam de 4 vans, não de 3."],
       ["Divisão é ensinada em que ano?", "As ideias de repartir e agrupar aparecem no 2º ano, e a divisão com resto entra no 3º ano, segundo a BNCC."],
     ],
@@ -96,7 +96,7 @@ export const VIVAS_SEO: VivaSeo[] = [
     titulo: "Jogo de frações online grátis · metade, terço e quarto para o 3º ano",
     descricao: "Jogo grátis de frações: corte pizza e chocolate em partes iguais em 3D, monte pedidos na pizzaria, compare pedaços e use meia dúzia, meia hora e meio litro. BNCC EF03MA09.",
     apostila: "pedaco-por-pedaco", trilha: "/trilhas/matematica/3-ano#tema-5",
-    intro: "Fração começa com uma ideia simples: partes iguais. Nesta Fase Viva a criança corta uma pizza ou uma barra de chocolate em 3D, coloca pedaços no prato e vê a fração se formar. Na pizzaria, monta pedidos como \"três quartos da pizza\" e descobre que 2/4 é o mesmo tanto que a metade.",
+    intro: "Fração começa com uma ideia simples: partes iguais. Neste Laboratório a criança corta uma pizza ou uma barra de chocolate em 3D, coloca pedaços no prato e vê a fração se formar. Na pizzaria, monta pedidos como \"três quartos da pizza\" e descobre que 2/4 é o mesmo tanto que a metade.",
     aprende: ["Dividir um inteiro em partes iguais", "Ler e escrever frações (o número de cima e o de baixo)", "Os nomes: metade, terço, quarto, quinto, décimo", "Comparar pedaços: quanto mais partes, menor o pedaço", "Calcular fração de uma quantidade (metade de 12)", "Usar frações do dia a dia: meia dúzia, meia hora, meio litro"],
     bncc: [["EF03MA09", "Associar o quociente de uma divisão com resto zero de um número natural por 2, 3, 4, 5 e 10 às ideias de metade, terça, quarta, quinta e décima partes."]],
     faq: [
@@ -110,7 +110,7 @@ export const VIVAS_SEO: VivaSeo[] = [
     titulo: "Jogo de tabelas e gráficos online grátis para o 3º ano · pesquisa e gráfico de barras",
     descricao: "Jogo grátis de estatística para o 3º ano: faça uma pesquisa, marque votos com risquinhos, veja o gráfico de barras crescer, leia pictogramas e tabelas de dupla entrada. BNCC EF03MA26, EF03MA27 e EF03MA28.",
     apostila: "detetives-de-dados", trilha: "/trilhas/matematica/3-ano#tema-4",
-    intro: "Tabelas e gráficos aparecem no jornal, na escola e no supermercado. Nesta Fase Viva a criança faz uma pesquisa de verdade, marca os votos com risquinhos de 5 em 5, monta a tabela e vê o gráfico de barras crescer quadradinho por quadradinho. Depois monta o mural da cantina e decide qual lanche comprar.",
+    intro: "Tabelas e gráficos aparecem no jornal, na escola e no supermercado. Neste Laboratório a criança faz uma pesquisa de verdade, marca os votos com risquinhos de 5 em 5, monta a tabela e vê o gráfico de barras crescer quadradinho por quadradinho. Depois monta o mural da cantina e decide qual lanche comprar.",
     aprende: ["Fazer uma pesquisa com pergunta e opções", "Registrar votos com risquinhos (feixes de 5)", "Organizar dados numa tabela", "Ler e construir gráficos de barras", "Usar escala e legenda (cada figura vale 2, 5, 10)", "Ler tabelas de dupla entrada"],
     bncc: [["EF03MA26", "Resolver problemas cujos dados estão apresentados em tabelas de dupla entrada, gráficos de barras ou de colunas."], ["EF03MA27", "Ler, interpretar e comparar dados apresentados em tabelas de dupla entrada, gráficos de barras ou de colunas."], ["EF03MA28", "Realizar pesquisa envolvendo variáveis categóricas e organizar os dados em listas, tabelas e gráficos de colunas simples."]],
     faq: [
@@ -124,7 +124,7 @@ export const VIVAS_SEO: VivaSeo[] = [
     titulo: "Jogo de medidas online grátis · comprimento, massa e capacidade para o 3º ano",
     descricao: "Jogo grátis de medidas para o 3º ano: régua, balança e jarra em 3D, metro e centímetro, quilo e grama, litro e mililitro, receita da vovó e estimativas. BNCC EF03MA19 e EF03MA20.",
     apostila: "medir-o-mundo", trilha: "/trilhas/matematica/3-ano#tema-3",
-    intro: "Medir é comparar com uma unidade. Nesta Fase Viva a criança usa régua, balança e jarra em 3D, aprende quando usar metro, quilo ou litro, faz a receita da vovó medindo leite e farinha e treina estimar antes de medir.",
+    intro: "Medir é comparar com uma unidade. Neste Laboratório a criança usa régua, balança e jarra em 3D, aprende quando usar metro, quilo ou litro, faz a receita da vovó medindo leite e farinha e treina estimar antes de medir.",
     aprende: ["Medir comprimento com metro e centímetro", "Medir massa com quilograma e grama", "Medir capacidade com litro e mililitro", "Escolher a unidade certa para cada coisa", "Estimar antes de medir", "Converter: 1 m = 100 cm, 1 kg = 1000 g, 1 L = 1000 mL"],
     bncc: [["EF03MA19", "Estimar, medir e comparar comprimentos, utilizando unidades de medida não padronizadas e padronizadas mais usuais."], ["EF03MA20", "Estimar e medir capacidade e massa, utilizando unidades de medida não padronizadas e padronizadas mais usuais."]],
     faq: [
@@ -138,11 +138,11 @@ export const VIVAS_SEO: VivaSeo[] = [
     titulo: "Jogo de astronomia para crianças online grátis · dia e noite, fases da Lua e estrelas (3º ano)",
     descricao: "Jogo grátis de ciências para o 3º ano: gire a Terra e veja o dia e a noite, mude as fases da Lua, use um relógio de sol em 3D e ache o Cruzeiro do Sul num céu noturno de planetário. BNCC EF03CI08.",
     apostila: "olhar-o-ceu", trilha: "/trilhas/ciencias/3-ano#tema-4",
-    intro: "Por que existe dia e noite? Por que a Lua muda de forma? Nesta Fase Viva a criança gira a Terra em 3D, acompanha as fases da Lua, usa a sombra de um cabo de vassoura como relógio de sol e explora um céu noturno de planetário para achar o Cruzeiro do Sul e as Três Marias.",
+    intro: "Por que existe dia e noite? Por que a Lua muda de forma? Neste Laboratório a criança gira a Terra em 3D, acompanha as fases da Lua, usa a sombra de um cabo de vassoura como relógio de sol e explora um céu noturno de planetário para achar o Cruzeiro do Sul e as Três Marias.",
     aprende: ["O dia e a noite pela rotação da Terra", "As fases da Lua", "Sombras e a posição do Sol ao longo do dia", "Diferença entre estrela, planeta e satélite", "Reconhecer o Cruzeiro do Sul e as Três Marias"],
     bncc: [["EF03CI08", "Observar, identificar e registrar os períodos diários (dia e/ou noite) em que o Sol, demais estrelas, Lua e planetas estão visíveis no céu."], ["EF02CI07", "Descrever as posições do Sol em diversos horários do dia e associá-las ao tamanho da sombra projetada (revisão)."]],
     faq: [
-      ["Como explicar dia e noite para criança?", "Com uma lanterna (o Sol) e uma bola (a Terra) num quarto escuro: o lado iluminado é dia, o outro é noite. Girando a bola, o dia e a noite se revezam. A Fase Viva faz isso em 3D."],
+      ["Como explicar dia e noite para criança?", "Com uma lanterna (o Sol) e uma bola (a Terra) num quarto escuro: o lado iluminado é dia, o outro é noite. Girando a bola, o dia e a noite se revezam. A Laboratório faz isso em 3D."],
       ["Como achar o Cruzeiro do Sul no céu?", "Em noites sem nuvens, olhe para o sul e procure 4 estrelas brilhantes em forma de cruz (ou pipa). Prolongando o braço maior da cruz, você chega perto do polo sul do céu."],
       ["Por que a Lua muda de forma?", "A Lua não tem luz própria: ela reflete a luz do Sol. Conforme ela gira em volta da Terra, vemos partes diferentes do lado iluminado. Daí as fases nova, crescente, cheia e minguante."],
     ],
@@ -152,7 +152,7 @@ export const VIVAS_SEO: VivaSeo[] = [
     titulo: "Jogo de substantivo e adjetivo online grátis para o 3º ano · concordância",
     descricao: "Jogo grátis de substantivos e adjetivos: monte personagens 3D com palavras e veja cada adjetivo mudar o monstro, a coruja ou o robô, com concordância de gênero e número. Inclui comum e próprio e achados e perdidos.",
     apostila: "nomear-e-descrever", trilha: "/trilhas/portugues/3-ano#tema-5",
-    intro: "O substantivo dá o nome; o adjetivo dá o jeito. Nesta Fase Viva a criança monta personagens numa fábrica em 3D: escolhe o substantivo (monstro, coruja, robô), a quantidade e os adjetivos (grande, azul, peludo, bravo), e vê o personagem mudar a cada palavra, com a concordância certinha: \"duas corujas peludas e bravas\".",
+    intro: "O substantivo dá o nome; o adjetivo dá o jeito. Neste Laboratório a criança monta personagens numa fábrica em 3D: escolhe o substantivo (monstro, coruja, robô), a quantidade e os adjetivos (grande, azul, peludo, bravo), e vê o personagem mudar a cada palavra, com a concordância certinha: \"duas corujas peludas e bravas\".",
     aprende: ["Reconhecer substantivos (nomes de pessoas, bichos, coisas, lugares)", "Diferenciar substantivo comum e próprio", "Reconhecer adjetivos (palavras que dizem como é)", "Concordância de gênero e número (coruja brava, corujas bravas)", "Achar adjetivos em textos reais: cartazes, anúncios e placas"],
     bncc: [["EF04LP07", "Identificar em textos e usar na produção textual a concordância entre artigo, substantivo e adjetivo (concordância no grupo nominal). A fase prepara essa habilidade."]],
     faq: [
@@ -166,7 +166,7 @@ export const VIVAS_SEO: VivaSeo[] = [
     titulo: "Jogo de gêneros textuais online grátis · notícia, carta e receita para o 4º ano",
     descricao: "Jogo grátis de gêneros textuais para o 4º ano: monte notícia, carta e receita parte por parte numa mesa 3D, separe trechos no correio da escola e treine fato e opinião e linguagem formal e informal. BNCC EF04LP10, EF04LP13 e EF04LP14.",
     apostila: "textos-do-dia-a-dia", trilha: "/trilhas/portugues/4-ano#tema-1",
-    intro: "Cada texto tem um jeito e uma função: a notícia informa, a carta conversa, a receita ensina. Nesta Fase Viva a criança monta uma notícia, uma carta e uma receita parte por parte numa prancheta em 3D (manchete, lide, saudação, despedida, ingredientes, modo de preparo) e depois separa trechos no correio da escola.",
+    intro: "Cada texto tem um jeito e uma função: a notícia informa, a carta conversa, a receita ensina. Neste Laboratório a criança monta uma notícia, uma carta e uma receita parte por parte numa prancheta em 3D (manchete, lide, saudação, despedida, ingredientes, modo de preparo) e depois separa trechos no correio da escola.",
     aprende: ["Reconhecer notícia, carta e receita e para que servem", "As partes da notícia: manchete, linha fina e lide (o quê, quem, quando, onde)", "As partes da carta: local e data, saudação, mensagem, despedida e assinatura", "As partes da receita: ingredientes e modo de preparo com verbos de ordem", "Diferenciar fato de opinião", "Diferenciar linguagem formal e informal"],
     bncc: [["EF04LP14", "Identificar, em notícias, fatos, participantes, local e momento/tempo da ocorrência do fato noticiado."], ["EF04LP15", "Distinguir fatos de opiniões em textos informativos e jornalísticos."], ["EF04LP10", "Ler e compreender cartas, de acordo com as convenções do gênero carta."], ["EF04LP13", "Identificar e reproduzir, em textos injuntivos instrucionais, a formatação própria desses textos (verbos no imperativo, indicação de passos)."]],
     faq: [
@@ -184,6 +184,6 @@ export function metaViva(slug: string): Metadata {
     title: s.titulo,
     description: s.descricao,
     alternates: { canonical: `/vivas/${slug}` },
-    openGraph: { title: `${s.nome} · Fase Viva grátis do Atlas do Aprender`, description: s.descricao, images: [`/apostilas/${s.apostila}/capa.webp`] },
+    openGraph: { title: `${s.nome} · Laboratório grátis do Atlas do Aprender`, description: s.descricao, images: [`/apostilas/${s.apostila}/capa.webp`] },
   };
 }

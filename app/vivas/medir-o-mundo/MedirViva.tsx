@@ -5,7 +5,7 @@ import { Capa, Estime, Laboratorio, Receita, Treino } from "./Telas";
 
 const TELAS: Tela[] = [
   { n: 1, nome: "Capa", curto: "Capa", icone: "✨" },
-  { n: 2, nome: "Laboratório", curto: "Laboratório", icone: "🧪" },
+  { n: 2, nome: "Oficina", curto: "Oficina", icone: "🧪" },
   { n: 3, nome: "Treino relâmpago", curto: "Treino", icone: "⚡" },
   { n: 4, nome: "A receita do bolo", curto: "Receita", icone: "🎂" },
   { n: 5, nome: "Estime antes de medir", curto: "Estimar", icone: "🌎" },
@@ -38,7 +38,7 @@ const PEGADINHAS = [
   { cor: "#f4a6c0", d: "1 kg de algodão pesa o mesmo que 1 kg de ferro. Grande não quer dizer pesado." },
   { cor: "#a9d3f5", d: "Meio quilo = 500 g e meio litro = 500 mL, mas meio metro = 50 cm. O metro troca por 100, não por 1000!" },
 ];
-const HABS: Record<string, string> = { comprimento: "Medir comprimento", massa: "Massa", capacidade: "Capacidade", conversoes: "Converter unidades", unidades: "Escolher a unidade", comparar: "Comparar medidas", instrumentos: "Escolher o instrumento", receita: "Medir na receita", estimar: "Estimar", lab: "Laboratório" };
+const HABS: Record<string, string> = { comprimento: "Medir comprimento", massa: "Massa", capacidade: "Capacidade", conversoes: "Converter unidades", unidades: "Escolher a unidade", comparar: "Comparar medidas", instrumentos: "Escolher o instrumento", receita: "Medir na receita", estimar: "Estimar", lab: "Oficina" };
 
 export default function MedirViva() {
   return (
@@ -52,7 +52,7 @@ export default function MedirViva() {
           {t === 5 && <Estime />}
           {t === 6 && <Desafio chefe="o Gigante Desmedido" emoji="🧌" sub="Ele bagunça todas as medidas da cidade." questoes={QUESTOES} ouvir />}
           {t === 7 && <Resumo titulo="Medir o Mundo" itens={ITENS} pegadinhas={PEGADINHAS} habs={HABS} totalMissoes={10}
-            links={[["/apostilas/medir-o-mundo", "📘 Apostila Medir o Mundo (com o quadro das trocas)"], ["/trilhas/matematica/3-ano#tema-3", "🗺️ A fase 3 na trilha de Matemática do 3º ano"], ["/vivas", "✨ Outras Fases Vivas"]]} />}
+            links={[["/apostilas/medir-o-mundo", "📘 Apostila Medir o Mundo (com o quadro das trocas)"], ["/trilhas/matematica/3-ano#tema-3", "🗺️ A fase 3 na trilha de Matemática do 3º ano"], ["/vivas", "✨ Outros Laboratórios"]]} />}
         </>
       )}
     </Shell>

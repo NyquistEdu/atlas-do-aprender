@@ -6,7 +6,7 @@ import { Desafio, Mundo, Resumo } from "./MundoDesafioResumo";
 
 export const TELAS: Tela[] = [
   { n: 1, nome: "Capa", curto: "Capa", icone: "✨" },
-  { n: 2, nome: "Laboratório", curto: "Laboratório", icone: "🧪" },
+  { n: 2, nome: "Oficina", curto: "Oficina", icone: "🧪" },
   { n: 3, nome: "Treino relâmpago", curto: "Treino", icone: "⚡" },
   { n: 4, nome: "A van do passeio", curto: "Van", icone: "🚐" },
   { n: 5, nome: "No mundo", curto: "No mundo", icone: "🌎" },

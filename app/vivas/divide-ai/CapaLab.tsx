@@ -121,7 +121,7 @@ export function Laboratorio() {
     <div className="viva-tela">
       <header className="viva-th">
         <p className="viva-kick">Tela 2 · onde a mão aprende</p>
-        <h2>Laboratório: mexa e veja a divisão acontecer</h2>
+        <h2>Oficina: mexa e veja a divisão acontecer</h2>
       </header>
       <div className="viva-lab">
         <div className="viva-col">
@@ -144,7 +144,7 @@ export function Laboratorio() {
 
           <div className="viva-card">
             <div className="viva-row" style={{ justifyContent: "space-between" }}>
-              <h3 className="viva-h3">Laboratório da divisão</h3>
+              <h3 className="viva-h3">Oficina da divisão</h3>
               <div className="viva-seg" role="group" aria-label="Tipo de divisão">
                 <button type="button" aria-pressed={modo === "repartir"} onClick={() => setModo("repartir")}>Repartir</button>
                 <button type="button" aria-pressed={modo === "agrupar"} onClick={() => { setModo("agrupar"); if (k < 2) setK(2); }}>Agrupar</button>

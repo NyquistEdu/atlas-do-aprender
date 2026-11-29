@@ -88,7 +88,7 @@ export function Laboratorio() {
     <div className="viva-tela">
       <header className="viva-th">
         <p className="viva-kick">Tela 2 · onde a mão aprende</p>
-        <h2>Laboratório: o trem das sílabas</h2>
+        <h2>Oficina: o trem das sílabas</h2>
         <p className="viva-sub">Ouça a palavra, fale devagar e bata uma palma para cada pedaço. Cada palma traz um vagão. Quando estiver certo, aperte <b>Partiu!</b></p>
       </header>
       <div className="viva-lab">

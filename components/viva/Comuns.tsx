@@ -1,5 +1,5 @@
 "use client";
-/** Peças reaproveitadas pelas Fases Vivas: régua, jogo relâmpago, desafio do chefão e resumo. */
+/** Peças reaproveitadas pelos Laboratórios: régua, jogo relâmpago, desafio do chefão e resumo. */
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useViva, Cronometro } from "@/components/viva/Shell";

@@ -1,4 +1,4 @@
-/** Fases Vivas publicadas (página /vivas e painel). slug vazio = em breve. */
+/** Laboratórios publicados (página /vivas e painel). slug vazio = em breve. */
 export const VIVAS = [
   { slug: "divide-ai", titulo: "Divide Aí!", tema: "Matemática · 3º ano · Fase 2", desc: "Repartir, agrupar e o que sobra", e: "🍪", livre: true },
   { slug: "brincar-com-as-palavras", titulo: "Brincar com as Palavras", tema: "Português · Alfabetização · Fase 1", desc: "Rimas e sílabas", e: "🚂", livre: true },

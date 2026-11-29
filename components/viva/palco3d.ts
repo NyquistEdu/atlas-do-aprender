@@ -1,4 +1,4 @@
-/** Base das cenas 3D das Fases Vivas: renderizador, câmera em órbita (arrastar gira), ajuste de tamanho e laço de animação. */
+/** Base das cenas 3D dos Laboratórios: renderizador, câmera em órbita (arrastar gira), ajuste de tamanho e laço de animação. */
 import * as THREE from "three";
 
 export type Palco = {

@@ -5,7 +5,7 @@ import { Capa, Estacao, Laboratorio, NoMundo, Treino } from "./Telas";
 
 const TELAS: Tela[] = [
   { n: 1, nome: "Capa", curto: "Capa", icone: "✨" },
-  { n: 2, nome: "Laboratório", curto: "Laboratório", icone: "🧪" },
+  { n: 2, nome: "Oficina", curto: "Oficina", icone: "🧪" },
   { n: 3, nome: "Treino relâmpago", curto: "Treino", icone: "⚡" },
   { n: 4, nome: "A estação das letras", curto: "Estação", icone: "🚂" },
   { n: 5, nome: "No mundo", curto: "No mundo", icone: "🌍" },
@@ -38,7 +38,7 @@ const PEGADINHAS = [
   { cor: "#f4a6c0", d: "O H não tem som: HORA e ORA soam igual. A letra está lá, mas não se ouve." },
   { cor: "#a9d3f5", d: "C e G mudam de som: CASA e CEBOLA, GATO e GELO. A letra é a mesma, o som muda com a vogal." },
 ];
-const HABS: Record<string, string> = { inicial: "Som do começo", figura: "Letra e figura", minuscula: "Maiúscula e minúscula", vogal: "Vogais e consoantes", estacao: "Achar a letra", mundo: "Letras no mundo", lab: "Laboratório" };
+const HABS: Record<string, string> = { inicial: "Som do começo", figura: "Letra e figura", minuscula: "Maiúscula e minúscula", vogal: "Vogais e consoantes", estacao: "Achar a letra", mundo: "Letras no mundo", lab: "Oficina" };
 
 export default function LetrasViva() {
   return (
@@ -52,7 +52,7 @@ export default function LetrasViva() {
           {t === 5 && <NoMundo />}
           {t === 6 && <Desafio chefe="o Embaralha-Letras" emoji="🌪️" sub="Ele bagunçou o alfabeto! Escute e ponha cada letra no lugar." questoes={QUESTOES} ouvir />}
           {t === 7 && <Resumo titulo="Ouvir as Letras" itens={ITENS} pegadinhas={PEGADINHAS} habs={HABS} totalMissoes={9}
-            links={[["/apostilas/ouvir-as-letras", "📘 Apostila Ouvir as Letras (alfabeto ilustrado e traçado)"], ["/apostilas/treino-ouvir-as-letras", "📝 Treino Diário · Ouvir as Letras (grátis)"], ["/trilhas/portugues/1-ano#tema-2", "🗺️ A fase 2 na trilha de Português da Alfabetização"], ["/vivas", "✨ Outras Fases Vivas"]]} />}
+            links={[["/apostilas/ouvir-as-letras", "📘 Apostila Ouvir as Letras (alfabeto ilustrado e traçado)"], ["/apostilas/treino-ouvir-as-letras", "📝 Treino Diário · Ouvir as Letras (grátis)"], ["/trilhas/portugues/1-ano#tema-2", "🗺️ A fase 2 na trilha de Português da Alfabetização"], ["/vivas", "✨ Outros Laboratórios"]]} />}
         </>
       )}
     </Shell>

@@ -49,7 +49,7 @@ export default function BaixarComLogin({ href, nome, titulo, className = "btn", 
             <h3 id="baixar-tit" style={{ margin: 0 }}>📥 Entre para baixar{titulo ? ` “${titulo}”` : ""}</h3>
             <p style={{ margin: 0 }}>Os materiais do Atlas são grátis para famílias com conta. É rapidinho: você entra e <b>o download começa sozinho</b>, aqui nesta página.</p>
             <FormAcesso volta={path} origem="baixar-apostila" botao="Receber link e baixar" />
-            <small className="meta">{SELO_CONTA}. Com a conta você também guarda o diário, o planejamento e o progresso nas Fases Vivas.</small>
+            <small className="meta">{SELO_CONTA}. Com a conta você também guarda o diário, o planejamento e o progresso nos Laboratórios.</small>
           </div>
         </div>
       )}

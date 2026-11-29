@@ -1,5 +1,5 @@
 "use client";
-/** Moldura da Fase Viva: barra com as 7 telas, modo, XP ou placar, som e tela cheia. */
+/** Moldura do Laboratório: barra com as 7 telas, modo, XP ou placar, som e tela cheia. */
 import { contar } from "@/lib/contagem";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useAtlas } from "@/components/Providers";
@@ -29,7 +29,7 @@ type Api = {
 };
 
 const Ctx = createContext<Api | null>(null);
-export const useViva = () => { const c = useContext(Ctx); if (!c) throw new Error("fora da Fase Viva"); return c; };
+export const useViva = () => { const c = useContext(Ctx); if (!c) throw new Error("fora do Laboratório"); return c; };
 
 export type Tela = { n: number; nome: string; curto: string; icone: string };
 
@@ -134,7 +134,7 @@ export default function Shell({ chave: chaveBase, titulo, telas, children, rodap
       const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
       const nv = nivelDe(e.xp);
       a.addEntrada({ data: d.toISOString().slice(0, 10), crianca: jogador, area: materia, tipo: "Jogo", minutos: 20,
-        titulo: `Fase Viva ${nomeFase}: venceu o chefão`, o_que: `Acertou ${acertos} de ${total} questões do desafio do chefão. Nível ${nv.nome}, ${e.xp} XP, ${Object.keys(e.missoes).length} missões cumpridas.`,
+        titulo: `Laboratório ${nomeFase}: venceu o chefão`, o_que: `Acertou ${acertos} de ${total} questões do desafio do chefão. Nível ${nv.nome}, ${e.xp} XP, ${Object.keys(e.missoes).length} missões cumpridas.`,
         descobertas: "", envolvimento: 4, proximo: "" }).then((err) => { if (!err) aviso(`Vitória registrada no diário de ${jogador}! 📓`, "ok"); });
     },
   };
@@ -167,7 +167,7 @@ export default function Shell({ chave: chaveBase, titulo, telas, children, rodap
     <Ctx.Provider value={api}>
       <div className="viva" ref={palco} data-modo={modo}>
         <div className="viva-barra">
-          <div className="viva-marca"><b>Fase Viva</b><span>{titulo}</span></div>
+          <div className="viva-marca"><b>Laboratório</b><span>{titulo}</span></div>
           <nav className="viva-telas" aria-label="Telas da fase">
             {telas.map((t) => (
               <button key={t.n} type="button" aria-current={tela === t.n ? "page" : undefined} onClick={() => irPara(t.n)} title={t.nome}>

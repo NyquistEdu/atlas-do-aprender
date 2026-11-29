@@ -5,7 +5,7 @@ import { Capa, CeuNoite, Laboratorio, RelogioSol, Treino } from "./Telas";
 
 const TELAS: Tela[] = [
   { n: 1, nome: "Capa", curto: "Capa", icone: "✨" },
-  { n: 2, nome: "Laboratório", curto: "Laboratório", icone: "🧪" },
+  { n: 2, nome: "Oficina", curto: "Oficina", icone: "🧪" },
   { n: 3, nome: "Treino relâmpago", curto: "Treino", icone: "⚡" },
   { n: 4, nome: "Relógio de sol", curto: "Relógio", icone: "🕰️" },
   { n: 5, nome: "O céu da noite", curto: "Noite", icone: "🌌" },
@@ -39,7 +39,7 @@ const PEGADINHAS = [
   { cor: "#f4a6c0", d: "Na Lua Nova a Lua não some: o lado iluminado está virado para o Sol, de costas para nós." },
   { cor: "#a9d3f5", d: "A “estrela-d’alva” é Vênus, um planeta. E as estrelas não se apagam de dia: o Sol é que ofusca." },
 ];
-const HABS: Record<string, string> = { "dia-noite": "Dia e noite", fases: "Fases da Lua", sombras: "Sombras e posição do Sol", corpos: "Estrela, planeta ou satélite", "caminho-sol": "O caminho do Sol", constelacoes: "Constelações", mundo: "O céu no dia a dia", lab: "Laboratório" };
+const HABS: Record<string, string> = { "dia-noite": "Dia e noite", fases: "Fases da Lua", sombras: "Sombras e posição do Sol", corpos: "Estrela, planeta ou satélite", "caminho-sol": "O caminho do Sol", constelacoes: "Constelações", mundo: "O céu no dia a dia", lab: "Oficina" };
 
 export default function OlharOCeuViva() {
   return (
@@ -53,7 +53,7 @@ export default function OlharOCeuViva() {
           {t === 5 && <CeuNoite />}
           {t === 6 && <Desafio chefe="a Nuvem Tapa-Céu" emoji="⛈️" sub="Ela cobre o céu para ninguém conseguir observar." questoes={QUESTOES} ouvir />}
           {t === 7 && <Resumo titulo="Olhar o Céu" itens={ITENS} pegadinhas={PEGADINHAS} habs={HABS} totalMissoes={6}
-            links={[["/apostilas/olhar-o-ceu", "📘 Apostila Olhar o Céu (com o diário da Lua de 15 noites)"], ["/trilhas/ciencias/3-ano#tema-4", "🗺️ A fase 4 na trilha de Ciências do 3º ano"], ["/vivas", "✨ Outras Fases Vivas"]]} />}
+            links={[["/apostilas/olhar-o-ceu", "📘 Apostila Olhar o Céu (com o diário da Lua de 15 noites)"], ["/trilhas/ciencias/3-ano#tema-4", "🗺️ A fase 4 na trilha de Ciências do 3º ano"], ["/vivas", "✨ Outros Laboratórios"]]} />}
         </>
       )}
     </Shell>

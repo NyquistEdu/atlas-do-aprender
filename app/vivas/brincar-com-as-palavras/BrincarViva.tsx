@@ -5,7 +5,7 @@ import { Capa, Estacao, Laboratorio, NoMundo, Treino } from "./Telas";
 
 const TELAS: Tela[] = [
   { n: 1, nome: "Capa", curto: "Capa", icone: "✨" },
-  { n: 2, nome: "Laboratório", curto: "Laboratório", icone: "🧪" },
+  { n: 2, nome: "Oficina", curto: "Oficina", icone: "🧪" },
   { n: 3, nome: "Treino relâmpago", curto: "Treino", icone: "⚡" },
   { n: 4, nome: "A estação das rimas", curto: "Estação", icone: "🚂" },
   { n: 5, nome: "No mundo", curto: "No mundo", icone: "🌍" },
@@ -38,7 +38,7 @@ const PEGADINHAS = [
   { cor: "#f4a6c0", d: "Rima é no fim: GATO e GALO começam igual, mas não rimam. GATO e PATO rimam." },
   { cor: "#a9d3f5", d: "Bata palmas falando devagar: depressa, a gente junta os pedaços sem perceber." },
 ];
-const HABS: Record<string, string> = { silabas: "Contar sílabas", rima: "Rimas", comeco: "Começo igual", tamanho: "Tamanho da palavra", estacao: "Achar a rima", mundo: "Sons nas brincadeiras", lab: "Laboratório" };
+const HABS: Record<string, string> = { silabas: "Contar sílabas", rima: "Rimas", comeco: "Começo igual", tamanho: "Tamanho da palavra", estacao: "Achar a rima", mundo: "Sons nas brincadeiras", lab: "Oficina" };
 
 export default function BrincarViva() {
   return (
@@ -52,7 +52,7 @@ export default function BrincarViva() {
           {t === 5 && <NoMundo />}
           {t === 6 && <Desafio chefe="o Lobo Come-Pedaços" emoji="🐺" sub="Ele come pedaços das palavras! Escute com atenção." questoes={QUESTOES} ouvir />}
           {t === 7 && <Resumo titulo="Brincar com as Palavras" itens={ITENS} pegadinhas={PEGADINHAS} habs={HABS} totalMissoes={9}
-            links={[["/apostilas/brincar-com-as-palavras", "📘 Apostila Brincar com as Palavras (com a Trilha das palmas)"], ["/trilhas/portugues/1-ano#tema-1", "🗺️ A fase 1 na trilha de Português da Alfabetização"], ["/vivas", "✨ Outras Fases Vivas"]]} />}
+            links={[["/apostilas/brincar-com-as-palavras", "📘 Apostila Brincar com as Palavras (com a Trilha das palmas)"], ["/trilhas/portugues/1-ano#tema-1", "🗺️ A fase 1 na trilha de Português da Alfabetização"], ["/vivas", "✨ Outros Laboratórios"]]} />}
         </>
       )}
     </Shell>

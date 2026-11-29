@@ -5,7 +5,7 @@ import { Capa, Laboratorio, NoMundo, Pizzaria, Treino } from "./Telas";
 
 const TELAS: Tela[] = [
   { n: 1, nome: "Capa", curto: "Capa", icone: "✨" },
-  { n: 2, nome: "Laboratório", curto: "Laboratório", icone: "🧪" },
+  { n: 2, nome: "Oficina", curto: "Oficina", icone: "🧪" },
   { n: 3, nome: "Treino relâmpago", curto: "Treino", icone: "⚡" },
   { n: 4, nome: "A Pizzaria Atlas", curto: "Pizzaria", icone: "🍕" },
   { n: 5, nome: "No mundo", curto: "No mundo", icone: "🌍" },
@@ -38,7 +38,7 @@ const PEGADINHAS = [
   { cor: "#f4a6c0", d: "Dividir em 2 pedaços não é o mesmo que dividir em 2 metades. As partes precisam ser iguais." },
   { cor: "#a9d3f5", d: "4/8 e 1/2 têm números diferentes, mas é o mesmo tanto de pizza: são frações equivalentes." },
 ];
-const HABS: Record<string, string> = { fracao: "Ler e escrever frações", partes: "Partes iguais", comparar: "Comparar pedaços", quantidade: "Fração de quantidade", diaadia: "Frações do dia a dia", pizzaria: "Montar a fração pedida", mundo: "Meia dúzia, meia hora…", lab: "Laboratório" };
+const HABS: Record<string, string> = { fracao: "Ler e escrever frações", partes: "Partes iguais", comparar: "Comparar pedaços", quantidade: "Fração de quantidade", diaadia: "Frações do dia a dia", pizzaria: "Montar a fração pedida", mundo: "Meia dúzia, meia hora…", lab: "Oficina" };
 
 export default function PedacoViva() {
   return (
@@ -52,7 +52,7 @@ export default function PedacoViva() {
           {t === 5 && <NoMundo />}
           {t === 6 && <Desafio chefe="o Ogro Guloso" emoji="👹" sub="Ele corta tudo torto e sempre quer o pedaço maior." questoes={QUESTOES} ouvir />}
           {t === 7 && <Resumo titulo="Pedaço por Pedaço" itens={ITENS} pegadinhas={PEGADINHAS} habs={HABS} totalMissoes={10}
-            links={[["/apostilas/pedaco-por-pedaco", "📘 Apostila Pedaço por Pedaço (com barra de frações para recortar)"], ["/trilhas/matematica/3-ano#tema-5", "🗺️ A fase 5 na trilha de Matemática do 3º ano"], ["/vivas", "✨ Outras Fases Vivas"]]} />}
+            links={[["/apostilas/pedaco-por-pedaco", "📘 Apostila Pedaço por Pedaço (com barra de frações para recortar)"], ["/trilhas/matematica/3-ano#tema-5", "🗺️ A fase 5 na trilha de Matemática do 3º ano"], ["/vivas", "✨ Outros Laboratórios"]]} />}
         </>
       )}
     </Shell>

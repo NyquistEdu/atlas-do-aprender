@@ -5,7 +5,7 @@ import { Achados, Capa, Laboratorio, NoMundo, Treino } from "./Telas";
 
 const TELAS: Tela[] = [
   { n: 1, nome: "Capa", curto: "Capa", icone: "✨" },
-  { n: 2, nome: "Laboratório", curto: "Laboratório", icone: "🧪" },
+  { n: 2, nome: "Oficina", curto: "Oficina", icone: "🧪" },
   { n: 3, nome: "Treino relâmpago", curto: "Treino", icone: "⚡" },
   { n: 4, nome: "Achados e perdidos", curto: "Achados", icone: "🔍" },
   { n: 5, nome: "No mundo", curto: "No mundo", icone: "🌍" },
@@ -38,7 +38,7 @@ const PEGADINHAS = [
   { cor: "#f4a6c0", d: "Substantivo próprio sempre com letra maiúscula: Maria, Brasil, Aracaju." },
   { cor: "#a9d3f5", d: "“As meninas alegre” está errado: no plural, o adjetivo também vai para o plural. O certo é “as meninas alegres”." },
 ];
-const HABS: Record<string, string> = { substantivo: "Achar o adjetivo na frase", proprio: "Comum e próprio", adjetivo: "Substantivo ou adjetivo", concordancia: "Concordância", achados: "Ler uma descrição", mundo: "Adjetivos em textos reais", lab: "Laboratório" };
+const HABS: Record<string, string> = { substantivo: "Achar o adjetivo na frase", proprio: "Comum e próprio", adjetivo: "Substantivo ou adjetivo", concordancia: "Concordância", achados: "Ler uma descrição", mundo: "Adjetivos em textos reais", lab: "Oficina" };
 
 export default function NomearViva() {
   return (
@@ -52,7 +52,7 @@ export default function NomearViva() {
           {t === 5 && <NoMundo />}
           {t === 6 && <Desafio chefe="a Borracha Comilona" emoji="🧽" sub="Ela apaga os adjetivos e deixa os textos sem graça." questoes={QUESTOES} ouvir />}
           {t === 7 && <Resumo titulo="Nomear e Descrever" itens={ITENS} pegadinhas={PEGADINHAS} habs={HABS} totalMissoes={9}
-            links={[["/apostilas/nomear-e-descrever", "📘 Apostila Nomear e Descrever (com o jogo Quem sou eu?)"], ["/trilhas/portugues/3-ano#tema-5", "🗺️ A fase 5 na trilha de Português do 3º ano"], ["/vivas", "✨ Outras Fases Vivas"]]} />}
+            links={[["/apostilas/nomear-e-descrever", "📘 Apostila Nomear e Descrever (com o jogo Quem sou eu?)"], ["/trilhas/portugues/3-ano#tema-5", "🗺️ A fase 5 na trilha de Português do 3º ano"], ["/vivas", "✨ Outros Laboratórios"]]} />}
         </>
       )}
     </Shell>

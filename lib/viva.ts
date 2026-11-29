@@ -1,5 +1,5 @@
 /**
- * Fase Viva: a fase da trilha em versão interativa, com 7 telas e dois modos.
+ * Laboratório: a fase da trilha em versão interativa, com 7 telas e dois modos.
  * - Sozinho: XP, níveis, missões com estrelas e progresso salvo neste aparelho.
  * - Juntos: dois times (Sol e Lua), placar, cronômetro "Valendo!" e resolução revelada passo a passo.
  */

@@ -5,7 +5,7 @@ import { Capa, Feira, Laboratorio, Saltos, Treino } from "./Telas";
 
 const TELAS: Tela[] = [
   { n: 1, nome: "Capa", curto: "Capa", icone: "✨" },
-  { n: 2, nome: "Laboratório", curto: "Laboratório", icone: "🧪" },
+  { n: 2, nome: "Oficina", curto: "Oficina", icone: "🧪" },
   { n: 3, nome: "Treino relâmpago", curto: "Treino", icone: "⚡" },
   { n: 4, nome: "O caminhão da feira", curto: "Feira", icone: "🚚" },
   { n: 5, nome: "Contar em saltos", curto: "Saltos", icone: "🦘" },
@@ -38,7 +38,7 @@ const PEGADINHAS = [
   { cor: "#f4a6c0", d: "Depois do 29 não vem “vinte e dez”. Vem o 30: o 9 vira 0 e a dezena aumenta." },
   { cor: "#a9d3f5", d: "Contar o mesmo objeto duas vezes aumenta o número à toa. Toque e separe o que já contou." },
 ];
-const HABS: Record<string, string> = { contagem: "Contar quantos tem", vizinhos: "Antes e depois", dezenas: "Dezenas e unidades", comparar: "Comparar números", saltos: "Contar em saltos", feira: "Agrupar de 10 em 10", lab: "Laboratório" };
+const HABS: Record<string, string> = { contagem: "Contar quantos tem", vizinhos: "Antes e depois", dezenas: "Dezenas e unidades", comparar: "Comparar números", saltos: "Contar em saltos", feira: "Agrupar de 10 em 10", lab: "Oficina" };
 
 export default function ContarViva() {
   return (
@@ -52,7 +52,7 @@ export default function ContarViva() {
           {t === 5 && <Saltos />}
           {t === 6 && <Desafio chefe="o Dragão Desconta" emoji="🐉" sub="Ele embaralha os números e esconde as dezenas." questoes={QUESTOES} ouvir />}
           {t === 7 && <Resumo titulo="Contar até Cem" itens={ITENS} pegadinhas={PEGADINHAS} habs={HABS} totalMissoes={9}
-            links={[["/apostilas/contar-ate-cem", "📘 Apostila Contar até Cem (com o quadro dos 100)"], ["/trilhas/matematica/1-ano#tema-1", "🗺️ A fase 1 na trilha de Matemática da Alfabetização"], ["/vivas", "✨ Outras Fases Vivas"]]} />}
+            links={[["/apostilas/contar-ate-cem", "📘 Apostila Contar até Cem (com o quadro dos 100)"], ["/trilhas/matematica/1-ano#tema-1", "🗺️ A fase 1 na trilha de Matemática da Alfabetização"], ["/vivas", "✨ Outros Laboratórios"]]} />}
         </>
       )}
     </Shell>

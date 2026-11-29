@@ -2,7 +2,11 @@
 const nextConfig = {
   reactStrictMode: true,
   async redirects() {
-    return [{ source: "/kit-observacao", destination: "/olhar-atento", permanent: true }];
+    return [
+      { source: "/kit-observacao", destination: "/olhar-atento", permanent: true },
+      { source: "/laboratorios", destination: "/vivas", permanent: false },
+      { source: "/laboratorios/:slug", destination: "/vivas/:slug", permanent: false },
+    ];
   },
   async headers() {
     return [

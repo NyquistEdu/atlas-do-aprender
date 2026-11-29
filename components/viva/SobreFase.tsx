@@ -2,7 +2,7 @@ import Link from "next/link";
 import { url, jsonLd } from "@/lib/seo";
 import { seoDe } from "@/lib/vivasSeo";
 
-/** Bloco fixo (renderizado no servidor) embaixo de cada Fase Viva: o que a criança aprende, BNCC e perguntas frequentes. */
+/** Bloco fixo (renderizado no servidor) embaixo de cada Laboratório: o que a criança aprende, BNCC e perguntas frequentes. */
 export default function SobreFase({ slug }: { slug: string }) {
   const s = seoDe(slug);
   const pagina = url(`/vivas/${slug}`);
@@ -12,7 +12,7 @@ export default function SobreFase({ slug }: { slug: string }) {
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "LearningResource", "@id": `${pagina}#recurso`, name: `${s.nome} · Fase Viva`, headline: s.titulo, description: s.descricao, url: pagina,
+            "@type": "LearningResource", "@id": `${pagina}#recurso`, name: `${s.nome} · Laboratório`, headline: s.titulo, description: s.descricao, url: pagina,
             image: url(`/apostilas/${s.apostila}/capa.webp`), inLanguage: "pt-BR", isAccessibleForFree: true,
             learningResourceType: ["jogo educativo", "atividade interativa"], interactivityType: "active", educationalLevel: `Ensino Fundamental · ${s.ano}`,
             about: s.materia, teaches: s.aprende, typicalAgeRange: `${s.idade[0]}-${s.idade[1]}`,
@@ -23,12 +23,12 @@ export default function SobreFase({ slug }: { slug: string }) {
           { "@type": "FAQPage", mainEntity: s.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
           { "@type": "BreadcrumbList", itemListElement: [
             { "@type": "ListItem", position: 1, name: "Atlas do Aprender", item: url("/") },
-            { "@type": "ListItem", position: 2, name: "Fases Vivas", item: url("/vivas") },
+            { "@type": "ListItem", position: 2, name: "Laboratórios", item: url("/vivas") },
             { "@type": "ListItem", position: 3, name: s.nome, item: pagina },
           ] },
         ],
       })} />
-      <h2 id="sobre-fase">Sobre a Fase Viva {s.nome}</h2>
+      <h2 id="sobre-fase">Sobre o Laboratório {s.nome}</h2>
       <p className="viva-sobre-tags"><span>{s.materia}</span><span>{s.ano}</span><span>{s.idade[0]} a {s.idade[1]} anos</span><span>grátis, no navegador</span></p>
       <p>{s.intro}</p>
       <div className="viva-sobre-grid">
@@ -50,7 +50,7 @@ export default function SobreFase({ slug }: { slug: string }) {
       <p className="viva-sobre-links">
         <Link href={`/apostilas/${s.apostila}`}>📘 Apostila do tema para imprimir</Link>
         <Link href={s.trilha}>🗺️ Ver o tema na trilha</Link>
-        <Link href="/vivas">✨ Todas as Fases Vivas</Link>
+        <Link href="/vivas">✨ Todos os Laboratórios</Link>
       </p>
     </section>
   );

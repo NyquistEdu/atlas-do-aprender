@@ -159,7 +159,7 @@ export function Laboratorio() {
     <div className="viva-tela">
       <header className="viva-th">
         <p className="viva-kick">Tela 2 · onde a mão aprende</p>
-        <h2>Laboratório: a gaveta bagunçada</h2>
+        <h2>Oficina: a gaveta bagunçada</h2>
         <p className="viva-sub">Separe as peças pela cor, pela forma e pelo tamanho, ache a intrusa, compare ligando um a um e coloque as torres em ordem.</p>
       </header>
       <div className="viva-lab">

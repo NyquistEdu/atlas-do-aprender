@@ -11,9 +11,9 @@ export default function Page() {
   return (
     <div className="viva-pagina">
       <div className="wrap-largo">
-        <p className="meta"><Link href="/vivas">Fases Vivas</Link> › Brincar com as Palavras <span className="tag cie" style={{ marginLeft: 6 }}>Grátis</span></p>
+        <p className="meta"><Link href="/vivas">Laboratórios</Link> › Brincar com as Palavras <span className="tag cie" style={{ marginLeft: 6 }}>Grátis</span></p>
         <BrincarViva />
-        <p className="meta" style={{ textAlign: "center" }}>Ligue o som: quase tudo aqui é para ouvir. A capa e o laboratório são abertos para todos; do treino em diante, entre na sua conta grátis do Atlas.</p>
+        <p className="meta" style={{ textAlign: "center" }}>Ligue o som: quase tudo aqui é para ouvir. A capa e a oficina são abertas para todos; do treino em diante, entre na sua conta grátis do Atlas.</p>
         <SobreFase slug="brincar-com-as-palavras" />
       </div>
     </div>

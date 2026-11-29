@@ -1,11 +1,11 @@
-import { VIVAS } from "@/lib/vivasLista";
+import Lista from "./Lista";
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./viva.css";
 
 export const metadata: Metadata = {
-  title: "Jogos educativos online grátis · Fases Vivas da alfabetização ao 4º ano",
-  description: "Cada Fase Viva transforma um tema da trilha em 7 telas interativas: cena 3D, laboratório, jogos relâmpago, jogo de contexto, mundo real, desafio do chefão e resumo. Modo sozinho e modo juntos.",
+  title: "Laboratórios: jogos educativos online grátis da alfabetização ao 5º ano",
+  description: "Cada Laboratório transforma um tema da trilha em 7 telas interativas: cena 3D, oficina, jogos relâmpago, jogo de contexto, mundo real, desafio do chefão e resumo. Modo sozinho e modo juntos.",
   alternates: { canonical: "/vivas" },
 };
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const TELAS = [
   ["✨", "Capa em 3D", "A ideia aparece antes da conta, numa cena que gira com o dedo."],
-  ["🧪", "Laboratório", "Controles mudam a conta e tudo responde na hora. Missões com estrelas."],
+  ["🧪", "Oficina", "Controles mudam a conta e tudo responde na hora. Missões com estrelas."],
   ["⚡", "Treino relâmpago", "4 minijogos com rodadas infinitas e sequência de acertos."],
   ["🚐", "Jogo de contexto", "A conta acontece num lugar de verdade, com retorno a cada tentativa."],
   ["🌎", "No mundo", "Onde aquela conta aparece em casa, na escola e na rua."],
@@ -25,22 +25,11 @@ export default function Page() {
   return (
     <div className="wrap" style={{ paddingBlock: "24px 60px", display: "grid", gap: 22 }}>
       <div>
-        <p className="viva-kick" style={{ color: "var(--por)" }}>● Fases Vivas</p>
+        <p className="viva-kick" style={{ color: "var(--por)" }}>● Laboratórios</p>
         <h1 className="hero-t">A fase da trilha que <span className="marca-amarela">ganhou vida</span>.</h1>
-        <p className="lead">Cada tema da trilha vira 7 telas para mexer, jogar e resolver. A criança prevê pela conta antes de ver a cena confirmar. No celular, no computador ou na TV, sem instalar nada. A capa e o laboratório são abertos; do treino em diante, basta entrar na conta grátis do Atlas.</p>
+        <p className="lead">Cada tema da trilha vira 7 telas para mexer, jogar e resolver. A criança prevê pela conta antes de ver a cena confirmar. No celular, no computador ou na TV, sem instalar nada. A capa e a oficina são abertas; do treino em diante, basta entrar na conta grátis do Atlas.</p>
       </div>
-      <div className="vivas-lista">
-        {VIVAS.map((v) => {
-          const corpo = (
-            <>
-              <span className="vivas-e">{v.e}</span>
-              <span className="vivas-t"><small>{v.tema}</small><b>{v.titulo}</b><span>{v.desc}</span></span>
-              <span className={`tag ${v.livre ? "cie" : ""}`}>{v.livre ? "Grátis · jogar agora" : "Em breve"}</span>
-            </>
-          );
-          return v.slug ? <Link key={v.titulo} className="vivas-item on" href={`/vivas/${v.slug}`}>{corpo}</Link> : <div key={v.titulo} className="vivas-item">{corpo}</div>;
-        })}
-      </div>
+      <Lista />
       <section className="card">
         <h2>Dois jeitos de usar</h2>
         <div className="g2-simples">
@@ -49,7 +38,7 @@ export default function Page() {
         </div>
       </section>
       <section className="card">
-        <h2>Toda Fase Viva tem 7 telas</h2>
+        <h2>Todo Laboratório tem 7 telas</h2>
         <ol className="vivas-telas">{TELAS.map(([e, t, d]) => <li key={t}><span>{e}</span><b>{t}</b><small>{d}</small></li>)}</ol>
       </section>
     </div>

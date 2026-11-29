@@ -5,7 +5,7 @@ import { Cantina, Capa, Laboratorio, NoMundo, Treino } from "./Telas";
 
 const TELAS: Tela[] = [
   { n: 1, nome: "Capa", curto: "Capa", icone: "✨" },
-  { n: 2, nome: "Laboratório", curto: "Laboratório", icone: "🧪" },
+  { n: 2, nome: "Oficina", curto: "Oficina", icone: "🧪" },
   { n: 3, nome: "Treino relâmpago", curto: "Treino", icone: "⚡" },
   { n: 4, nome: "O mural da cantina", curto: "Cantina", icone: "🥪" },
   { n: 5, nome: "No mundo", curto: "No mundo", icone: "🌍" },
@@ -38,7 +38,7 @@ const PEGADINHAS = [
   { cor: "#f4a6c0", d: "“Quantos a mais” é diferença: 9 e 4 dão 5 a mais. Somar (13) está errado!" },
   { cor: "#a9d3f5", d: "Barra mais larga ou mais colorida não vale mais. O que conta é a altura." },
 ];
-const HABS: Record<string, string> = { ler: "Ler tabelas e gráficos", comparar: "Comparar e achar a diferença", contagem: "Contar com risquinhos", escala: "Escala e legenda", cantina: "Montar o gráfico", mundo: "Tabelas e gráficos da vida", lab: "Laboratório" };
+const HABS: Record<string, string> = { ler: "Ler tabelas e gráficos", comparar: "Comparar e achar a diferença", contagem: "Contar com risquinhos", escala: "Escala e legenda", cantina: "Montar o gráfico", mundo: "Tabelas e gráficos da vida", lab: "Oficina" };
 
 export default function DetetivesViva() {
   return (
@@ -52,7 +52,7 @@ export default function DetetivesViva() {
           {t === 5 && <NoMundo />}
           {t === 6 && <Desafio chefe="a Bruxa Bagunça" emoji="🧙‍♀️" sub="Ela embaralha os dados e desenha gráficos tortos." questoes={QUESTOES} ouvir />}
           {t === 7 && <Resumo titulo="Detetives de Dados" itens={ITENS} pegadinhas={PEGADINHAS} habs={HABS} totalMissoes={9}
-            links={[["/apostilas/detetives-de-dados", "📘 Apostila Detetives de Dados (grátis, com malha para gráficos)"], ["/trilhas/matematica/3-ano#tema-4", "🗺️ A fase 4 na trilha de Matemática do 3º ano"], ["/vivas", "✨ Outras Fases Vivas"]]} />}
+            links={[["/apostilas/detetives-de-dados", "📘 Apostila Detetives de Dados (grátis, com malha para gráficos)"], ["/trilhas/matematica/3-ano#tema-4", "🗺️ A fase 4 na trilha de Matemática do 3º ano"], ["/vivas", "✨ Outros Laboratórios"]]} />}
         </>
       )}
     </Shell>

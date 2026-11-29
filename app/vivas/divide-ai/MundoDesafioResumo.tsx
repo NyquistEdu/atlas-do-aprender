@@ -184,7 +184,7 @@ const PEGADINHAS = [
   { cor: "#f4a6c0", t: "Esqueceu quem sobrou", d: "26 crianças, vans de 4: 26 ÷ 4 = 6 e sobram 2. São 7 vans, não 6!" },
   { cor: "#a9d3f5", t: "Ordem importa", d: "12 ÷ 3 não é igual a 3 ÷ 12. O primeiro número é sempre o que vai ser dividido." },
 ];
-const HABS: Record<string, string> = { repartir: "Repartir em partes iguais", agrupar: "Agrupar", tabuada: "Dividir pela tabuada", resto: "Achar o resto", "resto-problema": "O que fazer com o resto", "numeros-grandes": "Números maiores", mundo: "Divisão no dia a dia", lab: "Laboratório", "lab-conta": "Fazer a conta" };
+const HABS: Record<string, string> = { repartir: "Repartir em partes iguais", agrupar: "Agrupar", tabuada: "Dividir pela tabuada", resto: "Achar o resto", "resto-problema": "O que fazer com o resto", "numeros-grandes": "Números maiores", mundo: "Divisão no dia a dia", lab: "Oficina", "lab-conta": "Fazer a conta" };
 
 export function Resumo() {
   const v = useViva();
@@ -238,7 +238,7 @@ export function Resumo() {
             <ul className="viva-links">
               <li><Link href="/apostilas/divide-ai">📘 Apostila Divide Aí! em PDF (grátis)</Link></li>
               <li><Link href="/trilhas/matematica/3-ano#tema-2">🗺️ A fase 2 na trilha de Matemática do 3º ano</Link></li>
-              <li><Link href="/vivas">✨ Outras Fases Vivas</Link></li>
+              <li><Link href="/vivas">✨ Outros Laboratórios</Link></li>
             </ul>
           </div>
         </div>

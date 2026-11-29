@@ -5,7 +5,7 @@ import { Capa, Estacao, Laboratorio, NoMundo, Treino } from "./Telas";
 
 const TELAS: Tela[] = [
   { n: 1, nome: "Capa", curto: "Capa", icone: "✨" },
-  { n: 2, nome: "Laboratório", curto: "Laboratório", icone: "🧪" },
+  { n: 2, nome: "Oficina", curto: "Oficina", icone: "🧪" },
   { n: 3, nome: "Treino relâmpago", curto: "Treino", icone: "⚡" },
   { n: 4, nome: "O ônibus da escola", curto: "Ônibus", icone: "🚌" },
   { n: 5, nome: "No mundo", curto: "No mundo", icone: "🌍" },
@@ -38,7 +38,7 @@ const PEGADINHAS = [
   { cor: "#f4a6c0", d: "“Ganhou”, “chegou”, “subiu” aumentam: conta de mais. “Comeu”, “perdeu”, “desceu” diminuem: conta de menos." },
   { cor: "#a9d3f5", d: "Na subtração, a ordem importa: 7 − 2 dá 5, mas não dá para tirar 7 de 2 com bolinhas." },
 ];
-const HABS: Record<string, string> = { somar: "Juntar", tirar: "Tirar", dez: "Amigos do 10", qual: "Problemas", estacao: "Reta numérica", mundo: "Contas do dia a dia", lab: "Laboratório" };
+const HABS: Record<string, string> = { somar: "Juntar", tirar: "Tirar", dez: "Amigos do 10", qual: "Problemas", estacao: "Reta numérica", mundo: "Contas do dia a dia", lab: "Oficina" };
 
 export default function JuntarViva() {
   return (
@@ -52,7 +52,7 @@ export default function JuntarViva() {
           {t === 5 && <NoMundo />}
           {t === 6 && <Desafio chefe="o Sapo Pula-Conta" emoji="🐸" sub="Ele pula na reta e come morangos! Resolva as contas para pegá-lo." questoes={QUESTOES} ouvir />}
           {t === 7 && <Resumo titulo="Juntar e Tirar" itens={ITENS} pegadinhas={PEGADINHAS} habs={HABS} totalMissoes={9}
-            links={[["/apostilas/juntar-e-tirar", "📘 Apostila Juntar e Tirar (grátis, com quadros de dez e reta numérica)"], ["/apostilas/treino-juntar-e-tirar", "📝 Treino Diário · Juntar e Tirar"], ["/trilhas/matematica/1-ano#tema-3", "🗺️ A fase 3 na trilha de Matemática da Alfabetização"], ["/vivas", "✨ Outras Fases Vivas"]]} />}
+            links={[["/apostilas/juntar-e-tirar", "📘 Apostila Juntar e Tirar (grátis, com quadros de dez e reta numérica)"], ["/apostilas/treino-juntar-e-tirar", "📝 Treino Diário · Juntar e Tirar"], ["/trilhas/matematica/1-ano#tema-3", "🗺️ A fase 3 na trilha de Matemática da Alfabetização"], ["/vivas", "✨ Outros Laboratórios"]]} />}
         </>
       )}
     </Shell>

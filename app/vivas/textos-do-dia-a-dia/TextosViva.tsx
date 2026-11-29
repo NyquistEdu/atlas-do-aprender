@@ -5,7 +5,7 @@ import { Capa, Correio, Laboratorio, NoMundo, Treino } from "./Telas";
 
 const TELAS: Tela[] = [
   { n: 1, nome: "Capa", curto: "Capa", icone: "✨" },
-  { n: 2, nome: "Laboratório", curto: "Laboratório", icone: "🧪" },
+  { n: 2, nome: "Oficina", curto: "Oficina", icone: "🧪" },
   { n: 3, nome: "Treino relâmpago", curto: "Treino", icone: "⚡" },
   { n: 4, nome: "O correio da escola", curto: "Correio", icone: "📮" },
   { n: 5, nome: "No mundo", curto: "No mundo", icone: "🌍" },
@@ -38,7 +38,7 @@ const PEGADINHAS = [
   { cor: "#f4a6c0", d: "Carta para o prefeito não começa com “E aí!”: o jeito de falar muda com quem vai ler." },
   { cor: "#a9d3f5", d: "Na receita, a ordem dos passos importa: não dá para servir antes de bater!" },
 ];
-const HABS: Record<string, string> = { genero: "Reconhecer o gênero", parte: "Partes de cada texto", fato: "Fato e opinião", formal: "Formal e informal", correio: "Classificar trechos", mundo: "Gêneros na vida real", lab: "Laboratório" };
+const HABS: Record<string, string> = { genero: "Reconhecer o gênero", parte: "Partes de cada texto", fato: "Fato e opinião", formal: "Formal e informal", correio: "Classificar trechos", mundo: "Gêneros na vida real", lab: "Oficina" };
 
 export default function TextosViva() {
   return (
@@ -52,7 +52,7 @@ export default function TextosViva() {
           {t === 5 && <NoMundo />}
           {t === 6 && <Desafio chefe="o Embaralhador" emoji="🌪️" sub="Ele mistura as partes dos textos e troca tudo de lugar." questoes={QUESTOES} ouvir />}
           {t === 7 && <Resumo titulo="Textos do Dia a Dia" itens={ITENS} pegadinhas={PEGADINHAS} habs={HABS} totalMissoes={9}
-            links={[["/apostilas/textos-do-dia-a-dia", "📘 Apostila Textos do Dia a Dia (grátis)"], ["/trilhas/portugues/4-ano#tema-1", "🗺️ A fase 1 na trilha de Português do 4º ano"], ["/vivas", "✨ Outras Fases Vivas"]]} />}
+            links={[["/apostilas/textos-do-dia-a-dia", "📘 Apostila Textos do Dia a Dia (grátis)"], ["/trilhas/portugues/4-ano#tema-1", "🗺️ A fase 1 na trilha de Português do 4º ano"], ["/vivas", "✨ Outros Laboratórios"]]} />}
         </>
       )}
     </Shell>
