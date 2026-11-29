@@ -4,7 +4,7 @@ import Link from "next/link";
 import ReceberEmail from "./ReceberEmail";
 
 /** Liga a caixa "resultado por e-mail" (depende da tabela leads_fluencia no Supabase). */
-const CAPTURA_EMAIL = false;
+const CAPTURA_EMAIL = true;
 import { KITS } from "@/lib/apostilas";
 import { useEffect, useRef, useState } from "react";
 import { useAtlas } from "@/components/Providers";
