@@ -92,6 +92,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Antes de contar bem, a criança precisa aprender a olhar com atenção. Aqui ela separa objetos pela cor, pela forma e pelo tamanho, descobre a regra de um grupo e acha o intruso, compara quantidades ligando um a um (mais, menos ou igual), coloca coisas em ordem do menor para o maior e descobre quantos faltam para ficar igual. Sempre começando com objetos de verdade.",
     dentro: ["6 partes com explicação e exercícios: cor, forma e tamanho, a regra e o intruso, mais, menos ou igual, ordenar e quantos a mais", "Para o adulto: o que a criança aprende e uma observação inicial", "Erros que são pistas, exercícios guiados e 5 treinos diários", "Leitura A gaveta bagunçada, 24 peças para separar e o jogo Batalha dos números", "Arrumar a casa por critério, certificado e gabarito"],
     amostras: ["Separar por cor", "Mais, menos ou igual", "Colocar em ordem", "Batalha dos números"],
+    viva: "/vivas/separar-e-comparar",
   },
 
   {

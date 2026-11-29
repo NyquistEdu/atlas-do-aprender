@@ -50,6 +50,20 @@ export const VIVAS_SEO: VivaSeo[] = [
     ],
   },
   {
+    slug: "separar-e-comparar", nome: "Separar e Comparar", materia: "Matemática", ano: "Alfabetização (1º ano)", idade: [5, 7],
+    titulo: "Jogo de classificar, comparar e ordenar online grátis · matemática para a alfabetização",
+    descricao: "Jogo grátis para o 1º ano: a criança separa peças 3D por cor, forma e tamanho, acha o intruso, compara quantidades ligando um a um (mais, menos ou igual), descobre quantos faltam e coloca em ordem. Com voz. BNCC EF01MA01, EF01MA03 e EF01MA09.",
+    apostila: "separar-e-comparar", trilha: "/trilhas/matematica/1-ano#tema-2",
+    intro: "Antes de fazer contas, a criança precisa aprender a olhar com atenção: o que estas coisas têm de igual? Quem tem mais? Qual vem primeiro? Nesta Fase Viva ela arruma uma gaveta bagunçada de peças em 3D, separando por cor, forma e tamanho, descobre a peça intrusa, liga um a um para ver quem tem mais e coloca torres em ordem. Na festa dos pares, decide se sobra ou falta bolinho para as crianças.",
+    aprende: ["Separar objetos por cor, por forma e por tamanho", "Descobrir a regra de um grupo e achar o intruso", "Comparar quantidades ligando um a um: mais, menos ou igual", "Descobrir quantos a mais e quantos faltam", "Ordenar do menor para o maior", "Usar 1º, 2º e 3º para dizer a posição numa fila"],
+    bncc: [["EF01MA01", "Utilizar números naturais como indicador de quantidade ou de ordem em diferentes situações cotidianas."], ["EF01MA03", "Estimar e comparar quantidades de objetos de dois conjuntos, por estimativa e/ou por correspondência (um a um, dois a dois), para indicar “tem mais”, “tem menos” ou “tem a mesma quantidade”."], ["EF01MA09", "Organizar e ordenar objetos familiares ou representações por figuras, por meio de atributos, tais como cor, forma e medida."]],
+    faq: [
+      ["Por que separar e comparar vem antes das contas?", "Classificar, comparar e ordenar são a base do pensamento matemático. A criança aprende a olhar um atributo de cada vez, a perceber regras e a comparar quantidades sem precisar contar, ligando um a um. Isso prepara a soma, a subtração e até a leitura de gráficos."],
+      ["Como ensinar mais e menos para criança pequena?", "Ponha duas fileiras de objetos, uma em cima da outra, e ligue um a um com o dedo (ou com barbante). Quem ficar sem par tem mais. Se ninguém sobrar, é igual. Depois conte só os que sobraram: esse é o quanto tem a mais."],
+      ["Minha filha acha que a fileira mais comprida tem mais. É normal?", "Sim, é muito comum nessa idade. Ela ainda se guia pelo espaço que as coisas ocupam. Espalhe e junte as mesmas peças na frente dela e peça que ligue um a um ou conte: aos poucos ela percebe que a quantidade não muda."],
+    ],
+  },
+  {
     slug: "divide-ai", nome: "Divide Aí!", materia: "Matemática", ano: "3º ano", idade: [8, 9],
     titulo: "Jogo de divisão online grátis para o 3º ano · repartir e agrupar",
     descricao: "Jogo grátis de divisão para o 3º ano: reparta biscoitos nos pratos em 3D, encha as vans do passeio, descubra o resto e enfrente o chefão. Modo sozinho e modo família. BNCC EF03MA08.",

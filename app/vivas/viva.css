@@ -530,3 +530,22 @@
 .ol-letra{font-weight:900;color:#1d2433;font-family:inherit}
 .ol-letra.minus{font-size:clamp(4rem,12vw,5.5rem)}
 @keyframes ol-treme{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* Separar e Comparar */
+.sc-pecas{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 12px}
+.sc-pecas button{border:3px solid #1d2433;border-radius:14px;background:#fff;display:grid;place-items:center;padding:6px 0;box-shadow:0 4px 0 #1d2433;cursor:pointer;min-height:60px}
+.sc-pecas button:active{transform:translateY(3px);box-shadow:0 1px 0 #1d2433}
+.sc-pecas button.foi{opacity:.25;box-shadow:none}
+.sc-pecas button.certa{background:#d9f5df}
+.sc-pecas button.errada,.sc-torres button.errada{background:#ffd9d4;animation:ol-treme .3s}
+.sc-torres{display:flex;gap:10px;justify-content:center;align-items:flex-end;margin:8px 0 12px}
+.sc-torres button{border:3px solid #1d2433;border-radius:14px;background:#fff;padding:8px 10px 4px;box-shadow:0 4px 0 #1d2433;cursor:pointer;display:grid;justify-items:center;gap:4px}
+.sc-torres button span{display:flex;flex-direction:column-reverse;gap:2px}
+.sc-torres button i{display:block;width:30px;height:22px;border:2px solid #1d2433;border-radius:4px}
+.sc-torres button small{font-weight:900;color:#1d2433;min-height:1.1em}
+.sc-torres button.foi{background:#fff6d6;box-shadow:0 1px 0 #1d2433}
+.sc-fila{display:flex;gap:10px;justify-content:center;align-items:flex-end;margin:6px 0}
+.sc-fila span{display:grid;justify-items:center;gap:2px}
+.sc-fila small{font-weight:900;color:#56607a}
+.sc-linhas{display:grid;gap:4px 2px;font-size:clamp(1.3rem,4.5vw,1.9rem);text-align:center;background:#fff6d6;border-radius:14px;padding:8px;margin:4px 0 8px}
+.sc-filabichos{font-size:clamp(1.8rem,6vw,2.4rem);text-align:center;margin:6px 0;letter-spacing:.08em}
+.sc-meia{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;border:2px solid #1d2433;font-size:1.4rem}
