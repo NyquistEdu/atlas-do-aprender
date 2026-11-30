@@ -24,7 +24,10 @@ type Dados = {
   historico?: { fluencia_testes: number; fluencia_criancas: number; chefao: Record<string, number> };
 };
 
-const PERIODOS: [number, string][] = [[7, "7 dias"], [30, "30 dias"], [90, "90 dias"], [365, "1 ano"]];
+/** [id, rótulo, dias, quantos dias antes de hoje termina] */
+const PERIODOS: [string, string, number, number][] = [
+  ["hoje", "Hoje", 1, 0], ["ontem", "Ontem", 1, 1], ["7", "Últimos 7 dias", 7, 0], ["30", "Últimos 30 dias", 30, 0], ["90", "90 dias", 90, 0], ["365", "1 ano", 365, 0],
+];
 const METRICAS = [
   { k: "visita", nome: "Visitas", ajuda: "1 por sessão de navegação" },
   { k: "pagina", nome: "Páginas vistas", ajuda: "cada página aberta conta 1" },
@@ -280,7 +283,7 @@ const USO_NOME: Record<string, string> = {
 };
 
 /** Famílias por estágio: do cadastro à compra recorrente. */
-function FunilFamilias({ f, dias }: { f: Familias; dias: number }) {
+function FunilFamilias({ f, periodo }: { f: Familias; periodo: string }) {
   const pct = (n: number) => (f.cadastradas ? ` · ${Math.round((100 * n) / f.cadastradas)}%` : "");
   const etapas: [string, number, string, string][] = [
     ["Cadastradas", f.cadastradas, `criaram uma conta (${fmt(f.cadastradas_periodo)} no período)`, "total"],
@@ -299,7 +302,7 @@ function FunilFamilias({ f, dias }: { f: Familias; dias: number }) {
           <div key={nome}>
             <span className="pn-funil-b" style={{ width: `${f.cadastradas ? Math.max(2, (100 * n) / f.cadastradas) : 0}%` }} />
             <b>{fmt(n)}</b>
-            <span><strong>{nome}</strong>{pct(n)} · {desc} <small>({quando === "total" ? "desde o início" : `últimos ${dias} dias`})</small></span>
+            <span><strong>{nome}</strong>{pct(n)} · {desc} <small>({quando === "total" ? "desde o início" : periodo})</small></span>
           </div>
         ))}
       </div>
@@ -331,7 +334,8 @@ function FunilFamilias({ f, dias }: { f: Familias; dias: number }) {
 
 export default function Painel() {
   const { user, carregando } = useAtlas();
-  const [dias, setDias] = useState(30);
+  const [periodo, setPeriodo] = useState("30");
+  const [, rotuloPeriodo, dias, ate] = PERIODOS.find((x) => x[0] === periodo) || PERIODOS[3];
   const [dados, setDados] = useState<Dados | null>(null);
   const [erro, setErro] = useState("");
   const [buscando, setBuscando] = useState(false);
@@ -349,16 +353,16 @@ export default function Painel() {
     if (!supabase || !admin) return;
     setBuscando(true);
     const [{ data, error }, b] = await Promise.all([
-      supabase.rpc("painel_dados", { p_dias: dias }),
-      supabase.rpc("painel_downloads", { p_dias: dias }),
-      supabase.rpc("painel_vendas", { p_dias: dias }),
-      supabase.rpc("painel_familias", { p_dias: dias }),
+      supabase.rpc("painel_dados", { p_dias: dias, p_ate: ate }),
+      supabase.rpc("painel_downloads", { p_dias: dias, p_ate: ate }),
+      supabase.rpc("painel_vendas", { p_dias: dias, p_ate: ate }),
+      supabase.rpc("painel_familias", { p_dias: dias, p_ate: ate }),
     ]).then(([a, b2, v, f]) => { setFaltaVendas(!!v.error); setVendas(v.error ? null : (v.data as Venda[])); setFamilias(f.error ? null : (f.data as Familias)); return [a, b2] as const; });
     setBuscando(false);
     setFaltaBaixados(!!b.error); setBaixados(b.error ? null : (b.data as { d: string; k: string; n: number }[]));
     if (error) { setErro(error.message); return; }
     setErro(""); setDados(data as Dados); setHora(new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }));
-  }, [admin, dias]);
+  }, [admin, dias, ate]);
   useEffect(() => { void buscar(); }, [buscar]);
   // Quem abre o painel é a administradora: este aparelho deixa de contar nas estatísticas.
   useEffect(() => { if (!admin) return; if (!ehInterno()) marcarInterno(true); setInterno(ehInterno()); }, [admin]);
@@ -416,12 +420,12 @@ export default function Painel() {
         <div>
           <p className="eyebrow-i" style={{ margin: 0 }}>Só você vê esta página</p>
           <h1>Painel do Atlas</h1>
-          {dados && <p className="meta" style={{ margin: 0 }}>{ddmm(dados.inicio)} a {ddmm(dados.hoje)} · atualizado às {hora} · clique em Atualizar para ver os números novos</p>}
+          {dados && <p className="meta" style={{ margin: 0 }}><b>{rotuloPeriodo}</b> · {dados.inicio === dados.hoje ? ddmm(dados.hoje) : `${ddmm(dados.inicio)} a ${ddmm(dados.hoje)}`} · atualizado às {hora} · clique em Atualizar para ver os números novos</p>}
           <p className="meta" style={{ margin: 0 }}>{interno ? <>Este aparelho não entra nas estatísticas. <button type="button" className="link-btn" onClick={() => { marcarInterno(false); setInterno(false); }}>Voltar a contar</button></> : <>Este aparelho está contando nas estatísticas. <button type="button" className="link-btn" onClick={() => { marcarInterno(true); setInterno(true); }}>Não contar</button></>}</p>
         </div>
         <div className="pn-ctrl">
           <div className="seg" role="group" aria-label="Período">
-            {PERIODOS.map(([d, r]) => <button key={d} type="button" aria-pressed={dias === d} onClick={() => setDias(d)}>{r}</button>)}
+            {PERIODOS.map(([id, r]) => <button key={id} type="button" aria-pressed={periodo === id} onClick={() => setPeriodo(id)}>{r}</button>)}
           </div>
           <button type="button" className="btn small ghost" onClick={() => void buscar()} disabled={buscando}>{buscando ? "Atualizando…" : "Atualizar"}</button>
         </div>
@@ -452,7 +456,7 @@ export default function Painel() {
                 <button key={x.k} type="button" className={`pn-kpi${metrica === x.k ? " on" : ""}`} onClick={() => setMetrica(x.k)} aria-pressed={metrica === x.k}>
                   <span className="pn-kpi-n">{x.nome}</span>
                   <b>{fmt(a)}</b>
-                  <span className="pn-kpi-d">{d === null ? (a ? "novo no período" : "sem dados ainda") : `${d >= 0 ? "▲" : "▼"} ${Math.abs(d)}% vs. ${calc.N} dias antes`}</span>
+                  <span className="pn-kpi-d">{d === null ? (a ? "novo no período" : "sem dados ainda") : `${d >= 0 ? "▲" : "▼"} ${Math.abs(d)}% vs. ${calc.N === 1 ? "o dia anterior" : `${calc.N} dias antes`}`}</span>
                   <Spark v={calc.atual(x.k)} />
                 </button>
               );
@@ -582,7 +586,7 @@ export default function Painel() {
             </div>
           </section>
 
-          {familias && <FunilFamilias f={familias} dias={dados.dias} />}
+          {familias && <FunilFamilias f={familias} periodo={rotuloPeriodo.toLowerCase()} />}
 
           <section className="card">
             <h3 style={{ margin: 0 }}>Uso do diário e das trilhas</h3>
