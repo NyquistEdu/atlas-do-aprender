@@ -5,13 +5,13 @@ import Link from "next/link";
 import { chefaoDoTema } from "@/lib/chefoes";
 import ChefaoTema from "@/components/ChefaoTema";
 import { useEffect, useState } from "react";
-import { APOSTILAS, GRATUITOS, KITS, anoNome, treinoIncluso, type Apostila, type Gratuito } from "@/lib/apostilas";
+import { APOSTILAS, GRATUITOS, KITS, TREINOS_DO_KIT, anoNome, kitDoTreino, treinoIncluso, type Apostila, type Gratuito } from "@/lib/apostilas";
 import { ANOS, DE_SLUG, MATERIAS, SLUG, anoDeSlug, anoSlug, type Materia } from "@/lib/data";
 import Comprar from "@/components/Comprar";
 
 type Cat = Materia | "gerais";
 const GERAIS = GRATUITOS.filter((g) => !g.materia);
-const TREINOS = GRATUITOS.filter((g) => g.materia);
+const TREINOS = [...GRATUITOS.filter((g) => g.materia), ...TREINOS_DO_KIT];
 type Filtro = { m: Cat | null; y: string | null };
 
 /** Vitrine com filtro de matéria e ano, guardado no endereço (?materia=…&ano=…) para poder compartilhar. */
@@ -119,7 +119,7 @@ export default function Vitrine() {
           if (!t && !ch) return <CartaoApostila key={a.slug} a={a} />;
           return (
             <div className="par" key={a.slug} style={{ ["--sc" as string]: `var(--${a.materia})` }}>
-              <p className="par-t"><b>Use junto:</b> a apostila explica e aprofunda{t ? "; o treino diário fixa, um pouquinho por dia" : ""}{ch ? "; o chefão mostra se a criança já pode passar de fase" : ""}.</p>
+              <p className="par-t"><b>{treinoIncluso(a.slug) ? "Kit:" : "Use junto:"}</b> a apostila explica e aprofunda{t ? (treinoIncluso(a.slug) ? "; o treino diário vem junto na compra e fixa, um pouquinho por dia" : "; o treino diário fixa, um pouquinho por dia") : ""}{ch ? "; o chefão mostra se a criança já pode passar de fase" : ""}.</p>
               <CartaoApostila a={a} />
               {t && <CartaoTreino t={t} />}
               {ch && <ChefaoTema c={ch} largo />}
@@ -133,6 +133,7 @@ export default function Vitrine() {
 }
 
 function CartaoTreino({ t }: { t: Gratuito }) {
+  const kit = kitDoTreino(t);
   return (
     <article className="produto" style={{ ["--sc" as string]: `var(--${t.materia})` }}>
       <Link href={`/apostilas/${t.slug}`} className="produto-capa" aria-label={`Ver detalhes de ${t.titulo}`}>
@@ -140,11 +141,11 @@ function CartaoTreino({ t }: { t: Gratuito }) {
         <img src={`/apostilas/${t.slug}/capa.webp`} alt={`Capa do ${t.titulo}`} width={566} height={800} loading="lazy" />
       </Link>
       <div className="produto-info">
-        <div className="tags"><span className="tag cie">Gratuito</span><span className={`tag ${t.materia}`}>{MATERIAS[t.materia!]}</span><span className="tag">{anoNome(t.ano!)}</span><span className="tag">Treino diário</span></div>
+        <div className="tags">{kit ? <span className="tag">Incluído no kit</span> : <span className="tag cie">Gratuito</span>}<span className={`tag ${t.materia}`}>{MATERIAS[t.materia!]}</span><span className="tag">{anoNome(t.ano!)}</span><span className="tag">Treino diário</span></div>
         <h3><Link href={`/apostilas/${t.slug}`}>{t.titulo}</Link></h3>
         <p className="meta">{t.subtitulo} · {t.paginas} páginas</p>
         <div className="row">
-          <BaixarComLogin className="btn small" href={t.arquivo} nome={t.nomeArquivo} titulo={t.titulo} />
+          {kit ? <Link className="btn small" href={`/apostilas/${kit.slug}`}>Vem no kit · {kit.preco}</Link> : <BaixarComLogin className="btn small" href={t.arquivo} nome={t.nomeArquivo} titulo={t.titulo} />}
           <Link className="btn small ghost" href={`/apostilas/${t.slug}`}>Ver páginas</Link>
         </div>
       </div>

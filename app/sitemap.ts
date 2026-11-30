@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { ANOS, SLUG, anoSlug, type Materia } from "@/lib/data";
-import { APOSTILAS, GRATUITOS, KITS } from "@/lib/apostilas";
+import { APOSTILAS, GRATUITOS, KITS, TREINOS_DO_KIT } from "@/lib/apostilas";
 import { TEMATICAS } from "@/lib/tematicas";
 import { url } from "@/lib/seo";
 import { DUVIDAS } from "@/lib/duvidas";
@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...fixo.map(([p, priority, changeFrequency]) => ({ url: url(p), lastModified: agora, changeFrequency, priority })),
     ...trilhas.map((p) => ({ url: url(p), lastModified: agora, changeFrequency: "monthly" as const, priority: 0.9 })),
-    ...[...KITS, ...GRATUITOS, ...APOSTILAS].map((a) => ({ url: url(`/apostilas/${a.slug}`), lastModified: agora, changeFrequency: "monthly" as const, priority: 0.8 })),
+    ...[...KITS, ...GRATUITOS, ...TREINOS_DO_KIT, ...APOSTILAS].map((a) => ({ url: url(`/apostilas/${a.slug}`), lastModified: agora, changeFrequency: "monthly" as const, priority: 0.8 })),
     ...LOJA.map((p) => ({ url: url(`/loja/${p.slug}`), lastModified: agora, changeFrequency: "monthly" as const, priority: 0.8 })),
     ...ATIVIDADES.map((x) => ({ url: url(`/mao-na-massa/${x.slug}`), lastModified: agora, changeFrequency: "monthly" as const, priority: 0.7 })),
     ...DUVIDAS.map((d) => ({ url: url(`/duvidas/${d.slug}`), lastModified: agora, changeFrequency: "monthly" as const, priority: 0.8 })),

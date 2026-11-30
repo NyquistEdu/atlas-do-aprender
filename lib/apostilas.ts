@@ -1000,6 +1000,12 @@ export const TODOS_MATERIAIS = TODOS_GRATUITOS;
 /** Os materiais gratuitos que estão no ar. */
 export const GRATUITOS = TODOS_GRATUITOS.filter((g) => !g.foraDoAr && !vemNaApostila(g));
 
+/** Treinos diários que só vêm na compra da apostila (a página deles continua no ar, sem download). */
+export const TREINOS_DO_KIT = TODOS_GRATUITOS.filter((g) => !g.foraDoAr && vemNaApostila(g));
+
+/** Apostila paga que traz este treino, se ele faz parte de um kit pago. */
+export const kitDoTreino = (g: Gratuito) => (vemNaApostila(g) ? APOSTILAS.find((a) => a.slug === g.apostila) : undefined);
+
 /** Treino diário incluído na compra de uma apostila paga. */
 export const treinoIncluso = (slug: string) => TODOS_GRATUITOS.find((g) => g.apostila === slug && !g.foraDoAr && vemNaApostila(g));
 

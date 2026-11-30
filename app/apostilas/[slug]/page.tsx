@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { APOSTILAS, GRATUITOS, KITS, anoNome, treinoDaApostila, treinoIncluso, type Gratuito, type Kit } from "@/lib/apostilas";
+import { APOSTILAS, GRATUITOS, KITS, anoNome, treinoDaApostila, treinoIncluso, TREINOS_DO_KIT, kitDoTreino, type Gratuito, type Kit } from "@/lib/apostilas";
 import { MATERIAS, SLUG, anoSlug } from "@/lib/data";
 import { CONTATO } from "@/lib/contato";
 import Comprar from "@/components/Comprar";
@@ -12,12 +12,14 @@ import { url, jsonLd } from "@/lib/seo";
 type P = { params: { slug: string } };
 
 export function generateStaticParams() {
-  return [...APOSTILAS, ...GRATUITOS, ...KITS].map((a) => ({ slug: a.slug }));
+  return [...APOSTILAS, ...GRATUITOS, ...TREINOS_DO_KIT, ...KITS].map((a) => ({ slug: a.slug }));
 }
 
 export function generateMetadata({ params }: P): Metadata {
   const k = KITS.find((x) => x.slug === params.slug);
   if (k) return { title: `${k.titulo} · kit de ${k.selo} para imprimir`, description: `${k.subtitulo}. ${k.publico}, ${k.paginas} páginas para imprimir em casa.`, alternates: { canonical: `/apostilas/${k.slug}` }, openGraph: { images: [`/apostilas/${k.slug}/capa.webp`] } };
+  const tk = TREINOS_DO_KIT.find((x) => x.slug === params.slug);
+  if (tk) return { title: `${tk.titulo} · vem no kit da apostila`, description: `${tk.subtitulo}. ${tk.paginas} páginas, junto com a apostila ${kitDoTreino(tk)?.titulo}.`, alternates: { canonical: `/apostilas/${tk.slug}` }, openGraph: { images: [`/apostilas/${tk.slug}/capa.webp`] } };
   const g = GRATUITOS.find((x) => x.slug === params.slug);
   if (g) return { title: `${g.titulo} · PDF gratuito`, description: `${g.subtitulo}. ${g.paginas} páginas, gratuito.`, alternates: { canonical: `/apostilas/${g.slug}` }, openGraph: { images: [`/apostilas/${g.slug}/capa.webp`] } };
   const a = APOSTILAS.find((x) => x.slug === params.slug);
@@ -31,24 +33,27 @@ export function generateMetadata({ params }: P): Metadata {
 }
 
 function PaginaGratuito({ g }: { g: Gratuito }) {
-  const baixar = <BaixarComLogin href={g.arquivo} nome={g.nomeArquivo} titulo={g.titulo} />;
+  const kit = kitDoTreino(g);
+  const baixar = kit
+    ? <Link className="btn" href={`/apostilas/${kit.slug}`}>Vem no kit · {kit.preco}</Link>
+    : <BaixarComLogin href={g.arquivo} nome={g.nomeArquivo} titulo={g.titulo} />;
   return (
     <div className="wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
         "@context": "https://schema.org", "@type": "Book", name: g.titulo, description: g.resumo, author: { "@type": "Person", name: "Stephanie Kamarry" },
-        image: url(`/apostilas/${g.slug}/capa.webp`), numberOfPages: g.paginas, inLanguage: "pt-BR", isAccessibleForFree: true, bookFormat: "https://schema.org/EBook",
+        image: url(`/apostilas/${g.slug}/capa.webp`), numberOfPages: g.paginas, inLanguage: "pt-BR", isAccessibleForFree: !kit, bookFormat: "https://schema.org/EBook",
       })} />
       <p className="meta"><Link href="/apostilas">Apostilas</Link> › {g.titulo}</p>
       <div className="produto-topo" style={{ ["--sc" as string]: "var(--cie)" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="produto-capa-g" src={`/apostilas/${g.slug}/capa.webp`} alt={`Capa do ${g.titulo}`} width={566} height={800} />
         <div className="produto-txt">
-          <div className="tags"><span className="tag cie">Gratuito</span><span className="tag">{g.publico ?? "Todas as séries"}</span><span className="tag">{g.paginas} páginas</span></div>
+          <div className="tags">{kit ? <span className="tag">Incluído no kit</span> : <span className="tag cie">Gratuito</span>}<span className="tag">{g.publico ?? "Todas as séries"}</span><span className="tag">{g.paginas} páginas</span></div>
           <h1 className="hero-t">{g.titulo}</h1>
           <p className="lead">{g.subtitulo}</p>
           <p>{g.resumo}</p>
           <div className="row">{baixar}</div>
-          <p className="note">PDF em tamanho A4, para imprimir ou ler no celular. Pode compartilhar com outras famílias, sem alterar e sem vender.</p>
+          <p className="note">{kit ? <>Este treino vem junto com a apostila <Link href={`/apostilas/${kit.slug}`}>{kit.titulo}</Link>: são dois PDFs na mesma compra de {kit.preco}, em tamanho A4, para imprimir em casa.</> : "PDF em tamanho A4, para imprimir ou ler no celular. Pode compartilhar com outras famílias, sem alterar e sem vender."}</p>
         </div>
       </div>
       <section className="card">
@@ -152,10 +157,37 @@ function PaginaKit({ k }: { k: Kit }) {
   );
 }
 
+/** Mostra o treino diário do tema dentro da página da apostila: o que é, como usar e algumas folhas. */
+function TreinoNaApostila({ a }: { a: (typeof APOSTILAS)[number] }) {
+  const t = treinoIncluso(a.slug) || treinoDaApostila(a.slug);
+  if (!t) return null;
+  const junto = !!treinoIncluso(a.slug);
+  return (
+    <section className="card treino-ap">
+      <p className="eyebrow-i" style={{ margin: 0 }}>{junto ? "Vem junto na compra" : a.arquivo ? "Também grátis" : "Complemento grátis"}</p>
+      <h3 style={{ margin: 0 }}>E o treino diário</h3>
+      <p style={{ margin: 0 }}>A apostila ensina; o treino fixa. São {t.paginas >= 30 ? "30 folhas curtas" : `${t.paginas} páginas curtas`}, de 5 a 10 minutos cada: a criança faz uma por dia, depois de estudar a parte correspondente da apostila. Quando acerta quase tudo, passa para a próxima. Pouquinho, todo dia, até o conteúdo ficar fácil.</p>
+      <ul className="dentro">{t.dentro.slice(0, 4).map((d) => <li key={d}>{d}</li>)}</ul>
+      <div className="amostras">
+        {t.amostras.slice(0, 3).map((leg, i) => (
+          <figure key={leg}>
+            <a href={`/apostilas/${t.slug}/pagina-${i + 1}.webp`} target="_blank" rel="noopener">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/apostilas/${t.slug}/pagina-${i + 1}.webp`} alt={`Folha do treino: ${leg}`} width={566} height={800} loading="lazy" />
+            </a>
+            <figcaption>{leg}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="meta" style={{ margin: 0 }}>{junto ? <>O treino chega junto com a apostila, como um segundo PDF. <Link href={`/apostilas/${t.slug}`}>Ver o treino em detalhe</Link>.</> : <><Link href={`/apostilas/${t.slug}`}>{t.titulo}</Link>: baixe grátis com sua conta.</>}</p>
+    </section>
+  );
+}
+
 export default function Apostila({ params }: P) {
   const k = KITS.find((x) => x.slug === params.slug);
   if (k) return <PaginaKit k={k} />;
-  const g = GRATUITOS.find((x) => x.slug === params.slug);
+  const g = GRATUITOS.find((x) => x.slug === params.slug) || TREINOS_DO_KIT.find((x) => x.slug === params.slug);
   if (g) return <PaginaGratuito g={g} />;
   const a = APOSTILAS.find((x) => x.slug === params.slug);
   if (!a) notFound();
@@ -189,8 +221,6 @@ export default function Apostila({ params }: P) {
         <h3>O que tem dentro</h3>
         <ul className="dentro">{a.dentro.map((d) => <li key={d}>{d}</li>)}</ul>
         <p className="meta">Faz parte da trilha de {MATERIAS[a.materia]} · {anoNome(a.ano)}, tema {a.tema}: <Link href={trilha}>{a.nomeTema}</Link>. Lá estão os livros, filmes e jogos indicados para o mesmo assunto.</p>
-        {treinoIncluso(a.slug) && <p className="meta"><b>Vem junto:</b> o {treinoIncluso(a.slug)!.titulo}, com 30 folhas curtas para treinar um pouco por dia depois de cada parte da apostila. São dois PDFs na mesma compra.</p>}
-        {treinoDaApostila(a.slug) && <p className="meta"><b>Complemento gratuito:</b> <Link href={`/apostilas/${treinoDaApostila(a.slug)!.slug}`}>{treinoDaApostila(a.slug)!.titulo}</Link>, com 30 folhas curtas para treinar um pouco por dia.</p>}
       </section>
       <Programa slug={a.slug} materia={a.materia} ano={a.ano} tema={a.tema} nomeTema={a.nomeTema} />
       <h3 className="ini-h">Veja algumas páginas</h3>
@@ -205,6 +235,7 @@ export default function Apostila({ params }: P) {
           </figure>
         ))}
       </div>
+      <TreinoNaApostila a={a} />
       <section className="card">
         <h3>Perguntas frequentes</h3>
         <dl>

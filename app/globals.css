@@ -168,6 +168,8 @@ a.btn{display:inline-block;text-decoration:none}
 .produto-txt p{margin:0;max-width:65ch}
 @media (max-width:620px){.produto-topo{grid-template-columns:1fr}.produto-capa-g{max-width:240px}}
 .dentro{margin:0;padding-left:20px;display:grid;gap:4px}
+.treino-ap{display:grid;gap:12px}
+.treino-ap .amostras{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .amostras{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
 .amostras figure{margin:0;display:grid;gap:6px}
 .amostras figcaption{font-size:.85rem;color:var(--soft)}
