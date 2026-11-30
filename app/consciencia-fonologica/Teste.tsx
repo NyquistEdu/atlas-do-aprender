@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useAtlas } from "@/components/Providers";
 import { falar } from "@/components/viva/Comuns";
+import { contar } from "@/lib/contagem";
 import { HABILIDADES, media, passosCF, pct, perfilCF, type Item, type ResultadoCF } from "@/lib/consciencia";
 
 const CHAVE = "atlas-consciencia";
@@ -49,6 +50,7 @@ export default function Teste() {
     if (h + 1 < HABILIDADES.length) { setFase({ f: "intro", h: h + 1 }); topo(); return; }
     const r: ResultadoCF = { id: novoId(), data: hojeISO(), crianca: nome.trim() || "Criança", idade, acertos: a };
     const h2 = [...hist, r]; setHist(h2); gravar(h2);
+    contar("CFConcluido", perfilCF(r).id);
     setFase({ f: "resultado", r }); topo();
   }
   function recomecar() {
@@ -70,7 +72,7 @@ export default function Teste() {
         </ul>
         <div className="f"><span>Nome da criança</span><input value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Como ela se chama?" maxLength={40} /></div>
         <div className="f"><span>Idade</span><div className="seg">{IDADES.map((x) => <button key={x} type="button" aria-pressed={idade === x} onClick={() => setIdade(x)}>{x} anos</button>)}</div></div>
-        <div className="row"><button className="btn" type="button" onClick={() => { setFase({ f: "intro", h: 0 }); topo(); }}>Começar o teste</button></div>
+        <div className="row"><button className="btn" type="button" onClick={() => { contar("CFIniciado", idade ? `${idade} anos` : ""); setFase({ f: "intro", h: 0 }); topo(); }}>Começar o teste</button></div>
         {hist.length > 0 && <p className="meta" style={{ margin: 0 }}>Testes anteriores neste aparelho: {hist.slice(-3).map((r) => `${r.crianca} em ${dataBR(r.data)} (${perfilCF(r).nome})`).join(" · ")}</p>}
       </section>
     );
@@ -186,7 +188,7 @@ function Resultado({ r, hist, recomecar }: { r: ResultadoCF; hist: ResultadoCF[]
             <div key={p.href} className="cf-passo">
               <b>{p.titulo}</b>
               <span>{p.texto}</span>
-              <Link className={`btn small${p.pago ? "" : " ghost"}`} href={p.href}>{p.botao}</Link>
+              <Link className={`btn small${p.pago ? "" : " ghost"}`} href={p.href} data-rec={`cf ${pf.id}`}>{p.botao}</Link>
             </div>
           ))}
         </div>

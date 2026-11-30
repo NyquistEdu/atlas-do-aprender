@@ -491,6 +491,17 @@ export default function Painel() {
 
           <VendasCard vendas={vendas} falta={faltaVendas} cliques={new Map(dados.detalhes.filter((x) => x.e === "comprar").map((x) => [x.k, x.n]))} />
           <DownloadsPorDia linhas={baixados} falta={faltaBaixados} />
+          <div className="grid2">
+            <div className="card">
+              <h3 style={{ margin: 0 }}>Recomendações clicadas</h3>
+              <p className="meta" style={{ margin: 0 }}>Cliques em “Próximo passo”, guias para a família, ofertas e resultados dos testes (de onde › para onde).</p>
+              <Ranking itens={calc.juntar(calc.det("recomendacao")).slice(0, 12)} total={calc.tot("recomendacao")} vazio="Nenhum clique em recomendação no período." />
+            </div>
+            <div className="card">
+              <h3 style={{ margin: 0 }}>O que buscaram no site</h3>
+              <Ranking itens={calc.juntar(calc.det("busca")).slice(0, 12)} total={calc.tot("busca")} vazio="Nenhuma busca no período." />
+            </div>
+          </div>
 
           <section className="pn-grid3">
             <div className="card">

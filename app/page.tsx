@@ -53,6 +53,10 @@ export default async function Inicio() {
           <Link className="btn" href="/diagnostico">Descobrir onde meu filho está →</Link>
           <Link className="ini-sec" href="/trilhas/portugues/1-ano">ou ver o mapa das trilhas</Link>
         </div>
+        <form className="ini-busca" action="/busca" role="search">
+          <input type="search" name="q" placeholder="O que vamos aprender hoje? Ex.: meu filho lê devagar" aria-label="Buscar no Atlas" />
+          <button className="btn small ghost" type="submit">Buscar</button>
+        </form>
         <p className="meta" style={{ margin: 0 }}>A maior parte é gratuita, e a primeira fase de cada matéria também. A conta grátis serve para guardar o progresso de cada criança.</p>
       </section>
 

@@ -415,7 +415,7 @@ export default function Fluencia() {
             <h2 style={{ margin: 0 }}>{o.titulo}</h2>
             <p style={{ margin: 0 }}>{o.texto(nome, ppm)}</p>
             <div className="row" style={{ gap: 10 }}>
-              <Link className="btn" href={`/apostilas/${kit.slug}`}>Conhecer o programa · {kit.preco}</Link>
+              <Link className="btn" href={`/apostilas/${kit.slug}`} data-rec={`fluencia ${pf.id}`}>Conhecer o programa · {kit.preco}</Link>
             </div>
             <p className="meta" style={{ margin: 0 }}>{o.meta}</p>
           </section>

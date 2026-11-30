@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Rastro from "@/components/Rastro";
 import "./globals.css";
 import Providers from "@/components/Providers";
 import { BaixarPendente } from "@/components/BaixarComLogin";
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main>{children}</main>
           <Footer />
           <Analytics />
+          <Rastro />
           <ConsentimentoEmail />
         </Providers>
         <VercelAnalytics />

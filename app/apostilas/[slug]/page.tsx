@@ -85,7 +85,7 @@ function PaginaGratuito({ g }: { g: Gratuito }) {
               <h3 style={{ margin: "4px 0 6px" }}>Conheça {o.titulo.replace(/^A /, "a ")}</h3>
               <p style={{ margin: 0 }}>{o.resumo}</p>
               <div className="row" style={{ marginTop: 12 }}>
-                <Link className="btn" href={`/apostilas/${o.slug}`}>Ver o kit · {o.preco}</Link>
+                <Link className="btn" href={`/apostilas/${o.slug}`} data-rec={`oferta ${g.slug}`}>Ver o kit · {o.preco}</Link>
                 {o.slug === "duende-tico" && <Link className="btn ghost" href="/duende-tico">Ver os 24 dias e a caça</Link>}
               </div>
             </div>

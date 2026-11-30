@@ -72,7 +72,7 @@ export function ProximoPasso({ materia, ano, tema, slug }: { materia: Materia; a
       {hab && <p style={{ margin: 0 }}><b>O que a criança desenvolve aqui:</b> {hab.frase.charAt(0).toLowerCase() + hab.frase.slice(1)}</p>}
       <div className="prox-itens">
         {itens.map((x) => (
-          <Link key={x.href} href={x.href} className="prox-item">
+          <Link key={x.href} href={x.href} className="prox-item" data-rec={`proximo ${slug}`}>
             <b>{x.titulo}</b>
             <span>{x.texto}</span>
             <small className={x.selo === "Grátis" ? "gratis" : ""}>{x.selo}</small>
@@ -88,7 +88,7 @@ export function GuiaFamilia({ slug }: { slug: string }) {
   const g = guiaDe(slug);
   if (!g) return null;
   return (
-    <Link href={`/habilidades/${g.slug}`} className="guia-fam">
+    <Link href={`/habilidades/${g.slug}`} className="guia-fam" data-rec={`guia ${slug}`}>
       <span aria-hidden="true">{g.emoji}</span>
       <span><small>Guia para a família · Atlas Habilidades</small><b>{g.frase}: entender, testar e treinar em casa →</b></span>
     </Link>

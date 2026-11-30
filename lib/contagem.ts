@@ -43,6 +43,10 @@ const MAPA: Record<string, string> = {
   VivaJogou: "viva_jogou",
   VivaTreino: "viva_treino",
   VivaChefao: "viva_chefao",
+  busca: "busca",
+  recomendacao: "recomendacao",
+  CFIniciado: "cf_inicio",
+  CFConcluido: "cf_fim",
 };
 
 function limpar(s: string | null | undefined, max = 40) {

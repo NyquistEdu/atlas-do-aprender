@@ -15,6 +15,7 @@ const ABAS: [string, string][] = [
   ["/especial", "Especial"],
   ["/apostilas", "Apostilas"],
   ["/diagnostico", "Diagnóstico"],
+  ["/busca", "Buscar"],
   ["/trilhas/portugues/1-ano", "Trilhas"],
   ["/comunidade", "Comunidade"],
   ["/vivas", "Laboratórios"],

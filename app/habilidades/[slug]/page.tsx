@@ -53,17 +53,17 @@ export default function Pagina({ params }: P) {
         <p className="eyebrow-i" style={{ margin: 0 }}>Grátis · 10 minutos</p>
         <h2 style={{ margin: 0 }}>Descubra onde está a dificuldade</h2>
         <p style={{ margin: 0 }}>{p.teste.texto}</p>
-        <div className="row"><Link className="btn" href={href}>{botao} →</Link></div>
+        <div className="row"><Link className="btn" href={href} data-rec={`guia-teste ${p.slug}`}>{botao} →</Link></div>
       </section>
 
       <h2 className="ini-h"><span className="ini-kick">15 minutos por dia</span><span className="marca">O que fazer em casa</span></h2>
       <ol className="sup-casa">{p.emCasa.map((x) => <li key={x}>{x}</li>)}</ol>
 
       <h2 className="ini-h"><span className="ini-kick">pronto para usar</span><span className="marca">Material para treinar</span></h2>
-      {gratis.length > 0 && <GradeMateriais itens={gratis} />}
+      {gratis.length > 0 && <GradeMateriais itens={gratis} rec={`guia ${p.slug}`} />}
       {pagos.length > 0 && (<>
         <p className="meta" style={{ margin: "14px 0 8px" }}>Para ir mais rápido, com o caminho pronto:</p>
-        <GradeMateriais itens={pagos} />
+        <GradeMateriais itens={pagos} rec={`guia ${p.slug}`} />
       </>)}
 
       <section className="card" style={{ marginTop: 20 }}>

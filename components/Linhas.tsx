@@ -33,10 +33,10 @@ export function CabecalhoLinha({ id, titulo, lead }: { id: LinhaId; titulo: stri
 export type Cartao = { href: string; titulo: string; sub?: string; capa?: string; emoji?: string; preco?: string; etiqueta?: string };
 
 /** Cartão compacto de material (capa, título, preço). */
-export function CartaoMaterial({ c }: { c: Cartao }) {
+export function CartaoMaterial({ c, rec }: { c: Cartao; rec?: string }) {
   const gratis = !c.preco || /gr[aá]tis/i.test(c.preco);
   return (
-    <Link href={c.href} className="lmat">
+    <Link href={c.href} className="lmat" data-rec={rec}>
       {c.capa
         // eslint-disable-next-line @next/next/no-img-element
         ? <img src={c.capa} alt="" width={566} height={800} loading="lazy" />
@@ -51,6 +51,6 @@ export function CartaoMaterial({ c }: { c: Cartao }) {
   );
 }
 
-export function GradeMateriais({ itens }: { itens: Cartao[] }) {
-  return <div className="lmats">{itens.map((c) => <CartaoMaterial key={c.href} c={c} />)}</div>;
+export function GradeMateriais({ itens, rec }: { itens: Cartao[]; rec?: string }) {
+  return <div className="lmats">{itens.map((c) => <CartaoMaterial key={c.href} c={c} rec={rec} />)}</div>;
 }
