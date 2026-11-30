@@ -55,8 +55,7 @@ export const APOSTILAS: Apostila[] = [
     titulo: "Escrever o Nome",
     subtitulo: "O próprio nome, as letras que ele tem e as primeiras palavras",
     materia: "por", ano: "1", tema: 3, nomeTema: "Escrita do nome e primeiras palavras",
-    paginas: 32, preco: "Grátis", checkout: "",
-    arquivo: "/apostilas-pdf/escrever-o-nome.pdf", nomeArquivo: "Escrever-o-Nome-Atlas-do-Aprender.pdf",
+    paginas: 32, preco: "R$ 9,90", checkout: "https://pay.kiwify.com.br/HJfBgyL",
     resumo: "O nome é a primeira palavra que a criança aprende a escrever de verdade, e a porta para todas as outras. Aqui ela escreve o próprio nome sem copiar, descobre quantas e quais letras ele tem, usa os nomes da família como modelo e começa a escrever palavras simples ouvindo os sons, até fazer listas, etiquetas e bilhetes. Com uma página para o adulto sobre como a criança pensa a escrita.",
     dentro: ["6 partes com explicação e exercícios, tudo em letra de forma maiúscula", "Para o adulto: as fases da escrita e um ditado para ver por onde começar", "Erros que são pistas, exercícios guiados e 5 treinos diários", "Cartões de dobrar, alfabeto móvel para recortar, forca da flor e stop dos nomes", "Mão na massa, certificado e gabarito"],
     amostras: ["Meu nome tem letras", "Quantas e quais letras?", "Escrever do meu jeito", "Cartões de dobrar"],
@@ -66,8 +65,7 @@ export const APOSTILAS: Apostila[] = [
     titulo: "Ler o que Eu Sei",
     subtitulo: "Parlendas, cantigas e listas para as primeiras leituras",
     materia: "por", ano: "1", tema: 4, nomeTema: "Primeiras leituras: parlendas, cantigas e listas",
-    paginas: 32, preco: "Grátis", checkout: "",
-    arquivo: "/apostilas-pdf/ler-o-que-eu-sei.pdf", nomeArquivo: "Ler-o-que-Eu-Sei-Atlas-do-Aprender.pdf",
+    paginas: 32, preco: "R$ 9,90", checkout: "https://pay.kiwify.com.br/YlFspr8",
     resumo: "A criança já sabe de cor muitas parlendas e cantigas. Aqui ela usa isso para dar o grande passo: descobrir onde está escrito o que ela fala. Primeiro ela lê apontando com o dedo um texto que sabe de memória; depois acha palavras pelas pistas da primeira letra e do tamanho, ordena versos, usa as rimas para conferir e chega a ler sozinha listas e frases curtas. Com uma página para o adulto sobre como a criança lê antes de ler.",
     dentro: ["6 partes com explicação e exercícios, com Batatinha quando nasce, Ciranda, O sapo não lava o pé e outras cantigas e parlendas", "Para o adulto: como a criança lê antes de ler e uma leitura inicial para ver por onde começar", "Erros que são pistas, exercícios guiados e 5 treinos diários", "Dominó de palavra e figura, memória e tiras de versos para recortar", "Varal de poesias, molde de livrinho dobrado, certificado e gabarito"],
     amostras: ["Ler o que eu sei de cor", "Versos em ordem", "Listas", "Dominó de palavra e figura"],
@@ -993,8 +991,17 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
 ];
 
+/** Treino diário que vem junto na compra da apostila paga do mesmo tema (não aparece como gratuito). */
+const vemNaApostila = (g: Gratuito) => !!g.apostila && !!APOSTILAS.find((a) => a.slug === g.apostila && !a.arquivo && a.checkout);
+
+/** Todos os materiais já cadastrados (para nomes no painel), mesmo os que saíram do ar ou viraram parte de um kit pago. */
+export const TODOS_MATERIAIS = TODOS_GRATUITOS;
+
 /** Os materiais gratuitos que estão no ar. */
-export const GRATUITOS = TODOS_GRATUITOS.filter((g) => !g.foraDoAr);
+export const GRATUITOS = TODOS_GRATUITOS.filter((g) => !g.foraDoAr && !vemNaApostila(g));
+
+/** Treino diário incluído na compra de uma apostila paga. */
+export const treinoIncluso = (slug: string) => TODOS_GRATUITOS.find((g) => g.apostila === slug && !g.foraDoAr && vemNaApostila(g));
 
 /** Treino diário (gratuito) de um tema da trilha, se existir. */
 export const treinoDoTema = (m: Materia, ano: string, tema: number) => GRATUITOS.find((g) => g.materia === m && g.ano === ano && g.tema === tema);

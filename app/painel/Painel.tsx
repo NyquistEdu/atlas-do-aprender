@@ -7,7 +7,7 @@ import ConquistasCard from "./ConquistasCard";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { useAtlas } from "@/components/Providers";
-import { APOSTILAS, GRATUITOS, KITS } from "@/lib/apostilas";
+import { APOSTILAS, GRATUITOS, KITS, TODOS_MATERIAIS } from "@/lib/apostilas";
 import { LOJA } from "@/lib/loja";
 import { ADMIN_EMAIL } from "@/lib/admin";
 import { VIVAS } from "@/lib/vivasLista";
@@ -41,8 +41,9 @@ const ddmm = (d: string) => `${d.slice(8, 10)}/${d.slice(5, 7)}`;
 const soma = (a: number[]) => a.reduce((x, y) => x + y, 0);
 
 const NOMES: Record<string, string> = Object.fromEntries([
-  ...APOSTILAS.map((a) => [a.slug, a.titulo]), ...KITS.map((k) => [k.slug, k.titulo]), ...GRATUITOS.map((g) => [g.slug, g.titulo]),
-  ...GRATUITOS.map((g) => [g.arquivo, g.titulo]),
+  ...APOSTILAS.map((a) => [a.slug, a.titulo]), ...KITS.map((k) => [k.slug, k.titulo]), ...TODOS_MATERIAIS.map((g) => [g.slug, g.titulo]),
+  ...TODOS_MATERIAIS.map((g) => [g.arquivo, g.titulo]),
+  ...APOSTILAS.map((a) => [`/apostilas-pdf/${a.slug}.pdf`, a.titulo]),
   ...APOSTILAS.filter((a) => a.arquivo).map((a) => [a.arquivo!, a.titulo]),
 ]);
 const nomeDetalhe = (e: string, k: string) => {

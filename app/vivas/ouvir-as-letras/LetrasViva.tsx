@@ -52,7 +52,7 @@ export default function LetrasViva() {
           {t === 5 && <NoMundo />}
           {t === 6 && <Desafio chefe="o Embaralha-Letras" emoji="🌪️" sub="Ele bagunçou o alfabeto! Escute e ponha cada letra no lugar." questoes={QUESTOES} ouvir />}
           {t === 7 && <Resumo titulo="Ouvir as Letras" itens={ITENS} pegadinhas={PEGADINHAS} habs={HABS} totalMissoes={9}
-            links={[["/apostilas/ouvir-as-letras", "📘 Apostila Ouvir as Letras (alfabeto ilustrado e traçado)"], ["/apostilas/treino-ouvir-as-letras", "📝 Treino Diário · Ouvir as Letras (grátis)"], ["/trilhas/portugues/1-ano#tema-2", "🗺️ A fase 2 na trilha de Português da Alfabetização"], ["/vivas", "✨ Outros Laboratórios"]]} />}
+            links={[["/apostilas/ouvir-as-letras", "📘 Apostila Ouvir as Letras, com o treino diário (alfabeto ilustrado e traçado)"], ["/trilhas/portugues/1-ano#tema-2", "🗺️ A fase 2 na trilha de Português da Alfabetização"], ["/vivas", "✨ Outros Laboratórios"]]} />}
         </>
       )}
     </Shell>

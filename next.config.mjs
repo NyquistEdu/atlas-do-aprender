@@ -6,6 +6,10 @@ const nextConfig = {
       { source: "/kit-observacao", destination: "/olhar-atento", permanent: true },
       { source: "/laboratorios", destination: "/vivas", permanent: false },
       { source: "/laboratorios/:slug", destination: "/vivas/:slug", permanent: false },
+      // treinos que passaram a vir junto com a apostila paga do mesmo tema
+      { source: "/apostilas/treino-ouvir-as-letras", destination: "/apostilas/ouvir-as-letras", permanent: false },
+      { source: "/apostilas/treino-escrever-o-nome", destination: "/apostilas/escrever-o-nome", permanent: false },
+      { source: "/apostilas/treino-ler-o-que-eu-sei", destination: "/apostilas/ler-o-que-eu-sei", permanent: false },
     ];
   },
   async headers() {

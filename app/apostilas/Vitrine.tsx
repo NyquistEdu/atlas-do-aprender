@@ -5,7 +5,7 @@ import Link from "next/link";
 import { chefaoDoTema } from "@/lib/chefoes";
 import ChefaoTema from "@/components/ChefaoTema";
 import { useEffect, useState } from "react";
-import { APOSTILAS, GRATUITOS, KITS, anoNome, type Apostila, type Gratuito } from "@/lib/apostilas";
+import { APOSTILAS, GRATUITOS, KITS, anoNome, treinoIncluso, type Apostila, type Gratuito } from "@/lib/apostilas";
 import { ANOS, DE_SLUG, MATERIAS, SLUG, anoDeSlug, anoSlug, type Materia } from "@/lib/data";
 import Comprar from "@/components/Comprar";
 
@@ -162,7 +162,7 @@ function CartaoApostila({ a }: { a: Apostila }) {
       <div className="produto-info">
         <div className="tags">{a.arquivo && <span className="tag cie">Gratuito</span>}<span className={`tag ${a.materia}`}>{MATERIAS[a.materia]}</span><span className="tag">{anoNome(a.ano)}</span><span className="tag">Apostila</span></div>
         <h3><Link href={`/apostilas/${a.slug}`}>{a.titulo}</Link></h3>
-        <p className="meta">{a.subtitulo} · {a.paginas} páginas</p>
+        <p className="meta">{a.subtitulo} · {a.paginas} páginas{treinoIncluso(a.slug) ? " + treino diário" : ""}</p>
         <div className="row">
           {a.arquivo ? <BaixarComLogin className="btn small" href={a.arquivo} nome={a.nomeArquivo} titulo={a.titulo} /> : <Comprar slug={a.slug} titulo={a.titulo} checkout={a.checkout} preco={a.preco} />}
           <Link className="btn small ghost" href={`/apostilas/${a.slug}`}>Ver páginas</Link>

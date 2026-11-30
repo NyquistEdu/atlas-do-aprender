@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { APOSTILAS, GRATUITOS, KITS, anoNome, treinoDaApostila, type Gratuito, type Kit } from "@/lib/apostilas";
+import { APOSTILAS, GRATUITOS, KITS, anoNome, treinoDaApostila, treinoIncluso, type Gratuito, type Kit } from "@/lib/apostilas";
 import { MATERIAS, SLUG, anoSlug } from "@/lib/data";
 import { CONTATO } from "@/lib/contato";
 import Comprar from "@/components/Comprar";
@@ -182,13 +182,14 @@ export default function Apostila({ params }: P) {
             {botao}
             {a.viva && <Link className="btn ghost" href={a.viva}>✨ Abrir o Laboratório</Link>}
           </div>
-          <p className="note">{a.arquivo ? "PDF em tamanho A4, para imprimir em casa. Gratuito por tempo limitado: pode compartilhar com outras famílias, sem alterar e sem vender." : "PDF em tamanho A4, para imprimir em casa. Pix, cartão ou boleto; o arquivo chega no seu e-mail."}</p>
+          <p className="note">{a.arquivo ? "PDF em tamanho A4, para imprimir em casa. Gratuito por tempo limitado: pode compartilhar com outras famílias, sem alterar e sem vender." : `PDF em tamanho A4, para imprimir em casa${treinoIncluso(a.slug) ? ", com o treino diário junto" : ""}. Pix, cartão ou boleto; o acesso chega no seu e-mail.`}</p>
         </div>
       </div>
       <section className="card">
         <h3>O que tem dentro</h3>
         <ul className="dentro">{a.dentro.map((d) => <li key={d}>{d}</li>)}</ul>
         <p className="meta">Faz parte da trilha de {MATERIAS[a.materia]} · {anoNome(a.ano)}, tema {a.tema}: <Link href={trilha}>{a.nomeTema}</Link>. Lá estão os livros, filmes e jogos indicados para o mesmo assunto.</p>
+        {treinoIncluso(a.slug) && <p className="meta"><b>Vem junto:</b> o {treinoIncluso(a.slug)!.titulo}, com 30 folhas curtas para treinar um pouco por dia depois de cada parte da apostila. São dois PDFs na mesma compra.</p>}
         {treinoDaApostila(a.slug) && <p className="meta"><b>Complemento gratuito:</b> <Link href={`/apostilas/${treinoDaApostila(a.slug)!.slug}`}>{treinoDaApostila(a.slug)!.titulo}</Link>, com 30 folhas curtas para treinar um pouco por dia.</p>}
       </section>
       <Programa slug={a.slug} materia={a.materia} ano={a.ano} tema={a.tema} nomeTema={a.nomeTema} />
