@@ -103,11 +103,37 @@ function ehRobo(): boolean {
   try { return ROBO.test(navigator.userAgent) || (navigator as Navigator & { webdriver?: boolean }).webdriver === true; } catch { return false; }
 }
 
+/**
+ * Uso por família (só para quem está logado): guarda o TIPO de uso do dia na conta, para o painel
+ * saber quantas famílias usam o Atlas, e não só quem registra no diário. Não guarda o arquivo, a
+ * página nem o resultado. Fica em public.uso_familia, via a função public.marcar_uso.
+ */
+const USO: Record<string, string> = {
+  baixou: "download", diag_fim: "diagnostico", fluencia_fim: "teste_fluencia", cf_fim: "teste_cf",
+  olhar_inicio: "olhar_atento", olhar_ficha: "olhar_atento", olhar_relatorio: "olhar_atento",
+  viva_jogou: "laboratorio", viva_treino: "laboratorio", viva_chefao: "laboratorio",
+  registrou_atividade: "diario", plano_pedido: "plano", plano_criado: "plano", pagina: "visita",
+};
+const jaMarcado = new Set<string>();
+
+/** Marca um tipo de uso na conta da família logada (sem conta, não faz nada). */
+export function marcarUso(tipo: string) {
+  if (typeof window === "undefined" || !supabase || ehInterno() || ehRobo()) return;
+  if (tipo === "visita") { if (jaMarcado.has(tipo)) return; jaMarcado.add(tipo); }
+  const sb = supabase;
+  try {
+    void sb.auth.getSession().then(({ data }) => {
+      if (data.session) void sb.rpc("marcar_uso", { p_tipo: tipo }).then(() => {}, () => {});
+    }, () => {});
+  } catch {}
+}
+
 /** Soma +1 no total do dia. Nunca lança erro e nunca atrasa a página. */
 export function contar(evento: string, detalhe = "") {
   if (typeof window === "undefined" || !supabase) return;
   if (ehInterno() || ehRobo()) return;
   const nome = MAPA[evento] || evento;
+  if (USO[nome]) marcarUso(USO[nome]);
   try {
     void supabase
       .rpc("contar", { p_evento: nome, p_detalhe: limpar(detalhe, 80), p_origem: origem() })

@@ -267,6 +267,68 @@ function DownloadsPorDia({ linhas, falta }: { linhas: { d: string; k: string; n:
   );
 }
 
+type Familias = {
+  limiar_engajada: number; cadastradas: number; cadastradas_periodo: number; ativadas: number; ativadas_periodo: number;
+  ativas: number; recorrentes: number; engajadas: number; ativas7: number; ativas30: number; visitaram: number;
+  compradoras: number; compradoras_periodo: number; compradoras_recorrentes: number; pedidos_sem_comprador: number;
+  por_tipo: Record<string, number>; semanas: { s: string; n: number }[];
+};
+const USO_NOME: Record<string, string> = {
+  download: "baixaram materiais", impressao: "imprimiram fichas de mão na massa", teste_fluencia: "fizeram o teste de fluência",
+  teste_cf: "fizeram o teste de consciência fonológica", diagnostico: "fizeram o diagnóstico", olhar_atento: "usaram o Olhar Atento",
+  laboratorio: "jogaram um Laboratório", diario: "usaram o diário ou marcaram temas", plano: "pediram ou criaram um plano", comunidade: "participaram da Comunidade",
+};
+
+/** Famílias por estágio: do cadastro à compra recorrente. */
+function FunilFamilias({ f, dias }: { f: Familias; dias: number }) {
+  const pct = (n: number) => (f.cadastradas ? ` · ${Math.round((100 * n) / f.cadastradas)}%` : "");
+  const etapas: [string, number, string, string][] = [
+    ["Cadastradas", f.cadastradas, `criaram uma conta (${fmt(f.cadastradas_periodo)} no período)`, "total"],
+    ["Ativadas", f.ativadas, `já fizeram a primeira atividade relevante (${fmt(f.ativadas_periodo)} pela primeira vez no período)`, "total"],
+    ["Ativas", f.ativas, "usaram pelo menos um recurso pedagógico no período", "período"],
+    ["Recorrentes", f.recorrentes, "usaram recursos em pelo menos 2 dias diferentes no período", "período"],
+    ["Engajadas", f.engajadas, `usaram recursos em ${f.limiar_engajada} dias diferentes ou mais no período (1 por semana, em média)`, "período"],
+    ["Compradoras", f.compradoras, `fizeram uma compra aprovada (${fmt(f.compradoras_periodo)} no período)`, "total"],
+    ["Compradoras recorrentes", f.compradoras_recorrentes, "fizeram mais de uma compra aprovada", "total"],
+  ];
+  return (
+    <section className="card">
+      <h3 style={{ margin: 0 }}>Famílias por estágio</h3>
+      <div className="pn-funil">
+        {etapas.map(([nome, n, desc, quando]) => (
+          <div key={nome}>
+            <span className="pn-funil-b" style={{ width: `${f.cadastradas ? Math.max(2, (100 * n) / f.cadastradas) : 0}%` }} />
+            <b>{fmt(n)}</b>
+            <span><strong>{nome}</strong>{pct(n)} · {desc} <small>({quando === "total" ? "desde o início" : `últimos ${dias} dias`})</small></span>
+          </div>
+        ))}
+      </div>
+      <div className="pn-uso">
+        <div><b>{fmt(f.ativas7)}</b><span>ativas nos últimos 7 dias</span></div>
+        <div><b>{fmt(f.ativas30)}</b><span>ativas nos últimos 30 dias</span></div>
+        <div><b>{fmt(f.visitaram)}</b><span>entraram no site com a conta no período</span></div>
+      </div>
+      {Object.keys(f.por_tipo).length > 0 && (<>
+        <h4 style={{ margin: "8px 0 0" }}>O que as famílias ativas usaram no período</h4>
+        <div className="pn-uso">
+          {Object.entries(f.por_tipo).sort((a, b) => b[1] - a[1]).map(([t, n]) => (
+            <div key={t}><b>{fmt(n)}</b><span>{USO_NOME[t] || t}</span></div>
+          ))}
+        </div>
+      </>)}
+      <p className="meta" style={{ margin: 0 }}>Famílias ativas por semana (da mais antiga para a atual): {f.semanas.map((s) => fmt(s.n)).join(" · ")}</p>
+      <p className="meta" style={{ margin: 0 }}>
+        Recurso pedagógico = com a conta aberta, baixar material, imprimir uma ficha, fazer um teste (fluência, consciência
+        fonológica ou diagnóstico), usar o Olhar Atento, jogar um Laboratório, registrar no diário, marcar um tema, pedir ou
+        criar um plano ou participar da Comunidade. Só visitar não conta, e a sua conta fica de fora. Downloads, testes e
+        impressões passam a ser ligados à família a partir de 30/11/2026 (o teste de fluência tem histórico desde antes).
+        Quem usa sem entrar na conta aparece só nos totais anônimos. Compradoras são contadas pelo e-mail da compra (embaralhado),
+        tenham ou não conta no site{f.pedidos_sem_comprador ? `; ${fmt(f.pedidos_sem_comprador)} venda(s) antigas sem esse código ficam fora` : ""}.
+      </p>
+    </section>
+  );
+}
+
 export default function Painel() {
   const { user, carregando } = useAtlas();
   const [dias, setDias] = useState(30);
@@ -280,6 +342,7 @@ export default function Painel() {
   const [vendas, setVendas] = useState<Venda[] | null>(null);
   const [faltaVendas, setFaltaVendas] = useState(false);
   const [interno, setInterno] = useState(false);
+  const [familias, setFamilias] = useState<Familias | null>(null);
   const admin = !!user?.email && user.email.toLowerCase() === ADMIN_EMAIL;
 
   const buscar = useCallback(async () => {
@@ -289,7 +352,8 @@ export default function Painel() {
       supabase.rpc("painel_dados", { p_dias: dias }),
       supabase.rpc("painel_downloads", { p_dias: dias }),
       supabase.rpc("painel_vendas", { p_dias: dias }),
-    ]).then(([a, b2, v]) => { setFaltaVendas(!!v.error); setVendas(v.error ? null : (v.data as Venda[])); return [a, b2] as const; });
+      supabase.rpc("painel_familias", { p_dias: dias }),
+    ]).then(([a, b2, v, f]) => { setFaltaVendas(!!v.error); setVendas(v.error ? null : (v.data as Venda[])); setFamilias(f.error ? null : (f.data as Familias)); return [a, b2] as const; });
     setBuscando(false);
     setFaltaBaixados(!!b.error); setBaixados(b.error ? null : (b.data as { d: string; k: string; n: number }[]));
     if (error) { setErro(error.message); return; }
@@ -518,14 +582,15 @@ export default function Painel() {
             </div>
           </section>
 
+          {familias && <FunilFamilias f={familias} dias={dados.dias} />}
+
           <section className="card">
-            <h3 style={{ margin: 0 }}>Famílias usando o Atlas</h3>
+            <h3 style={{ margin: 0 }}>Uso do diário e das trilhas</h3>
             <div className="pn-uso">
-              <div><b>{fmt(dados.contas.total)}</b><span>contas no total</span></div>
               <div><b>{fmt(dados.contas.entraram)}</b><span>já entraram pelo link</span></div>
               <div><b>{fmt(dados.contas.com_crianca)}</b><span>cadastraram criança</span></div>
-              <div><b>{fmt(dados.contas.ativas7)}</b><span>ativas nos últimos 7 dias</span></div>
-              <div><b>{fmt(dados.contas.ativas30)}</b><span>ativas nos últimos 30 dias</span></div>
+              {!familias && <div><b>{fmt(dados.contas.ativas7)}</b><span>registraram no diário nos últimos 7 dias</span></div>}
+              {!familias && <div><b>{fmt(dados.contas.ativas30)}</b><span>registraram no diário nos últimos 30 dias</span></div>}
               <div><b>{fmt(dados.uso.criancas)}</b><span>crianças cadastradas</span></div>
               <div><b>{fmt(dados.uso.temas_periodo)}</b><span>temas concluídos no período ({fmt(dados.uso.temas)} no total)</span></div>
               <div><b>{fmt(dados.uso.andamento)}</b><span>temas em andamento</span></div>
@@ -534,7 +599,7 @@ export default function Painel() {
               <div><b>{fmt(Math.round(dados.uso.minutos_periodo / 60))} h</b><span>de estudo registradas no período</span></div>
               <div><b>{fmt(dados.uso.planos_ativos)}</b><span>planos de estudo ativos</span></div>
             </div>
-            <p className="meta" style={{ margin: 0 }}>Ativa = registrou algo no diário ou marcou um tema no período.</p>
+            {!familias && <p className="meta" style={{ margin: 0 }}>Para ver as famílias por estágio (cadastrada, ativada, ativa, recorrente, engajada, compradora), rode o arquivo supabase/familias-ativas.sql.</p>}
           </section>
 
           <section className="pn-grid2">

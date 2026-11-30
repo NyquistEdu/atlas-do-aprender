@@ -38,10 +38,12 @@ export async function GET(req: Request) {
     if (!data || data.users.length < 1000) break;
   }
   const ids = prefs.map((p) => p.user_id);
-  const [{ data: criancas }, { data: progresso }, { data: diario }] = await Promise.all([
+  const [{ data: criancas }, { data: progresso }, { data: diario }, { data: usos }] = await Promise.all([
     db.from("criancas").select("user_id,nome,criado_em").in("user_id", ids).order("criado_em"),
     db.from("progresso").select("user_id,crianca,chave,feito_em").in("user_id", ids),
     db.from("diario").select("user_id,criado_em").in("user_id", ids).order("criado_em", { ascending: false }),
+    // downloads, testes, impressões, Laboratórios e visitas com a conta (se a tabela ainda não existir, vem vazio)
+    db.from("uso_familia").select("user_id,dia").in("user_id", ids).order("dia", { ascending: false }),
   ]);
 
   // Conteúdo do e-mail do mês (só busca se for usar)
@@ -88,7 +90,8 @@ export async function GET(req: Request) {
       const prog = (progresso || []).filter((p) => p.user_id === pref.user_id);
       const ultDiario = (diario || []).find((d) => d.user_id === pref.user_id)?.criado_em;
       const ultProg = prog.reduce((m, p) => (p.feito_em > m ? p.feito_em : m), "");
-      const inativo = Math.min(diasDesde(u.last_sign_in_at, agora), diasDesde(ultDiario, agora), diasDesde(ultProg || null, agora));
+      const ultUso = (usos || []).find((x) => x.user_id === pref.user_id)?.dia;
+      const inativo = Math.min(diasDesde(u.last_sign_in_at, agora), diasDesde(ultDiario, agora), diasDesde(ultProg || null, agora), diasDesde(ultUso || null, agora));
       if (inativo >= 21) {
         // a criança com o progresso mais recente (ou a primeira cadastrada)
         const nomes = (criancas || []).filter((c) => c.user_id === pref.user_id).map((c) => c.nome);

@@ -1,7 +1,8 @@
 /**
  * Webhook da Kiwify: cada pedido (aprovado, reembolsado, recusado...) chega aqui e vira uma linha em public.vendas.
  * Segurança: a Kiwify manda ?signature= com o HMAC-SHA1 do corpo, feito com o token do webhook (KIWIFY_TOKEN na Vercel).
- * Só guardamos pedido, produto, status, valores, método e origem da campanha. Nada da pessoa compradora.
+ * Só guardamos pedido, produto, status, valores, método e origem da campanha. Da pessoa compradora, só um código
+ * irreversível do e-mail (HMAC-SHA256), que serve para contar compradoras e compras repetidas sem saber quem é.
  */
 import { NextResponse } from "next/server";
 import { createHmac, timingSafeEqual } from "crypto";
@@ -41,6 +42,8 @@ export async function POST(req: Request) {
     liquido: reais(d.Commissions?.my_commission),
     metodo: txt(d.payment_method, 30),
     origem,
+    comprador: typeof d.Customer?.email === "string" && d.Customer.email.includes("@")
+      ? createHmac("sha256", token).update(d.Customer.email.trim().toLowerCase()).digest("hex").slice(0, 32) : null,
     atualizado: new Date().toISOString(),
   };
   const db = admin();

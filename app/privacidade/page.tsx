@@ -58,7 +58,9 @@ export default function Privacidade() {
         As apostilas em PDF são vendidas por uma plataforma de pagamento externa. Ao clicar em “Comprar”, você vai para
         a página dela, que recebe seus dados de pagamento e de entrega e segue a própria política de privacidade. O
         Atlas não vê nem guarda dados de cartão ou de Pix. O site só conta, sem identificar você, quantas vezes cada
-        botão de compra foi clicado.
+        botão de compra foi clicado. Quando a compra é feita, a plataforma avisa o Atlas do pedido (produto, valor e
+        status). Do seu e-mail, guardamos só um código embaralhado que não pode ser revertido, para sabermos quantas
+        pessoas compraram e quantas voltaram a comprar, sem saber quem são.
       </p>
 
       <h3 className="ini-h">Cadastro e diário</h3>
@@ -67,6 +69,11 @@ export default function Privacidade() {
         às crianças, as marcações e os registros do diário. Cada pessoa só vê os próprios registros. Esses dados ficam no
         Supabase, o serviço de banco de dados do site, e não são enviados ao Google Analytics, vendidos ou compartilhados.
         Para proteger as crianças, sugerimos usar só o primeiro nome ou um apelido.
+      </p>
+      <p>
+        Quando você está com a conta aberta, o site também anota, por dia, só o tipo de uso: se baixou um material,
+        imprimiu uma ficha, fez um teste, jogou um Laboratório, usou o Olhar Atento ou visitou o site. Não anotamos qual
+        arquivo, qual página nem o resultado. Isso serve apenas para sabermos quantas famílias estão usando o Atlas.
       </p>
 
       <h3 className="ini-h">E-mails do Atlas</h3>
