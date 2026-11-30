@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { admin, enviar, linkDescadastro, proximaFase, ENVIO_LIGADO, LIMITE_DIARIO, SO_PARA } from "@/lib/emails/servidor";
-import { boasVindas, dia2, dia5, dia10, mensal, saudade, type Email } from "@/lib/emails/modelos";
+import { boasVindas, dia2, dia5, dia10, duendeNatal, mensal, saudade, type Email } from "@/lib/emails/modelos";
+
+/** Campanha pontual: vai para todas as famílias que aceitam e-mails, só no dia marcado, e tem prioridade sobre a sequência. */
+const CAMPANHA = { dia: "2026-11-30", tipo: "duende_natal", ligada: false, email: duendeNatal };
 import { desafioAtual } from "@/lib/desafios";
 import { NOVIDADES } from "@/lib/novidades";
 
@@ -75,7 +78,8 @@ export async function GET(req: Request) {
     let tipo = "", email: Email | null = null;
 
     const desdeBV = diasDesde(env.boas_vindas, agora); // a sequência conta a partir das boas-vindas
-    if (!env.boas_vindas && dias <= 30) { tipo = "boas_vindas"; email = boasVindas(desc, antiga); }
+    if (CAMPANHA.ligada && hoje === CAMPANHA.dia && !env[CAMPANHA.tipo]) { tipo = CAMPANHA.tipo; email = CAMPANHA.email(desc); }
+    else if (!env.boas_vindas && dias <= 30) { tipo = "boas_vindas"; email = boasVindas(desc, antiga); }
     else if (hojeF.getDate() <= 5 && !env[`mensal_${mesId}`] && desdeBV >= 3) { tipo = `mensal_${mesId}`; email = mensal(await prepararMensal(), desc); }
     else if (!env.d2 && desdeBV >= 2 && desdeBV <= 20) { tipo = "d2"; email = dia2(desc); }
     else if (env.d2 && !env.d5 && desdeBV >= 5 && desdeBV <= 25) { tipo = "d5"; email = dia5(desc); }

@@ -94,7 +94,7 @@ export function dia10(descadastro: string): Email {
   const previa = "Materiais grátis para imprimir, um pouco por dia.";
   const corpo = `${p("Separei para vocês alguns materiais <b>grátis para imprimir</b>. São folhas curtas, de 5 a 10 minutos por dia, com gabarito, para treinar o que a criança está aprendendo:")}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-${bloco("🔤", "Alfabetização", "Treinos de letras, de rimas e sílabas e de escrita do nome, e a apostila Escrever o Nome.", "/apostilas", tipo)}
+${bloco("🔤", "Alfabetização", "A apostila Brincar com as Palavras, com o treino de rimas e sílabas, e o treino T ou D? para quem troca letras.", "/apostilas", tipo)}
 ${bloco("🧮", "Matemática", "Treinos de contagem até 100, de medidas e de frações.", "/apostilas", tipo)}
 ${bloco("📘", "Português do 3º e do 4º ano", "Treino de substantivos e adjetivos e a apostila Ontem, Hoje e Amanhã, de verbos.", "/apostilas", tipo)}
 </table>
@@ -149,4 +149,22 @@ ${botao("Continuar de onde paramos", d.fase.href, tipo)}`;
 ${p("Não precisa de muito: <b>15 minutos</b> por dia, algumas vezes por semana, já fazem diferença.")}
 ${botao("Recomeçar pelo diagnóstico", "/diagnostico", tipo)}`;
   return { assunto: "Sentimos sua falta no Atlas 💛", previa, html: base({ tipo, previa, kicker: "sentimos sua falta", titulo: "Que tal 15 minutos hoje?", corpo, descadastro }) };
+}
+
+/** Campanha de Natal: o kit do Duende Tico (enviado uma vez, na véspera do Advento). */
+export function duendeNatal(descadastro: string): Email {
+  const tipo = "duende_natal";
+  const previa = "24 missões curtas e uma caça ao presente na noite de Natal. Dá tempo de imprimir hoje.";
+  const img = (src: string, alt: string) => `<img src="${SITE}${src}" alt="${esc(alt)}" width="250" style="display:block;width:100%;max-width:250px;height:auto;border:2px solid #1d2433;border-radius:12px">`;
+  const corpo = `${p("O Advento é a parte do Natal que as crianças mais sentem: contar os dias, esperar, acordar para ver o que mudou. Pensando nisso, criei um kit para imprimir que transforma essa espera numa missão, e queria contar primeiro para vocês.")}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 18px"><tr>
+<td width="50%" valign="top" style="padding-right:6px"><a href="${utm("/duende-tico", tipo)}">${img("/emails/duende-tico-capa.jpg", "Capa do kit A Grande Missão do Duende Tico")}</a></td>
+<td width="50%" valign="top" style="padding-left:6px"><a href="${utm("/duende-tico", tipo)}">${img("/emails/duende-tico-cartoes.jpg", "Cartões do Advento do Duende Tico")}</a></td>
+</tr></table>
+${p("<b>A Grande Missão do Duende Tico</b> funciona assim: de 1º a 24 de dezembro, o Duende deixa um cartão por dia com uma missão curta, de 10 a 20 minutos, e uma letra. As missões misturam leitura, contas, experimentos, arte e gentileza, quase tudo com o que vocês já têm em casa. Juntas, as letras formam a Frase Secreta.")}
+${p("Na noite de Natal vem a parte mais esperada: o Tico esconde o presente pela casa e esquece onde. As crianças seguem 6 pistas, descobrem os 4 números do cadeado e dizem a Frase Secreta para abrir a caixa.")}
+${p("É um PDF para imprimir, para crianças de 6 a 10 anos, por <b>R$ 19,90</b>. Comprando hoje, dá tempo de imprimir e esconder o primeiro cartão antes de as crianças acordarem amanhã.")}
+${botao("Ver o kit · R$ 19,90", "/duende-tico", tipo)}
+<p style="${F}font-size:14px;line-height:1.5;color:#56607a;margin:10px 0 0">Começou depois do dia 1º? Sem problema: é só fazer dois cartões por dia até alcançar a data.</p>`;
+  return { assunto: "O Advento começa amanhã: o Duende Tico já está a caminho 🎄", previa, html: base({ tipo, previa, kicker: "para o Advento", titulo: "O Duende Tico chega amanhã", corpo, descadastro }) };
 }
