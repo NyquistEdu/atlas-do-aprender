@@ -17,7 +17,7 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: P): Metadata {
   const k = KITS.find((x) => x.slug === params.slug);
-  if (k) return { title: `${k.titulo} · kit de ${k.selo} para imprimir`, description: `${k.subtitulo}. ${k.publico}, ${k.paginas} páginas para imprimir em casa.`, alternates: { canonical: `/apostilas/${k.slug}` }, openGraph: { images: [`/apostilas/${k.slug}/capa.webp`] } };
+  if (k) return { title: k.titulo.toLowerCase().includes(k.selo.toLowerCase()) ? `${k.titulo} · kit para imprimir` : `${k.titulo} · kit de ${k.selo} para imprimir`, description: `${k.subtitulo}. ${k.publico}, ${k.paginas} páginas para imprimir em casa.`, alternates: { canonical: `/apostilas/${k.slug}` }, openGraph: { images: [`/apostilas/${k.slug}/capa.webp`] } };
   const tk = TREINOS_DO_KIT.find((x) => x.slug === params.slug);
   if (tk) return { title: `${tk.titulo} · vem no kit da apostila`, description: `${tk.subtitulo}. ${tk.paginas} páginas, junto com a apostila ${kitDoTreino(tk)?.titulo}.`, alternates: { canonical: `/apostilas/${tk.slug}` }, openGraph: { images: [`/apostilas/${tk.slug}/capa.webp`] } };
   const g = GRATUITOS.find((x) => x.slug === params.slug);

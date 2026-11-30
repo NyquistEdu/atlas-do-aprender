@@ -290,8 +290,8 @@ export type Kit = {
 export const KITS: Kit[] = [
   {
     slug: "leitor-30-dias",
-    titulo: "Leitor em 30 Dias · Leitor iniciante",
-    subtitulo: "Programa de fluência leitora: um texto novo por dia, lido três vezes, com medição semanal",
+    titulo: "Leitor em 30 Dias · Fluência leitora para o leitor iniciante",
+    subtitulo: "Programa de 30 dias: um texto novo por dia, lido três vezes, com medição semanal",
     paginas: 37,
     preco: "R$ 24,90",
     checkout: "https://pay.kiwify.com.br/OjdtsKS",
@@ -305,7 +305,7 @@ export const KITS: Kit[] = [
     ],
     amostras: ["Um dia de leitura", "A medição de 1 minuto", "Meu gráfico de leitura", "Como ajudar sem desanimar"],
     publico: "Leitor iniciante (em geral do 1º ao 3º ano)",
-    selo: "Fluência",
+    selo: "Fluência leitora",
     comoUsar: [
       "Faça antes o teste de fluência gratuito do Atlas e anote as palavras corretas por minuto. Depois, uma página por dia, no mesmo horário: aquecimento, três leituras do texto e uma conversa rápida. São 15 minutos.",
       "Nos dias 7, 14, 21 e 28, a criança lê um texto novo por 1 minuto, e o resultado vai para o gráfico. No dia 30, refaça o teste no site, com a outra versão do texto, e compare.",
@@ -313,7 +313,7 @@ export const KITS: Kit[] = [
   },
   {
     slug: "primeiras-leituras",
-    titulo: "Primeiras Leituras · Pré-leitor",
+    titulo: "Primeiras Leituras · Fluência leitora para o pré-leitor",
     subtitulo: "30 dias de som das letras, sílabas e primeiras palavras, só com palavras que a criança consegue ler",
     paginas: 37,
     preco: "R$ 24,90",
@@ -328,7 +328,7 @@ export const KITS: Kit[] = [
     ],
     amostras: ["Um dia: o som do P", "Revisão com bingo de sílabas", "A conquista de 1 minuto", "Como ajudar a juntar os sons"],
     publico: "Pré-leitor (em geral fim da educação infantil e 1º ano)",
-    selo: "Fluência",
+    selo: "Fluência leitora",
     comoUsar: [
       "Faça antes o teste de fluência gratuito do Atlas e anote as palavras por minuto. Depois, uma página por dia, no mesmo horário: o som do dia, as sílabas, as palavras, a frase e o jogo. São 15 minutos.",
       "Se a criança travar num som, repita a página no dia seguinte. Nos dias 7, 14, 21 e 28, ela lê uma lista de palavras por 1 minuto e pinta o gráfico. No dia 30, refaça o teste no site e compare.",
@@ -336,7 +336,7 @@ export const KITS: Kit[] = [
   },
   {
     slug: "leitor-fluente",
-    titulo: "Leitor Fluente · 30 dias de expressão e compreensão",
+    titulo: "Leitor Fluente · Fluência leitora com expressão e compreensão",
     subtitulo: "Para a criança que já lê rápido: ler com expressão e entender textos de vários gêneros",
     paginas: 37,
     preco: "R$ 24,90",
@@ -351,7 +351,7 @@ export const KITS: Kit[] = [
     ],
     amostras: ["Um dia: conto", "Teatro de leitura em dupla", "A medição com escala de expressão", "Como ajudar a ler com expressão"],
     publico: "Leitor fluente (em geral do 2º ao 5º ano)",
-    selo: "Fluência",
+    selo: "Fluência leitora",
     comoUsar: [
       "Faça antes o teste de fluência gratuito do Atlas. Depois, uma página por dia: imagine o assunto, conheça a palavra do dia, leia o texto três vezes e conversem sobre as três perguntas.",
       "Nos dias 7, 14, 21 e 28, a criança lê um texto novo por 1 minuto, e o adulto marca a expressão de 1 a 4. No dia 30, refaça o teste no site e compare velocidade, expressão e compreensão.",
