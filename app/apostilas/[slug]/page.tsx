@@ -73,6 +73,24 @@ function PaginaGratuito({ g }: { g: Gratuito }) {
           </>
         )}
       </section>
+      {g.oferta && (() => {
+        const o = KITS.find((x) => x.slug === g.oferta);
+        return o ? (
+          <section className="card oferta-kit">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/apostilas/${o.slug}/capa.webp`} alt={`Capa do kit ${o.titulo}`} width={566} height={800} loading="lazy" />
+            <div>
+              <p className="eyebrow-i" style={{ margin: 0 }}>Quer mais para o Advento?</p>
+              <h3 style={{ margin: "4px 0 6px" }}>Conheça {o.titulo.replace(/^A /, "a ")}</h3>
+              <p style={{ margin: 0 }}>{o.resumo}</p>
+              <div className="row" style={{ marginTop: 12 }}>
+                <Link className="btn" href={`/apostilas/${o.slug}`}>Ver o kit · {o.preco}</Link>
+                {o.slug === "duende-tico" && <Link className="btn ghost" href="/duende-tico">Ver os 24 dias e a caça</Link>}
+              </div>
+            </div>
+          </section>
+        ) : null;
+      })()}
       <Programa slug={g.slug} materia={g.materia} ano={g.ano} tema={g.tema} nomeTema={APOSTILAS.find((a) => a.slug === g.apostila)?.nomeTema} />
       <h3 className="ini-h">Veja algumas páginas</h3>
       <div className="amostras">
