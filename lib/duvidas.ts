@@ -153,7 +153,9 @@ const porAno: Duvida[] = ["1", "2", "3", "4", "5"].map((a) => ({
     ...(a !== "1" ? [`/duvidas/o-que-a-crianca-aprende-no-${Number(a) - 1}-ano`] : []),
     ...(a !== "5" ? [`/duvidas/o-que-a-crianca-aprende-no-${Number(a) + 1}-ano`] : []),
     "/trilhas/portugues/" + a + "-ano", "/trilhas/matematica/" + a + "-ano", "/trilhas/ciencias/" + a + "-ano",
-    ...(a === "3" ? ["/duvidas/crianca-no-3-ano-nao-sabe-ler"] : []),
+    ...(a === "1" ? ["/duvidas/como-alfabetizar-meu-filho-em-casa", "/duvidas/senso-numerico"] : []),
+    ...(a === "2" ? ["/duvidas/como-saber-se-meu-filho-esta-alfabetizado", "/duvidas/como-ensinar-adicao-e-subtracao"] : []),
+    ...(a === "3" ? ["/duvidas/crianca-no-3-ano-nao-sabe-ler", "/duvidas/como-ensinar-a-tabuada"] : []),
     "/duvidas/preparar-para-o-proximo-ano", "/duvidas/o-que-e-a-bncc",
   ],
 }));
@@ -201,7 +203,7 @@ const gerais: Duvida[] = [
     ],
     referencias: [REF.pna, REF.nrp],
     atualizado: ATUALIZADO,
-    relacionados: ["/habilidades/nao-junta-silabas", "/habilidades/nao-sabe-as-letras", "/habilidades/le-devagar", "/duvidas/o-que-a-crianca-aprende-no-3-ano", "/duvidas/quanto-tempo-estudar-em-casa"],
+    relacionados: ["/duvidas/como-saber-se-meu-filho-esta-alfabetizado", "/habilidades/nao-junta-silabas", "/habilidades/nao-sabe-as-letras", "/habilidades/le-devagar", "/duvidas/o-que-a-crianca-aprende-no-3-ano", "/duvidas/quanto-tempo-estudar-em-casa"],
   },
   {
     slug: "quanto-tempo-estudar-em-casa",

@@ -30,6 +30,7 @@ export const SINONIMOS: [RegExp, string][] = [
   [/medida|medir|regua|metro|litro|quilo/, "medidas medir"],
   [/grafico|tabela|dados|pesquisa/, "graficos dados"],
   [/numero|contar|contagem|ate 100|cem/, "contar numeros"],
+  [/matematic|calcul|raciocinio|senso numerico/, "matematica senso numerico"],
   [/natal|advento|duende|presepio|papai noel/, "natal duende presepio advento"],
   [/ferias|janeiro|verao/, "ferias"],
   [/olimpiada|competic|prova/, "olimpiada"],

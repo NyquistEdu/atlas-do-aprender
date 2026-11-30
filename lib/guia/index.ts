@@ -15,11 +15,11 @@ const TESTE: Record<string, [string, string]> = {
   olhar: ["/olhar-atento", "Abrir o Olhar Atento"],
 };
 const RELACIONADOS: Record<string, string[]> = {
-  "troca-de-letras": ["/habilidades/nao-junta-silabas", "/habilidades/le-devagar", "/duvidas/o-que-a-crianca-aprende-no-2-ano"],
-  "le-devagar": ["/habilidades/le-mas-nao-entende", "/habilidades/troca-de-letras", "/duvidas/como-criar-o-habito-de-leitura"],
-  "nao-junta-silabas": ["/habilidades/nao-sabe-as-letras", "/duvidas/crianca-no-3-ano-nao-sabe-ler", "/duvidas/o-que-a-crianca-aprende-no-1-ano"],
-  "le-mas-nao-entende": ["/habilidades/le-devagar", "/duvidas/como-criar-o-habito-de-leitura", "/duvidas/o-que-a-crianca-aprende-no-4-ano"],
-  "nao-sabe-as-letras": ["/habilidades/escrever-o-nome", "/habilidades/nao-junta-silabas", "/duvidas/o-que-a-crianca-aprende-no-1-ano"],
+  "troca-de-letras": ["/duvidas/meu-filho-confunde-b-e-d", "/habilidades/nao-junta-silabas", "/habilidades/le-devagar", "/duvidas/o-que-a-crianca-aprende-no-2-ano"],
+  "le-devagar": ["/duvidas/quantas-palavras-por-minuto", "/habilidades/le-mas-nao-entende", "/habilidades/troca-de-letras", "/duvidas/como-criar-o-habito-de-leitura"],
+  "nao-junta-silabas": ["/duvidas/como-alfabetizar-meu-filho-em-casa", "/habilidades/nao-sabe-as-letras", "/duvidas/crianca-no-3-ano-nao-sabe-ler", "/duvidas/o-que-a-crianca-aprende-no-1-ano"],
+  "le-mas-nao-entende": ["/duvidas/quantas-palavras-por-minuto", "/habilidades/le-devagar", "/duvidas/como-criar-o-habito-de-leitura", "/duvidas/o-que-a-crianca-aprende-no-4-ano"],
+  "nao-sabe-as-letras": ["/duvidas/como-alfabetizar-meu-filho-em-casa", "/duvidas/meu-filho-confunde-b-e-d", "/habilidades/escrever-o-nome", "/habilidades/nao-junta-silabas", "/duvidas/o-que-a-crianca-aprende-no-1-ano"],
   "escrever-o-nome": ["/habilidades/nao-sabe-as-letras", "/habilidades/nao-junta-silabas", "/duvidas/o-que-a-crianca-aprende-no-1-ano"],
 };
 

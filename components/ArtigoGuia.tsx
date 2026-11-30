@@ -71,7 +71,7 @@ export default function ArtigoGuia({ a, depoisDaExplicacao, migalha }: { a: Arti
 
       {a.teste && (
         <section className="card sup-teste">
-          <p className="eyebrow-i" style={{ margin: 0 }}>Grátis · 10 minutos</p>
+          <p className="eyebrow-i" style={{ margin: 0 }}>Grátis · {a.teste.href === "/diagnostico" ? "5 minutos" : a.teste.href === "/olhar-atento" ? "fichas de observação" : "10 minutos"}</p>
           <h2 style={{ margin: 0 }}>Descubra onde a criança está</h2>
           <p style={{ margin: 0 }}>{a.teste.texto}</p>
           <div className="row"><Link className="btn" href={a.teste.href} data-rec={`guia-teste ${a.slug}`}>{a.teste.botao} →</Link></div>
