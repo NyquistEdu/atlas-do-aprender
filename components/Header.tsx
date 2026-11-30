@@ -16,6 +16,7 @@ const ABAS: [string, string][] = [
   ["/comunidade", "Comunidade"],
   ["/vivas", "Laboratórios"],
   ["/fluencia", "Teste de fluência"],
+  ["/consciencia-fonologica", "Consciência fonológica"],
   ["/olhar-atento", "Olhar Atento"],
   ["/livros", "Livros"],
   ["/jogos", "Jogos"],

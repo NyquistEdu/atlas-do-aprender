@@ -35,7 +35,7 @@ export default function Page() {
       <section className="card">
         <dl>{FAQ.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
       </section>
-      <p className="meta">Quer ver também Matemática e Ciências? Faça o <Link href="/diagnostico">Diagnóstico gratuito</Link>.</p>
+      <p className="meta">A criança ainda não lê? Comece pelo <Link href="/consciencia-fonologica">Teste de consciência fonológica</Link>: rimas, sílabas e sons, só com a voz. Quer ver também Matemática e Ciências? Faça o <Link href="/diagnostico">Diagnóstico gratuito</Link>.</p>
     </div>
   );
 }

@@ -1237,3 +1237,26 @@ nav.tabs .mais-lista a[aria-current="page"]{background:var(--sun);color:#1d2433}
 .seg.pilulas button:disabled,.vivas-filtro button:disabled{opacity:.45;cursor:default;border-style:dashed}
 .vivas-filtro{margin-bottom:-6px}
 .filters:has(.pilulas){gap:12px}
+
+/* Teste de consciência fonológica */
+.cf-fala{font-family:var(--f-disp);font-size:1.2rem;line-height:1.4;margin:0;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--por) 8%,var(--card));border-left:4px solid var(--por)}
+.cf-figs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cf-fig{display:grid;gap:6px;justify-items:center;padding:16px 6px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;font-size:.95rem}
+.cf-fig span{font-size:3rem;line-height:1}
+.cf-fig:hover,.cf-fig:focus-visible{border-color:var(--por);background:color-mix(in srgb,var(--por) 8%,var(--card))}
+.cf-alvo{display:grid;justify-items:center;gap:4px;font-weight:700;font-size:1.1rem}
+.cf-alvo span{font-size:3.4rem;line-height:1}.cf-alvo.pequeno span{font-size:2.6rem}
+.cf-nums{display:flex;gap:10px;flex-wrap:wrap}
+.cf-nums button{width:56px;height:56px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:1.3rem;cursor:pointer}
+.cf-nums button:hover{border-color:var(--por)}
+.cf-oral{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cf-oral button{padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cf-oral .sim:hover{border-color:var(--cie)}.cf-oral .nao:hover{border-color:var(--por)}
+.cf-grupos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cf-grupos div{display:grid;gap:2px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--sc,var(--por)) 8%,var(--card))}
+.cf-grupos b{font-size:1.8rem;line-height:1}.cf-grupos span{font-size:.85rem;color:var(--soft)}
+.cf-hab{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cf-passos{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.cf-passo{display:grid;gap:6px;align-content:start;padding:14px;border:2px solid var(--line);border-radius:14px}
+.cf-passo span{font-size:.92rem;color:var(--soft)}.cf-passo .btn{justify-self:start}
+@media(max-width:480px){.cf-fig span{font-size:2.4rem}.cf-fig{font-size:.8rem}}
