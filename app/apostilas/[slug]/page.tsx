@@ -6,6 +6,7 @@ import { MATERIAS, SLUG, anoSlug } from "@/lib/data";
 import { CONTATO } from "@/lib/contato";
 import Comprar from "@/components/Comprar";
 import Programa from "@/components/Programa";
+import { ProximoPasso, Sequencia } from "@/components/Sequencia";
 import BaixarComLogin from "@/components/BaixarComLogin";
 import { url, jsonLd } from "@/lib/seo";
 
@@ -91,6 +92,7 @@ function PaginaGratuito({ g }: { g: Gratuito }) {
           </section>
         ) : null;
       })()}
+      {g.materia && g.ano && g.tema ? <Sequencia materia={g.materia} ano={g.ano} tema={g.tema} /> : null}
       <Programa slug={g.slug} materia={g.materia} ano={g.ano} tema={g.tema} nomeTema={APOSTILAS.find((a) => a.slug === g.apostila)?.nomeTema} />
       <h3 className="ini-h">Veja algumas páginas</h3>
       <div className="amostras">
@@ -108,6 +110,7 @@ function PaginaGratuito({ g }: { g: Gratuito }) {
         {baixar}
         <Link className="btn ghost" href="/apostilas">Ver todas as apostilas</Link>
       </div>
+      {g.materia && g.ano && g.tema ? <ProximoPasso materia={g.materia} ano={g.ano} tema={g.tema} slug={g.slug} /> : null}
     </div>
   );
 }
@@ -235,6 +238,7 @@ export default function Apostila({ params }: P) {
           <p className="note">{a.arquivo ? "PDF em tamanho A4, para imprimir em casa. Gratuito por tempo limitado: pode compartilhar com outras famílias, sem alterar e sem vender." : `PDF em tamanho A4, para imprimir em casa${treinoIncluso(a.slug) ? ", com o treino diário junto" : ""}. Pix, cartão ou boleto; o acesso chega no seu e-mail.`}</p>
         </div>
       </div>
+      <Sequencia materia={a.materia} ano={a.ano} tema={a.tema} />
       <section className="card">
         <h3>O que tem dentro</h3>
         <ul className="dentro">{a.dentro.map((d) => <li key={d}>{d}</li>)}</ul>
@@ -254,6 +258,7 @@ export default function Apostila({ params }: P) {
         ))}
       </div>
       <TreinoNaApostila a={a} />
+      <ProximoPasso materia={a.materia} ano={a.ano} tema={a.tema} slug={a.slug} />
       <section className="card">
         <h3>Perguntas frequentes</h3>
         <dl>

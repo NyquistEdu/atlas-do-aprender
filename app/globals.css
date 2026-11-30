@@ -1301,3 +1301,21 @@ nav.tabs .mais-lista a[aria-current="page"]{background:var(--sun);color:#1d2433}
 .sup-outras{display:flex;flex-wrap:wrap;gap:8px}
 .sup-outras a{padding:8px 14px;border-radius:99px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem}
 .sup-outras a:hover{border-color:var(--sup)}
+
+/* Posição na trilha e próximo passo (páginas de apostila e treino) */
+.seq{display:grid;gap:10px;padding:14px 16px;border-radius:16px;border:2px solid var(--line);border-left:6px solid var(--sc,var(--por));background:var(--card);margin:14px 0}
+.seq-t{margin:0;font-size:.95rem}
+.seq-fases{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.seq-fases a{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:99px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-size:.85rem;max-width:240px}
+.seq-fases a span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--line);font-weight:800;flex:none}
+.seq-fases a small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seq-fases li[aria-current] a{border-color:var(--sc,var(--por));font-weight:700}
+.seq-fases li[aria-current] a span{background:var(--sc,var(--por));color:#fff}
+.seq-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.92rem;font-weight:700}
+.prox-passo{display:grid;gap:10px;border-top:5px solid var(--sc,var(--por));margin:16px 0}
+.prox-itens{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.prox-item{display:grid;gap:4px;align-content:start;padding:12px 14px;border-radius:14px;border:2px solid var(--line);color:var(--ink);text-decoration:none}
+.prox-item:hover,.prox-item:focus-visible{border-color:var(--sc,var(--por))}
+.prox-item span{font-size:.88rem;color:var(--soft)}
+.prox-item small{justify-self:start;font-weight:800;font-size:.78rem;padding:2px 8px;border-radius:99px;background:var(--line)}
+.prox-item small.gratis{background:var(--cie-bg);color:var(--cie)}
