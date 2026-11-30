@@ -32,7 +32,6 @@ const ABAS: [string, string][] = [
   ["/loja", "Loja"],
   ["/olimpiadas", "Olimpíadas"],
   ["/tematicas", "Temáticas"],
-  ["/guia", "Guia"],
 ];
 
 function Tema() {

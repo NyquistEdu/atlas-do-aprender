@@ -39,7 +39,6 @@ export default async function Inicio() {
     ["/tematicas", "Temáticas", "Natal: livros, filmes e o calendário do Duende Tico", "var(--jog)"],
     ["/olimpiadas", "Olimpíadas", "Competições com inscrição individual e quando abrem", "var(--por)"],
     ["/loja", "Loja", "Jogos educativos para aprender brincando", "var(--jog)"],
-    ["/guia", "Guia de uso", "Como usar cada parte do Atlas, passo a passo", "var(--line)"],
   ];
   return (
     <div className="wrap largo">
