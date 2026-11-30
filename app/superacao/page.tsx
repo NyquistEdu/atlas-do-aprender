@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CabecalhoLinha, GradeMateriais, Portas, type Cartao } from "@/components/Linhas";
 import { gratuitosDa, kitsDa } from "@/lib/linhas";
+import { PREOCUPACOES } from "@/lib/superacao";
 
 export const metadata: Metadata = {
   title: "Atlas Superação: troca de letras, leitura lenta e consciência fonológica",
@@ -24,6 +25,17 @@ export default function Superacao() {
     <div className="wrap largo">
       <CabecalhoLinha id="superacao" titulo="Quando algo trava, a gente fortalece" lead="Toda criança tem um ponto que custa mais: juntar as sílabas, não trocar letras, ler sem travar. Aqui você descobre onde está a dificuldade e recebe um caminho curto para treinar, 15 minutos por dia." />
       <Portas atual="superacao" />
+
+      <h2 className="ini-h"><span className="ini-kick">qual é a sua preocupação?</span><span className="marca">Comece pelo que você está vendo</span></h2>
+      <div className="sup-pre">
+        {PREOCUPACOES.map((p) => (
+          <Link key={p.slug} href={`/superacao/${p.slug}`} className="sup-pre-i">
+            <span aria-hidden="true">{p.emoji}</span>
+            <b>{p.frase}</b>
+            <small>Entender, testar e treinar →</small>
+          </Link>
+        ))}
+      </div>
 
       <h2 className="ini-h"><span className="ini-kick">grátis · comece por aqui</span><span className="marca">Descubra onde está a dificuldade</span></h2>
       <div className="lmats">

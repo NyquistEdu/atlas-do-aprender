@@ -1288,3 +1288,16 @@ nav.tabs .mais-lista a[aria-current="page"]{background:var(--sun);color:#1d2433}
 .lmat-p{grid-column:2;justify-self:start;font-size:.8rem;font-weight:800;white-space:nowrap;padding:3px 8px;border-radius:99px;background:var(--line)}
 .lmat-p.gratis{background:var(--cie-bg);color:var(--cie)}
 @media(max-width:760px){.portas{grid-template-columns:1fr}.portas:has(.atual){grid-template-columns:repeat(3,1fr);gap:6px}.portas:has(.atual) .porta{padding:8px}.portas:has(.atual) .porta b{font-size:.85rem}.portas:has(.atual) .porta small{font-size:.62rem}}
+
+/* Atlas Superação: páginas por preocupação */
+.sup-pre{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.sup-pre-i{display:grid;gap:6px;padding:16px;border-radius:16px;border:2px solid var(--line);border-left:6px solid var(--sup);background:var(--card);color:var(--ink);text-decoration:none}
+.sup-pre-i:hover,.sup-pre-i:focus-visible{border-color:var(--sup);background:color-mix(in srgb,var(--sup) 6%,var(--card))}
+.sup-pre-i span{font-size:1.6rem;line-height:1}.sup-pre-i b{font-family:var(--f-disp);font-weight:400;font-size:1.15rem;line-height:1.2}
+.sup-pre-i small{color:var(--sup);font-weight:700}
+.sup-causas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.sup-teste{display:grid;gap:10px;margin-top:20px;border:2px solid var(--sup);background:color-mix(in srgb,var(--sup) 6%,var(--card))}
+.sup-casa{display:grid;gap:10px;margin:0;padding-left:22px}.sup-casa li{padding-left:4px;line-height:1.5}
+.sup-outras{display:flex;flex-wrap:wrap;gap:8px}
+.sup-outras a{padding:8px 14px;border-radius:99px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem}
+.sup-outras a:hover{border-color:var(--sup)}
