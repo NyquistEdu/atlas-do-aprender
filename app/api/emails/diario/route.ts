@@ -3,7 +3,7 @@ import { admin, enviar, linkDescadastro, proximaFase, ENVIO_LIGADO, LIMITE_DIARI
 import { boasVindas, dia2, dia5, dia10, duendeNatal, mensal, saudade, type Email } from "@/lib/emails/modelos";
 
 /** Campanha pontual: vai para todas as famílias que aceitam e-mails, só no dia marcado, e tem prioridade sobre a sequência. */
-const CAMPANHA = { dia: "2026-11-30", tipo: "duende_natal", ligada: false, email: duendeNatal };
+const CAMPANHA = { dia: "2026-11-30", tipo: "duende_natal", ligada: true, email: duendeNatal };
 import { desafioAtual } from "@/lib/desafios";
 import { NOVIDADES } from "@/lib/novidades";
 
