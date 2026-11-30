@@ -1319,3 +1319,6 @@ nav.tabs .mais-lista a[aria-current="page"]{background:var(--sun);color:#1d2433}
 .prox-item span{font-size:.88rem;color:var(--soft)}
 .prox-item small{justify-self:start;font-weight:800;font-size:.78rem;padding:2px 8px;border-radius:99px;background:var(--line)}
 .prox-item small.gratis{background:var(--cie-bg);color:var(--cie)}
+.guia-fam{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:14px;border:2px solid var(--line);border-left:6px solid var(--sup);background:color-mix(in srgb,var(--sup) 5%,var(--card));color:var(--ink);text-decoration:none;margin:12px 0}
+.guia-fam>span:first-child{font-size:1.6rem}.guia-fam small{display:block;font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--sup)}
+.guia-fam:hover{border-color:var(--sup)}

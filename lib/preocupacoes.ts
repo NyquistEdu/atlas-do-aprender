@@ -157,6 +157,71 @@ export const PREOCUPACOES: Preocupacao[] = [
       ["Precisa decorar o alfabeto em ordem?", "Não é o mais importante. Saber o som de cada letra e reconhecê-la fora de ordem vale mais para começar a ler."],
     ],
   },
+  {
+    slug: "3-ano-nao-sabe-ler",
+    frase: "Meu filho está no 3º ano e não sabe ler",
+    titulo: "Meu filho está no 3º ano e ainda não sabe ler: por onde começar",
+    descricao: "Criança no 3º ano (ou mais velha) que ainda não lê: como descobrir onde a alfabetização parou, o que fazer em casa e materiais para recomeçar do ponto certo, sem constrangimento.",
+    emoji: "🧭",
+    intro: "Muitas crianças chegam ao 3º ano sem ler com autonomia, por muitos motivos: pandemia, troca de escola, faltas, um começo difícil. A boa notícia é que dá para recuperar. O segredo é não começar de onde a turma está, e sim de onde a criança parou, e avançar um pouco todo dia, sem pressa e sem vergonha.",
+    porTras: [
+      ["Uma lacuna lá atrás", "Quase sempre falta uma peça da base: perceber os sons das palavras, ligar letras a sons ou juntar sílabas. Sem ela, o resto não se sustenta, por mais que a criança se esforce."],
+      ["Material da série, não do ponto dela", "Textos do 3º ano são longos para quem ainda junta sílabas. A criança se frustra e passa a evitar a leitura. Ela precisa de material do tamanho do seu passo, com cara de criança grande."],
+      ["Confiança abalada", "Depois de alguns anos com dificuldade, muitas crianças acham que “não conseguem”. Pequenas vitórias diárias, que ela mesma enxerga, valem tanto quanto o conteúdo."],
+    ],
+    teste: { qual: "consciencia", texto: "Comece pelo teste de consciência fonológica: em 10 minutos, só com a voz, ele mostra se a base (rimas, sílabas e sons) está firme. Se ela já lê algumas palavras, faça também o teste de fluência leitora para ver de onde partir." },
+    emCasa: [
+      "Descubra o ponto de partida com os testes, sem dizer à criança que é “prova”: é um jogo de descobrir o que ela já sabe.",
+      "Recomece pela fase certa, mesmo que pareça “coisa de pequeno”. Explique que é como treino de atleta: base primeiro.",
+      "15 minutos por dia, no mesmo horário, com algo que ela consiga acertar. Termine sempre com um acerto.",
+      "Marque o progresso num calendário ou gráfico que ela mesma pinta. Ver que avança devolve a vontade de tentar.",
+    ],
+    material: ["/consciencia-fonologica", "/fluencia", "brincar-com-as-palavras", "viva:ouvir-as-letras", "primeiras-leituras", "alem-do-ba-be-bi"],
+    ajuda: "Uma criança no 3º ano que ainda não lê merece uma conversa com a escola e, em geral, uma avaliação com fonoaudiólogo ou psicopedagogo, para descartar outras causas. O treino em casa ajuda muito, mas não deve esperar por isso, nem substituí-lo.",
+    faq: [
+      ["É tarde demais para aprender a ler?", "Não. Com o material certo, crianças mais velhas muitas vezes avançam mais rápido do que as pequenas, porque já têm mais vocabulário e mais atenção."],
+      ["Devo usar material do 1º ano?", "Sim, no conteúdo; mas apresente como treino de base, não como “coisa de bebê”. O Atlas organiza por fase, não por idade, justamente para isso."],
+      ["Quanto tempo leva?", "Depende do ponto de partida. Com 15 minutos por dia, a maioria das famílias vê diferença em 4 a 8 semanas. Refaça os testes a cada mês para acompanhar."],
+    ],
+  },
+  {
+    slug: "escrever-o-nome",
+    frase: "Meu filho não sabe escrever o próprio nome",
+    titulo: "Como ensinar a criança a escrever o próprio nome: atividades para fazer em casa",
+    descricao: "Atividades simples para a criança aprender a escrever o próprio nome sem copiar: letras do nome, ordem, traçado e jogos com crachá. Com teste gratuito e apostila para imprimir.",
+    emoji: "✍️",
+    intro: "O nome é a primeira palavra que a criança quer escrever, e é uma porta de entrada para a alfabetização: ele traz as primeiras letras que ela reconhece em todo lugar. Aprender a escrevê-lo sem copiar leva tempo e passa por três passos: conhecer as letras do nome, colocar na ordem e traçar.",
+    porTras: [
+      ["Letras ainda soltas", "A criança pode reconhecer o nome inteiro como um desenho, sem saber quais letras ele tem. O primeiro passo é separar e nomear cada letra."],
+      ["Ordem das letras", "Saber as letras não basta: é preciso lembrar a sequência. Isso se treina montando o nome com letras móveis, várias vezes."],
+      ["Traçado", "Segurar o lápis e fazer cada letra pede coordenação. Traçar no ar, na areia ou com massinha antes do papel ajuda muito."],
+    ],
+    teste: { qual: "consciencia", texto: "O teste de consciência fonológica mostra se a criança já percebe os sons das palavras, que é o que vai ajudá-la a escrever outras palavras depois do nome." },
+    emCasa: [
+      "Crachá do nome: escreva o nome em letra de forma maiúscula num cartão. Ela usa como modelo e, aos poucos, tenta sem olhar.",
+      "Nome de letras móveis: recorte as letras do nome e peça para ela montar na ordem. Depois, embaralhe uma letra e veja se ela percebe.",
+      "Caça às letras do nome em revistas, embalagens e placas.",
+      "Trace com o dedo na areia, na farinha ou no ar antes de usar o lápis.",
+    ],
+    material: ["escrever-o-nome", "/consciencia-fonologica", "brincar-com-as-palavras", "ouvir-as-letras"],
+    ajuda: "Se a criança tem mais de 6 anos e não consegue reconhecer as letras do próprio nome mesmo com prática frequente, ou tem muita dificuldade para segurar o lápis, converse com a escola.",
+    faq: [
+      ["Com que idade a criança escreve o próprio nome?", "Muitas crianças escrevem o nome, com ajuda do modelo, entre os 4 e os 5 anos, e sem modelo ao longo dos 5 e 6 anos. O ritmo varia bastante."],
+      ["Letra de forma ou cursiva?", "Comece pela letra de forma maiúscula, mais fácil de traçar e de reconhecer. A cursiva vem depois, na escola."],
+      ["E o sobrenome?", "Depois que o primeiro nome está firme. Um nome por vez."],
+    ],
+  },
 ];
 
 export const preocupacao = (slug: string) => PREOCUPACOES.find((p) => p.slug === slug);
+
+/** Página-guia indicada em cada material (link "Guia para a família" na página do produto). */
+const GUIA_DO_MATERIAL: Record<string, string> = {
+  "treino-t-ou-d": "troca-de-letras",
+  "escrever-o-nome": "escrever-o-nome", "treino-escrever-o-nome": "escrever-o-nome",
+  "brincar-com-as-palavras": "nao-junta-silabas", "treino-brincar-com-as-palavras": "nao-junta-silabas",
+  "ouvir-as-letras": "nao-sabe-as-letras", "treino-ouvir-as-letras": "nao-sabe-as-letras",
+  "primeiras-leituras": "nao-junta-silabas", "leitor-30-dias": "le-devagar", "ler-bonito": "le-devagar",
+  "leitor-fluente": "le-mas-nao-entende", "textos-do-dia-a-dia": "le-mas-nao-entende",
+};
+export const guiaDe = (slug: string) => { const g = GUIA_DO_MATERIAL[slug]; return g ? preocupacao(g) : undefined; };

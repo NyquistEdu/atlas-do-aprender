@@ -6,7 +6,7 @@ import { MATERIAS, SLUG, anoSlug } from "@/lib/data";
 import { CONTATO } from "@/lib/contato";
 import Comprar from "@/components/Comprar";
 import Programa from "@/components/Programa";
-import { ProximoPasso, Sequencia } from "@/components/Sequencia";
+import { GuiaFamilia, ProximoPasso, Sequencia } from "@/components/Sequencia";
 import BaixarComLogin from "@/components/BaixarComLogin";
 import { url, jsonLd } from "@/lib/seo";
 
@@ -93,6 +93,7 @@ function PaginaGratuito({ g }: { g: Gratuito }) {
         ) : null;
       })()}
       {g.materia && g.ano && g.tema ? <Sequencia materia={g.materia} ano={g.ano} tema={g.tema} /> : null}
+      <GuiaFamilia slug={g.slug} />
       <Programa slug={g.slug} materia={g.materia} ano={g.ano} tema={g.tema} nomeTema={APOSTILAS.find((a) => a.slug === g.apostila)?.nomeTema} />
       <h3 className="ini-h">Veja algumas páginas</h3>
       <div className="amostras">
@@ -144,6 +145,7 @@ function PaginaKit({ k }: { k: Kit }) {
         <h3>Como usar</h3>
         {k.comoUsar.map((p, i) => <p key={i} style={i === 0 ? { marginTop: 0 } : undefined}>{p}</p>)}
       </section>
+      <GuiaFamilia slug={k.slug} />
       <Programa slug={k.slug} />
       <h3 className="ini-h">Veja algumas páginas</h3>
       <div className="amostras">
@@ -239,6 +241,7 @@ export default function Apostila({ params }: P) {
         </div>
       </div>
       <Sequencia materia={a.materia} ano={a.ano} tema={a.tema} />
+      <GuiaFamilia slug={a.slug} />
       <section className="card">
         <h3>O que tem dentro</h3>
         <ul className="dentro">{a.dentro.map((d) => <li key={d}>{d}</li>)}</ul>

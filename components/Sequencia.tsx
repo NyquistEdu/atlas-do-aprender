@@ -3,6 +3,7 @@ import { APOSTILAS, GRATUITOS, TREINOS_DO_KIT, anoNome, treinoIncluso } from "@/
 import { MATERIAS, SLUG, anoSlug, type Materia } from "@/lib/data";
 import { HABILIDADES_DIAG } from "@/lib/diagnostico";
 import { VIVAS } from "@/lib/vivasLista";
+import { guiaDe } from "@/lib/preocupacoes";
 
 type Passo = { tema: number; slug: string; titulo: string; nomeTema: string; preco: string; tipo: "apostila" | "treino" };
 
@@ -79,5 +80,17 @@ export function ProximoPasso({ materia, ano, tema, slug }: { materia: Materia; a
         ))}
       </div>
     </section>
+  );
+}
+
+/** Link para a página-guia da família ligada a este material (Atlas Habilidades). */
+export function GuiaFamilia({ slug }: { slug: string }) {
+  const g = guiaDe(slug);
+  if (!g) return null;
+  return (
+    <Link href={`/habilidades/${g.slug}`} className="guia-fam">
+      <span aria-hidden="true">{g.emoji}</span>
+      <span><small>Guia para a família · Atlas Habilidades</small><b>{g.frase}: entender, testar e treinar em casa →</b></span>
+    </Link>
   );
 }
