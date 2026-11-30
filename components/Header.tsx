@@ -11,7 +11,7 @@ import { ADMIN_EMAIL } from "@/lib/admin";
 const ABAS: [string, string][] = [
   ["/", "Início"],
   ["/essencial", "Essencial"],
-  ["/superacao", "Superação"],
+  ["/habilidades", "Habilidades"],
   ["/especial", "Especial"],
   ["/apostilas", "Apostilas"],
   ["/diagnostico", "Diagnóstico"],

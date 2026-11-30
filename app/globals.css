@@ -1289,7 +1289,7 @@ nav.tabs .mais-lista a[aria-current="page"]{background:var(--sun);color:#1d2433}
 .lmat-p.gratis{background:var(--cie-bg);color:var(--cie)}
 @media(max-width:760px){.portas{grid-template-columns:1fr}.portas:has(.atual){grid-template-columns:repeat(3,1fr);gap:6px}.portas:has(.atual) .porta{padding:8px}.portas:has(.atual) .porta b{font-size:.85rem}.portas:has(.atual) .porta small{font-size:.62rem}}
 
-/* Atlas Superação: páginas por preocupação */
+/* Atlas Habilidades: páginas por preocupação */
 .sup-pre{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .sup-pre-i{display:grid;gap:6px;padding:16px;border-radius:16px;border:2px solid var(--line);border-left:6px solid var(--sup);background:var(--card);color:var(--ink);text-decoration:none}
 .sup-pre-i:hover,.sup-pre-i:focus-visible{border-color:var(--sup);background:color-mix(in srgb,var(--sup) 6%,var(--card))}

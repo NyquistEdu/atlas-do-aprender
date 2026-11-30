@@ -1,5 +1,5 @@
 /**
- * Atlas Superação: páginas de entrada pela preocupação da família ("meu filho troca letras").
+ * Atlas Habilidades: páginas de entrada pela preocupação da família ("meu filho troca letras").
  * Cada página explica, indica o teste gratuito, dá orientações para casa e lista o material
  * que já existe no catálogo (por slug). Só entra aqui o que tem material pronto.
  */

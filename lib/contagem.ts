@@ -84,9 +84,25 @@ export function origem(): string {
   return daUrl || "direto";
 }
 
+const CHAVE_INTERNO = "atlas-interno";
+const ROBO = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|facebookexternalhit|embedly|python|curl|wget|httpclient|scrapy/i;
+
+/** Aparelho marcado como interno (da administradora): não entra nas estatísticas. */
+export function ehInterno(): boolean {
+  try { return localStorage.getItem(CHAVE_INTERNO) === "1"; } catch { return false; }
+}
+export function marcarInterno(sim: boolean) {
+  try { if (sim) localStorage.setItem(CHAVE_INTERNO, "1"); else localStorage.removeItem(CHAVE_INTERNO); } catch {}
+}
+/** Robôs e navegadores automatizados também não contam. */
+function ehRobo(): boolean {
+  try { return ROBO.test(navigator.userAgent) || (navigator as Navigator & { webdriver?: boolean }).webdriver === true; } catch { return false; }
+}
+
 /** Soma +1 no total do dia. Nunca lança erro e nunca atrasa a página. */
 export function contar(evento: string, detalhe = "") {
   if (typeof window === "undefined" || !supabase) return;
+  if (ehInterno() || ehRobo()) return;
   const nome = MAPA[evento] || evento;
   try {
     void supabase

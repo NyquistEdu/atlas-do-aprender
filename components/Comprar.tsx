@@ -1,16 +1,29 @@
 "use client";
 
 import { track } from "@vercel/analytics";
-import { contar } from "@/lib/contagem";
+import { contar, origem } from "@/lib/contagem";
 
 type Gtag = (...a: unknown[]) => void;
+
+/** Leva a origem da visita para o checkout (utm_*), para a venda chegar no painel com a campanha certa. */
+function comOrigem(checkout: string, slug: string) {
+  try {
+    const u = new URL(checkout);
+    const [src, camp] = origem().split(" / ");
+    if (src && !u.searchParams.has("utm_source")) u.searchParams.set("utm_source", src);
+    if (camp && !u.searchParams.has("utm_content")) u.searchParams.set("utm_content", camp);
+    if (!u.searchParams.has("utm_term")) u.searchParams.set("utm_term", slug);
+    return u.toString();
+  } catch { return checkout; }
+}
 
 /** Botão de compra: leva ao checkout da plataforma e registra o clique nas estatísticas. */
 export default function Comprar({ slug, titulo, checkout, preco, grande = false }: { slug: string; titulo: string; checkout: string; preco: string; grande?: boolean }) {
   if (!checkout) {
     return <span className={`btn ${grande ? "" : "small "}ghost em-breve`} aria-disabled="true">Em breve</span>;
   }
-  const clicar = () => {
+  const clicar = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.currentTarget.href = comOrigem(checkout, slug);
     contar("comprar", slug);
     try { track("comprar_apostila", { apostila: slug }); } catch {}
     try { (window as unknown as { gtag?: Gtag }).gtag?.("event", "begin_checkout", { items: [{ item_id: slug, item_name: titulo }] }); } catch {}

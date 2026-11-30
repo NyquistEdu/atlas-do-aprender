@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GradeMateriais, type Cartao } from "@/components/Linhas";
 import { cartaoDe } from "@/lib/linhas";
-import { PREOCUPACOES, preocupacao } from "@/lib/superacao";
+import { PREOCUPACOES, preocupacao } from "@/lib/preocupacoes";
 import { jsonLd, url } from "@/lib/seo";
 
 type P = { params: { slug: string } };
@@ -11,7 +11,7 @@ export function generateStaticParams() { return PREOCUPACOES.map((p) => ({ slug:
 export function generateMetadata({ params }: P): Metadata {
   const p = preocupacao(params.slug);
   if (!p) return {};
-  return { title: p.titulo, description: p.descricao, alternates: { canonical: `/superacao/${p.slug}` } };
+  return { title: p.titulo, description: p.descricao, alternates: { canonical: `/habilidades/${p.slug}` } };
 }
 
 const TESTE: Record<string, [string, string]> = {
@@ -31,15 +31,15 @@ export default function Pagina({ params }: P) {
   return (
     <div className="wrap" style={{ maxWidth: 920, ["--lc" as string]: "var(--sup)" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([
-        { "@context": "https://schema.org", "@type": "FAQPage", url: url(`/superacao/${p.slug}`), mainEntity: p.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+        { "@context": "https://schema.org", "@type": "FAQPage", url: url(`/habilidades/${p.slug}`), mainEntity: p.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Início", item: url("/") },
-          { "@type": "ListItem", position: 2, name: "Atlas Superação", item: url("/superacao") },
-          { "@type": "ListItem", position: 3, name: p.frase, item: url(`/superacao/${p.slug}`) },
+          { "@type": "ListItem", position: 2, name: "Atlas Habilidades", item: url("/habilidades") },
+          { "@type": "ListItem", position: 3, name: p.frase, item: url(`/habilidades/${p.slug}`) },
         ] },
       ])} />
       <section className="linha-hero">
-        <p className="eyebrow-i" style={{ margin: 0 }}><Link href="/superacao">🌱 Atlas Superação</Link> · fortalecer habilidades</p>
+        <p className="eyebrow-i" style={{ margin: 0 }}><Link href="/habilidades">🌱 Atlas Habilidades</Link> · fortalecer e desenvolver</p>
         <h1 className="hero-t" style={{ margin: 0 }}><span aria-hidden="true">{p.emoji} </span>{p.frase}</h1>
         <p className="lead" style={{ margin: 0 }}>{p.intro}</p>
       </section>
@@ -75,7 +75,7 @@ export default function Pagina({ params }: P) {
       <section className="card"><dl>{p.faq.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl></section>
 
       <h3 className="ini-h">Outras preocupações</h3>
-      <div className="sup-outras">{outras.map((o) => <Link key={o.slug} href={`/superacao/${o.slug}`}><span aria-hidden="true">{o.emoji}</span> {o.frase}</Link>)}</div>
+      <div className="sup-outras">{outras.map((o) => <Link key={o.slug} href={`/habilidades/${o.slug}`}><span aria-hidden="true">{o.emoji}</span> {o.frase}</Link>)}</div>
     </div>
   );
 }

@@ -6,6 +6,8 @@ const nextConfig = {
       { source: "/kit-observacao", destination: "/olhar-atento", permanent: true },
       { source: "/laboratorios", destination: "/vivas", permanent: false },
       { source: "/laboratorios/:slug", destination: "/vivas/:slug", permanent: false },
+      { source: "/superacao", destination: "/habilidades", permanent: true },
+      { source: "/superacao/:slug", destination: "/habilidades/:slug", permanent: true },
     ];
   },
   async headers() {

@@ -12,6 +12,7 @@ import { LOJA } from "@/lib/loja";
 import { ADMIN_EMAIL } from "@/lib/admin";
 import { VIVAS } from "@/lib/vivasLista";
 import { FICHAS } from "@/lib/olharAtento";
+import { ehInterno, marcarInterno } from "@/lib/contagem";
 
 type Linha = { d: string; e: string; n: number };
 type Dados = {
@@ -54,7 +55,7 @@ const nomeDetalhe = (e: string, k: string) => {
   return k;
 };
 const PAGINAS_FIXAS: Record<string, string> = {
-  "/": "Página inicial", "/essencial": "Atlas Essencial", "/superacao": "Atlas Superação", "/especial": "Atlas Especial", "/fluencia": "Teste de fluência", "/consciencia-fonologica": "Teste de consciência fonológica", "/olhar-atento": "Olhar Atento", "/vivas": "Laboratórios (lista)", "/diagnostico": "Diagnóstico",
+  "/": "Página inicial", "/essencial": "Atlas Essencial", "/habilidades": "Atlas Habilidades", "/especial": "Atlas Especial", "/fluencia": "Teste de fluência", "/consciencia-fonologica": "Teste de consciência fonológica", "/olhar-atento": "Olhar Atento", "/vivas": "Laboratórios (lista)", "/diagnostico": "Diagnóstico",
   "/apostilas": "Apostilas (lista)", "/trilhas": "Trilhas (lista)", "/planejamento": "Planejamento", "/diario": "Diário", "/entrar": "Entrar",
   "/comunidade": "Comunidade", "/loja": "Loja", "/jogos": "Jogos", "/livros": "Livros", "/olimpiadas": "Olimpíadas", "/meu-plano": "Meu plano",
   "/mao-na-massa": "Mão na massa", "/guia": "Guia", "/duvidas": "Dúvidas", "/comece": "Comece aqui", "/privacidade": "Privacidade", "/mural": "Mural", "/tematicas": "Temáticas",
@@ -184,6 +185,45 @@ function Acessos({ paginas, total }: { paginas: [string, number][]; total: numbe
   );
 }
 
+type Venda = { d: string; p: string | null; s: string | null; v: number | null; l: number | null; m: string | null; o: string | null };
+const brl = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const chaveNome = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[:·]/)[0].trim();
+
+/** Vendas que a Kiwify avisou pelo webhook, cruzadas com os cliques em Comprar do site. */
+function VendasCard({ vendas, falta, cliques }: { vendas: Venda[] | null; falta: boolean; cliques: Map<string, number> }) {
+  const pagas = (vendas || []).filter((x) => /paid|approved|aprovad/i.test(x.s || ""));
+  const reemb = (vendas || []).filter((x) => /refund|reembols|chargeback/i.test(x.s || ""));
+  const pend = (vendas || []).filter((x) => /waiting|pending|pix_created|boleto/i.test(x.s || ""));
+  const nomeSlug = new Map([...APOSTILAS, ...KITS].map((a) => [chaveNome(a.titulo), a.slug]));
+  const porProduto = new Map<string, { n: number; v: number; l: number; slug?: string }>();
+  pagas.forEach((x) => { const k = x.p || "(sem nome)"; const o = porProduto.get(k) || { n: 0, v: 0, l: 0, slug: nomeSlug.get(chaveNome(k)) }; o.n++; o.v += x.v || 0; o.l += x.l || 0; porProduto.set(k, o); });
+  const porOrigem = new Map<string, number>();
+  pagas.forEach((x) => porOrigem.set(x.o || "sem campanha", (porOrigem.get(x.o || "sem campanha") || 0) + 1));
+  return (
+    <section className="card">
+      <div className="row" style={{ justifyContent: "space-between", alignItems: "baseline" }}>
+        <h3 style={{ margin: 0 }}>Vendas (Kiwify)</h3>
+        {pagas.length > 0 && <span className="meta">{pagas.length} {pagas.length === 1 ? "venda" : "vendas"} · {brl(soma(pagas.map((x) => x.v || 0)))} · você recebe {brl(soma(pagas.map((x) => x.l || 0)))}</span>}
+      </div>
+      {falta ? (
+        <p className="meta" style={{ margin: 0 }}>Para ver as vendas aqui, rode uma vez no Supabase o arquivo <code>supabase/vendas.sql</code> e ligue o webhook da Kiwify.</p>
+      ) : !pagas.length ? (
+        <p className="meta" style={{ margin: 0 }}>Nenhuma venda aprovada no período.{pend.length ? ` ${pend.length} aguardando pagamento.` : ""}</p>
+      ) : (
+        <>
+          <div className="pn-table-wrap"><table className="pn-table"><thead><tr><th>Produto</th><th>Vendas</th><th>Valor</th><th>Cliques em Comprar</th></tr></thead><tbody>
+            {[...porProduto.entries()].sort((a, b) => b[1].n - a[1].n).map(([k, o]) => (
+              <tr key={k}><td>{k}</td><td>{o.n}</td><td>{brl(o.v)}</td><td>{o.slug ? (cliques.get(o.slug) || 0) : "—"}</td></tr>
+            ))}
+          </tbody></table></div>
+          <p className="meta" style={{ margin: 0 }}>De onde vieram: {[...porOrigem.entries()].sort((a, b) => b[1] - a[1]).map(([o, n]) => `${o} (${n})`).join(" · ")}</p>
+          {(pend.length > 0 || reemb.length > 0) && <p className="meta" style={{ margin: 0 }}>{pend.length ? `${pend.length} aguardando pagamento` : ""}{pend.length && reemb.length ? " · " : ""}{reemb.length ? `${reemb.length} reembolsadas` : ""}</p>}
+        </>
+      )}
+    </section>
+  );
+}
+
 /** O que foi baixado em cada dia: um dia por linha, abrindo a lista de materiais daquele dia. */
 function DownloadsPorDia({ linhas, falta }: { linhas: { d: string; k: string; n: number }[] | null; falta: boolean }) {
   const [todos, setTodos] = useState(false);
@@ -237,6 +277,9 @@ export default function Painel() {
   const [hora, setHora] = useState("");
   const [baixados, setBaixados] = useState<{ d: string; k: string; n: number }[] | null>(null);
   const [faltaBaixados, setFaltaBaixados] = useState(false);
+  const [vendas, setVendas] = useState<Venda[] | null>(null);
+  const [faltaVendas, setFaltaVendas] = useState(false);
+  const [interno, setInterno] = useState(false);
   const admin = !!user?.email && user.email.toLowerCase() === ADMIN_EMAIL;
 
   const buscar = useCallback(async () => {
@@ -245,13 +288,16 @@ export default function Painel() {
     const [{ data, error }, b] = await Promise.all([
       supabase.rpc("painel_dados", { p_dias: dias }),
       supabase.rpc("painel_downloads", { p_dias: dias }),
-    ]);
+      supabase.rpc("painel_vendas", { p_dias: dias }),
+    ]).then(([a, b2, v]) => { setFaltaVendas(!!v.error); setVendas(v.error ? null : (v.data as Venda[])); return [a, b2] as const; });
     setBuscando(false);
     setFaltaBaixados(!!b.error); setBaixados(b.error ? null : (b.data as { d: string; k: string; n: number }[]));
     if (error) { setErro(error.message); return; }
     setErro(""); setDados(data as Dados); setHora(new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }));
   }, [admin, dias]);
   useEffect(() => { void buscar(); }, [buscar]);
+  // Quem abre o painel é a administradora: este aparelho deixa de contar nas estatísticas.
+  useEffect(() => { if (!admin) return; if (!ehInterno()) marcarInterno(true); setInterno(ehInterno()); }, [admin]);
   // Depois de abrir (ou de trocar o período), só atualiza quando você clica em Atualizar.
 
   const calc = useMemo(() => {
@@ -307,6 +353,7 @@ export default function Painel() {
           <p className="eyebrow-i" style={{ margin: 0 }}>Só você vê esta página</p>
           <h1>Painel do Atlas</h1>
           {dados && <p className="meta" style={{ margin: 0 }}>{ddmm(dados.inicio)} a {ddmm(dados.hoje)} · atualizado às {hora} · clique em Atualizar para ver os números novos</p>}
+          <p className="meta" style={{ margin: 0 }}>{interno ? <>Este aparelho não entra nas estatísticas. <button type="button" className="link-btn" onClick={() => { marcarInterno(false); setInterno(false); }}>Voltar a contar</button></> : <>Este aparelho está contando nas estatísticas. <button type="button" className="link-btn" onClick={() => { marcarInterno(true); setInterno(true); }}>Não contar</button></>}</p>
         </div>
         <div className="pn-ctrl">
           <div className="seg" role="group" aria-label="Período">
@@ -442,6 +489,7 @@ export default function Painel() {
             </div>
           </section>
 
+          <VendasCard vendas={vendas} falta={faltaVendas} cliques={new Map(dados.detalhes.filter((x) => x.e === "comprar").map((x) => [x.k, x.n]))} />
           <DownloadsPorDia linhas={baixados} falta={faltaBaixados} />
 
           <section className="pn-grid3">

@@ -1,4 +1,4 @@
-import { PREOCUPACOES } from "@/lib/superacao";
+import { PREOCUPACOES } from "@/lib/preocupacoes";
 import type { MetadataRoute } from "next";
 import { ANOS, SLUG, anoSlug, type Materia } from "@/lib/data";
 import { APOSTILAS, GRATUITOS, KITS, TREINOS_DO_KIT } from "@/lib/apostilas";
@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const agora = new Date();
   const fixo: [string, number, MetadataRoute.Sitemap[number]["changeFrequency"]][] = [
     ["/", 1, "weekly"], ["/livros", 0.9, "monthly"], ["/jogos", 0.8, "monthly"], ["/mao-na-massa", 0.8, "monthly"],
-    ["/apostilas", 0.9, "weekly"], ["/essencial", 0.9, "weekly"], ["/superacao", 0.9, "weekly"], ...PREOCUPACOES.map((p) => [`/superacao/${p.slug}`, 0.9, "monthly"] as [string, number, "monthly"]), ["/especial", 0.9, "weekly"], ["/vivas", 0.8, "monthly"], ...VIVAS.filter((v) => v.slug).map((v) => [`/vivas/${v.slug}`, 0.8, "monthly"] as [string, number, "monthly"]), ["/loja", 0.8, "monthly"], ["/duende-tico", 0.9, "weekly"], ["/olimpiadas", 0.8, "monthly"], ["/tematicas", 0.8, "monthly"], ["/duvidas", 0.8, "monthly"], ["/planejamento", 0.9, "monthly"], ["/diagnostico", 0.9, "monthly"], ["/fluencia", 0.9, "monthly"], ["/consciencia-fonologica", 0.9, "monthly"], ["/olhar-atento", 0.8, "monthly"], ["/guia", 0.5, "yearly"], ...(PEDIR_CONSENTIMENTO ? [["/privacidade", 0.2, "yearly"] as [string, number, "yearly"]] : []),
+    ["/apostilas", 0.9, "weekly"], ["/essencial", 0.9, "weekly"], ["/habilidades", 0.9, "weekly"], ...PREOCUPACOES.map((p) => [`/habilidades/${p.slug}`, 0.9, "monthly"] as [string, number, "monthly"]), ["/especial", 0.9, "weekly"], ["/vivas", 0.8, "monthly"], ...VIVAS.filter((v) => v.slug).map((v) => [`/vivas/${v.slug}`, 0.8, "monthly"] as [string, number, "monthly"]), ["/loja", 0.8, "monthly"], ["/duende-tico", 0.9, "weekly"], ["/olimpiadas", 0.8, "monthly"], ["/tematicas", 0.8, "monthly"], ["/duvidas", 0.8, "monthly"], ["/planejamento", 0.9, "monthly"], ["/diagnostico", 0.9, "monthly"], ["/fluencia", 0.9, "monthly"], ["/consciencia-fonologica", 0.9, "monthly"], ["/olhar-atento", 0.8, "monthly"], ["/guia", 0.5, "yearly"], ...(PEDIR_CONSENTIMENTO ? [["/privacidade", 0.2, "yearly"] as [string, number, "yearly"]] : []),
   ];
   const trilhas = (Object.keys(SLUG) as Materia[]).flatMap((s) => ANOS.map(([y]) => `/trilhas/${SLUG[s]}/${anoSlug(y)}`));
   return [
