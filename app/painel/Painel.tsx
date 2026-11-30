@@ -54,7 +54,7 @@ const nomeDetalhe = (e: string, k: string) => {
   return k;
 };
 const PAGINAS_FIXAS: Record<string, string> = {
-  "/": "Página inicial", "/fluencia": "Teste de fluência", "/consciencia-fonologica": "Teste de consciência fonológica", "/olhar-atento": "Olhar Atento", "/vivas": "Laboratórios (lista)", "/diagnostico": "Diagnóstico",
+  "/": "Página inicial", "/essencial": "Atlas Essencial", "/superacao": "Atlas Superação", "/especial": "Atlas Especial", "/fluencia": "Teste de fluência", "/consciencia-fonologica": "Teste de consciência fonológica", "/olhar-atento": "Olhar Atento", "/vivas": "Laboratórios (lista)", "/diagnostico": "Diagnóstico",
   "/apostilas": "Apostilas (lista)", "/trilhas": "Trilhas (lista)", "/planejamento": "Planejamento", "/diario": "Diário", "/entrar": "Entrar",
   "/comunidade": "Comunidade", "/loja": "Loja", "/jogos": "Jogos", "/livros": "Livros", "/olimpiadas": "Olimpíadas", "/meu-plano": "Meu plano",
   "/mao-na-massa": "Mão na massa", "/guia": "Guia", "/duvidas": "Dúvidas", "/comece": "Comece aqui", "/privacidade": "Privacidade", "/mural": "Mural", "/tematicas": "Temáticas",

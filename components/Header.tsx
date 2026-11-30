@@ -10,9 +10,12 @@ import { ADMIN_EMAIL } from "@/lib/admin";
 // o resto vai para o botão "Mais" no computador.
 const ABAS: [string, string][] = [
   ["/", "Início"],
+  ["/essencial", "Essencial"],
+  ["/superacao", "Superação"],
+  ["/especial", "Especial"],
+  ["/apostilas", "Apostilas"],
   ["/diagnostico", "Diagnóstico"],
   ["/trilhas/portugues/1-ano", "Trilhas"],
-  ["/apostilas", "Apostilas"],
   ["/comunidade", "Comunidade"],
   ["/vivas", "Laboratórios"],
   ["/fluencia", "Teste de fluência"],

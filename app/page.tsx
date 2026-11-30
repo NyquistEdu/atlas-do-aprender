@@ -7,6 +7,7 @@ import { desafioAtual } from "@/lib/desafios";
 import { ultimasConquistas } from "@/lib/comunidade";
 import { todasFases } from "@/lib/fasesInfo";
 import CartaoConquista from "@/components/CartaoConquista";
+import { Portas } from "@/components/Linhas";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -52,8 +53,11 @@ export default async function Inicio() {
           <Link className="btn" href="/diagnostico">Descobrir onde meu filho está →</Link>
           <Link className="ini-sec" href="/trilhas/portugues/1-ano">ou ver o mapa das trilhas</Link>
         </div>
-        <p className="meta" style={{ margin: 0 }}>Tudo é aberto e gratuito. A conta grátis serve para guardar o progresso de cada criança.</p>
+        <p className="meta" style={{ margin: 0 }}>A maior parte é gratuita, e a primeira fase de cada matéria também. A conta grátis serve para guardar o progresso de cada criança.</p>
       </section>
+
+      <h2 className="ini-h"><span className="ini-kick">cada criança tem o seu caminho</span><span className="marca">Encontre o seu</span></h2>
+      <Portas />
 
       <h2 className="ini-h"><span className="ini-kick">em 3 passos</span><span className="marca">Como funciona</span></h2>
       <ol className="ini-passos ini-passos3">
