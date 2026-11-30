@@ -33,8 +33,9 @@ def pin(arq, board, title, desc, kw, url):
     linhas.append([title[:100], f"{SITE}/pins/{arq}.jpg", board, "", desc[:500], f"{url}{sep}utm_source=pinterest&utm_medium=social&utm_campaign=leva-2&utm_content={arq}", "", kw])
 
 for s, (b, t, d, k) in G.items():
-    pin(f"guia-{s}-a", b, t, d, k, f"{SITE}/habilidades/{s}")
-    pin(f"guia-{s}-b", b, GB[s], d, k, f"{SITE}/habilidades/{s}")
+    u = f"{SITE}/duvidas/crianca-no-3-ano-nao-sabe-ler" if s == "3-ano-nao-sabe-ler" else f"{SITE}/habilidades/{s}"
+    pin(f"guia-{s}-a", b, t, d, k, u)
+    pin(f"guia-{s}-b", b, GB[s], d, k, u)
 cfd = "Teste gratuito de consciência fonológica, feito só com a voz, em 10 minutos: rimas, sílabas, som do começo e juntar sons. Mostra em que ponto a criança está e o próximo passo da alfabetização."
 pin("teste-consciencia-fonologica-a", CF, "Seu filho está pronto para ler? Teste grátis", cfd, "consciência fonológica, teste, alfabetização, rimas, sílabas", f"{SITE}/consciencia-fonologica")
 pin("teste-consciencia-fonologica-b", CF, "Teste de consciência fonológica grátis, só com a voz", cfd, "consciência fonológica, teste, alfabetização, rimas, sílabas", f"{SITE}/consciencia-fonologica")

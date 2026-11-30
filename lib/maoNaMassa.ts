@@ -16,6 +16,8 @@ export type Atividade = {
   como: string; turbine: string; seg: string; dica: string; foto: string; naocoma?: boolean;
   /** Temas das trilhas com que a atividade se relaciona: "cie2-3" = Ciências, 2º ano, tema 3 (contando de 1). */
   temas: string[];
+  /** Título para o Google, quando a busca usa outras palavras (ex.: "caixa de leite"). */
+  seo?: string;
 };
 
 export const ATIVIDADES = raw as Atividade[];

@@ -6,6 +6,8 @@ const nextConfig = {
       { source: "/kit-observacao", destination: "/olhar-atento", permanent: true },
       { source: "/laboratorios", destination: "/vivas", permanent: false },
       { source: "/laboratorios/:slug", destination: "/vivas/:slug", permanent: false },
+      { source: "/habilidades/3-ano-nao-sabe-ler", destination: "/duvidas/crianca-no-3-ano-nao-sabe-ler", permanent: true },
+      { source: "/superacao/3-ano-nao-sabe-ler", destination: "/duvidas/crianca-no-3-ano-nao-sabe-ler", permanent: true },
       { source: "/superacao", destination: "/habilidades", permanent: true },
       { source: "/superacao/:slug", destination: "/habilidades/:slug", permanent: true },
     ];

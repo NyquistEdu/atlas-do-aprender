@@ -4,7 +4,7 @@
  */
 import { APOSTILAS, GRATUITOS, KITS, TREINOS_DO_KIT, anoNome } from "./apostilas";
 import { ANOS, EXPERIMENTOS, MATERIAS, SLUG, TRILHAS, anoSlug, type Materia } from "./data";
-import { PREOCUPACOES } from "./preocupacoes";
+import { ARTIGOS } from "./guia";
 import { VIVAS } from "./vivasLista";
 import { LINHAS } from "./linhas";
 
@@ -55,7 +55,7 @@ export function indice(): ItemBusca[] {
   LINHAS.forEach((l) => add(l.nome, l.desc, l.href, "Linha do Atlas", l.slogan));
   [["/consciencia-fonologica", "Teste de consciência fonológica", "Grátis, 10 minutos, só com a voz: rimas, sílabas e sons (4 a 7 anos)."], ["/fluencia", "Teste de fluência leitora", "Grátis, 10 minutos: palavras por minuto, precisão e compreensão."], ["/diagnostico", "Diagnóstico gratuito", "5 minutos para descobrir a fase da criança em Português, Matemática e Ciências."], ["/olhar-atento", "Olhar Atento", "Fichas de observação: leitura, escrita, matemática, atenção e comportamento."], ["/planejamento", "Planejamento gratuito", "Conversa por vídeo e um plano de estudos feito para a sua criança."]]
     .forEach(([h, t, d]) => add(t, d, h, "Teste e ferramenta grátis", "teste avaliacao gratis"));
-  PREOCUPACOES.forEach((p) => add(p.frase, p.intro.slice(0, 160), `/habilidades/${p.slug}`, "Guia para a família", `${p.titulo} ${p.descricao}`));
+  ARTIGOS.forEach((a) => add(a.pergunta, a.resposta.slice(0, 160), a.caminho, "Guia dos Pais", `${a.titulo || ""} ${a.descricao}`));
   APOSTILAS.forEach((a) => add(a.titulo, `${MATERIAS[a.materia]} · ${anoNome(a.ano)} · ${a.nomeTema}. ${a.subtitulo}`, `/apostilas/${a.slug}`, a.arquivo ? "Apostila grátis" : `Apostila · ${a.preco}`, `${a.resumo} ${a.arquivo ? "gratis" : ""}`));
   KITS.forEach((k) => add(k.titulo, `${k.subtitulo} · ${k.publico}`, k.slug === "duende-tico" ? "/duende-tico" : `/apostilas/${k.slug}`, `Kit · ${k.preco}`, `${k.selo} ${k.resumo}`));
   [...GRATUITOS, ...TREINOS_DO_KIT].forEach((g) => add(g.titulo, g.subtitulo, `/apostilas/${g.slug}`, GRATUITOS.includes(g) ? "Material grátis" : "Treino (vem no kit)", `${g.resumo} ${GRATUITOS.includes(g) ? "gratis" : ""}`));

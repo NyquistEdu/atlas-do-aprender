@@ -22,6 +22,7 @@ export default async function Duvidas() {
       <p className="eyebrow-i">Perguntas e respostas</p>
       <h1 className="hero-t">Pergunte à professora</h1>
       <p className="lead">Dúvidas sobre o estudo das crianças em casa, respondidas por mim, Stephanie: professora, pesquisadora e mãe de três.</p>
+      <p className="meta">Procurando uma resposta pronta? O <Link href="/guia-dos-pais">Guia dos Pais</Link> reúne todas as dúvidas por tema, com testes gratuitos e atividades para casa.</p>
       <Perguntar />
       {respostas.length > 0 && (
         <>
@@ -38,11 +39,11 @@ export default async function Duvidas() {
       )}
       <h2 className="sec-t">O que a criança aprende em cada ano</h2>
       <div className="duv-anos">
-        {anos.map((d) => <Link key={d.slug} href={`/duvidas/${d.slug}`} className="card duv"><b>{d.ano}º ano</b><span>{d.resumo}</span></Link>)}
+        {anos.map((d) => <Link key={d.slug} href={`/duvidas/${d.slug}`} className="card duv"><b>{d.ano}º ano</b><span>{d.descricao}</span></Link>)}
       </div>
       <h2 className="sec-t">Outras dúvidas</h2>
       <div className="list">
-        {gerais.map((d) => <Link key={d.slug} href={`/duvidas/${d.slug}`} className="card duv"><b>{d.pergunta}</b><span>{d.resumo}</span></Link>)}
+        {gerais.map((d) => <Link key={d.slug} href={`/duvidas/${d.slug}`} className="card duv"><b>{d.pergunta}</b><span>{d.descricao}</span></Link>)}
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ import Fluencia from "./Fluencia";
 import { jsonLd, url } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Teste de fluência leitora grátis: como meu filho está lendo? (1º ao 5º ano)",
+  title: "Teste de fluência leitora grátis: palavras por minuto, precisão e compreensão (1º ao 5º ano)",
   description: "Em 10 minutos, descubra quantas palavras por minuto a criança lê, com que precisão e se entende o texto. Três leituras de 1 minuto, como nas avaliações das escolas, com resultado na hora, histórico de evolução e o material certo para treinar. Gratuito.",
   alternates: { canonical: "/fluencia" },
 };
@@ -35,7 +35,7 @@ export default function Page() {
       <section className="card">
         <dl>{FAQ.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
       </section>
-      <p className="meta">A criança ainda não lê? Comece pelo <Link href="/consciencia-fonologica">Teste de consciência fonológica</Link>: rimas, sílabas e sons, só com a voz. Quer ver também Matemática e Ciências? Faça o <Link href="/diagnostico">Diagnóstico gratuito</Link>.</p>
+      <p className="meta">A criança ainda não lê? Comece pelo <Link href="/consciencia-fonologica">Teste de consciência fonológica</Link>: rimas, sílabas e sons, só com a voz. Quer ver também Matemática e Ciências? Faça o <Link href="/diagnostico">Diagnóstico gratuito</Link>. Para treinar depois do teste, veja os guias <Link href="/habilidades/le-devagar">“meu filho lê muito devagar”</Link> e <Link href="/habilidades/le-mas-nao-entende">“lê, mas não entende”</Link> no <Link href="/guia-dos-pais">Guia dos Pais</Link>.</p>
     </div>
   );
 }

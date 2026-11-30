@@ -1,0 +1,118 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { GradeMateriais, type Cartao } from "@/components/Linhas";
+import { cartaoDe } from "@/lib/linhas";
+import { AUTORA, AUTORA_DESC, TEMAS_GUIA, dataBR, type Artigo, type Secao } from "@/lib/guia/tipos";
+import { tituloDe } from "@/lib/guia";
+import { jsonLd, url } from "@/lib/seo";
+
+function Bloco({ s }: { s: Secao }) {
+  return (
+    <section className="ag-sec">
+      <h2 className="ini-h">{s.kick && <span className="ini-kick">{s.kick}</span>}<span className="marca">{s.h}</span></h2>
+      {s.p?.map((t) => <p key={t.slice(0, 32)}>{t}</p>)}
+      {s.lista && <ul>{s.lista.map((t) => <li key={t}>{t}</li>)}</ul>}
+      {s.numerada && <ol className="sup-casa">{s.numerada.map((t) => <li key={t}>{t}</li>)}</ol>}
+      {s.cards && <div className="sup-causas">{s.cards.map(([t, d]) => <article key={t} className="card"><h3 style={{ marginTop: 0 }}>{t}</h3><p style={{ margin: 0 }}>{d}</p></article>)}</div>}
+    </section>
+  );
+}
+
+/**
+ * Página de artigo do Guia dos Pais. A ordem é sempre a mesma: resposta curta, explicação,
+ * exemplos, teste, atividades em casa, materiais (ferramentas, gratuitos, pagos), quando procurar
+ * ajuda, perguntas frequentes, referências, autoria e conteúdos relacionados.
+ * `depoisDaExplicacao` permite um bloco próprio da página (ex.: os temas do ano).
+ */
+export default function ArtigoGuia({ a, depoisDaExplicacao, migalha }: { a: Artigo; depoisDaExplicacao?: ReactNode; migalha?: [string, string] }) {
+  const tema = TEMAS_GUIA.find((t) => t.id === a.tema)!;
+  const itens = (a.recomendados || []).map(cartaoDe).filter((c): c is Cartao => !!c).filter((c) => c.href !== a.teste?.href);
+  const ehFerramenta = (c: Cartao) => c.etiqueta === "Teste grátis" || c.etiqueta === "Jogo interativo";
+  const pago = (c: Cartao) => !!c.preco && !/gr[aá]tis/i.test(c.preco);
+  const ferramentas = itens.filter(ehFerramenta);
+  const gratis = itens.filter((c) => !ehFerramenta(c) && !pago(c));
+  const pagos = itens.filter((c) => !ehFerramenta(c) && pago(c));
+  const rel = (a.relacionados || []).map((h) => [h, tituloDe(h)] as const).filter(([, t]) => t);
+  const autoria = a.autoria || AUTORA;
+  const [migHref, migNome] = migalha || ["/guia-dos-pais", "Guia dos Pais"];
+  const rec = `guia ${a.slug}`;
+  return (
+    <article className="wrap artigo-guia" style={{ maxWidth: 920, ["--lc" as string]: "var(--sup)" }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([
+        {
+          "@context": "https://schema.org", "@type": "Article", headline: a.titulo || a.pergunta, description: a.descricao, inLanguage: "pt-BR",
+          author: { "@type": "Person", name: autoria, description: AUTORA_DESC }, dateModified: a.atualizado, ...(a.publicado ? { datePublished: a.publicado } : {}),
+          publisher: { "@type": "Organization", name: "Atlas do Aprender", logo: { "@type": "ImageObject", url: url("/logo.png") } },
+          mainEntityOfPage: url(a.caminho), image: url("/og-v2.png"),
+          ...(a.referencias?.length ? { citation: a.referencias.map((r) => ({ "@type": "CreativeWork", name: r.titulo, author: r.autor, datePublished: r.ano, url: r.url })) } : {}),
+        },
+        ...(a.faq?.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", url: url(a.caminho), mainEntity: a.faq.map(([q, r]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: r } })) }] : []),
+        { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: url("/") },
+          { "@type": "ListItem", position: 2, name: migNome, item: url(migHref) },
+          { "@type": "ListItem", position: 3, name: a.pergunta, item: url(a.caminho) },
+        ] },
+      ])} />
+
+      <header className="linha-hero">
+        <p className="eyebrow-i" style={{ margin: 0 }}><Link href={migHref}>{migNome}</Link> · <Link href={`/guia-dos-pais#${tema.id}`}>{tema.nome}</Link></p>
+        <h1 className="hero-t" style={{ margin: 0 }}>{a.emoji && <span aria-hidden="true">{a.emoji} </span>}{a.pergunta}</h1>
+        <p className="meta ag-autor" style={{ margin: 0 }}>Por <b>{autoria}</b>, {AUTORA_DESC} · Atualizado em <time dateTime={a.atualizado}>{dataBR(a.atualizado)}</time></p>
+      </header>
+
+      <section className="card ag-resposta">
+        <p className="eyebrow-i" style={{ margin: 0 }}>Resposta curta</p>
+        <p style={{ margin: 0 }}>{a.resposta}</p>
+      </section>
+
+      {a.explicacao.map((s) => <Bloco key={s.h} s={s} />)}
+      {depoisDaExplicacao}
+      {a.exemplos && <Bloco s={{ kick: "na prática", ...a.exemplos }} />}
+
+      {a.teste && (
+        <section className="card sup-teste">
+          <p className="eyebrow-i" style={{ margin: 0 }}>Grátis · 10 minutos</p>
+          <h2 style={{ margin: 0 }}>Descubra onde a criança está</h2>
+          <p style={{ margin: 0 }}>{a.teste.texto}</p>
+          <div className="row"><Link className="btn" href={a.teste.href} data-rec={`guia-teste ${a.slug}`}>{a.teste.botao} →</Link></div>
+        </section>
+      )}
+
+      {a.emCasa && a.emCasa.length > 0 && <Bloco s={{ kick: "15 minutos por dia", h: "O que fazer em casa", numerada: a.emCasa }} />}
+
+      {itens.length > 0 && (
+        <section className="ag-sec">
+          <h2 className="ini-h"><span className="ini-kick">no Atlas</span><span className="marca">Para continuar</span></h2>
+          {ferramentas.length > 0 && <><h3 className="ag-sub">Testes e jogos gratuitos</h3><GradeMateriais itens={ferramentas} rec={rec} /></>}
+          {gratis.length > 0 && <><h3 className="ag-sub">Materiais gratuitos</h3><GradeMateriais itens={gratis} rec={rec} /></>}
+          {pagos.length > 0 && <><h3 className="ag-sub">Kits e apostilas completas</h3><p className="meta" style={{ margin: "0 0 8px" }}>Para quem quer o caminho pronto. Tudo o que está neste artigo funciona sem eles.</p><GradeMateriais itens={pagos} rec={rec} /></>}
+        </section>
+      )}
+
+      {a.ajuda && (
+        <section className="card" style={{ marginTop: 20 }}>
+          <h3 style={{ marginTop: 0 }}>Quando procurar ajuda</h3>
+          <p style={{ margin: 0 }}>{a.ajuda} Os testes e materiais do Atlas são educativos: mostram onde treinar em casa e não substituem uma avaliação profissional.</p>
+        </section>
+      )}
+
+      {a.faq && a.faq.length > 0 && (<>
+        <h2 className="ini-h">Perguntas frequentes</h2>
+        <section className="card"><dl>{a.faq.map(([q, r]) => <div key={q}><dt>{q}</dt><dd>{r}</dd></div>)}</dl></section>
+      </>)}
+
+      {a.referencias && a.referencias.length > 0 && (
+        <section className="ag-sec ag-refs">
+          <h2 className="ini-h">Referências</h2>
+          <ol>{a.referencias.map((r) => <li key={r.url}>{r.autor} ({r.ano}). <i>{r.titulo}</i>.{r.fonte && <> {r.fonte}.</>} <a href={r.url} target="_blank" rel="noopener noreferrer">{r.url.replace(/^https?:\/\//, "").slice(0, 60)}</a></li>)}</ol>
+        </section>
+      )}
+
+      {rel.length > 0 && (<>
+        <h2 className="ini-h">Leia também</h2>
+        <div className="sup-outras">{rel.map(([h, t]) => <Link key={h} href={h} data-rec={rec}>{t}</Link>)}</div>
+      </>)}
+      <p className="meta" style={{ marginTop: 24 }}><Link href="/guia-dos-pais">← Todas as dúvidas no Guia dos Pais</Link></p>
+    </article>
+  );
+}

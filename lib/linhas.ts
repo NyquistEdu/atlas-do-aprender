@@ -5,6 +5,7 @@
  */
 import { APOSTILAS, GRATUITOS, KITS, TREINOS_DO_KIT, type Apostila, type Gratuito, type Kit } from "./apostilas";
 import { VIVAS } from "./vivasLista";
+import { ATIVIDADES } from "./maoNaMassa";
 
 export type LinhaId = "essencial" | "habilidades" | "especial";
 
@@ -64,6 +65,7 @@ const FERRAMENTAS: Record<string, { titulo: string; sub: string; emoji: string }
   "/fluencia": { titulo: "Teste de fluência leitora", sub: "10 minutos: palavras por minuto, precisão e compreensão", emoji: "📖" },
   "/consciencia-fonologica": { titulo: "Teste de consciência fonológica", sub: "10 minutos, só com a voz: rimas, sílabas e sons", emoji: "🗣️" },
   "/olhar-atento": { titulo: "Olhar Atento", sub: "Fichas de observação para acompanhar em casa", emoji: "👀" },
+  "/diagnostico": { titulo: "Diagnóstico gratuito", sub: "5 minutos para ver a fase da criança em Português, Matemática e Ciências", emoji: "🧭" },
 };
 
 /** Cartão de qualquer item do catálogo: slug de apostila/treino/kit, "viva:slug" ou caminho de ferramenta. */
@@ -72,6 +74,10 @@ export function cartaoDe(ref: string): { href: string; titulo: string; sub?: str
   if (ref.startsWith("viva:")) {
     const s = ref.slice(5); const v = VIVAS.find((x) => x.slug === s);
     return v ? { href: `/vivas/${s}`, titulo: `Laboratório ${v.titulo}`, sub: v.desc, emoji: v.e, etiqueta: "Jogo interativo" } : null;
+  }
+  if (ref.startsWith("mao:")) {
+    const x = ATIVIDADES.find((y) => y.slug === ref.slice(4));
+    return x ? { href: `/mao-na-massa/${x.slug}`, titulo: x.n, sub: x.sub, emoji: "🛠️", etiqueta: "Mão na massa" } : null;
   }
   const a = APOSTILAS.find((x) => x.slug === ref);
   if (a) return { href: `/apostilas/${a.slug}`, titulo: a.titulo, sub: a.subtitulo, capa: `/apostilas/${a.slug}/capa.webp`, preco: a.preco, etiqueta: a.checkout && !a.arquivo ? "Apostila + treino" : "Apostila" };

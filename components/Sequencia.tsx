@@ -3,7 +3,7 @@ import { APOSTILAS, GRATUITOS, TREINOS_DO_KIT, anoNome, treinoIncluso } from "@/
 import { MATERIAS, SLUG, anoSlug, type Materia } from "@/lib/data";
 import { HABILIDADES_DIAG } from "@/lib/diagnostico";
 import { VIVAS } from "@/lib/vivasLista";
-import { guiaDe } from "@/lib/preocupacoes";
+import { guiaDe, hrefGuia } from "@/lib/preocupacoes";
 
 type Passo = { tema: number; slug: string; titulo: string; nomeTema: string; preco: string; tipo: "apostila" | "treino" };
 
@@ -88,7 +88,7 @@ export function GuiaFamilia({ slug }: { slug: string }) {
   const g = guiaDe(slug);
   if (!g) return null;
   return (
-    <Link href={`/habilidades/${g.slug}`} className="guia-fam" data-rec={`guia ${slug}`}>
+    <Link href={hrefGuia(g)} className="guia-fam" data-rec={`guia ${slug}`}>
       <span aria-hidden="true">{g.emoji}</span>
       <span><small>Guia para a família · Atlas Habilidades</small><b>{g.frase}: entender, testar e treinar em casa →</b></span>
     </Link>

@@ -4,6 +4,9 @@
  * que já existe no catálogo (por slug). Só entra aqui o que tem material pronto.
  */
 
+import type { Ref } from "./guia/tipos";
+import { REF } from "./guia/tipos";
+
 export type Teste = "consciencia" | "fluencia" | "olhar";
 
 export type Preocupacao = {
@@ -12,6 +15,11 @@ export type Preocupacao = {
   titulo: string; // título da página (SEO)
   descricao: string; // meta description
   emoji: string;
+  /** Resposta objetiva (Guia dos Pais). */
+  resposta: string;
+  referencias?: Ref[];
+  /** Quando o guia foi fundido em outra página, o endereço dela. */
+  href?: string;
   intro: string;
   porTras: [string, string][]; // causas comuns: [título, explicação]
   teste: { qual: Teste; texto: string };
@@ -28,6 +36,8 @@ export const PREOCUPACOES: Preocupacao[] = [
     titulo: "Meu filho troca letras ao ler e escrever: o que fazer em casa",
     descricao: "Troca de T e D, P e B, F e V: por que acontece, como identificar e atividades para treinar em casa, 10 minutos por dia, com treino gratuito para imprimir.",
     emoji: "🔁",
+    resposta: "Trocar T por D, P por B ou F por V é comum na alfabetização: são letras de sons parecidos, que só se diferenciam pela vibração da garganta. Na maioria das vezes, melhora com treino curto e direcionado: primeiro ouvir e sentir a diferença, depois escrever, um par de letras por vez.",
+    referencias: [REF.pna],
     intro: "Escrever “dadu” no lugar de “tatu” ou ler “bato” no lugar de “pato” é muito comum na alfabetização. Na maioria das vezes, a troca acontece entre letras de sons parecidos e diminui com treino direcionado: ouvir a diferença, sentir a diferença na boca e só depois escrever.",
     porTras: [
       ["Sons parecidos", "T e D, P e B, F e V, C e G, S e Z são pares que se fazem com a boca na mesma posição. A única diferença é a vibração da garganta: o D vibra, o T não. Para o ouvido da criança, eles ainda soam quase iguais."],
@@ -55,6 +65,8 @@ export const PREOCUPACOES: Preocupacao[] = [
     titulo: "Meu filho lê muito devagar: como ajudar a ganhar fluência leitora",
     descricao: "Leitura lenta, silabada ou com muitas pausas: o que é fluência leitora, quantas palavras por minuto esperar e como treinar em casa com leitura repetida, 15 minutos por dia.",
     emoji: "🐢",
+    resposta: "Ler devagar costuma ser sinal de que a criança ainda decifra palavra por palavra. O que mais ajuda é a leitura repetida: o mesmo texto curto lido três vezes, 15 minutos por dia, medindo as palavras por minuto uma vez por semana para acompanhar o avanço.",
+    referencias: [REF.nrp, REF.pna],
     intro: "A criança já sabe ler, mas cada frase é um esforço: lê silabando, para, volta, perde o fio. Isso é falta de fluência leitora, e fluência se treina. Com a leitura repetida, um texto curto lido três vezes por dia, a maioria das crianças ganha velocidade e segurança em poucas semanas.",
     porTras: [
       ["Decodificação ainda lenta", "Ela ainda precisa juntar as letras uma a uma. Enquanto a decodificação não fica automática, a leitura sai silabada."],
@@ -82,6 +94,8 @@ export const PREOCUPACOES: Preocupacao[] = [
     titulo: "Meu filho não consegue juntar as sílabas: como ajudar a começar a ler",
     descricao: "A criança conhece as letras mas não consegue juntar e ler: o papel da consciência fonológica, como identificar e atividades para fazer em casa, com teste e materiais gratuitos.",
     emoji: "🧩",
+    resposta: "Quando a criança conhece as letras mas não junta as sílabas, geralmente ainda falta consciência fonológica: perceber que as palavras são feitas de pedaços e de sons. Brincadeiras só com a voz (palmas nas sílabas, rimas, o som do começo) e o ensino do som de cada letra, e não só do nome, preparam a leitura.",
+    referencias: [REF.pna, REF.nrp],
     intro: "Ela conhece as letras, sabe o BA, o BE, mas não consegue juntar para ler BOLA. Esse é um dos momentos mais comuns de travar na alfabetização. Quase sempre o que falta é a consciência fonológica: perceber, de ouvido, que as palavras são feitas de pedaços e sons que se juntam.",
     porTras: [
       ["Consciência fonológica", "Antes de juntar letras no papel, a criança precisa juntar sons de ouvido: ouvir BO e LA e descobrir BOLA. Se isso ainda é difícil falando, será mais difícil lendo."],
@@ -109,6 +123,8 @@ export const PREOCUPACOES: Preocupacao[] = [
     titulo: "Meu filho lê, mas não entende o que leu: como trabalhar a compreensão",
     descricao: "A criança lê em voz alta, mas não sabe contar o que leu: por que acontece, como identificar e estratégias de compreensão leitora para usar em casa.",
     emoji: "🤔",
+    resposta: "Ler em voz alta não garante entender. Às vezes a leitura ainda consome toda a atenção; outras vezes falta vocabulário ou o hábito de pensar sobre o texto. Conversar antes, durante e depois da leitura e trabalhar as palavras novas ajudam muito.",
+    referencias: [REF.nrp, REF.pna],
     intro: "Ela lê o texto inteiro, sem errar, e quando você pergunta do que se tratava, não sabe dizer. Ler e entender são coisas diferentes: a leitura em voz alta é só a porta de entrada. A compreensão se ensina com perguntas, conversa e textos variados.",
     porTras: [
       ["Leitura ainda pesada", "Se toda a atenção vai para decifrar as palavras, não sobra energia para o sentido. Melhorar a fluência costuma melhorar a compreensão."],
@@ -136,6 +152,8 @@ export const PREOCUPACOES: Preocupacao[] = [
     titulo: "Meu filho ainda não conhece as letras: como ensinar o alfabeto em casa",
     descricao: "Como ensinar as letras e o som de cada uma em casa, com brincadeiras de 15 minutos, teste de consciência fonológica e materiais para imprimir.",
     emoji: "🔤",
+    resposta: "Comece pelas letras do nome da criança e ensine o som junto com a letra (M faz /mmm/). Poucas letras por semana, com repetição e brincadeiras, funcionam melhor do que decorar o alfabeto em ordem.",
+    referencias: [REF.pna],
     intro: "Conhecer as letras é saber três coisas: a forma, o nome e, principalmente, o som de cada uma. Decorar o alfabeto em ordem ajuda pouco. O que faz diferença é ligar cada letra a um som e a palavras que a criança já conhece, um pouco por dia, brincando.",
     porTras: [
       ["Muitas letras de uma vez", "Apresentar o alfabeto inteiro ao mesmo tempo confunde. Algumas letras por semana, com repetição, funcionam melhor."],
@@ -163,6 +181,9 @@ export const PREOCUPACOES: Preocupacao[] = [
     titulo: "Meu filho está no 3º ano e ainda não sabe ler: por onde começar",
     descricao: "Criança no 3º ano (ou mais velha) que ainda não lê: como descobrir onde a alfabetização parou, o que fazer em casa e materiais para recomeçar do ponto certo, sem constrangimento.",
     emoji: "🧭",
+    href: "/duvidas/crianca-no-3-ano-nao-sabe-ler",
+    resposta: "",
+    referencias: [REF.pna],
     intro: "Muitas crianças chegam ao 3º ano sem ler com autonomia, por muitos motivos: pandemia, troca de escola, faltas, um começo difícil. A boa notícia é que dá para recuperar. O segredo é não começar de onde a turma está, e sim de onde a criança parou, e avançar um pouco todo dia, sem pressa e sem vergonha.",
     porTras: [
       ["Uma lacuna lá atrás", "Quase sempre falta uma peça da base: perceber os sons das palavras, ligar letras a sons ou juntar sílabas. Sem ela, o resto não se sustenta, por mais que a criança se esforce."],
@@ -190,6 +211,8 @@ export const PREOCUPACOES: Preocupacao[] = [
     titulo: "Como ensinar a criança a escrever o próprio nome: atividades para fazer em casa",
     descricao: "Atividades simples para a criança aprender a escrever o próprio nome sem copiar: letras do nome, ordem, traçado e jogos com crachá. Com teste gratuito e apostila para imprimir.",
     emoji: "✍️",
+    resposta: "Aprender a escrever o nome sem copiar passa por três passos: conhecer as letras do nome, colocá-las na ordem certa e traçar cada uma. Crachá com o nome, letras móveis e traçado na areia antes do lápis ajudam em cada etapa.",
+    referencias: [REF.pna],
     intro: "O nome é a primeira palavra que a criança quer escrever, e é uma porta de entrada para a alfabetização: ele traz as primeiras letras que ela reconhece em todo lugar. Aprender a escrevê-lo sem copiar leva tempo e passa por três passos: conhecer as letras do nome, colocar na ordem e traçar.",
     porTras: [
       ["Letras ainda soltas", "A criança pode reconhecer o nome inteiro como um desenho, sem saber quais letras ele tem. O primeiro passo é separar e nomear cada letra."],
@@ -225,3 +248,5 @@ const GUIA_DO_MATERIAL: Record<string, string> = {
   "leitor-fluente": "le-mas-nao-entende", "textos-do-dia-a-dia": "le-mas-nao-entende",
 };
 export const guiaDe = (slug: string) => { const g = GUIA_DO_MATERIAL[slug]; return g ? preocupacao(g) : undefined; };
+/** Endereço do guia (alguns foram fundidos em páginas de /duvidas). */
+export const hrefGuia = (p: Preocupacao) => p.href || `/habilidades/${p.slug}`;

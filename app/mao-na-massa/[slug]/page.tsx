@@ -20,7 +20,7 @@ export function generateMetadata({ params }: P): Metadata {
   if (!x) return {};
   const foto = temFoto(x.slug);
   return {
-    title: `${x.n} · atividade mão na massa para crianças`,
+    title: x.seo || `${x.n} · atividade mão na massa para crianças`,
     description: `${x.sub} ${x.idade}, ${x.tm}. Materiais de casa, passo a passo, explicação e desafio.`,
     alternates: { canonical: `/mao-na-massa/${x.slug}` },
     ...(foto ? { openGraph: { images: [caminhoFoto(x.slug)] } } : {}),

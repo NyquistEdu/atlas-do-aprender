@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CabecalhoLinha, GradeMateriais, Portas, type Cartao } from "@/components/Linhas";
 import { gratuitosDa, kitsDa } from "@/lib/linhas";
-import { PREOCUPACOES } from "@/lib/preocupacoes";
+import { PREOCUPACOES, hrefGuia } from "@/lib/preocupacoes";
 
 export const metadata: Metadata = {
   title: "Atlas Habilidades: consciência fonológica, fluência leitora e troca de letras",
@@ -29,7 +29,7 @@ export default function Habilidades() {
       <h2 className="ini-h"><span className="ini-kick">qual é a sua preocupação?</span><span className="marca">Comece pelo que você está vendo</span></h2>
       <div className="sup-pre">
         {PREOCUPACOES.map((p) => (
-          <Link key={p.slug} href={`/habilidades/${p.slug}`} className="sup-pre-i">
+          <Link key={p.slug} href={hrefGuia(p)} className="sup-pre-i">
             <span aria-hidden="true">{p.emoji}</span>
             <b>{p.frase}</b>
             <small>Entender, testar e treinar →</small>

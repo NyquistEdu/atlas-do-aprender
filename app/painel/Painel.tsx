@@ -58,7 +58,7 @@ const PAGINAS_FIXAS: Record<string, string> = {
   "/": "Página inicial", "/essencial": "Atlas Essencial", "/habilidades": "Atlas Habilidades", "/especial": "Atlas Especial", "/fluencia": "Teste de fluência", "/consciencia-fonologica": "Teste de consciência fonológica", "/olhar-atento": "Olhar Atento", "/vivas": "Laboratórios (lista)", "/diagnostico": "Diagnóstico",
   "/apostilas": "Apostilas (lista)", "/trilhas": "Trilhas (lista)", "/planejamento": "Planejamento", "/diario": "Diário", "/entrar": "Entrar",
   "/comunidade": "Comunidade", "/loja": "Loja", "/jogos": "Jogos", "/livros": "Livros", "/olimpiadas": "Olimpíadas", "/meu-plano": "Meu plano",
-  "/mao-na-massa": "Mão na massa", "/guia": "Guia", "/duvidas": "Dúvidas", "/comece": "Comece aqui", "/privacidade": "Privacidade", "/mural": "Mural", "/tematicas": "Temáticas",
+  "/mao-na-massa": "Mão na massa", "/guia": "Guia", "/duvidas": "Dúvidas", "/guia-dos-pais": "Guia dos Pais", "/comece": "Comece aqui", "/privacidade": "Privacidade", "/mural": "Mural", "/tematicas": "Temáticas",
 };
 const nomePagina = (k: string) => {
   if (PAGINAS_FIXAS[k]) return PAGINAS_FIXAS[k];

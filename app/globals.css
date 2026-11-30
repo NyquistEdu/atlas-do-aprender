@@ -1330,3 +1330,13 @@ nav.tabs .mais-lista a[aria-current="page"]{background:var(--sun);color:#1d2433}
 .busca-res a{display:grid;gap:2px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
 .busca-res a:hover{border-color:var(--ink)}.busca-res small{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}.busca-res span{font-size:.9rem;color:var(--soft)}
 .ini-busca{display:flex;gap:8px;max-width:560px}.ini-busca input{flex:1;font:inherit;padding:10px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);min-width:0}
+
+/* Guia dos Pais: artigos */
+.artigo-guia .ag-sec{display:grid;gap:10px;margin-top:8px}
+.artigo-guia .ag-sec>p{margin:0;max-width:72ch;line-height:1.6}
+.artigo-guia .ag-sec ul{margin:0;padding-left:22px;display:grid;gap:6px;max-width:72ch}
+.ag-resposta{display:grid;gap:6px;margin:18px 0 6px;border-left:6px solid var(--sup);background:color-mix(in srgb,var(--sup) 6%,var(--card))}
+.ag-resposta p:last-child{font-size:1.08rem;line-height:1.55}
+.ag-sub{margin:10px 0 6px;font-size:1rem}
+.ag-refs ol{margin:0;padding-left:22px;display:grid;gap:8px;font-size:.9rem;line-height:1.45}
+.ag-refs a{word-break:break-all}
