@@ -462,6 +462,7 @@ export default function Painel() {
           <p className="meta" style={{ margin: 0 }}>{interno ? <>Este aparelho não entra nas estatísticas. <button type="button" className="link-btn" onClick={() => { marcarInterno(false); setInterno(false); }}>Voltar a contar</button></> : <>Este aparelho está contando nas estatísticas. <button type="button" className="link-btn" onClick={() => { marcarInterno(true); setInterno(true); }}>Não contar</button></>}</p>
         </div>
         <div className="pn-ctrl">
+          <Link className="btn small ghost" href="/painel/clientes">Contas e PDFs</Link>
           <Link className="btn small" href="/painel/negocios">Gestão e Negócios</Link>
           <div className="seg" role="group" aria-label="Período">
             {PERIODOS.map(([id, r]) => <button key={id} type="button" aria-pressed={periodo === id} onClick={() => setPeriodo(id)}>{r}</button>)}
