@@ -3,7 +3,7 @@
  * Fica na tabela public.planos, ligado ao e-mail da conta. A página /meu-plano mostra o dia, a semana e os temas.
  */
 import { TRILHAS, SLUG, anoSlug, type Materia, type Tema } from "@/lib/data";
-import { apostilaDoTema, treinoDoTema, type Apostila, type Gratuito } from "@/lib/apostilas";
+import { apostilaDoTema, treinoDoTemaComKit, type Apostila, type Gratuito } from "@/lib/apostilas";
 
 /** O que a criança faz no tema: a apostila, o treino diário ou os dois. */
 export type Faz = "apostila" | "treino" | "ambos";
@@ -80,7 +80,7 @@ export const fimDoPlano = (p: Plano) => somaDias(p.inicio, (p.dias || 30) - 1);
 export function infoTema(t: TemaPlano): { tema: Tema | undefined; apostila: Apostila | undefined; treino: Gratuito | undefined; faz: Faz; link: string; nome: string } {
   const tema = TRILHAS[t.materia]?.[t.ano]?.[t.tema - 1];
   const apostila = apostilaDoTema(t.materia, t.ano, t.tema);
-  const treino = treinoDoTema(t.materia, t.ano, t.tema);
+  const treino = treinoDoTemaComKit(t.materia, t.ano, t.tema);
   return {
     tema, apostila, treino, faz: fazDe(t),
     link: `/trilhas/${SLUG[t.materia]}/${anoSlug(t.ano)}#tema-${t.tema}`,
@@ -90,7 +90,7 @@ export function infoTema(t: TemaPlano): { tema: Tema | undefined; apostila: Apos
 
 /** O que a criança faz no tema, considerando o que existe: sem treino diário, fica a apostila (ou a trilha). */
 export function fazDe(t: TemaPlano): Faz {
-  if (!treinoDoTema(t.materia, t.ano, t.tema)) return "apostila";
+  if (!treinoDoTemaComKit(t.materia, t.ano, t.tema)) return "apostila";
   return t.faz || "apostila";
 }
 

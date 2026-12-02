@@ -1015,3 +1015,6 @@ export const treinoIncluso = (slug: string) => TODOS_GRATUITOS.find((g) => g.apo
 /** Treino diário (gratuito) de um tema da trilha, se existir. */
 export const treinoDoTema = (m: Materia, ano: string, tema: number) => GRATUITOS.find((g) => g.materia === m && g.ano === ano && g.tema === tema);
 export const treinoDaApostila = (slug: string) => GRATUITOS.find((g) => g.apostila === slug);
+/** Treino diário de um tema, gratuito ou incluído no kit pago da apostila (para planos e trilhas). */
+export const treinoDoTemaComKit = (m: Materia, ano: string, tema: number) =>
+  treinoDoTema(m, ano, tema) || TREINOS_DO_KIT.find((g) => g.materia === m && g.ano === ano && g.tema === tema);

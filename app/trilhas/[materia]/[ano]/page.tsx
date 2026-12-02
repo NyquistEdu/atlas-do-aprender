@@ -9,7 +9,7 @@ import Mapa from "./Mapa";
 import { EMOJI_FASE, ENFEITES, NOME_REGIAO } from "@/lib/fases";
 import { ConviteConta } from "@/components/Acesso";
 import { AmazonLivro } from "@/components/Amazon";
-import { APOSTILAS, apostilaDoTema, treinoDoTema } from "@/lib/apostilas";
+import { APOSTILAS, apostilaDoTema, kitDoTreino, treinoDoTemaComKit } from "@/lib/apostilas";
 import { fichaDoItem, fichasDoTema } from "@/lib/maoNaMassaTemas";
 import { jogosDoTema } from "@/lib/loja";
 import { chefaoDoTema } from "@/lib/chefoes";
@@ -77,7 +77,7 @@ export default function Trilha({ params }: P) {
           const id = temaId(s, y, i);
           const ap = apostilaDoTema(s, y, i + 1);
           const jgs = jogosDoTema(s, y, i + 1);
-          const tr = treinoDoTema(s, y, i + 1);
+          const tr = treinoDoTemaComKit(s, y, i + 1);
           const ch = chefaoDoTema(s, y, i + 1);
           return (
               <div className="tbody" key={id}>
@@ -93,7 +93,7 @@ export default function Trilha({ params }: P) {
                   <Link className="apostila-tema" href={`/apostilas/${tr.slug}`} style={{ textDecoration: "none" }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={`/apostilas/${tr.slug}/capa.webp`} alt="" width={56} height={79} loading="lazy" />
-                    <div><b>Treino diário grátis: {tr.titulo.replace("Treino Diário · ", "")}</b><span>30 folhas curtas, uma por dia, com tempo-meta e gabarito</span></div>
+                    <div><b>Treino diário{kitDoTreino(tr) ? "" : " grátis"}: {tr.titulo.replace("Treino Diário · ", "")}</b><span>30 folhas curtas, uma por dia, com tempo-meta e gabarito{kitDoTreino(tr) ? ` · vem no kit da apostila (${kitDoTreino(tr)!.preco})` : ""}</span></div>
                   </Link>
                 )}
                 {jgs.map((j) => (
