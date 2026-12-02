@@ -3,6 +3,8 @@
 -- As quatro funções do painel ganham p_ate (quantos dias antes de hoje o período termina: 0 = hoje, 1 = ontem).
 -- As versões antigas, só com p_dias, são apagadas para não haver duas com o mesmo nome.
 
+begin;
+
 drop function if exists public.painel_dados(integer);
 drop function if exists public.painel_downloads(integer);
 drop function if exists public.painel_vendas(integer);
@@ -39,6 +41,7 @@ begin
     'inicio', ini,
     'dias', p_dias,
     'desde', (select min(dia) from contagens),
+    'origens_desde', (select min(dia) from contagens where origem like 'v2|%'),
     -- totais por dia e evento (período atual + o anterior, para comparar)
     'serie', coalesce((select jsonb_agg(jsonb_build_object('d', dia, 'e', evento, 'n', n) order by dia)
       from (select dia, evento, sum(total)::int as n from contagens where dia >= ini_ant and dia <= hoje group by 1, 2) s), '[]'::jsonb),
@@ -208,3 +211,5 @@ end;
 $$;
 revoke all on function public.painel_familias(integer, integer) from public, anon;
 grant execute on function public.painel_familias(integer, integer) to authenticated;
+
+commit;

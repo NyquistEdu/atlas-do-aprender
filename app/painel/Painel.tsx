@@ -9,6 +9,7 @@ import { supabase } from "@/lib/supabase";
 import { useAtlas } from "@/components/Providers";
 import { APOSTILAS, GRATUITOS, KITS, TODOS_MATERIAIS } from "@/lib/apostilas";
 import { LOJA } from "@/lib/loja";
+import { nomeAtribuicao } from "@/lib/atribuicao";
 import { ADMIN_EMAIL } from "@/lib/admin";
 import { VIVAS } from "@/lib/vivasLista";
 import { FICHAS } from "@/lib/olharAtento";
@@ -16,6 +17,7 @@ import { ehInterno, marcarInterno } from "@/lib/contagem";
 
 type Linha = { d: string; e: string; n: number };
 type Dados = {
+  origens_desde?: string | null;
   hoje: string; inicio: string; dias: number; desde: string | null;
   serie: Linha[]; origens: { o: string; e: string; n: number }[]; detalhes: { e: string; k: string; n: number }[];
   contas: { total: number; entraram: number; com_crianca: number; ativas7: number; ativas30: number; por_dia: { d: string; n: number }[] };
@@ -70,7 +72,7 @@ const nomePagina = (k: string) => {
   const tr = k.match(/^\/trilhas\/([^/]+)\/([^/]+)/); if (tr) return `Trilha · ${({ portugues: "Português", matematica: "Matemática", ciencias: "Ciências" } as Record<string, string>)[tr[1]] || tr[1]} · ${tr[2].replace("-ano", "º ano").replace("1º ano", "Alfabetização")}`;
   return k;
 };
-const nomeOrigem = (o: string) => ({ direto: "Direto / sem origem", "meta-organico": "Instagram/Facebook (orgânico)", meta: "Anúncios Meta", google: "Google (busca)", "google-ads": "Google Ads", whatsapp: "WhatsApp", instagram: "Instagram (link com UTM)" } as Record<string, string>)[o] || o;
+const nomeOrigem = (o: string) => ({ direto: "Direto / sem origem", "meta-organico": "Instagram/Facebook (orgânico)", meta: "Meta (classificação histórica)", google: "Google (busca)", "google-ads": "Google Ads", whatsapp: "WhatsApp", instagram: "Instagram (link com UTM)" } as Record<string, string>)[o] || o;
 
 function useLargura<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -189,27 +191,38 @@ function Acessos({ paginas, total }: { paginas: [string, number][]; total: numbe
 }
 
 type Venda = { d: string; p: string | null; s: string | null; v: number | null; l: number | null; m: string | null; o: string | null };
-const brl = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const brl = (n: number | null) => n === null ? "Indisponível" : n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const chaveNome = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[:·]/)[0].trim();
 
 /** Vendas que a Kiwify avisou pelo webhook, cruzadas com os cliques em Comprar do site. */
 function VendasCard({ vendas, falta, cliques }: { vendas: Venda[] | null; falta: boolean; cliques: Map<string, number> }) {
-  const pagas = (vendas || []).filter((x) => /paid|approved|aprovad/i.test(x.s || ""));
+  const pagas = (vendas || []).filter((x) => /^(paid|approved|order_approved|aprovado)$/i.test(x.s?.trim() || ""));
+  const totalBruto = pagas.every((x) => x.v !== null) ? soma(pagas.map((x) => x.v!)) : null;
+  const totalLiquido = pagas.every((x) => x.l !== null) ? soma(pagas.map((x) => x.l!)) : null;
   const reemb = (vendas || []).filter((x) => /refund|reembols|chargeback/i.test(x.s || ""));
   const pend = (vendas || []).filter((x) => /waiting|pending|pix_created|boleto/i.test(x.s || ""));
   const nomeSlug = new Map([...APOSTILAS, ...KITS].map((a) => [chaveNome(a.titulo), a.slug]));
-  const porProduto = new Map<string, { n: number; v: number; l: number; slug?: string }>();
-  pagas.forEach((x) => { const k = x.p || "(sem nome)"; const o = porProduto.get(k) || { n: 0, v: 0, l: 0, slug: nomeSlug.get(chaveNome(k)) }; o.n++; o.v += x.v || 0; o.l += x.l || 0; porProduto.set(k, o); });
+  const porProduto = new Map<string, { n: number; v: number | null; slug?: string }>();
+  pagas.forEach((venda) => {
+    const nome = venda.p || "Produto não informado";
+    const grupo = porProduto.get(nome) ?? { n: 0, v: 0, slug: nomeSlug.get(chaveNome(nome)) };
+    grupo.n++;
+    grupo.v = grupo.v === null || venda.v === null ? null : grupo.v + venda.v;
+    porProduto.set(nome, grupo);
+  });
   const porOrigem = new Map<string, number>();
-  pagas.forEach((x) => porOrigem.set(x.o || "sem campanha", (porOrigem.get(x.o || "sem campanha") || 0) + 1));
+  pagas.forEach(({ o }) => {
+    const nome = o ? nomeAtribuicao(o) : "Origem não informada";
+    porOrigem.set(nome, (porOrigem.get(nome) ?? 0) + 1);
+  });
   return (
     <section className="card">
       <div className="row" style={{ justifyContent: "space-between", alignItems: "baseline" }}>
         <h3 style={{ margin: 0 }}>Vendas (Kiwify)</h3>
-        {pagas.length > 0 && <span className="meta">{pagas.length} {pagas.length === 1 ? "venda" : "vendas"} · {brl(soma(pagas.map((x) => x.v || 0)))} · você recebe {brl(soma(pagas.map((x) => x.l || 0)))}</span>}
+        {pagas.length > 0 && <span className="meta">{pagas.length} {pagas.length === 1 ? "venda" : "vendas"} · Bruto {brl(totalBruto)} · Líquido Kiwify {brl(totalLiquido)}</span>}
       </div>
       {falta ? (
-        <p className="meta" style={{ margin: 0 }}>Para ver as vendas aqui, rode uma vez no Supabase o arquivo <code>supabase/vendas.sql</code> e ligue o webhook da Kiwify.</p>
+        <p className="meta" style={{ margin: 0 }}>Para ver as vendas aqui, rode uma vez no Supabase o arquivo <code>supabase/periodo-painel.sql</code> após instalar a tabela de vendas e ligue o webhook da Kiwify.</p>
       ) : !pagas.length ? (
         <p className="meta" style={{ margin: 0 }}>Nenhuma venda aprovada no período.{pend.length ? ` ${pend.length} aguardando pagamento.` : ""}</p>
       ) : (
@@ -250,7 +263,7 @@ function DownloadsPorDia({ linhas, falta }: { linhas: { d: string; k: string; n:
         {dias.length > 0 && <span className="meta">{fmt(soma(dias.map((x) => x.total)))} cliques em {fmt(dias.length)} {dias.length === 1 ? "dia" : "dias"}</span>}
       </div>
       {falta ? (
-        <p className="meta" style={{ margin: 0 }}>Para ver esta lista, rode uma vez no Supabase (SQL Editor › New query › Run) o arquivo <code>supabase/downloads-por-dia.sql</code> e clique em Atualizar.</p>
+        <p className="meta" style={{ margin: 0 }}>Para ver esta lista, rode uma vez no Supabase (SQL Editor › New query › Run) o arquivo <code>supabase/periodo-painel.sql</code> e clique em Atualizar.</p>
       ) : !dias.length ? (
         <p className="meta" style={{ margin: 0 }}>Nenhum clique histórico no período.</p>
       ) : (
@@ -432,6 +445,7 @@ export default function Painel() {
           <p className="meta" style={{ margin: 0 }}>{interno ? <>Este aparelho não entra nas estatísticas. <button type="button" className="link-btn" onClick={() => { marcarInterno(false); setInterno(false); }}>Voltar a contar</button></> : <>Este aparelho está contando nas estatísticas. <button type="button" className="link-btn" onClick={() => { marcarInterno(true); setInterno(true); }}>Não contar</button></>}</p>
         </div>
         <div className="pn-ctrl">
+          <Link className="btn small" href="/painel/negocios">Gestão e Negócios</Link>
           <div className="seg" role="group" aria-label="Período">
             {PERIODOS.map(([id, r]) => <button key={id} type="button" aria-pressed={periodo === id} onClick={() => setPeriodo(id)}>{r}</button>)}
           </div>
@@ -442,7 +456,7 @@ export default function Painel() {
       {erro && (semFuncao ? (
         <div className="card warn-card">
           <h3 style={{ margin: 0 }}>Falta um passo no Supabase</h3>
-          <p style={{ margin: 0 }}>O painel lê os números por uma função protegida que ainda não existe no banco. No Supabase, abra <b>SQL Editor › New query</b>, cole o conteúdo do arquivo <code>supabase/painel.sql</code> do projeto e clique em <b>Run</b>. Depois, clique em Atualizar aqui.</p>
+          <p style={{ margin: 0 }}>O painel lê os números por uma função protegida que ainda não existe no banco. No Supabase, abra <b>SQL Editor › New query</b>, cole o conteúdo do arquivo <code>supabase/periodo-painel.sql</code> do projeto e clique em <b>Run</b>. Depois, clique em Atualizar aqui.</p>
           <p className="meta" style={{ margin: 0 }}>Detalhe técnico: {erro}</p>
         </div>
       ) : <p className="warn">{erro}</p>)}
@@ -459,12 +473,14 @@ export default function Painel() {
 
           <section className="pn-kpis" aria-label="Resumo do período">
             {METRICAS.map((x) => {
-              const a = calc.tot(x.k), b = soma(calc.antes(x.k)); const d = b ? Math.round(((a - b) / b) * 100) : null;
+              const a = calc.tot(x.k), b = soma(calc.antes(x.k));
+              const historico = x.k === "baixou";
+              const d = !historico && b ? Math.round(((a - b) / b) * 100) : null;
               return (
                 <button key={x.k} type="button" className={`pn-kpi${metrica === x.k ? " on" : ""}`} onClick={() => setMetrica(x.k)} aria-pressed={metrica === x.k}>
                   <span className="pn-kpi-n">{x.nome}</span>
                   <b>{fmt(a)}</b>
-                  <span className="pn-kpi-d">{d === null ? (a ? "novo no período" : "sem dados ainda") : `${d >= 0 ? "▲" : "▼"} ${Math.abs(d)}% vs. ${calc.N === 1 ? "o dia anterior" : `${calc.N} dias antes`}`}</span>
+                  <span className="pn-kpi-d">{historico ? "Série histórica" : d === null ? (a ? "novo no período" : "sem dados ainda") : `${d >= 0 ? "▲" : "▼"} ${Math.abs(d)}% vs. ${calc.N === 1 ? "o dia anterior" : `${calc.N} dias antes`}`}</span>
                   <Spark v={calc.atual(x.k)} />
                 </button>
               );
@@ -491,19 +507,22 @@ export default function Painel() {
             </div>
           </section>
 
-          <section className="card">
-            <h3 style={{ margin: 0 }}>Origem atribuída aos eventos</h3>
-            {calc.origens.length ? (
+          {([true, false] as const).map((sessao) => {
+            const origens = calc.origens.filter(({ o }) => o.startsWith("v2|") === sessao);
+            return (
+          <section className="card" key={String(sessao)}>
+            <h3 style={{ margin: 0 }}>{sessao ? "Aquisição da sessão" : "Origens históricas"}</h3>
+            {origens.length ? (
               <div className="pn-table-wrap">
                 <table className="pn-table">
-                  <thead><tr><th>Origem</th><th>Entradas por sessão</th><th>Cadastros</th><th>Cliques em PDF (histórico)</th><th>Comprar</th></tr></thead>
+                  <thead><tr><th>Origem</th><th>Entradas por sessão</th><th>Cadastros</th><th>{sessao ? "Downloads iniciados" : "Cliques em PDF (histórico)"}</th><th>Comprar</th></tr></thead>
                   <tbody>
-                    {calc.origens.slice(0, 12).map(({ o, v }) => {
-                      const maxV = Math.max(1, ...calc.origens.map((x) => x.v.visita || 0));
+                    {origens.slice(0, 12).map(({ o, v }) => {
+                      const maxV = Math.max(1, ...origens.map((x) => x.v.visita || 0));
                       return (
                         <tr key={o}>
-                          <td><span className="pn-ori">{nomeOrigem(o)}</span><span className="pn-track sm"><i style={{ width: `${((v.visita || 0) / maxV) * 100}%` }} /></span></td>
-                          <td>{fmt(v.visita || 0)}</td><td>{fmt(v.cadastro || 0)}</td><td>{fmt(v.baixou || 0)}</td><td>{fmt(v.comprar || 0)}</td>
+                          <td><span className="pn-ori">{sessao ? nomeAtribuicao(o) : nomeOrigem(o)}</span><span className="pn-track sm"><i style={{ width: `${((v.visita || 0) / maxV) * 100}%` }} /></span></td>
+                          <td>{fmt(v.visita || 0)}</td><td>{fmt(v.cadastro || 0)}</td><td>{fmt(v[sessao ? "download_iniciado" : "baixou"] || 0)}</td><td>{fmt(v.comprar || 0)}</td>
                         </tr>
                       );
                     })}
@@ -511,8 +530,12 @@ export default function Painel() {
                 </table>
               </div>
             ) : <p className="meta" style={{ margin: 0 }}>Ainda sem eventos de origem no período.</p>}
-            <p className="meta" style={{ margin: 0 }}>Links com <code>?utm_source=instagram</code> aparecem separados. A origem é lembrada por 30 dias, então o cadastro feito depois ainda conta para quem trouxe a pessoa.</p>
+            <p className="meta" style={{ margin: 0 }}>{sessao
+              ? <>Origem da sessão da aba. Inclui fonte, meio, campanha e conteúdo quando informados. {dados.origens_desde && <>Primeiro registro em {new Date(dados.origens_desde + "T12:00:00Z").toLocaleDateString("pt-BR", { timeZone: "UTC" })}.</>}</>
+              : "Regra anterior com última origem lembrada por até 30 dias. A série histórica usa uma definição diferente da aquisição da sessão."}</p>
           </section>
+            );
+          })}
 
           <Acessos paginas={calc.paginas} total={calc.tot("pagina")} />
 
