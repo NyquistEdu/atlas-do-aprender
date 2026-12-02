@@ -5,6 +5,7 @@
  * o download começa sozinho (ver BaixarPendente, montado no Providers).
  */
 import { useEffect, useState } from "react";
+import { registrarDownload } from "@/lib/downloads";
 import { usePathname } from "next/navigation";
 import { useAtlas } from "./Providers";
 import { FormAcesso, SELO_CONTA } from "./Acesso";
@@ -15,7 +16,14 @@ type Pendente = { href: string; nome?: string; titulo?: string; t: number };
 export function baixarAgora(href: string, nome?: string) {
   const a = document.createElement("a");
   a.href = href; if (nome) a.download = nome; else a.setAttribute("download", "");
-  a.style.display = "none"; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 500);
+  a.dataset.atlasDownload = "";
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.addEventListener("click", (e) => {
+    if (!e.defaultPrevented) registrarDownload(a);
+  }, { once: true });
+  a.click();
+  setTimeout(() => a.remove(), 500);
 }
 
 export default function BaixarComLogin({ href, nome, titulo, className = "btn", children = "Baixar grátis", onClick, ariaLabel }: {
@@ -31,17 +39,24 @@ export default function BaixarComLogin({ href, nome, titulo, className = "btn", 
   }, [aberto]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // sem login configurado (ambiente de teste) ou já logado: baixa direto
-  if (!configurado || user) return <a className={className} href={href} download={nome || true} onClick={onClick} aria-label={ariaLabel}>{children}</a>;
+  if (!configurado || user) return (
+    <a className={className} href={href} download={nome || true} data-atlas-download=""
+      onClick={(e) => {
+        onClick?.();
+        if (!e.defaultPrevented) registrarDownload(e.currentTarget);
+      }} aria-label={ariaLabel}>{children}</a>
+  );
 
   const abrir = (e: React.MouseEvent) => {
-    e.preventDefault(); onClick?.();
+    e.preventDefault();
+    onClick?.();
     try { localStorage.setItem(CHAVE, JSON.stringify({ href, nome, titulo, t: Date.now() } satisfies Pendente)); } catch {}
     setAberto(true);
   };
   function fechar() { setAberto(false); try { localStorage.removeItem(CHAVE); } catch {} }
   return (
     <>
-      <a className={className} href={href} onClick={abrir} aria-label={ariaLabel} aria-haspopup="dialog">{children}</a>
+      <a className={className} href="/entrar" onClick={abrir} aria-label={ariaLabel} aria-haspopup="dialog">{children}</a>
       {aberto && (
         <div className="baixar-fundo" onClick={fechar}>
           <div className="baixar-caixa card" role="dialog" aria-modal="true" aria-labelledby="baixar-tit" onClick={(e) => e.stopPropagation()}>
@@ -67,7 +82,7 @@ export function BaixarPendente() {
       const p = JSON.parse(localStorage.getItem(CHAVE) || "null") as Pendente | null;
       if (!p) return;
       localStorage.removeItem(CHAVE);
-      if (Date.now() - p.t > 2 * 24 * 3600 * 1000 || !p.href.startsWith("/")) return;
+      if (Date.now() - p.t > 2 * 24 * 3600 * 1000 || !p.href.startsWith("/") || new URL(p.href, location.href).origin !== location.origin) return;
       setTimeout(() => baixarAgora(p.href, p.nome), 600);
       setAviso(p.titulo ? `Pronto! O download de “${p.titulo}” começou.` : "Pronto! O download começou.");
       setTimeout(() => setAviso(null), 7000);

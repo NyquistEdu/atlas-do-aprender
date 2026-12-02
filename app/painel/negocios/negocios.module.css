@@ -1,0 +1,101 @@
+.pagina {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: 3rem;
+}
+
+.pagina :is(h2, dl) {
+  margin-top: 0;
+}
+
+.acoes, .formulario {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.formulario {
+  margin-bottom: 1rem;
+}
+
+.pagina label {
+  display: grid;
+  gap: .25rem;
+  font-weight: 650;
+  min-width: 0;
+}
+
+.pagina :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #79736b;
+  border-radius: .5rem;
+  background: var(--paper, #fff);
+  color: var(--ink, #241e19);
+  padding: .55rem;
+  font: inherit;
+}
+
+.indicadores, .duas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .8rem;
+}
+
+.indicadores > div {
+  border: 1px solid #d8d0c5;
+  border-radius: .65rem;
+  padding: .8rem;
+}
+
+.indicadores dd {
+  margin: .25rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.grafico {
+  display: grid;
+  gap: .55rem;
+}
+
+.mes {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  align-items: center;
+  gap: .6rem;
+}
+
+.barras {
+  display: grid;
+  gap: .25rem;
+}
+
+.barras span {
+  position: relative;
+  isolation: isolate;
+  background: #f6f1e9;
+  color: #232023;
+  border-radius: .3rem;
+  padding: .1rem .4rem;
+  overflow-wrap: anywhere;
+}
+
+.barras i {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: #b4d8ca;
+}
+
+.barras span + span i {
+  background: #e7c792;
+}
+
+@media (max-width: 600px) {
+  .formulario > label { flex: 1 1 9rem; }
+  .mes { grid-template-columns: 4.25rem minmax(0, 1fr); }
+}

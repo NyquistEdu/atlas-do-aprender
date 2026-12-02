@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import { guardarOrigemCadastro, origemComercial } from "@/lib/atribuicao";
 import { rastrear } from "@/lib/rastreio";
 import { useAtlas } from "./Providers";
 
@@ -71,10 +72,12 @@ export function FormAcesso({ volta, origem, botao = "Receber link de acesso" }: 
     setEstado("enviando");
     setMsgErro("");
     try { localStorage.setItem("atlas-quer-emails", querEmails ? "sim" : "nao"); } catch {}
+    const origemAquisicao = origemComercial();
     const { error } = await supabase!.auth.signInWithOtp({
       email: email.trim(),
       options: { emailRedirectTo: `${window.location.origin}${volta}` },
     });
+    if (!error) guardarOrigemCadastro(origemAquisicao);
     if (error) {
       console.error("Erro Supabase signInWithOtp:", error);
       setEstado("erro");
