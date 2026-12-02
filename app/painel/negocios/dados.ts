@@ -13,6 +13,11 @@ export type Resumo = {
   aprovados: number;
   pendentes: number;
   reembolsos: number;
+  estornos_sem_data?: number;
+  estornos_por_recebimento?: number;
+  estornos_liquidos?: number | null;
+  estornos_extrato?: number | null;
+  resultado_antes_estornos?: number | null;
   chargebacks: number;
   outros: number;
   sem_bruto: number;
@@ -47,6 +52,8 @@ export type DadosNegocios = {
   recompra: { compradoras: number; recorrentes: number; com_compra_anterior: number; sem_identificador: number };
   lancamentos: Lancamento[];
   fechado_em: string | null;
+  fechamentos_anteriores?: number;
+  estornos_posteriores?: number;
 };
 
 export const moeda = (valor: number | null) => valor === null ? "Indisponível" :
@@ -125,6 +132,10 @@ export function gerarCsv(dados: DadosNegocios): string {
     ["Resumo", "Receita líquida conhecida", r.mes, r.liquido_parcial],
     ["Resumo", "Aprovados", r.mes, r.aprovados], ["Resumo", "Pendentes", r.mes, r.pendentes],
     ["Resumo", "Reembolsos", r.mes, r.reembolsos], ["Resumo", "Chargebacks", r.mes, r.chargebacks],
+    ["Resumo", "Estornos líquidos do extrato", r.mes, r.estornos_liquidos ?? null],
+    ["Resumo", "Estornos antigos sem data", r.mes, r.estornos_sem_data ?? null],
+    ["Resumo", "Estornos datados pelo recebimento", r.mes, r.estornos_por_recebimento ?? null],
+    ["Resumo", "Resultado antes dos estornos", r.mes, r.resultado_antes_estornos ?? null],
     ["Resumo", "Status sem classificação", r.mes, r.outros], ["Resumo", "Ticket médio", r.mes, m.ticket],
     ["Resumo", "Atingimento (%)", r.mes, m.atingimento === null ? null : m.atingimento * 100],
     ["Resumo", "Valor restante", r.mes, m.restante], ["Resumo", "Pedidos estimados", r.mes, m.pedidos],

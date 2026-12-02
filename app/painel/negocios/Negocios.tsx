@@ -8,7 +8,7 @@ import { supabase } from "@/lib/supabase";
 import { DIMENSOES, faturamentoPor, gerarCsv, mesAtual, metaRealizada, moeda, rotuloMes, type DadosNegocios, type Lancamento } from "./dados";
 import styles from "./negocios.module.css";
 
-type Acao = "meta" | "lancar" | "remover" | "fechar";
+type Acao = "meta" | "lancar" | "remover" | "fechar" | "reabrir" | "estornos";
 type Edicao = { p_acao: Acao; p_valor?: number | null; p_dia?: string; p_tipo?: string; p_descricao?: string; p_id?: string };
 
 const percentual = new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 1 });
@@ -47,6 +47,8 @@ function Relatorio({ dados }: { dados: DadosNegocios }) {
     ["Pedidos estimados para a meta", m.pedidos ?? "Indisponível"],
     ["Despesas operacionais", moeda(r.despesas)],
     ["Investimentos", moeda(r.investimentos)],
+    ["Estornos líquidos", moeda(r.estornos_liquidos ?? null)],
+    ["Resultado antes dos estornos", moeda(r.resultado_antes_estornos ?? null)],
     ["Resultado operacional", moeda(r.resultado_operacional)],
     ["Saldo após investimentos", moeda(r.saldo_apos_investimentos)],
   ];
@@ -57,11 +59,11 @@ function Relatorio({ dados }: { dados: DadosNegocios }) {
         <dl className={styles.indicadores}>
           {cards.map(([nome, valor]) => <div key={nome}><dt>{nome}</dt><dd>{valor}</dd></div>)}
         </dl>
-        {r.registros === 0 && <p className="meta">Sem pedidos recebidos pelo webhook no mês. Os totais de vendas ficam indisponíveis.</p>}
+        {r.registros === 0 && <p className="meta">Sem pedidos recebidos pelo webhook no mês. Não há vendas aprovadas registradas.</p>}
         {r.sem_bruto > 0 && <p className="meta">{r.sem_bruto} pedido(s) aprovado(s) sem valor bruto. Valor conhecido: {moeda(r.bruto_parcial)}.</p>}
         {r.sem_liquido > 0 && <p className="meta">{r.sem_liquido} pedido(s) aprovado(s) sem receita líquida. Valor conhecido: {moeda(r.liquido_parcial)}.</p>}
-        {r.outros > 0 && <p className="meta">{r.outros} pedido(s) com status sem classificação. Os totais completos estão indisponíveis.</p>}
-        <p className="meta">A estimativa usa o ticket médio do mês. O resultado operacional é a receita líquida menos as despesas operacionais. O saldo também deduz os investimentos.</p>
+        {r.outros > 0 && <p className="meta">{r.outros} pedido(s) com status sem classificação ficaram fora dos totais de vendas aprovadas.</p>}
+        <p className="meta">A estimativa usa o ticket médio do mês. O resultado operacional deduz da receita líquida os estornos conciliados e as despesas operacionais. O saldo também deduz os investimentos.</p>
       </section>
       <div className={styles.duas}>
         <section className="card">
@@ -71,7 +73,10 @@ function Relatorio({ dados }: { dados: DadosNegocios }) {
             <div><dt>Reembolsados</dt><dd>{r.reembolsos}</dd></div>
             <div><dt>Chargebacks</dt><dd>{r.chargebacks}</dd></div>
           </dl>
-          <p className="meta">O mês segue a data registrada para o pedido, geralmente a aprovação. Estornos não entram no faturamento aprovado. Os status são os conhecidos no momento da consulta ou do fechamento.</p>
+          <p className="meta">Estornos seguem a data do evento ou a data de recebimento do webhook quando o evento vem sem data. O mês da aprovação conserva a venda.</p>
+          {r.estornos_por_recebimento ? <p className="meta">{r.estornos_por_recebimento} estorno(s) datado(s) pelo recebimento. Confira a data no extrato.</p> : null}
+          {r.estornos_sem_data ? <p className="meta">{r.estornos_sem_data} estorno(s) histórico(s) sem data do evento. Eles ficam pendentes de conciliação.</p> : null}
+          {r.estornos_liquidos === null && <p className="meta">Informe os estornos líquidos do extrato para calcular o resultado operacional.</p>}
         </section>
         <section className="card">
           <h2>Recompra</h2>
@@ -168,6 +173,7 @@ export default function Negocios() {
   const [gravando, setGravando] = useState(false);
   const [versao, setVersao] = useState(0);
   const [meta, setMeta] = useState("");
+  const [estornos, setEstornos] = useState("");
 
   useEffect(() => {
     if (!admin || !supabase) return;
@@ -177,6 +183,7 @@ export default function Negocios() {
       const relatorio = error ? null : data as DadosNegocios;
       setDados(relatorio);
       setMeta(relatorio?.resumo.meta?.toString() ?? "");
+      setEstornos(relatorio?.resumo.estornos_extrato?.toString() ?? "");
       if (error) setErro(error.code === "PGRST202" ? "Gestão e Negócios indisponível. Verifique a migração negocios.sql." : error.message);
     });
     return () => { ativo = false; };
@@ -190,7 +197,7 @@ export default function Negocios() {
     try {
       const { error } = await supabase.rpc("painel_negocios_editar", { p_mes: mes + "-01", ...edicao });
       if (error) { setErro(error.message); return false; }
-      setSucesso(edicao.p_acao === "fechar" ? "Mês fechado." : "Alteração salva.");
+      setSucesso(edicao.p_acao === "fechar" ? "Mês fechado." : edicao.p_acao === "reabrir" ? "Mês reaberto." : "Alteração salva.");
       setDados(null);
       setVersao((v) => v + 1);
       return true;
@@ -235,7 +242,12 @@ export default function Negocios() {
               <section className="card">
                 <h2>Meta e fechamento</h2>
                 {dados.fechado_em ? (
+                  <div className={styles.acoes}>
                   <p>Fechado em {new Date(dados.fechado_em).toLocaleString("pt-BR", { timeZone: "America/Fortaleza" })}. Meta: {dados.resumo.meta === null ? "Sem meta" : moeda(dados.resumo.meta)}.</p>
+                  <button type="button" className="btn small ghost" disabled={gravando} onClick={() => {
+                    if (window.confirm("Reabrir o mês? A versão fechada será preservada no histórico.")) void salvar({ p_acao: "reabrir" });
+                  }}>Reabrir mês</button>
+                  </div>
                 ) : (
                   <div className={styles.acoes}>
                     <form className={styles.acoes} onSubmit={(e) => {
@@ -253,8 +265,24 @@ export default function Negocios() {
                     }}>Fechar mês</button>}
                   </div>
                 )}
-                <p className="meta">O fechamento guarda os valores disponíveis no momento. Mudanças posteriores no status dos pedidos permanecem no webhook e não alteram o relatório fechado.</p>
+                {dados.fechado_em && !!dados.estornos_posteriores && <p role="status">{dados.estornos_posteriores} estorno(s) deste mês registrado(s) ou atualizado(s) após o fechamento. Reabra para conciliar.</p>}
+                {!!dados.fechamentos_anteriores && <p className="meta">{dados.fechamentos_anteriores} versão(ões) fechada(s) anteriormente preservada(s).</p>}
+                <p className="meta">O fechamento preserva os valores daquele momento. A reabertura recupera a visão atual e mantém a versão anterior no histórico.</p>
               </section>
+              {!dados.fechado_em && (
+                <section className="card">
+                  <h2>Conciliação de estornos</h2>
+                  <p className="meta">Informe o total líquido debitado no extrato da Kiwify para este mês. Deixe em branco enquanto aguarda a conferência.</p>
+                  <form className={styles.acoes} onSubmit={(e) => {
+                    e.preventDefault();
+                    void salvar({ p_acao: "estornos", p_valor: estornos === "" ? null : Number(estornos) });
+                  }}>
+                    <label>Estornos líquidos do extrato em R$<input type="number" min="0" max="9999999999.99" step="0.01"
+                      value={estornos} onChange={(e) => setEstornos(e.target.value)} /></label>
+                    <button className="btn small" type="submit" disabled={gravando}>Salvar conciliação</button>
+                  </form>
+                </section>
+              )}
               <Relatorio dados={dados} />
               <Despesas key={dados.resumo.mes} dados={dados} gravando={gravando} salvar={salvar} />
             </>
