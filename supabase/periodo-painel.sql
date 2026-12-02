@@ -41,6 +41,7 @@ begin
     'inicio', ini,
     'dias', p_dias,
     'desde', (select min(dia) from contagens),
+    'cadastro_origem_desde', (select min(dia) from contagens where evento = 'cadastro' and origem like 'c1|%'),
     'origens_desde', (select min(dia) from contagens where origem like 'v2|%'),
     -- totais por dia e evento (período atual + o anterior, para comparar)
     'serie', coalesce((select jsonb_agg(jsonb_build_object('d', dia, 'e', evento, 'n', n) order by dia)

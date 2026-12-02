@@ -10,7 +10,7 @@
  */
 import { supabase } from "@/lib/supabase";
 
-import { origemDaSessao as origem } from "@/lib/atribuicao";
+import { origemDaSessao as origem, origemDoCadastro } from "@/lib/atribuicao";
 export { origem };
 
 /** Nomes usados no código (rastrear) → nome curto na tabela. Eventos fora daqui não são contados. */
@@ -100,7 +100,7 @@ export function contar(evento: string, detalhe = "") {
   if (USO[nome]) marcarUso(USO[nome]);
   try {
     void supabase
-      .rpc("contar", { p_evento: nome, p_detalhe: limpar(detalhe, 80), p_origem: origem() })
+      .rpc("contar", { p_evento: nome, p_detalhe: limpar(detalhe, 80), p_origem: nome === "cadastro" ? origemDoCadastro() : origem() })
       .then(() => {}, () => {});
   } catch {}
 }

@@ -4,6 +4,7 @@ type Origem = Partial<Record<Campo, string>>;
 type Atribuicao = { origem: Origem; instante: number };
 
 const CHAVE_SESSAO = "atlas-origem-sessao-v2";
+const CHAVE_CADASTRO = "atlas-origem-cadastro";
 const CHAVE_COMERCIAL = "atlas-origem-comercial-v2";
 const VALIDADE = 30 * 24 * 60 * 60 * 1000;
 const DIRETO: Origem = { utm_source: "direto" };
@@ -32,7 +33,7 @@ export function rotuloAtribuicao(origem: Origem, sessao = false): string {
 }
 
 export function nomeAtribuicao(rotulo: string): string {
-  if (!rotulo.startsWith("v2|")) return rotulo;
+  if (!rotulo.startsWith("v2|") && !rotulo.startsWith("c1|")) return rotulo;
   const nomes: Record<string, string> = { s: "Fonte", m: "Meio", c: "Campanha", t: "Conteúdo" };
   return rotulo.slice(3).split("|").map((parte) => `${nomes[parte[0]] || "UTM"} ${parte.slice(2)}`).join(" / ");
 }
@@ -94,4 +95,19 @@ export function origemComercial(): Origem {
   try { salvo = ler<Atribuicao>(window.localStorage, CHAVE_COMERCIAL) ?? salvo; } catch {}
   if (salvo && Date.now() - salvo.instante < VALIDADE) return salvo.origem;
   return salvo ? DIRETO : sessao;
+}
+
+/** Guarda só os rótulos da aquisição quando o link de acesso é solicitado. */
+export function guardarOrigemCadastro(origem: Origem) {
+  try { gravar(window.localStorage, CHAVE_CADASTRO, { origem, instante: Date.now() }); } catch {}
+}
+
+export function origemDoCadastro(): string {
+  let solicitada: Atribuicao | null = null;
+  try {
+    solicitada = ler<Atribuicao>(window.localStorage, CHAVE_CADASTRO);
+    window.localStorage.removeItem(CHAVE_CADASTRO);
+  } catch {}
+  const origem = solicitada && Date.now() - solicitada.instante < VALIDADE ? solicitada.origem : origemComercial();
+  return rotuloAtribuicao(origem, true).replace(/^v2\|/, "c1|");
 }

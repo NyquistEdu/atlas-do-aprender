@@ -17,6 +17,7 @@ import { ehInterno, marcarInterno } from "@/lib/contagem";
 
 type Linha = { d: string; e: string; n: number };
 type Dados = {
+  cadastro_origem_desde?: string | null;
   origens_desde?: string | null;
   hoje: string; inicio: string; dias: number; desde: string | null;
   serie: Linha[]; origens: { o: string; e: string; n: number }[]; detalhes: { e: string; k: string; n: number }[];
@@ -524,21 +525,21 @@ export default function Painel() {
           </section>
 
           {([true, false] as const).map((sessao) => {
-            const origens = calc.origens.filter(({ o }) => o.startsWith("v2|") === sessao);
+            const origens = calc.origens.filter(({ o }) => !o.startsWith("c1|") && o.startsWith("v2|") === sessao);
             return (
           <section className="card" key={String(sessao)}>
             <h3 style={{ margin: 0 }}>{sessao ? "Aquisição da sessão" : "Origens históricas"}</h3>
             {origens.length ? (
               <div className="pn-table-wrap">
                 <table className="pn-table">
-                  <thead><tr><th>Origem</th><th>Entradas por sessão</th><th>Cadastros</th><th>{sessao ? "Downloads iniciados" : "Cliques em PDF (histórico)"}</th><th>Comprar</th></tr></thead>
+                  <thead><tr><th>Origem</th><th>Entradas por sessão</th>{!sessao && <th>Cadastros</th>}<th>{sessao ? "Downloads iniciados" : "Cliques em PDF (histórico)"}</th><th>Comprar</th></tr></thead>
                   <tbody>
                     {origens.slice(0, 12).map(({ o, v }) => {
                       const maxV = Math.max(1, ...origens.map((x) => x.v.visita || 0));
                       return (
                         <tr key={o}>
                           <td><span className="pn-ori">{sessao ? nomeAtribuicao(o) : nomeOrigem(o)}</span><span className="pn-track sm"><i style={{ width: `${((v.visita || 0) / maxV) * 100}%` }} /></span></td>
-                          <td>{fmt(v.visita || 0)}</td><td>{fmt(v.cadastro || 0)}</td><td>{fmt(v[sessao ? "download_iniciado" : "baixou"] || 0)}</td><td>{fmt(v.comprar || 0)}</td>
+                          <td>{fmt(v.visita || 0)}</td>{!sessao && <td>{fmt(v.cadastro || 0)}</td>}<td>{fmt(v[sessao ? "download_iniciado" : "baixou"] || 0)}</td><td>{fmt(v.comprar || 0)}</td>
                         </tr>
                       );
                     })}
@@ -553,6 +554,13 @@ export default function Painel() {
             );
           })}
 
+          <section className="card">
+            <h3>Origem dos cadastros</h3>
+            <p className="meta">Recupera a aquisição guardada ao pedir o link de acesso no mesmo navegador. {dados.cadastro_origem_desde && <>Primeiro registro da nova regra em {ddmm(dados.cadastro_origem_desde)}.</>}</p>
+            <Ranking itens={calc.origens.filter(({ o, v }) => o.startsWith("c1|") && v.cadastro > 0)
+              .sort((a, b) => b.v.cadastro - a.v.cadastro).slice(0, 12)
+              .map(({ o, v }) => [nomeAtribuicao(o), v.cadastro])} vazio="Nenhum cadastro com a nova regra no período." />
+          </section>
           <Acessos paginas={calc.paginas} total={calc.tot("pagina")} />
 
           <section className="pn-grid2">
