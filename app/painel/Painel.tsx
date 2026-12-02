@@ -29,7 +29,7 @@ const PERIODOS: [string, string, number, number][] = [
   ["hoje", "Hoje", 1, 0], ["ontem", "Ontem", 1, 1], ["7", "Últimos 7 dias", 7, 0], ["30", "Últimos 30 dias", 30, 0], ["90", "90 dias", 90, 0], ["365", "1 ano", 365, 0],
 ];
 const METRICAS = [
-  { k: "visita", nome: "Visitas", ajuda: "1 por sessão de navegação" },
+  { k: "visita", nome: "Entradas por sessão", ajuda: "uma entrada por sessão da aba" },
   { k: "pagina", nome: "Páginas vistas", ajuda: "cada página aberta conta 1" },
   { k: "cadastros", nome: "Novos cadastros", ajuda: "contas criadas no site" },
   { k: "baixou", nome: "Downloads", ajuda: "cliques para baixar PDF" },
@@ -151,14 +151,14 @@ function Ranking({ itens, total, vazio }: { itens: [string, number, string?][]; 
   );
 }
 
-function Funil({ etapas }: { etapas: [string, number][] }) {
-  const base = etapas[0][1];
+function EventosAgregados({ eventos }: { eventos: [string, number][] }) {
+  const maximo = Math.max(1, ...eventos.map(([, total]) => total));
   return (
     <ol className="pn-funil">
-      {etapas.map(([nome, n], i) => (
+      {eventos.map(([nome, n]) => (
         <li key={nome}>
-          <div className="pn-rank-t"><span>{nome}</span><b>{fmt(n)} <small>{i === 0 ? "" : `${pct(n, etapas[i - 1][1])} da etapa anterior`}</small></b></div>
-          <div className="pn-track big"><i style={{ width: `${base ? Math.max(n ? 1.5 : 0, (n / base) * 100) : 0}%` }} /></div>
+          <div className="pn-rank-t"><span>{nome}</span><b>{fmt(n)}</b></div>
+          <div className="pn-track big"><i style={{ width: `${(n / maximo) * 100}%` }} /></div>
         </li>
       ))}
     </ol>
@@ -443,7 +443,7 @@ export default function Painel() {
         <>
           <section className="pn-hoje" aria-label="Hoje">
             <span className="pn-hoje-t">Hoje</span>
-            {([["visita", "visitas"], ["pagina", "páginas vistas"], ["cadastros", "cadastros"], ["baixou", "downloads"], ["comprar", "cliques em Comprar"], ["diag_fim", "diagnósticos"]] as [string, string][]).map(([k, nome]) => {
+            {([["visita", "entradas por sessão"], ["pagina", "páginas vistas"], ["cadastros", "cadastros"], ["baixou", "downloads"], ["comprar", "cliques em Comprar"], ["diag_fim", "diagnósticos"]] as [string, string][]).map(([k, nome]) => {
               const v = calc.atual(k), h = v[v.length - 1] || 0, o = v[v.length - 2] || 0;
               return <span key={k} className="pn-hoje-i"><b>{fmt(h)}</b> {nome}<small>{o ? ` · ontem ${fmt(o)}` : ""}</small></span>;
             })}
@@ -473,36 +473,36 @@ export default function Painel() {
 
           <section className="pn-grid2">
             <div className="card">
-              <h3 style={{ margin: 0 }}>Da visita à compra</h3>
-              <Funil etapas={[["Visitas", calc.tot("visita")], ["Viram uma apostila ou kit", calc.tot("viu_apostila")], ["Clicaram em Comprar", calc.tot("comprar")]]} />
-              <p className="meta" style={{ margin: 0 }}>As vendas em si ficam na Kiwify; aqui é o clique que leva até lá.</p>
+              <h3 style={{ margin: 0 }}>Eventos de interesse em produtos</h3>
+              <EventosAgregados eventos={[["Entradas por sessão", calc.tot("visita")], ["Visualizações de apostilas ou kits", calc.tot("viu_apostila")], ["Cliques em Comprar", calc.tot("comprar")]]} />
+              <p className="meta" style={{ margin: 0 }}>Totais independentes. Cada evento pode ocorrer em sessões diferentes.</p>
             </div>
             <div className="card">
-              <h3 style={{ margin: 0 }}>Da visita ao cadastro</h3>
-              <Funil etapas={[["Visitas", calc.tot("visita")], ["Começaram o diagnóstico", calc.tot("diag_inicio")], ["Concluíram o diagnóstico", calc.tot("diag_fim")], ["Criaram conta", calc.tot("cadastros")]]} />
+              <h3 style={{ margin: 0 }}>Eventos de diagnóstico e cadastro</h3>
+              <EventosAgregados eventos={[["Entradas por sessão", calc.tot("visita")], ["Inícios de diagnóstico", calc.tot("diag_inicio")], ["Conclusões de diagnóstico", calc.tot("diag_fim")], ["Cadastros", calc.tot("cadastros")]]} />
             </div>
           </section>
 
           <section className="card">
-            <h3 style={{ margin: 0 }}>De onde vêm as pessoas</h3>
+            <h3 style={{ margin: 0 }}>Origem atribuída aos eventos</h3>
             {calc.origens.length ? (
               <div className="pn-table-wrap">
                 <table className="pn-table">
-                  <thead><tr><th>Origem</th><th>Visitas</th><th>Cadastros</th><th>Downloads</th><th>Comprar</th><th>Cadastro / visita</th></tr></thead>
+                  <thead><tr><th>Origem</th><th>Entradas por sessão</th><th>Cadastros</th><th>Downloads</th><th>Comprar</th></tr></thead>
                   <tbody>
                     {calc.origens.slice(0, 12).map(({ o, v }) => {
                       const maxV = Math.max(1, ...calc.origens.map((x) => x.v.visita || 0));
                       return (
                         <tr key={o}>
                           <td><span className="pn-ori">{nomeOrigem(o)}</span><span className="pn-track sm"><i style={{ width: `${((v.visita || 0) / maxV) * 100}%` }} /></span></td>
-                          <td>{fmt(v.visita || 0)}</td><td>{fmt(v.cadastro || 0)}</td><td>{fmt(v.baixou || 0)}</td><td>{fmt(v.comprar || 0)}</td><td>{pct(v.cadastro || 0, v.visita || 0)}</td>
+                          <td>{fmt(v.visita || 0)}</td><td>{fmt(v.cadastro || 0)}</td><td>{fmt(v.baixou || 0)}</td><td>{fmt(v.comprar || 0)}</td>
                         </tr>
                       );
                     })}
                   </tbody>
                 </table>
               </div>
-            ) : <p className="meta" style={{ margin: 0 }}>Ainda sem visitas no período.</p>}
+            ) : <p className="meta" style={{ margin: 0 }}>Ainda sem eventos de origem no período.</p>}
             <p className="meta" style={{ margin: 0 }}>Links com <code>?utm_source=instagram</code> aparecem separados. A origem é lembrada por 30 dias, então o cadastro feito depois ainda conta para quem trouxe a pessoa.</p>
           </section>
 
@@ -511,13 +511,13 @@ export default function Painel() {
           <section className="pn-grid2">
             <div className="card">
               <h3 style={{ margin: 0 }}>🎙️ Teste de fluência</h3>
-              <Funil etapas={[["Abriram a página", calc.pg.get("/fluencia") || 0], ["Começaram o teste", calc.tot("fluencia_inicio")], ["Terminaram o teste", calc.tot("fluencia_fim")]]} />
+              <EventosAgregados eventos={[["Abriram a página", calc.pg.get("/fluencia") || 0], ["Começaram o teste", calc.tot("fluencia_inicio")], ["Terminaram o teste", calc.tot("fluencia_fim")]]} />
               <FluenciaPerfis detalhes={dados.detalhes.filter((x) => x.e === "fluencia_fim")} />
               {dados.historico && <p className="pn-hist">Desde o início: <b>{fmt(dados.historico.fluencia_testes)}</b> testes salvos no histórico, de <b>{fmt(dados.historico.fluencia_criancas)}</b> crianças (só famílias com conta salvam).</p>}
             </div>
             <div className="card">
               <h3 style={{ margin: 0 }}>👁️ Olhar Atento</h3>
-              <Funil etapas={[["Abriram a página", calc.pg.get("/olhar-atento") || 0], ["Crianças com respostas", calc.tot("olhar_inicio")], ["Fichas terminadas", calc.tot("olhar_ficha")], ["Abriram o relatório", calc.tot("olhar_relatorio")]]} />
+              <EventosAgregados eventos={[["Abriram a página", calc.pg.get("/olhar-atento") || 0], ["Crianças com respostas", calc.tot("olhar_inicio")], ["Fichas terminadas", calc.tot("olhar_ficha")], ["Abriram o relatório", calc.tot("olhar_relatorio")]]} />
               {calc.fichas.length > 0 && <><p className="meta" style={{ margin: "6px 0 0" }}>Fichas mais terminadas</p><Ranking itens={calc.fichas.slice(0, 6)} vazio="" /></>}
               <p className="meta" style={{ margin: 0 }}>As respostas ficam só no navegador da família; aqui chega apenas a contagem.</p>
             </div>
@@ -574,7 +574,7 @@ export default function Painel() {
           <section className="pn-grid3">
             <div className="card">
               <h3 style={{ margin: 0 }}>Páginas de entrada</h3>
-              <Ranking itens={calc.juntar(calc.det("visita")).slice(0, 8)} total={calc.tot("visita")} vazio="Sem visitas no período." />
+              <Ranking itens={calc.juntar(calc.det("visita")).slice(0, 8)} total={calc.tot("visita")} vazio="Sem entradas no período." />
             </div>
             <div className="card">
               <h3 style={{ margin: 0 }}>Gratuitos mais vistos</h3>
@@ -627,7 +627,7 @@ export default function Painel() {
             <ConquistasCard />
           </section>
 
-          <p className="meta pn-nota">Contagem anônima, sem cookies, desde {dados.desde ? new Date(dados.desde + "T12:00:00Z").toLocaleDateString("pt-BR", { timeZone: "UTC" }) : "—"}. Visita conta 1 vez por sessão; downloads e cliques contam cada clique. Vendas e faturamento ficam na Kiwify.</p>
+          <p className="meta pn-nota">Contagem anônima, sem cookies, desde {dados.desde ? new Date(dados.desde + "T12:00:00Z").toLocaleDateString("pt-BR", { timeZone: "UTC" }) : "—"}. A entrada é registrada uma vez por sessão da aba. Os blocos de eventos mostram totais independentes. Downloads e cliques exibem a contagem histórica de cliques.</p>
         </>
       )}
     </div>
