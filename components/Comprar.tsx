@@ -1,7 +1,8 @@
 "use client";
 
 import { track } from "@vercel/analytics";
-import { contar, origem } from "@/lib/contagem";
+import { contar } from "@/lib/contagem";
+import { CAMPOS_UTM, origemComercial } from "@/lib/atribuicao";
 
 type Gtag = (...a: unknown[]) => void;
 
@@ -9,9 +10,11 @@ type Gtag = (...a: unknown[]) => void;
 function comOrigem(checkout: string, slug: string) {
   try {
     const u = new URL(checkout);
-    const [src, camp] = origem().split(" / ");
-    if (src && !u.searchParams.has("utm_source")) u.searchParams.set("utm_source", src);
-    if (camp && !u.searchParams.has("utm_content")) u.searchParams.set("utm_content", camp);
+    const origem = origemComercial();
+    for (const campo of CAMPOS_UTM) {
+      const valor = origem[campo];
+      if (valor && !u.searchParams.has(campo)) u.searchParams.set(campo, valor);
+    }
     if (!u.searchParams.has("utm_term")) u.searchParams.set("utm_term", slug);
     return u.toString();
   } catch { return checkout; }
