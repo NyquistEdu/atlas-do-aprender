@@ -73,7 +73,11 @@ export default function Privacidade() {
       <p>
         Quando você está com a conta aberta, o site também anota, por dia, só o tipo de uso: se baixou um material,
         imprimiu uma ficha, fez um teste, jogou um Laboratório, usou o Olhar Atento ou visitou o site. Não anotamos qual
-        arquivo, qual página nem o resultado. Isso serve apenas para sabermos quantas famílias estão usando o Atlas.
+        página você abriu nem o resultado dos testes. Isso serve para sabermos quantas famílias estão usando o Atlas.
+      </p>
+      <p>
+        Também anotamos quais PDFs gratuitos você baixou com a conta aberta e quantas vezes, para entendermos quais
+        materiais as famílias mais usam. Só a administradora do Atlas vê essa informação, e ela é apagada junto com a conta.
       </p>
 
       <h3 className="ini-h">E-mails do Atlas</h3>

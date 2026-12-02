@@ -94,6 +94,7 @@ Next.js 14 (App Router), TypeScript, Supabase (login por link no e-mail, banco e
 
 - As estatísticas do site são anônimas (`contagens`), sem identificar a pessoa; não acrescente identificadores a elas.
 - O uso por família (`uso_familia`) guarda só o **tipo** de uso por dia, para quem está logado. Não guardar arquivo, página nem resultado.
+- Exceção aprovada pela Stephanie: `cliente_pdfs` guarda, por conta logada, quais PDFs gratuitos foram baixados e quantas vezes (só a administradora vê; apaga junto com a conta). Está explicado em `/privacidade`; não ampliar sem atualizar a página.
 - Das vendas, guarda-se só um código irreversível do e-mail (HMAC). Nunca gravar e-mail, nome ou dados de pagamento da compradora.
 - Qualquer coleta nova precisa ser explicada em `/privacidade` (`app/privacidade/page.tsx`).
 
