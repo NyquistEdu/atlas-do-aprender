@@ -19,6 +19,32 @@ Dois assistentes trabalham neste repositório ao mesmo tempo. Para um não desfa
 - **Banco de dados (Supabase):** toda mudança de tabela, função ou permissão fica salva como arquivo em `supabase/` (um `.sql` por assunto, com comentário explicando como rodar). Não altere o banco só pelo painel do Supabase sem deixar o arquivo.
 - **Segredos nunca no código.** Chaves e tokens ficam nas variáveis de ambiente da Vercel (ver seção 6). A Stephanie não tem acesso à Vercel; quem configura é um aluno dela.
 
+### Quem cuida de quê
+
+A divisão é por assunto **e por arquivo**: cada um mexe nos arquivos da sua área sem precisar avisar. Nos arquivos compartilhados, avise a Stephanie antes, faça uma mudança pequena e envie logo.
+
+| Área | Quem | Arquivos principais |
+| --- | --- | --- |
+| Estratégia comercial, marketing e campanhas | ChatGPT | `ferramentas/pinterest/`, `lib/emails/modelos.ts`, `lib/novidades.ts`, `public/pins/`, `public/emails/` |
+| SEO e crescimento orgânico | ChatGPT | títulos e descrições (`metadata`) das páginas de conteúdo, sinônimos em `lib/busca.ts` |
+| Guia dos Pais (conteúdo dos artigos) | ChatGPT | `lib/guia/artigos/` (um arquivo por artigo), textos de `lib/duvidas.ts` e `lib/preocupacoes.ts` |
+| Melhorias na conversão | ChatGPT | páginas de venda, como `app/duende-tico/`, e textos de oferta |
+| Produção de apostilas e treinos | Claude | PDFs e imagens em `public/apostilas/`, `public/apostilas-pdf/` |
+| Laboratórios interativos | Claude | `app/vivas/`, `lib/viva.ts`, `lib/vivasLista.ts`, `lib/vivasSeo.ts`, `components/viva/` |
+| Funcionalidades pedagógicas | Claude | trilhas (`lib/data.ts`), diagnóstico, testes (`/fluencia`, `/consciencia-fonologica`), Olhar Atento, plano (`lib/plano*.ts`), diário, chefões, `data/mao-na-massa.json` |
+| Manutenção estrutural | Claude | `app/layout.tsx`, login, `app/api/`, `lib/contagem.ts`, `lib/supabase.ts`, dependências (`package.json`) |
+| Revisão cruzada de código | os dois | quem não escreveu revisa o pull request antes de entrar no `main` |
+
+**Arquivos compartilhados (avisar antes de mexer):**
+- `lib/apostilas.ts` (catálogo, preços e checkouts) e `lib/linhas.ts`;
+- `lib/guia/tipos.ts`, `lib/guia/index.ts` e `components/ArtigoGuia.tsx` (o formato do artigo: `/duvidas` e `/habilidades` dependem dele);
+- `app/apostilas/[slug]/page.tsx` (página de produto: conversão e conteúdo pedagógico na mesma página);
+- `components/Header.tsx`, `app/globals.css`, `next.config.mjs` (redirecionamentos), `app/sitemap.ts`;
+- `app/painel/` e tudo em `supabase/` (banco de dados);
+- `app/privacidade/page.tsx` e este `AGENTS.md`.
+
+**Contas de fora do repositório** (Meta Ads, Pinterest, Kiwify, Search Console, Supabase, Vercel, Instagram): quem planeja pode ser qualquer um, mas quem executa é quem tem acesso no momento, e só depois de combinar com a Stephanie, para ninguém mexer na mesma campanha ou configuração. Gestão financeira fica fora do repositório.
+
 ## 2. Regras de conteúdo (obrigatórias)
 
 - **Não usar a marca "Kumon"** em nenhum lugar.
