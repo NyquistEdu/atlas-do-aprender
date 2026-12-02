@@ -241,12 +241,17 @@ function VendasCard({ vendas, falta, cliques }: { vendas: Venda[] | null; falta:
 }
 
 /** O que foi baixado em cada dia: um dia por linha, abrindo a lista de materiais daquele dia. */
-function DownloadsPorDia({ linhas, falta }: { linhas: { d: string; k: string; n: number }[] | null; falta: boolean }) {
+type DownloadDia = { d: string; k: string; n: number };
+type SerieDownloads = { inicio: string | null; linhas: DownloadDia[] };
+
+function DownloadsPorDia({ linhas, falta = false, iniciados = false }: {
+  linhas: DownloadDia[] | null; falta?: boolean; iniciados?: boolean;
+}) {
   const [todos, setTodos] = useState(false);
   const dias = useMemo(() => {
     const m = new Map<string, Map<string, number>>();
     (linhas || []).forEach(({ d, k, n }) => {
-      const nome = nomeDetalhe("baixou", k);
+      const nome = k ? nomeDetalhe("baixou", k) : "Material não identificado";
       const dia = m.get(d) || new Map<string, number>();
       dia.set(nome, (dia.get(nome) || 0) + n);
       m.set(d, dia);
@@ -259,19 +264,19 @@ function DownloadsPorDia({ linhas, falta }: { linhas: { d: string; k: string; n:
   return (
     <section className="card">
       <div className="row" style={{ justifyContent: "space-between", alignItems: "baseline" }}>
-        <h3 style={{ margin: 0 }}>Cliques em PDF por dia (histórico)</h3>
-        {dias.length > 0 && <span className="meta">{fmt(soma(dias.map((x) => x.total)))} cliques em {fmt(dias.length)} {dias.length === 1 ? "dia" : "dias"}</span>}
+        <h3 style={{ margin: 0 }}>{iniciados ? "O que foi baixado por dia" : "Cliques em PDF por dia (histórico)"}</h3>
+        {dias.length > 0 && <span className="meta">{fmt(soma(dias.map((x) => x.total)))} {iniciados ? "downloads iniciados" : "cliques"} em {fmt(dias.length)} {dias.length === 1 ? "dia" : "dias"}</span>}
       </div>
       {falta ? (
         <p className="meta" style={{ margin: 0 }}>Para ver esta lista, rode uma vez no Supabase (SQL Editor › New query › Run) o arquivo <code>supabase/periodo-painel.sql</code> e clique em Atualizar.</p>
       ) : !dias.length ? (
-        <p className="meta" style={{ margin: 0 }}>Nenhum clique histórico no período.</p>
+        <p className="meta" style={{ margin: 0 }}>{iniciados ? "Nenhum download iniciado no período." : "Nenhum clique histórico no período."}</p>
       ) : (
         <>
           <div className="pn-dias">
             {vis.map((x, i) => (
               <details key={x.d} className="pn-dia" open={i === 0}>
-                <summary><span>{dia(x.d)}</span><b>{fmt(x.total)} <small>{x.total === 1 ? "clique" : "cliques"}</small></b></summary>
+                <summary><span>{dia(x.d)}</span><b>{fmt(x.total)} <small>{iniciados ? (x.total === 1 ? "download iniciado" : "downloads iniciados") : (x.total === 1 ? "clique" : "cliques")}</small></b></summary>
                 <Ranking itens={x.itens} total={x.total} vazio="" />
               </details>
             ))}
@@ -354,8 +359,8 @@ export default function Painel() {
   const [buscando, setBuscando] = useState(false);
   const [metrica, setMetrica] = useState<string>("visita");
   const [hora, setHora] = useState("");
-  const [baixados, setBaixados] = useState<{ d: string; k: string; n: number }[] | null>(null);
-  const [inicioDownloads, setInicioDownloads] = useState<string | null>(null);
+  const [baixados, setBaixados] = useState<DownloadDia[] | null>(null);
+  const [serieDownloads, setSerieDownloads] = useState<SerieDownloads | null>(null);
   const [faltaInicioDownloads, setFaltaInicioDownloads] = useState(false);
   const [faltaBaixados, setFaltaBaixados] = useState(false);
   const [vendas, setVendas] = useState<Venda[] | null>(null);
@@ -372,15 +377,15 @@ export default function Painel() {
       supabase.rpc("painel_downloads", { p_dias: dias, p_ate: ate }),
       supabase.rpc("painel_vendas", { p_dias: dias, p_ate: ate }),
       supabase.rpc("painel_familias", { p_dias: dias, p_ate: ate }),
-      supabase.rpc("painel_downloads_inicio"),
+      supabase.rpc("painel_downloads_iniciados", { p_dias: dias, p_ate: ate }),
     ]);
     setFaltaVendas(!!v.error);
     setVendas(v.error ? null : (v.data as Venda[]));
     setFamilias(f.error ? null : (f.data as Familias));
-    setInicioDownloads(inicio.error ? null : (inicio.data as string | null));
+    setSerieDownloads(inicio.error ? null : (inicio.data as SerieDownloads));
     setFaltaInicioDownloads(!!inicio.error);
     setBuscando(false);
-    setFaltaBaixados(!!b.error); setBaixados(b.error ? null : (b.data as { d: string; k: string; n: number }[]));
+    setFaltaBaixados(!!b.error); setBaixados(b.error ? null : (b.data as DownloadDia[]));
     if (error) { setErro(error.message); return; }
     setErro(""); setDados(data as Dados); setHora(new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }));
   }, [admin, dias, ate]);
@@ -433,6 +438,17 @@ export default function Painel() {
     valores = calc.atual(metrica); datas = calc.datas.slice(calc.N);
     if (calc.N > 90) { semanal = true; const v: number[] = [], d: string[] = []; for (let i = valores.length; i > 0; i -= 7) { const a = Math.max(0, i - 7); v.unshift(soma(valores.slice(a, i))); d.unshift(datas[a]); } valores = v; datas = d; }
   }
+  const inicioDownloads = serieDownloads?.inicio;
+  const datasDownloads = inicioDownloads && calc
+    ? calc.datas.slice(calc.N).filter((data) => data >= inicioDownloads)
+    : [];
+  const porDia = new Map<string, number>();
+  const porMaterial: [string, number][] = [];
+  for (const { d, k, n } of serieDownloads?.linhas ?? []) {
+    porDia.set(d, (porDia.get(d) ?? 0) + n);
+    porMaterial.push([k ? nomeDetalhe("baixou", k) : "Material não identificado", n]);
+  }
+  const totalDownloads = soma([...porDia.values()]);
   const pend = (r: Record<string, number> | undefined) => (r?.novo || 0);
 
   return (
@@ -598,13 +614,27 @@ export default function Painel() {
             ) : dados.hoje < inicioDownloads ? (
               <p className="meta">Período anterior ao primeiro registro da nova série.</p>
             ) : (
-              <p><b>{fmt(calc.tot("download_iniciado"))}</b> no período
+              <p><b>{fmt(totalDownloads)}</b> no período
                 {dados.inicio < inicioDownloads && " · cobertura parcial"}</p>
             )}
             {inicioDownloads && <p className="meta">Primeiro registro em {new Date(inicioDownloads + "T12:00:00Z").toLocaleDateString("pt-BR", { timeZone: "UTC" })}.</p>}
             <p className="meta">A contagem registra o acionamento no navegador, sem confirmação de que o arquivo foi salvo.</p>
             <p>Formulários de acesso abertos para baixar: <b>{fmt(soma(dados.detalhes.filter((x) => x.e === "abriu_entrar" && x.k === "baixar-apostila").map((x) => x.n)))}</b></p>
           </section>
+          {serieDownloads && datasDownloads.length > 0 && (
+            <>
+              <section className="card pn-main">
+                <h3>Downloads iniciados por dia</h3>
+                <Barras key={periodo} valores={datasDownloads.map((data) => porDia.get(data) ?? 0)}
+                  datas={datasDownloads} nome="Downloads iniciados" semanal={false} />
+              </section>
+              <section className="card">
+                <h3>Materiais com mais downloads iniciados</h3>
+                <Ranking itens={calc.juntar(porMaterial).slice(0, 8)} total={totalDownloads} vazio="Nenhum download iniciado no período." />
+              </section>
+              <DownloadsPorDia linhas={serieDownloads.linhas} iniciados />
+            </>
+          )}
           <DownloadsPorDia linhas={baixados} falta={faltaBaixados} />
           <div className="grid2">
             <div className="card">
