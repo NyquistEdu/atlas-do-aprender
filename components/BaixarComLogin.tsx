@@ -20,7 +20,7 @@ export function baixarAgora(href: string, nome?: string) {
   a.style.display = "none";
   document.body.appendChild(a);
   a.addEventListener("click", (e) => {
-    if (!e.defaultPrevented) registrarDownload(a);
+    if (!e.defaultPrevented) registrarDownload(a, true);
   }, { once: true });
   a.click();
   setTimeout(() => a.remove(), 500);
@@ -43,7 +43,7 @@ export default function BaixarComLogin({ href, nome, titulo, className = "btn", 
     <a className={className} href={href} download={nome || true} data-atlas-download=""
       onClick={(e) => {
         onClick?.();
-        if (!e.defaultPrevented) registrarDownload(e.currentTarget);
+        if (!e.defaultPrevented) registrarDownload(e.currentTarget, !!user);
       }} aria-label={ariaLabel}>{children}</a>
   );
 
