@@ -11,7 +11,7 @@ as $$
   where p_evento in ('visita','cadastro','pedido_planejamento','viu_apostila','comprar','afiliado','baixou',
                      'convite_visto','abriu_entrar','pediu_link','entrou','registrou_atividade','pedido_apostila',
                      'loja','diag_inicio','diag_fim','primeira_atividade','plano_pedido','plano_criado',
-                     'pagina','fluencia_inicio','fluencia_fim','olhar_inicio','olhar_ficha','olhar_relatorio',
+                     'pagina','fluencia_inicio','fluencia_fim','cf_inicio','cf_fim','olhar_inicio','olhar_ficha','olhar_relatorio',
                      'viva_jogou','viva_treino','viva_chefao','busca','recomendacao')
   on conflict (dia, evento, detalhe, origem) do update set total = public.contagens.total + 1;
 $$;
