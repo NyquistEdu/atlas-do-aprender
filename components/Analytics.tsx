@@ -5,6 +5,7 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { rastrear } from "@/lib/rastreio";
+import { registrarDownload } from "@/lib/downloads";
 import { contar } from "@/lib/contagem";
 import { PEDIR_CONSENTIMENTO } from "@/lib/consentimento";
 
@@ -62,12 +63,12 @@ function Medicao() {
   useEffect(() => {
     const ouvir = (e: MouseEvent) => {
       const a = (e.target as HTMLElement | null)?.closest?.("a") as HTMLAnchorElement | null;
-      if (!a) return;
+      if (!a || e.defaultPrevented) return;
       if (a.href.includes("amazon.com.br")) rastrear("CliqueAfiliado", { loja: "amazon", pagina: location.pathname });
-      else if (a.hasAttribute("download") || a.href.endsWith(".pdf")) rastrear("BaixouMaterial", { arquivo: a.pathname });
+      else if (a.hasAttribute("download") && !a.hasAttribute("data-atlas-download")) registrarDownload(a);
     };
-    document.addEventListener("click", ouvir, true);
-    return () => document.removeEventListener("click", ouvir, true);
+    document.addEventListener("click", ouvir);
+    return () => document.removeEventListener("click", ouvir);
   }, []);
   return null;
 }

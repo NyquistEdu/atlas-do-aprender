@@ -18,10 +18,15 @@ export function rastrear(evento: string, params: Record<string, unknown> = {}, t
     const det = (ids && String(ids[0])) || params.arquivo || params.tipo || params.origem || params.loja || "";
     contar(evento, String(det));
   }
+  rastrearTerceiros(evento, params, tentativa);
+}
+
+export function rastrearTerceiros(evento: string, params: Record<string, unknown>, tentativa = 0) {
+  if (typeof window === "undefined") return;
   const w = window as unknown as { fbq?: Fbq; gtag?: Gtag };
   // Logo após carregar a página (ex.: volta do link do e-mail) os scripts podem ainda não estar prontos.
   if (!w.fbq && !w.gtag) {
-    if (tentativa < 4) setTimeout(() => rastrear(evento, params, tentativa + 1), 1500);
+    if (tentativa < 4) setTimeout(() => rastrearTerceiros(evento, params, tentativa + 1), 1500);
     return;
   }
   try { w.fbq?.(PADRAO.has(evento) ? "track" : "trackCustom", evento, params); } catch {}

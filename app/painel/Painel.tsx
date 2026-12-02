@@ -32,7 +32,7 @@ const METRICAS = [
   { k: "visita", nome: "Entradas por sessão", ajuda: "uma entrada por sessão da aba" },
   { k: "pagina", nome: "Páginas vistas", ajuda: "cada página aberta conta 1" },
   { k: "cadastros", nome: "Novos cadastros", ajuda: "contas criadas no site" },
-  { k: "baixou", nome: "Downloads", ajuda: "cliques para baixar PDF" },
+  { k: "baixou", nome: "Cliques em PDF (histórico)", ajuda: "regra antiga, incluía cliques antes do login" },
   { k: "comprar", nome: "Cliques em Comprar", ajuda: "cliques que levam à Kiwify" },
   { k: "diag_fim", nome: "Diagnósticos concluídos", ajuda: "chegaram ao resultado" },
   { k: "loja", nome: "Cliques na Loja", ajuda: "idas ao Mercado Livre/Shopee" },
@@ -246,19 +246,19 @@ function DownloadsPorDia({ linhas, falta }: { linhas: { d: string; k: string; n:
   return (
     <section className="card">
       <div className="row" style={{ justifyContent: "space-between", alignItems: "baseline" }}>
-        <h3 style={{ margin: 0 }}>O que foi baixado por dia</h3>
-        {dias.length > 0 && <span className="meta">{fmt(soma(dias.map((x) => x.total)))} downloads em {fmt(dias.length)} {dias.length === 1 ? "dia" : "dias"}</span>}
+        <h3 style={{ margin: 0 }}>Cliques em PDF por dia (histórico)</h3>
+        {dias.length > 0 && <span className="meta">{fmt(soma(dias.map((x) => x.total)))} cliques em {fmt(dias.length)} {dias.length === 1 ? "dia" : "dias"}</span>}
       </div>
       {falta ? (
         <p className="meta" style={{ margin: 0 }}>Para ver esta lista, rode uma vez no Supabase (SQL Editor › New query › Run) o arquivo <code>supabase/downloads-por-dia.sql</code> e clique em Atualizar.</p>
       ) : !dias.length ? (
-        <p className="meta" style={{ margin: 0 }}>Nenhum download no período.</p>
+        <p className="meta" style={{ margin: 0 }}>Nenhum clique histórico no período.</p>
       ) : (
         <>
           <div className="pn-dias">
             {vis.map((x, i) => (
               <details key={x.d} className="pn-dia" open={i === 0}>
-                <summary><span>{dia(x.d)}</span><b>{fmt(x.total)} <small>{x.total === 1 ? "download" : "downloads"}</small></b></summary>
+                <summary><span>{dia(x.d)}</span><b>{fmt(x.total)} <small>{x.total === 1 ? "clique" : "cliques"}</small></b></summary>
                 <Ranking itens={x.itens} total={x.total} vazio="" />
               </details>
             ))}
@@ -342,6 +342,8 @@ export default function Painel() {
   const [metrica, setMetrica] = useState<string>("visita");
   const [hora, setHora] = useState("");
   const [baixados, setBaixados] = useState<{ d: string; k: string; n: number }[] | null>(null);
+  const [inicioDownloads, setInicioDownloads] = useState<string | null>(null);
+  const [faltaInicioDownloads, setFaltaInicioDownloads] = useState(false);
   const [faltaBaixados, setFaltaBaixados] = useState(false);
   const [vendas, setVendas] = useState<Venda[] | null>(null);
   const [faltaVendas, setFaltaVendas] = useState(false);
@@ -352,12 +354,18 @@ export default function Painel() {
   const buscar = useCallback(async () => {
     if (!supabase || !admin) return;
     setBuscando(true);
-    const [{ data, error }, b] = await Promise.all([
+    const [{ data, error }, b, v, f, inicio] = await Promise.all([
       supabase.rpc("painel_dados", { p_dias: dias, p_ate: ate }),
       supabase.rpc("painel_downloads", { p_dias: dias, p_ate: ate }),
       supabase.rpc("painel_vendas", { p_dias: dias, p_ate: ate }),
       supabase.rpc("painel_familias", { p_dias: dias, p_ate: ate }),
-    ]).then(([a, b2, v, f]) => { setFaltaVendas(!!v.error); setVendas(v.error ? null : (v.data as Venda[])); setFamilias(f.error ? null : (f.data as Familias)); return [a, b2] as const; });
+      supabase.rpc("painel_downloads_inicio"),
+    ]);
+    setFaltaVendas(!!v.error);
+    setVendas(v.error ? null : (v.data as Venda[]));
+    setFamilias(f.error ? null : (f.data as Familias));
+    setInicioDownloads(inicio.error ? null : (inicio.data as string | null));
+    setFaltaInicioDownloads(!!inicio.error);
     setBuscando(false);
     setFaltaBaixados(!!b.error); setBaixados(b.error ? null : (b.data as { d: string; k: string; n: number }[]));
     if (error) { setErro(error.message); return; }
@@ -443,7 +451,7 @@ export default function Painel() {
         <>
           <section className="pn-hoje" aria-label="Hoje">
             <span className="pn-hoje-t">Hoje</span>
-            {([["visita", "entradas por sessão"], ["pagina", "páginas vistas"], ["cadastros", "cadastros"], ["baixou", "downloads"], ["comprar", "cliques em Comprar"], ["diag_fim", "diagnósticos"]] as [string, string][]).map(([k, nome]) => {
+            {([["visita", "entradas por sessão"], ["pagina", "páginas vistas"], ["cadastros", "cadastros"], ["baixou", "cliques em PDF (histórico)"], ["comprar", "cliques em Comprar"], ["diag_fim", "diagnósticos"]] as [string, string][]).map(([k, nome]) => {
               const v = calc.atual(k), h = v[v.length - 1] || 0, o = v[v.length - 2] || 0;
               return <span key={k} className="pn-hoje-i"><b>{fmt(h)}</b> {nome}<small>{o ? ` · ontem ${fmt(o)}` : ""}</small></span>;
             })}
@@ -488,7 +496,7 @@ export default function Painel() {
             {calc.origens.length ? (
               <div className="pn-table-wrap">
                 <table className="pn-table">
-                  <thead><tr><th>Origem</th><th>Entradas por sessão</th><th>Cadastros</th><th>Downloads</th><th>Comprar</th></tr></thead>
+                  <thead><tr><th>Origem</th><th>Entradas por sessão</th><th>Cadastros</th><th>Cliques em PDF (histórico)</th><th>Comprar</th></tr></thead>
                   <tbody>
                     {calc.origens.slice(0, 12).map(({ o, v }) => {
                       const maxV = Math.max(1, ...calc.origens.map((x) => x.v.visita || 0));
@@ -552,12 +560,28 @@ export default function Painel() {
               ) : <p className="meta" style={{ margin: 0 }}>Nenhuma apostila vista no período.</p>}
             </div>
             <div className="card">
-              <h3 style={{ margin: 0 }}>Materiais mais baixados</h3>
-              <Ranking itens={calc.juntar(calc.det("baixou")).slice(0, 8)} total={calc.tot("baixou")} vazio="Nenhum download no período." />
+              <h3 style={{ margin: 0 }}>Materiais com mais cliques (histórico)</h3>
+              <Ranking itens={calc.juntar(calc.det("baixou")).slice(0, 8)} total={calc.tot("baixou")} vazio="Nenhum clique histórico no período." />
             </div>
           </section>
 
           <VendasCard vendas={vendas} falta={faltaVendas} cliques={new Map(dados.detalhes.filter((x) => x.e === "comprar").map((x) => [x.k, x.n]))} />
+          <section className="card">
+            <h3>Downloads iniciados</h3>
+            {faltaInicioDownloads ? (
+              <p className="meta">Medição indisponível. Verifique a migração <code>supabase/downloads-iniciados.sql</code>.</p>
+            ) : !inicioDownloads ? (
+              <p className="meta">A nova série ainda aguarda o primeiro download registrado.</p>
+            ) : dados.hoje < inicioDownloads ? (
+              <p className="meta">Período anterior ao primeiro registro da nova série.</p>
+            ) : (
+              <p><b>{fmt(calc.tot("download_iniciado"))}</b> no período
+                {dados.inicio < inicioDownloads && " · cobertura parcial"}</p>
+            )}
+            {inicioDownloads && <p className="meta">Primeiro registro em {new Date(inicioDownloads + "T12:00:00Z").toLocaleDateString("pt-BR", { timeZone: "UTC" })}.</p>}
+            <p className="meta">A contagem registra o acionamento no navegador, sem confirmação de que o arquivo foi salvo.</p>
+            <p>Formulários de acesso abertos para baixar: <b>{fmt(soma(dados.detalhes.filter((x) => x.e === "abriu_entrar" && x.k === "baixar-apostila").map((x) => x.n)))}</b></p>
+          </section>
           <DownloadsPorDia linhas={baixados} falta={faltaBaixados} />
           <div className="grid2">
             <div className="card">
@@ -627,7 +651,7 @@ export default function Painel() {
             <ConquistasCard />
           </section>
 
-          <p className="meta pn-nota">Contagem anônima, sem cookies, desde {dados.desde ? new Date(dados.desde + "T12:00:00Z").toLocaleDateString("pt-BR", { timeZone: "UTC" }) : "—"}. A entrada é registrada uma vez por sessão da aba. Os blocos de eventos mostram totais independentes. Downloads e cliques exibem a contagem histórica de cliques.</p>
+          <p className="meta pn-nota">Contagem anônima, sem cookies, desde {dados.desde ? new Date(dados.desde + "T12:00:00Z").toLocaleDateString("pt-BR", { timeZone: "UTC" }) : "—"}. A entrada é registrada uma vez por sessão da aba. Os blocos de eventos mostram totais independentes. A série histórica de cliques em PDF fica separada dos downloads iniciados.</p>
         </>
       )}
     </div>
