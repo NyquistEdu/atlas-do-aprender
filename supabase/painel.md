@@ -8,6 +8,7 @@ Em um banco já instalado, confira se existem as tabelas de `schema.sql`, `fluen
 2. `periodo-painel.sql` remove as assinaturas antigas de um argumento e instala `painel_dados`, `painel_downloads`, `painel_vendas` e `painel_familias` com `p_dias` e `p_ate`. O arquivo roda em uma transação.
 3. `downloads-iniciados.sql` cria as funções da nova série de downloads.
 4. `negocios.sql` cria as funções e tabelas da área administrativa.
+5. `clientes-pdfs.sql` instala **Painel → Contas e PDFs**. Mostra os e-mails existentes e começa a registrar os PDFs acionados com login após o deploy. O histórico anônimo permanece separado.
 
 Aplique os scripts antes do deploy do código. `painel.sql` e `downloads-por-dia.sql` ficam como referências de instalação para quem já seguia esses arquivos. Nenhum passo exige alteração em preços, produtos ou destinos de checkout.
 
