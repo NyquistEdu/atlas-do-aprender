@@ -11,8 +11,6 @@
  */
 export const PDFS_EM_BREVE = new Set<string>([
   // apostilas grátis fora da fase 1
-  "/apostilas-pdf/juntar-e-tirar.pdf",
-  "/apostilas-pdf/formas-e-padroes.pdf",
   "/apostilas-pdf/de-que-e-feito.pdf",
   "/apostilas-pdf/ouvir-o-mundo.pdf",
   "/apostilas-pdf/ler-bonito.pdf",
