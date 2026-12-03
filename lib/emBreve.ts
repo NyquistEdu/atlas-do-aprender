@@ -11,18 +11,13 @@
  */
 export const PDFS_EM_BREVE = new Set<string>([
   // apostilas grátis fora da fase 1
-  "/apostilas-pdf/de-que-e-feito.pdf",
-  "/apostilas-pdf/ouvir-o-mundo.pdf",
   "/apostilas-pdf/ler-bonito.pdf",
-  "/apostilas-pdf/versos-de-bolso.pdf",
-  "/apostilas-pdf/divide-ai.pdf",
   "/apostilas-pdf/detetives-de-dados.pdf",
   "/apostilas-pdf/ontem-hoje-e-amanha.pdf",
   // treinos diários fora da fase 1 (e os que vêm em kits pagos)
   "/treinos/treino-juntar-e-tirar.pdf",
   "/treinos/treino-formas-e-padroes.pdf",
   "/treinos/treino-ler-bonito.pdf",
-  "/treinos/treino-versos-de-bolso.pdf",
   "/treinos/treino-detetives-de-dados.pdf",
   "/treinos/treino-ontem-hoje-e-amanha.pdf",
   "/treinos/treino-contar-ate-cem.pdf",
