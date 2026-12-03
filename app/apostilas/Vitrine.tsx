@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { APOSTILAS, GRATUITOS, KITS, TREINOS_DO_KIT, anoNome, kitDoTreino, treinoIncluso, type Apostila, type Gratuito } from "@/lib/apostilas";
 import { ANOS, DE_SLUG, MATERIAS, SLUG, anoDeSlug, anoSlug, type Materia } from "@/lib/data";
 import Comprar from "@/components/Comprar";
+import { emBreve } from "@/lib/emBreve";
 
 type Cat = Materia | "gerais";
 const GERAIS = GRATUITOS.filter((g) => !g.materia);
@@ -103,7 +104,7 @@ export default function Vitrine() {
               <img src={`/apostilas/${g.slug}/capa.webp`} alt={`Capa do ${g.titulo}`} width={566} height={800} loading="lazy" />
             </Link>
             <div className="produto-info">
-              <div className="tags"><span className="tag cie">Gratuito</span><span className="tag">Geral</span><span className="tag">{g.publico ?? "Todas as séries"}</span></div>
+              <div className="tags">{emBreve(g.arquivo) ? <span className="tag">Em breve</span> : <span className="tag cie">Gratuito</span>}<span className="tag">Geral</span><span className="tag">{g.publico ?? "Todas as séries"}</span></div>
               <h3><Link href={`/apostilas/${g.slug}`}>{g.titulo}</Link></h3>
               <p className="meta">{g.subtitulo} · {g.paginas} páginas</p>
               <div className="row">
@@ -141,7 +142,7 @@ function CartaoTreino({ t }: { t: Gratuito }) {
         <img src={`/apostilas/${t.slug}/capa.webp`} alt={`Capa do ${t.titulo}`} width={566} height={800} loading="lazy" />
       </Link>
       <div className="produto-info">
-        <div className="tags">{kit ? <span className="tag">Incluído no kit</span> : <span className="tag cie">Gratuito</span>}<span className={`tag ${t.materia}`}>{MATERIAS[t.materia!]}</span><span className="tag">{anoNome(t.ano!)}</span><span className="tag">Treino diário</span></div>
+        <div className="tags">{kit ? <span className="tag">Incluído no kit</span> : emBreve(t.arquivo) ? <span className="tag">Em breve</span> : <span className="tag cie">Gratuito</span>}<span className={`tag ${t.materia}`}>{MATERIAS[t.materia!]}</span><span className="tag">{anoNome(t.ano!)}</span><span className="tag">Treino diário</span></div>
         <h3><Link href={`/apostilas/${t.slug}`}>{t.titulo}</Link></h3>
         <p className="meta">{t.subtitulo} · {t.paginas} páginas</p>
         <div className="row">

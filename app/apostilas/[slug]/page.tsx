@@ -9,6 +9,7 @@ import Programa from "@/components/Programa";
 import { GuiaFamilia, ProximoPasso, Sequencia } from "@/components/Sequencia";
 import BaixarComLogin from "@/components/BaixarComLogin";
 import { url, jsonLd } from "@/lib/seo";
+import { emBreve } from "@/lib/emBreve";
 
 type P = { params: { slug: string } };
 
@@ -49,7 +50,7 @@ function PaginaGratuito({ g }: { g: Gratuito }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="produto-capa-g" src={`/apostilas/${g.slug}/capa.webp`} alt={`Capa do ${g.titulo}`} width={566} height={800} />
         <div className="produto-txt">
-          <div className="tags">{kit ? <span className="tag">Incluído no kit</span> : <span className="tag cie">Gratuito</span>}<span className="tag">{g.publico ?? "Todas as séries"}</span><span className="tag">{g.paginas} páginas</span></div>
+          <div className="tags">{kit ? <span className="tag">Incluído no kit</span> : emBreve(g.arquivo) ? <span className="tag">Em breve</span> : <span className="tag cie">Gratuito</span>}<span className="tag">{g.publico ?? "Todas as séries"}</span><span className="tag">{g.paginas} páginas</span></div>
           <h1 className="hero-t">{g.titulo}</h1>
           <p className="lead">{g.subtitulo}</p>
           <p>{g.resumo}</p>
@@ -187,7 +188,7 @@ function TreinoNaApostila({ a }: { a: (typeof APOSTILAS)[number] }) {
   const junto = !!treinoIncluso(a.slug);
   return (
     <section className="card treino-ap">
-      <p className="eyebrow-i" style={{ margin: 0 }}>{junto ? "Vem junto na compra" : a.arquivo ? "Também grátis" : "Complemento grátis"}</p>
+      <p className="eyebrow-i" style={{ margin: 0 }}>{junto ? "Vem junto na compra" : emBreve(t.arquivo) ? "Em breve" : a.arquivo ? "Também grátis" : "Complemento grátis"}</p>
       <h3 style={{ margin: 0 }}>E o treino diário</h3>
       <p style={{ margin: 0 }}>A apostila ensina; o treino fixa. São {t.paginas >= 30 ? "30 folhas curtas" : `${t.paginas} páginas curtas`}, de 5 a 10 minutos cada: a criança faz uma por dia, depois de estudar a parte correspondente da apostila. Quando acerta quase tudo, passa para a próxima. Pouquinho, todo dia, até o conteúdo ficar fácil.</p>
       <ul className="dentro">{t.dentro.slice(0, 4).map((d) => <li key={d}>{d}</li>)}</ul>
@@ -202,7 +203,7 @@ function TreinoNaApostila({ a }: { a: (typeof APOSTILAS)[number] }) {
           </figure>
         ))}
       </div>
-      <p className="meta" style={{ margin: 0 }}>{junto ? <>O treino chega junto com a apostila, como um segundo PDF. <Link href={`/apostilas/${t.slug}`}>Ver o treino em detalhe</Link>.</> : <><Link href={`/apostilas/${t.slug}`}>{t.titulo}</Link>: baixe grátis com sua conta.</>}</p>
+      <p className="meta" style={{ margin: 0 }}>{junto ? <>O treino chega junto com a apostila, como um segundo PDF. <Link href={`/apostilas/${t.slug}`}>Ver o treino em detalhe</Link>.</> : emBreve(t.arquivo) ? <><Link href={`/apostilas/${t.slug}`}>{t.titulo}</Link>: volta em breve.</> : <><Link href={`/apostilas/${t.slug}`}>{t.titulo}</Link>: baixe grátis com sua conta.</>}</p>
     </section>
   );
 }
@@ -237,7 +238,7 @@ export default function Apostila({ params }: P) {
             {botao}
             {a.viva && <Link className="btn ghost" href={a.viva}>✨ Abrir o Laboratório</Link>}
           </div>
-          <p className="note">{a.arquivo ? "PDF em tamanho A4, para imprimir em casa. Gratuito por tempo limitado: pode compartilhar com outras famílias, sem alterar e sem vender." : `PDF em tamanho A4, para imprimir em casa${treinoIncluso(a.slug) ? ", com o treino diário junto" : ""}. Pix, cartão ou boleto; o acesso chega no seu e-mail.`}</p>
+          <p className="note">{!a.arquivo && !a.checkout ? "Este material volta em breve. Enquanto isso, a primeira fase de cada trilha continua grátis." : a.arquivo ? "PDF em tamanho A4, para imprimir em casa. Gratuito por tempo limitado: pode compartilhar com outras famílias, sem alterar e sem vender." : `PDF em tamanho A4, para imprimir em casa${treinoIncluso(a.slug) ? ", com o treino diário junto" : ""}. Pix, cartão ou boleto; o acesso chega no seu e-mail.`}</p>
         </div>
       </div>
       <Sequencia materia={a.materia} ano={a.ano} tema={a.tema} />
