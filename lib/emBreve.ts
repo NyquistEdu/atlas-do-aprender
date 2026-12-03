@@ -1,19 +1,16 @@
 /**
- * Materiais grátis pausados ("Em breve").
+ * PDFs que não podem ser baixados pelo site ("Em breve").
  *
- * Decisão da Stephanie (dez/2026): nas trilhas, fica grátis só a primeira fase; as apostilas e os
- * treinos das outras fases aparecem como "Em breve" até virarem produto pago ou voltarem.
- * Materiais fora das trilhas (olimpíadas, presépio, desafio, T ou D, chefões) continuam grátis.
- * Os PDFs destes caminhos saíram de `public/` (estão guardados em `ferramentas/pdfs-em-breve/`),
- * e o botão de baixar (`BaixarComLogin`) mostra "Em breve" para eles em qualquer página.
+ * Em dez/2026 a Stephanie pausou os materiais grátis fora da primeira fase das trilhas. Hoje
+ * todos eles já voltaram a ser grátis ou viraram kits pagos na Kiwify, e a lista guarda só os
+ * treinos que vêm dentro de kits pagos: se algum cadastro deixar de ligar o treino ao kit, o
+ * botão mostra "Em breve" em vez de baixar. Esses PDFs não ficam em `public/` nem no repositório
+ * (que é público); a entrega é pela área de membros da Kiwify.
  *
- * Para liberar um material de novo: tire o caminho daqui e devolva o PDF para `public/`.
+ * Para pausar um material grátis: ponha o caminho do PDF aqui e tire o arquivo de `public/`.
  */
 export const PDFS_EM_BREVE = new Set<string>([
-  // apostilas grátis fora da fase 1
-  "/apostilas-pdf/detetives-de-dados.pdf",
-  "/apostilas-pdf/ontem-hoje-e-amanha.pdf",
-  // treinos diários fora da fase 1 (e os que vêm em kits pagos)
+  // treinos que vêm dentro de kits pagos
   "/treinos/treino-juntar-e-tirar.pdf",
   "/treinos/treino-formas-e-padroes.pdf",
   "/treinos/treino-ler-bonito.pdf",
