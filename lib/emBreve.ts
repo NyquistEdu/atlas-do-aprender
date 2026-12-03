@@ -1,8 +1,9 @@
 /**
  * Materiais grátis pausados ("Em breve").
  *
- * Decisão da Stephanie (dez/2026): fica grátis só o que é da primeira fase de cada trilha.
- * Todo o resto que era grátis aparece como "Em breve" até virar produto pago ou voltar.
+ * Decisão da Stephanie (dez/2026): nas trilhas, fica grátis só a primeira fase; as apostilas e os
+ * treinos das outras fases aparecem como "Em breve" até virarem produto pago ou voltarem.
+ * Materiais fora das trilhas (olimpíadas, presépio, desafio, T ou D, chefões) continuam grátis.
  * Os PDFs destes caminhos saíram de `public/` (estão guardados em `ferramentas/pdfs-em-breve/`),
  * e o botão de baixar (`BaixarComLogin`) mostra "Em breve" para eles em qualquer página.
  *
@@ -28,24 +29,11 @@ export const PDFS_EM_BREVE = new Set<string>([
   "/treinos/treino-versos-de-bolso.pdf",
   "/treinos/treino-detetives-de-dados.pdf",
   "/treinos/treino-ontem-hoje-e-amanha.pdf",
-  "/treinos/treino-t-ou-d.pdf",
   "/treinos/treino-contar-ate-cem.pdf",
   "/treinos/treino-medir-o-mundo.pdf",
   "/treinos/treino-nomear-e-descrever.pdf",
   "/treinos/treino-olhar-o-ceu.pdf",
   "/treinos/treino-pedaco-por-pedaco.pdf",
-  // chefões de fases que não são a primeira
-  "/chefoes/chefao-matematica-3-ano-fase-3.pdf",
-  "/chefoes/chefao-ciencias-3-ano-fase-4.pdf",
-  "/chefoes/chefao-portugues-3-ano-fase-5.pdf",
-  // materiais fora das trilhas
-  "/olimpiadas/gato-de-botas.pdf",
-  "/olimpiadas/gato-de-botas-simulado-30.pdf",
-  "/olimpiadas/enquanto-ana-espera.pdf",
-  "/olimpiadas/enquanto-ana-espera-simulado-30.pdf",
-  "/olimpiadas/enquanto-ana-espera-simulado-40.pdf",
-  "/a-caminho-do-presepio.pdf",
-  "/desafios/diario-do-feijao.pdf",
 ]);
 
 export const emBreve = (href?: string) => !!href && PDFS_EM_BREVE.has(href);
