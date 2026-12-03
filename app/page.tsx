@@ -1,8 +1,8 @@
-import { LEMA } from "@/lib/lema";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ESTANTE, EXPERIMENTOS, JOGOS, TRILHAS } from "@/lib/data";
-import { GRATUITOS } from "@/lib/apostilas";
+import { GRATUITOS, KITS } from "@/lib/apostilas";
+import s from "./inicio.module.css";
 import { desafioAtual } from "@/lib/desafios";
 import { ultimasConquistas } from "@/lib/comunidade";
 import { todasFases } from "@/lib/fasesInfo";
@@ -26,9 +26,24 @@ export default async function Inicio() {
     ["3", "Um pouquinho todo dia", "15 minutos por dia, com material pronto para cada fase: treino diário para imprimir, apostila, livro, jogo e experimento. Nada para montar do zero.", "/apostilas", "Ver o material"],
   ];
   const destaque = GRATUITOS.slice(0, 6);
+  // O que os pais querem resolver: cada cartão leva ao guia que já existe sobre o assunto.
+  const preocupacoes: [string, string, string, string, string][] = [
+    ["/duvidas/como-alfabetizar-meu-filho-em-casa", "📖", "Meu filho não sabe ler", "var(--mat)", "var(--mat-bg)"],
+    ["/habilidades/le-devagar", "⏱️", "Meu filho lê devagar", "var(--sup)", "color-mix(in srgb, var(--sup) 12%, var(--card))"],
+    ["/habilidades/troca-de-letras", "🔤", "Meu filho troca letras", "var(--jog)", "var(--jog-bg)"],
+    ["/duvidas/dificuldade-em-matematica", "🔢", "Dificuldade em matemática", "var(--cie)", "var(--cie-bg)"],
+    ["/habilidades/le-mas-nao-entende", "💭", "Meu filho não entende o que lê", "var(--por)", "var(--por-bg)"],
+    ["/essencial", "🎒", "Quero complementar a escola", "var(--ess)", "color-mix(in srgb, var(--ess) 10%, var(--card))"],
+  ];
+  const programas = ["primeiras-leituras", "leitor-30-dias", "leitor-fluente"]
+    .map((slug) => KITS.find((k) => k.slug === slug))
+    .filter((k): k is (typeof KITS)[number] => !!k);
+  const comecar: [string, string, string, string][] = [
+    ["/diagnostico", "🧭", "Diagnóstico", "5 minutos para ver a fase da criança em Português, Matemática e Ciências"],
+    ["/fluencia", "📖", "Teste de fluência", "Palavras por minuto, precisão e compreensão de quem já lê"],
+    ["/consciencia-fonologica", "🗣️", "Teste de consciência fonológica", "Para quem ainda não lê: rimas, sílabas e sons, só com a voz"],
+  ];
   const extras: [string, string, string, string][] = [
-    ["/fluencia", "Teste de fluência", "10 minutos para ver como a criança lê: palavras por minuto, precisão e compreensão", "var(--por)"],
-    ["/consciencia-fonologica", "Teste de consciência fonológica", "Para quem ainda não lê: rimas, sílabas e sons, em 10 minutos, só com a voz", "var(--por)"],
     ["/comunidade", "Comunidade", "Desafio do mês, mural de conquistas e dicas das famílias", "var(--jog)"],
     ["/duvidas", "Pergunte à professora", "Mande sua dúvida; eu respondo pessoalmente", "var(--mat)"],
     ["/livros", "Livros", `${livros} indicações, por tema e na estante de Formação`, "var(--jog)"],
@@ -45,11 +60,10 @@ export default async function Inicio() {
       <section className="ini-hero">
         <span className="selo" aria-hidden="true">grátis para famílias</span>
         <p className="eyebrow-i">feito por uma professora e mãe de&nbsp;3</p>
-        <h1 className="hero-t">Atlas do Aprender</h1>
-        <p className="lema">{LEMA}</p>
-        <p className="lead">O Atlas encontra as <b>lacunas de aprendizagem</b> da criança e entrega <b>o caminho e o material</b> para resolvê-las, em <b>15 minutos por dia</b>. Português, Matemática e Ciências, da alfabetização ao 5º ano, para usar em casa junto com a escola.</p>
+        <h1 className="hero-t">Seu filho tem dificuldade para aprender?</h1>
+        <p className="lead">Descubra o que ele já sabe e o que falta, e receba <b>o caminho e o material</b> para ajudar em casa, em <b>15 minutos por dia</b>. Da alfabetização ao 5º ano.</p>
         <div className="row">
-          <Link className="btn" href="/diagnostico">Descobrir onde meu filho está →</Link>
+          <Link className="btn" href="/diagnostico">Descobrir por onde começar →</Link>
           <Link className="ini-sec" href="/trilhas/portugues/1-ano">ou ver o mapa das trilhas</Link>
         </div>
         <form className="ini-busca" action="/busca" role="search">
@@ -59,7 +73,50 @@ export default async function Inicio() {
         <p className="meta" style={{ margin: 0 }}>A maior parte é gratuita, e a primeira fase de cada matéria também. A conta grátis serve para guardar o progresso de cada criança.</p>
       </section>
 
-      <h2 className="ini-h"><span className="ini-kick">cada criança tem o seu caminho</span><span className="marca">Encontre o seu</span></h2>
+      <h2 className="ini-h"><span className="ini-kick">comece pelo que importa para você</span><span className="marca">O que mais preocupa você hoje?</span></h2>
+      <div className={s.preoc}>
+        {preocupacoes.map(([href, icone, t, cor, fundo]) => (
+          <Link key={href} href={href} className={s.p} style={{ ["--pc" as string]: cor, ["--pb" as string]: fundo }}>
+            <i aria-hidden="true">{icone}</i>
+            <b>{t}</b>
+            <span>Encontrar ajuda →</span>
+          </Link>
+        ))}
+      </div>
+
+      <div className="row" style={{ justifyContent: "space-between", alignItems: "baseline" }}>
+        <h2 className="ini-h"><span className="ini-kick">30 dias, 15 minutos por dia</span><span className="marca">Programas completos de leitura</span></h2>
+        <Link href="/apostilas">Ver todos os kits →</Link>
+      </div>
+      <div className={s.prog}>
+        {programas.map((k) => {
+          const [nome, foco] = k.titulo.split(" · ");
+          return (
+            <Link key={k.slug} href={`/apostilas/${k.slug}`} className={s.k}>
+              <img src={`/apostilas/${k.slug}/capa.webp`} alt="" width={566} height={800} loading="lazy" />
+              <div>
+                <small>{k.publico.replace(/ \(.*\)$/, "")}</small>
+                <b>{nome}</b>
+                <span>{foco}</span>
+                <em>{k.preco} · Conhecer o programa →</em>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+
+      <h2 className="ini-h"><span className="ini-kick">sem pagar nada</span><span className="marca">Comece gratuitamente</span></h2>
+      <div className={s.gratis}>
+        {comecar.map(([href, icone, t, d]) => (
+          <Link key={href} href={href} className={s.g}>
+            <i aria-hidden="true">{icone}</i>
+            <b>{t}</b>
+            <span>{d}</span>
+          </Link>
+        ))}
+      </div>
+
+      <h2 className="ini-h"><span className="ini-kick">cada criança tem o seu caminho</span><span className="marca">Ou explore por caminho</span></h2>
       <Portas />
 
       <h2 className="ini-h"><span className="ini-kick">em 3 passos</span><span className="marca">Como funciona</span></h2>
