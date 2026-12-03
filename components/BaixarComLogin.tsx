@@ -9,6 +9,7 @@ import { registrarDownload } from "@/lib/downloads";
 import { usePathname } from "next/navigation";
 import { useAtlas } from "./Providers";
 import { FormAcesso, SELO_CONTA } from "./Acesso";
+import { emBreve } from "@/lib/emBreve";
 
 const CHAVE = "atlas-baixar-pendente";
 type Pendente = { href: string; nome?: string; titulo?: string; t: number };
@@ -32,11 +33,22 @@ export default function BaixarComLogin({ href, nome, titulo, className = "btn", 
   const { configurado, user } = useAtlas();
   const path = usePathname() || "/";
   const [aberto, setAberto] = useState(false);
+  const pausado = emBreve(href);
   useEffect(() => {
     if (!aberto) return;
     const esc = (e: KeyboardEvent) => e.key === "Escape" && fechar();
     window.addEventListener("keydown", esc); return () => window.removeEventListener("keydown", esc);
   }, [aberto]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // material grátis pausado (lib/emBreve.ts): mostra "Em breve" no lugar do download
+  if (pausado) {
+    const padrao = children === "Baixar grátis" || typeof children === "string";
+    return (
+      <span className={`${className} em-breve`} aria-disabled="true" aria-label={ariaLabel ? `${ariaLabel} (em breve)` : undefined} title="Em breve">
+        {padrao ? "Em breve" : children}
+      </span>
+    );
+  }
 
   // sem login configurado (ambiente de teste) ou já logado: baixa direto
   if (!configurado || user) return (

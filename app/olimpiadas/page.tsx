@@ -6,6 +6,7 @@ import { KITS } from "@/lib/apostilas";
 const KITS_OLIMPIADA = KITS.filter((k) => k.slug === "rapunzel-olimpiada" && k.checkout);
 import ListaOlimpiadas from "./ListaOlimpiadas";
 import { CONTATO } from "@/lib/contato";
+import { emBreve } from "@/lib/emBreve";
 
 export const metadata: Metadata = {
   title: "Olimpíadas para crianças com inscrição individual",
@@ -49,7 +50,7 @@ export default function Olimpiadas() {
               <img src={`/olimpiadas/${m.slug}.webp`} alt={`Capa da apostila ${m.titulo}`} width={566} height={800} loading="lazy" />
             </BaixarComLogin>
             <div className="produto-info">
-              <div className="tags"><span className="tag cie">Gratuito · edição 2026</span><span className="tag por">{m.competicao.split(" · ")[1]}</span></div>
+              <div className="tags">{emBreve(m.arquivo) ? <span className="tag">Em breve</span> : <span className="tag cie">Gratuito · edição 2026</span>}<span className="tag por">{m.competicao.split(" · ")[1]}</span></div>
               <h3>{m.titulo}</h3>
               <p className="meta">{m.autor} · {m.paginas} páginas</p>
               <p style={{ margin: 0 }}>{m.resumo}</p>
