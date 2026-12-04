@@ -743,6 +743,9 @@
   "seg": "Faça na área externa ou dentro da bacia. O adulto usa o estilete para recortar o isopor. Enxugue o chão para ninguém escorregar.",
   "dica": "Pás todas do mesmo tamanho e bem espalhadas. Roda desequilibrada gira aos trancos!",
   "foto": "roda d'água feita de bandeja de isopor branca com pás, apoiada em dois copos dentro de uma bacia, água caindo de uma jarra sobre as pás",
+  "fotoAlt": "Roda-d’água de isopor entre dois copos, com água da jarra caindo sobre as pás",
+  "guiaPdf": "/mao-na-massa/roda-dagua.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
   "temas": [
    "cie5-4"
   ]
