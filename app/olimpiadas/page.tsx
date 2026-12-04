@@ -27,7 +27,7 @@ export default function Olimpiadas({ searchParams }: { searchParams: { inscricao
         <p>Uma olimpíada pode despertar a curiosidade da criança, dar um motivo para estudar aos poucos e mostrar que errar também faz parte de aprender. Escolham juntos um desafio que combine com a idade e com o que ela gosta.</p>
       </header>
       <section aria-labelledby="escolher-inscricao" className={styles.escolha}>
-        <h2 id="escolher-inscricao">Como vocês querem participar?</h2>
+        <h2 id="escolher-inscricao">Veja as olimpíadas por tipo de inscrição</h2>
         <div className={styles.opcoes}>
           {MODALIDADES.map(({ id, titulo, descricao, simbolo }) => (
             <Link key={id} href={`/olimpiadas?inscricao=${id}#olimpiadas-lista`} aria-current={modo?.id === id ? "page" : undefined} className={styles.opcao} data-modo={id}>
