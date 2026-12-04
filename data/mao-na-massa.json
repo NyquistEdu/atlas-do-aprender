@@ -5640,5 +5640,49 @@
   "temas": [
    "por5-4"
   ]
+ },
+ {
+  "slug": "flocos-de-neve-de-papel",
+  "n": "Flocos de neve de papel",
+  "sub": "Dobre, recorte e abra o papel para descobrir como um mesmo recorte se repete no floco.",
+  "est": "num",
+  "a": "mat",
+  "y": "4",
+  "idade": "8 a 11 anos",
+  "tm": "25 minutos",
+  "nivel": 2,
+  "adulto": "Ajuda a dobrar e recortar",
+  "sujeira": "Pouca",
+  "ideia": "Simetria por dobradura",
+  "mat": [
+   "1 folha de papel sulfite A4 por floco",
+   "Tesoura sem ponta",
+   "Lápis para marcar os recortes",
+   "Guia ilustrado com três modelos"
+  ],
+  "comprar": "",
+  "palpite": "Se você fizer um recorte pequeno no papel dobrado, em quantos lugares ele vai aparecer quando abrir?",
+  "st": [
+   "Leve um canto da folha até a borda oposta, alinhando as bordas. Corte a faixa que sobrou e abra para ver o quadrado.",
+   "Dobre o quadrado na diagonal. Depois, junte as duas pontas da borda comprida do triângulo.",
+   "Com a ponta azul do guia para baixo, divida o papel em três partes iguais. Dobre o lado esquerdo para a direita e sobreponha o direito.",
+   "Escolha um modelo no guia: Estrela, Cristal ou Raminhos. Copie as linhas rosas no papel dobrado.",
+   "Recorte nas linhas marcadas. Preserve a ponta que será o centro e deixe papel entre os recortes dos dois lados.",
+   "Abra com cuidado, conte quantas vezes um recorte aparece e compare com seu palpite."
+  ],
+  "ad": [
+   3,
+   5
+  ],
+  "como": "A tesoura atravessa várias camadas de uma vez. Quando você abre a folha, as marcas do mesmo corte aparecem em vários pontos. As dobras ajudam a encontrar partes que se espelham e a perceber a simetria.",
+  "turbine": "Faça dois flocos com a mesma dobra e mude apenas um corte. Abra os dois lado a lado e descubra o que mudou no desenho.",
+  "seg": "Use tesoura sem ponta. Peça ao adulto para cortar onde o papel ficar grosso.",
+  "dica": "Faça cortes pequenos no primeiro floco. Deixe a ponta do centro inteirinha!",
+  "foto": "ilustração dos modelos abertos Estrela, Cristal e Raminhos do guia de recorte, lado a lado",
+  "fotoAlt": "Três modelos de flocos abertos: Estrela, Cristal e Raminhos",
+  "guiaPdf": "/mao-na-massa/flocos-de-neve-de-papel.pdf",
+  "temas": [
+   "mat4-5"
+  ]
  }
 ]

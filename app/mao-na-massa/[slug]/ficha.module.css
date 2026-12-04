@@ -1,0 +1,24 @@
+@media print {
+  .impressaoComGuia :global(.mm-alto) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .impressaoComGuia :global(.mm-foto) {
+    aspect-ratio: 2 / 1;
+  }
+
+  .impressaoComGuia :global(.mm-passos) {
+    font-size: 10pt;
+    line-height: 1.3;
+  }
+
+  .impressaoComGuia :global(.mm-info) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .impressaoComGuia :global(.mm-info) > div {
+    padding: 5px 8px;
+    gap: 6px;
+  }
+}
