@@ -41,7 +41,7 @@ type ParteId = "palavras" | "pseudo" | "texto";
 const PARTES: { id: ParteId; nome: string; prep: string }[] = [
   { id: "palavras", nome: "Palavras", prep: "A criança lê as palavras em voz alta, da esquerda para a direita, linha por linha. Quando ela errar, toque na palavra. Não corrija e não ajude: se ela travar por 3 segundos, diga “pode passar para a próxima” e marque a palavra como erro." },
   { id: "pseudo", nome: "Palavras inventadas", prep: "Agora são palavras que não existem. Avise a criança: “estas palavras são inventadas, leia do jeito que está escrito”. Elas mostram se ela realmente junta as letras e os sons, sem adivinhar. Toque nas que ela errar." },
-  { id: "texto", nome: "Texto", prep: "A criança lê o texto em voz alta, sem ler o título. Toque nas palavras que ela errar. Quando o minuto acabar, você vai tocar na última palavra que ela leu. Preste atenção também no jeito de ler: depois vamos perguntar sobre o ritmo e a expressão." },
+  { id: "texto", nome: "Texto", prep: "A criança lê o texto em voz alta, sem ler o título. Toque nas palavras que ela errar. Preste atenção também no jeito de ler: depois vamos perguntar sobre o ritmo e a expressão." },
 ];
 const IDADES = ["5", "6", "7", "8", "9", "10", "11", "12"];
 const ANOS: [string, string][] = [["1", "1º ano"], ["2", "2º ano"], ["3", "3º ano"], ["4", "4º ano"], ["5", "5º ano"]];
@@ -124,7 +124,16 @@ export default function Fluencia() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lendo]);
 
-  const topo = () => document.getElementById("flu")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const topo = () => {
+    const teste = document.getElementById("flu");
+    if (!teste) return;
+    const cabecalho = document.querySelector("header.top");
+    const baseCabecalho = Math.max(0, cabecalho?.getBoundingClientRect().bottom ?? 0);
+    window.scrollTo({
+      top: window.scrollY + teste.getBoundingClientRect().top - baseCabecalho - 12,
+      behavior: "smooth",
+    });
+  };
   const parteAtual = "p" in fase ? PARTES[fase.p] : null;
   const itens = (id: ParteId): string[] => (id === "palavras" ? dados.palavras : id === "pseudo" ? dados.pseudo : tokens(dados.texto).filter((x) => x.w).map((x) => x.t));
 
@@ -258,7 +267,7 @@ export default function Fluencia() {
         <p className="eyebrow-i" style={{ margin: 0 }}>Etapa {fase.p + 1} de 3 · {P.nome}</p>
         <h2 style={{ margin: 0 }}>Para o adulto</h2>
         <p style={{ margin: 0 }}>{P.prep}</p>
-        <p className="meta" style={{ margin: 0 }}>O cronômetro de 1 minuto começa quando você tocar no botão. Se ela ler tudo antes, toque em “Ela terminou”.</p>
+        <p className="meta" style={{ margin: 0 }}>O cronômetro de 1 minuto começa quando você tocar no botão. Quando o tempo acabar, toque na última palavra que ela leu. Se ela ler tudo antes, toque em “Ela terminou”.</p>
         <div className="row" style={{ gap: 10 }}>
           <button className="btn" type="button" onClick={() => { setFase({ f: "lendo", p: fase.p }); topo(); }}>Começar: 1 minuto</button>
           {fase.p > 0 && <button className="btn ghost" type="button" onClick={() => pular(fase.p)}>Ela ainda não consegue: pular etapa</button>}
@@ -276,10 +285,7 @@ export default function Fluencia() {
     let k = -1;
     return (
       <section className="card diag flu-tela">
-        <div className="flu-topo">
-          <span className="eyebrow-i" style={{ margin: 0 }}>{P.nome}</span>
-          {parou ? <b className="flu-aviso">Toque na última palavra que ela leu</b> : <span className={`flu-relogio${resta <= 10 ? " fim" : ""}`} aria-live="off">{resta}s</span>}
-        </div>
+        <p className="eyebrow-i" style={{ margin: 0 }}>{P.nome}</p>
         {P.id === "texto" ? (
           <div className="flu-texto">
             <h3>{dados.titulo}</h3>
@@ -296,17 +302,26 @@ export default function Fluencia() {
             {itens(P.id).map((w, i) => <button key={i} type="button" className={marca(i)} onClick={() => tocar(i)}>{w}</button>)}
           </div>
         )}
-        <div className="flu-rodape">
+        <div className={`flu-rodape${parou ? " tempo-encerrado" : ""}`}>
+          <div className={`flu-relogio${resta <= 10 ? " fim" : ""}`} role="timer" aria-live="off">
+            <span>Tempo restante</span>
+            <b>{parou ? "0:00" : `${Math.floor(resta / 60)}:${String(resta % 60).padStart(2, "0")}`}</b>
+          </div>
+          <div className="flu-aviso" role="status">
+            {parou ? (
+              <>
+                <span>Tempo encerrado</span>
+                <b>Toque na última palavra que ela leu.</b>
+                {e.lidas > 0 && <small>{e.lidas} lidas · {Object.keys(e.erros).length} erros</small>}
+              </>
+            ) : (
+              <span>Toque nas palavras que ela errar. Toque de novo para desfazer.</span>
+            )}
+          </div>
           {parou ? (
-            <>
-              <span className="meta">{e.lidas ? `${e.lidas} lidas · ${Object.keys(e.erros).length} erros` : "Toque na última palavra lida"}</span>
-              <button className="btn" type="button" disabled={!e.lidas && Object.keys(e.erros).length > 0} onClick={confirmarParada}>{e.lidas ? "Confirmar" : "Ela não leu nenhuma"}</button>
-            </>
+            <button className="btn small" type="button" disabled={!e.lidas && Object.keys(e.erros).length > 0} onClick={confirmarParada}>{e.lidas ? "Confirmar" : "Ela não leu nenhuma"}</button>
           ) : (
-            <>
-              <span className="meta">Toque nas palavras que ela errar. Tocou sem querer? Toque de novo.</span>
-              <button className="btn ghost" type="button" onClick={terminouAntes}>Ela terminou</button>
-            </>
+            <button className="btn small ghost" type="button" onClick={terminouAntes}>Ela terminou</button>
           )}
         </div>
       </section>
