@@ -1,79 +1,63 @@
 import type { Metadata } from "next";
-import BaixarComLogin from "@/components/BaixarComLogin";
-import { MATERIAIS, PELA_ESCOLA } from "@/lib/olimpiadas";
-import { KITS } from "@/lib/apostilas";
-
-const KITS_OLIMPIADA = KITS.filter((k) => k.slug === "rapunzel-olimpiada" && k.checkout);
-import ListaOlimpiadas from "./ListaOlimpiadas";
+import Link from "next/link";
 import { CONTATO } from "@/lib/contato";
-import { emBreve } from "@/lib/emBreve";
+import { INDIVIDUAIS, PELA_ESCOLA } from "@/lib/olimpiadas";
+import ListaOlimpiadas from "./ListaOlimpiadas";
+import PreparoLiteratura from "./PreparoLiteratura";
+import styles from "./olimpiadas.module.css";
 
 export const metadata: Metadata = {
-  title: "Olimpíadas para crianças com inscrição individual",
+  title: "Olimpíadas para crianças: inscrição individual ou pela escola",
   alternates: { canonical: "/olimpiadas" },
-  description: "Olimpíadas em que a criança pode se inscrever sem depender da escola, como a Olimpíada de Literatura, e materiais gratuitos do Atlas para se preparar.",
+  description: "Encontre olimpíadas para crianças dos anos iniciais, escolha como se inscrever e veja materiais para se preparar.",
 };
 
-export default function Olimpiadas() {
+const MODALIDADES = [
+  { id: "individual", titulo: "Inscrição individual", descricao: "A família faz a inscrição diretamente com a organização.", simbolo: "👤" },
+  { id: "escola", titulo: "Inscrição pela escola", descricao: "A escola ou um professor inscreve os alunos.", simbolo: "🏫" },
+] as const;
+
+export default function Olimpiadas({ searchParams }: { searchParams: { inscricao?: string | string[] } }) {
+  const modo = MODALIDADES.find(({ id }) => id === searchParams.inscricao);
+
   return (
-    <div className="wrap">
-      <p className="eyebrow-i">Para ir além</p>
-      <h1 className="hero-t">Olimpíadas para crianças</h1>
-      <p className="lead">Olimpíadas dão um objetivo para estudar, ensinam a lidar com prova e tempo e celebram o esforço. Aqui estão as que aceitam crianças dos anos iniciais e em que a família pode fazer a inscrição sozinha, além dos materiais que preparamos para elas.</p>
+    <div className={`wrap ${styles.pagina}`}>
+      <header className={styles.abertura}>
+        <h1>Olimpíadas para crianças</h1>
+        <p>Uma olimpíada pode despertar a curiosidade da criança, dar um motivo para estudar aos poucos e mostrar que errar também faz parte de aprender. Escolham juntos um desafio que combine com a idade e com o que ela gosta.</p>
+      </header>
+      <section aria-labelledby="escolher-inscricao" className={styles.escolha}>
+        <h2 id="escolher-inscricao">Como vocês querem participar?</h2>
+        <div className={styles.opcoes}>
+          {MODALIDADES.map(({ id, titulo, descricao, simbolo }) => (
+            <Link key={id} href={`/olimpiadas?inscricao=${id}#olimpiadas-lista`} aria-current={modo?.id === id ? "page" : undefined} className={styles.opcao} data-modo={id}>
+              <span className={styles.simbolo} aria-hidden="true">{simbolo}</span>
+              <span><strong>{titulo}</strong><small>{descricao}</small></span>
+              <span className={styles.seta} aria-hidden="true">→</span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
-      <h3 className="sec-t">Inscrição individual, sem depender da escola</h3>
-      <ListaOlimpiadas />
+      {modo && (
+        <section className={styles.resultados} id="olimpiadas-lista" aria-labelledby="olimpiadas-titulo">
+          <header>
+            <h2 id="olimpiadas-titulo">{modo.titulo}</h2>
+            <p className="lead">{modo.id === "individual"
+              ? "Escolha pela área ou pelas inscrições abertas. Algumas também recebem inscrições de escolas."
+              : "Pergunte à escola se ela já participa ou se pode inscrever a turma. Algumas também aceitam inscrições da família."}</p>
+          </header>
+          <ListaOlimpiadas key={modo.id} olimpiadas={modo.id === "individual" ? INDIVIDUAIS : PELA_ESCOLA} />
+        </section>
+      )}
 
-      <h3 className="sec-t">Materiais do Atlas para a Olimpíada de Literatura</h3>
-      <p className="meta">Kits e apostilas para preparar as competições. Material independente, sem ligação com a organização da olimpíada.</p>
-      <div className="vitrine">
-        {KITS_OLIMPIADA.map((k) => (
-          <article className="produto" key={k.slug} style={{ ["--sc" as string]: "var(--por)" }}>
-            <a href={`/apostilas/${k.slug}`} className="produto-capa" aria-label={`Ver ${k.titulo}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/apostilas/${k.slug}/capa.webp`} alt={`Capa do ${k.titulo}`} width={800} height={1131} loading="lazy" />
-            </a>
-            <div className="produto-info">
-              <div className="tags"><span className="tag mat">Próxima edição</span><span className="tag por">Mirim 29</span></div>
-              <h3>{k.titulo.split(" · ")[0]} · kit de preparação</h3>
-              <p className="meta">conto dos Irmãos Grimm · {k.paginas} páginas · {k.preco}</p>
-              <p style={{ margin: 0 }}>{k.subtitulo}.</p>
-              <ul className="dentro">{k.dentro.slice(1, 5).map((d) => <li key={d}>{d}</li>)}</ul>
-              <div className="row"><a className="btn small" href={`/apostilas/${k.slug}`}>Ver o kit · {k.preco}</a></div>
-            </div>
-          </article>
-        ))}
-        {MATERIAIS.map((m) => (
-          <article className="produto" key={m.slug} style={{ ["--sc" as string]: "var(--por)" }}>
-            <BaixarComLogin href={m.arquivo} nome={m.nomeArquivo} titulo={m.titulo} className="produto-capa" ariaLabel={`Baixar ${m.titulo}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/olimpiadas/${m.slug}.webp`} alt={`Capa da apostila ${m.titulo}`} width={566} height={800} loading="lazy" />
-            </BaixarComLogin>
-            <div className="produto-info">
-              <div className="tags">{emBreve(m.arquivo) ? <span className="tag">Em breve</span> : <span className="tag cie">Gratuito · edição 2026</span>}<span className="tag por">{m.competicao.split(" · ")[1]}</span></div>
-              <h3>{m.titulo}</h3>
-              <p className="meta">{m.autor} · {m.paginas} páginas</p>
-              <p style={{ margin: 0 }}>{m.resumo}</p>
-              <ul className="dentro">{m.dentro.map((d) => <li key={d}>{d}</li>)}</ul>
-              <div className="row"><BaixarComLogin className="btn small" href={m.arquivo} nome={m.nomeArquivo} titulo={m.titulo} /><a className="btn small ghost" href={`/apostilas/olimpiada-${m.slug}`}>Ver páginas</a></div>
-            </div>
-          </article>
-        ))}
-      </div>
+      <PreparoLiteratura />
 
-      <h3 className="sec-t">Pela escola: vale perguntar</h3>
-      <p className="meta">Estas também aceitam os anos iniciais, mas a inscrição é feita pela escola. Se a criança estuda numa escola, pergunte se ela participa.</p>
-      <div className="card">
-        <ul className="escola">
-          {PELA_ESCOLA.map(([n, q, d]) => <li key={n}><b>{n}</b> <span className="meta">· {q}</span><br />{d}</li>)}
-        </ul>
-      </div>
-
-      <div className="feedback">
-        <p className="feedback-t">Dicas para a preparação</p>
-        <p>Comece cedo e em doses pequenas: 15 minutos por dia rendem mais que uma maratona na véspera. Leia o livro mais de uma vez, faça simulados com relógio e, no dia, escolha um horário calmo. Nas provas em que se pode consultar o texto, ensine a criança a voltar ao livro antes de responder.</p>
-        <p className="note">Datas e valores são da edição 2026 e mudam a cada ano: confira sempre no site oficial. As internacionais são feitas pela Olimpíadas Internacionais (Mathletes), representante no Brasil, e algumas têm prova em inglês. Conhece outra olimpíada aberta a crianças? <a href={`mailto:${CONTATO.email}`}>Escreva para a gente</a>.</p>
-      </div>
+      <aside className="feedback">
+        <p className="feedback-t">Como começar a preparação</p>
+        <p>Comecem com sessões curtas. Façam uma prova anterior juntos para conhecer o formato. Se a prova for com consulta, pratiquem encontrar a informação no texto. Confiram prazos, valores e regras no site de cada organização.</p>
+        <p className="note">Conhece outra olimpíada aberta a crianças? <a href={`mailto:${CONTATO.email}`}>Escreva para a gente</a>.</p>
+      </aside>
     </div>
   );
 }

@@ -1,0 +1,55 @@
+.pagina{gap:28px}
+.abertura{
+  padding:clamp(24px,5.6vw,56px);border:2px solid #1d2433;border-radius:20px;
+  background:radial-gradient(ellipse at 100% 0,#354d82,transparent 65%),#202f56;color:#fff8ec;
+  box-shadow:5px 6px 0 var(--sun);
+}
+.abertura h1{max-width:17ch;font-size:clamp(2.1rem,7vw,4rem);font-weight:800;line-height:1.04;letter-spacing:-.035em}
+.abertura p{max-width:61ch;margin:14px 0 0;color:#e8eefb;font-size:clamp(1rem,2vw,1.18rem)}
+.escolha,.resultados{display:grid;gap:14px}
+.escolha h2,.resultados h2{font-size:clamp(1.42rem,3.7vw,2.1rem);font-weight:800;line-height:1.15}
+.resultados header p{margin-top:7px}
+.resultados,.candura{scroll-margin-top:8rem}
+.opcoes,.catalogo,.literatura,.arquivoGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.opcao{
+  display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;
+  padding:16px;border:2px solid var(--ink);border-radius:14px;background:var(--mat-bg);color:var(--ink);
+  box-shadow:3px 3px 0 var(--ink);text-decoration:none;
+}
+.opcao[data-modo="escola"]{background:var(--cie-bg)}
+.opcao:hover,.opcao[aria-current="page"]{box-shadow:4px 4px 0 var(--sun);text-decoration:underline;text-underline-offset:3px}
+.opcao:focus-visible{outline:3px solid var(--mat);outline-offset:4px}
+.opcao strong{display:block;font-family:var(--f-disp);font-size:clamp(1.07rem,2.7vw,1.3rem);line-height:1.18}
+.opcao small{display:block;margin-top:5px;color:var(--soft);font-size:.87rem;line-height:1.35}
+.simbolo{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:var(--card);font-size:1.35rem}
+.seta{font-size:1.4rem;font-weight:800}
+.filtros button{min-height:44px}
+.competicao{border-top:5px solid var(--mat);align-content:start;gap:10px;overflow-wrap:anywhere}
+.competicao h3{margin:0;font-size:1.23rem;line-height:1.24}
+.detalhes summary,.arquivo summary{font-weight:750;cursor:pointer}
+.detalhes summary{font-size:.87rem;color:var(--mat)}
+.detalhes dl{display:grid;gap:2px;margin:10px 0 0}
+.detalhes dt{font-size:.75rem;color:var(--soft);font-weight:700}
+.detalhes dd{margin:0 0 5px;font-size:.9rem}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.acoes a,.aviso button{min-height:44px;display:inline-flex;gap:5px;align-items:center;justify-content:center}
+.destino{font-size:.82rem;color:var(--soft)}
+.mirim,.candura{padding:clamp(14px,3vw,22px);border-width:2px;align-content:start}
+.mirim{grid-template-columns:minmax(0,1fr) minmax(76px,29%);background:var(--por-bg);border-color:var(--por)}
+.mirim>div,.candura,.aviso,.acesso{display:grid;gap:10px;justify-items:start}
+.compra{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px}
+.compra strong{white-space:nowrap}
+.mirim img{width:100%;height:auto;border:1px solid var(--line);border-radius:7px;box-shadow:3px 4px 0 #0002}
+.mirim h3,.candura h3{font-family:var(--f-disp);font-size:clamp(1.36rem,4vw,2rem);line-height:1.1;margin:0}
+.candura{background:var(--jog-bg);border-color:var(--jog)}
+.categoria{font-size:.8rem;font-weight:800;letter-spacing:.03em}
+.breve{display:inline-block;padding:3px 9px;border-radius:7px;background:var(--card);color:var(--ink);font-size:.88rem;font-weight:750}
+.aviso{max-width:100%;min-width:0}
+.acesso{width:100%}
+.acesso[hidden]{display:none}
+.arquivoGrid{margin-top:12px}
+.arquivoGrid h3{margin:0}
+@media(max-width:650px){
+  .opcoes,.catalogo,.literatura,.arquivoGrid{grid-template-columns:minmax(0,1fr)}
+  .pagina{gap:22px}
+}
