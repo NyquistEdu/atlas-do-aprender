@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import { registrarDownload } from "@/lib/downloads";
 import { usePathname } from "next/navigation";
 import { useAtlas } from "./Providers";
-import { FormAcesso, SELO_CONTA } from "./Acesso";
+import { FormAcesso } from "./Acesso";
 import { emBreve } from "@/lib/emBreve";
 
 const CHAVE = "atlas-baixar-pendente";
@@ -73,10 +73,13 @@ export default function BaixarComLogin({ href, nome, titulo, className = "btn", 
         <div className="baixar-fundo" onClick={fechar}>
           <div className="baixar-caixa card" role="dialog" aria-modal="true" aria-labelledby="baixar-tit" onClick={(e) => e.stopPropagation()}>
             <button type="button" className="baixar-x" onClick={fechar} aria-label="Fechar">✕</button>
-            <h3 id="baixar-tit" style={{ margin: 0 }}>📥 Entre para baixar{titulo ? ` “${titulo}”` : ""}</h3>
-            <p style={{ margin: 0 }}>Os materiais do Atlas são grátis para famílias com conta. É rapidinho: você entra e <b>o download começa sozinho</b>, aqui nesta página.</p>
-            <FormAcesso volta={path} origem="baixar-apostila" botao="Receber link e baixar" />
-            <small className="meta">{SELO_CONTA}. Com a conta você também guarda o diário, o planejamento e o progresso nos Laboratórios.</small>
+            <h3 id="baixar-tit" style={{ margin: 0 }}>Baixe seu PDF grátis</h3>
+            <p style={{ margin: 0 }}>
+              Informe seu e-mail e abra o link que vamos enviar. O PDF começa a baixar automaticamente.
+              Não precisa criar senha nem pagar nada.
+            </p>
+            <FormAcesso volta={path} origem="baixar-apostila" botao="Enviar link para baixar"
+              notaConta="Na primeira vez, sua conta gratuita é criada automaticamente quando você abre o link." />
           </div>
         </div>
       )}
