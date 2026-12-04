@@ -1,4 +1,4 @@
-/** Olimpíadas abertas a crianças dos anos iniciais e materiais do Atlas para se preparar. Datas da edição 2026. */
+/** Olimpíadas abertas a crianças dos anos iniciais e materiais do Atlas para se preparar. As datas variam conforme a edição. */
 export type Olimpiada = {
   nome: string;
   area: "por" | "mat" | "cie" | "lin";
@@ -6,12 +6,14 @@ export type Olimpiada = {
   series: string;
   /** Último dia de inscrição da edição em andamento (AAAA-MM-DD), para mostrar "inscrições abertas". */
   inscricoesAte?: string;
-  quem: string;
-  inscricao: string;
-  custo: string;
-  quando: string;
+  quem?: string;
+  inscricao?: string;
+  custo?: string;
+  quando?: string;
   como: string;
   site: string;
+  pelaEscola?: boolean;
+  preparo: [href: string, rotulo: string];
 };
 
 export const INDIVIDUAIS: Olimpiada[] = [
@@ -26,6 +28,7 @@ export const INDIVIDUAIS: Olimpiada[] = [
     quando: "Em 2026: inscrições até 23/10, prova em 29/10 (das 6h30 às 23h59), resultado em 10/11. A edição 2026 já passou; fique de olho no site para a próxima.",
     como: "Prova online de 1 hora, com questões objetivas. Pode consultar livros e anotações, mas não sites nem IA; o responsável só pode ajudar com as instruções. Entre 20% e 40% de cada categoria recebem premiação.",
     site: "https://olimpiadadeportugues.org/torneio-individual",
+    preparo: ["https://olimpiadadeportugues.org/treinamento/op-be-a-ba/provas-anteriores", "Provas da OP Bê-á-bá"],
   },
   {
     nome: "Olimpíada de Literatura",
@@ -34,10 +37,12 @@ export const INDIVIDUAIS: Olimpiada[] = [
     area: "por",
     quem: "Categoria Candura: até 9 anos. Categoria Mirim: até 12 anos (idade no dia da prova).",
     inscricao: "Individual, pelo site, sem precisar da escola. Escolas também podem inscrever grupos.",
-    custo: "Edição de férias 2027: R$ 28 por competição. Na edição de 2026: R$ 28 no 1º período e R$ 38 no 2º.",
-    quando: "Edição de férias 2027: inscrições até 22/01; provas em 02/02 (há competições Candura e Mirim). A edição 2026 já passou.",
+    custo: "Inscrição paga. Confira o valor do período no site oficial.",
+    quando: "Edição de férias 2027: inscrições até 22/01 e provas em 02/02.",
     como: "Cada competição é sobre um livro. A prova é online, com perguntas objetivas, dura 1 hora e pode ser feita com o livro aberto.",
     site: "https://www.olimpiadadeliteratura.com.br",
+    pelaEscola: true,
+    preparo: ["#preparo-literatura", "Kits da edição de férias"],
   },
   {
     nome: "Olimpíada Nacional de Astronomia (ONA)",
@@ -49,6 +54,8 @@ export const INDIVIDUAIS: Olimpiada[] = [
     quando: "Em 2026, as inscrições foram até 1º de maio, com prova em fase única, digital.",
     como: "Bom par para a trilha de Ciências do 3º ano (O céu e as estrelas) e a apostila Olhar o Céu.",
     site: "https://onaolimpiada.netlify.app",
+    pelaEscola: true,
+    preparo: ["/apostilas/olhar-o-ceu", "Apostila do Atlas · Olhar o Céu"],
   },
   {
     nome: "Torneio Nacional de Astronomia (TNA), da EOBA",
@@ -60,6 +67,7 @@ export const INDIVIDUAIS: Olimpiada[] = [
     quando: "Em 2026: inscrições de 01/09 a 09/10 e provas em 10 e 11/10. A edição 2026 já passou; fique de olho no site para a próxima.",
     como: "Prova online, em fase única: 20 questões objetivas e 2 horas nos níveis 1 e 2, sem consulta. As provas e gabaritos anteriores ficam no site e são um ótimo treino. Combina com a apostila Olhar o Céu.",
     site: "https://www.eoba.site/tna-2026",
+    preparo: ["/apostilas/olhar-o-ceu", "Apostila do Atlas · Olhar o Céu"],
   },
   {
     nome: "Torneio Nacional de Matemática (TNM), da EOBA",
@@ -71,6 +79,7 @@ export const INDIVIDUAIS: Olimpiada[] = [
     quando: "As datas da próxima edição são divulgadas no site e no Instagram @eoba_.",
     como: "Prova online com questões originais e desafiadoras, pensada para treinar para outras olimpíadas de matemática.",
     site: "https://www.eoba.site",
+    preparo: ["https://olimpiadamirim.obmep.org.br/provas-solucoes", "Apoio · problemas da OBMEP Mirim"],
   },
   {
     nome: "Olimpíada de Inglês (OI)",
@@ -83,6 +92,8 @@ export const INDIVIDUAIS: Olimpiada[] = [
     quando: "2ª edição de 2026: inscrições até 23/10, prova online em 05/11, resultado em 24/11. Essa edição já passou; a OI acontece a cada semestre, então fique de olho no site para a próxima.",
     como: "Prova online de leitura em inglês. Organizada pelo Instituto Philotimia, com apoio da Embaixada dos EUA.",
     site: "https://oingles.com",
+    pelaEscola: true,
+    preparo: ["https://oingles.com/historico-de-competicoes", "Provas anteriores da Olimpíada de Inglês"],
   },
   {
     nome: "Olimpíada de Espanhol (OE)",
@@ -95,6 +106,8 @@ export const INDIVIDUAIS: Olimpiada[] = [
     quando: "Edição 2026: inscrições até 23/10, prova online em 04/11, premiados de 17/11 a 04/12. Essa edição já passou; fique de olho no site para a próxima.",
     como: "Prova online de leitura em espanhol, organizada pelo Instituto Philotimia, com apoio da Embaixada da Espanha.",
     site: "https://olimpiadadeespanhol.com",
+    pelaEscola: true,
+    preparo: ["https://olimpiadadeespanhol.com/historico-de-competicoes", "Provas anteriores da Olimpíada de Espanhol"],
   },
   {
     nome: "Olimpíada Mandacaru de Matemática",
@@ -106,6 +119,8 @@ export const INDIVIDUAIS: Olimpiada[] = [
     quando: "Em 2026, inscrições de 01/02 a 10/05 e provas em 21 e 22/05. A próxima edição deve seguir o mesmo calendário.",
     como: "Prova online de matemática, com resultado em julho.",
     site: "https://olimpiadamandacaru.com.br",
+    pelaEscola: true,
+    preparo: ["https://olimpiadamandacaru.com.br/provas-anteriores/", "Provas anteriores da Mandacaru · Cajuína"],
   },
   {
     nome: "Olimpíada Brasileira de Matemática Financeira (OBMF)",
@@ -118,6 +133,8 @@ export const INDIVIDUAIS: Olimpiada[] = [
     quando: "Em 2027 (edição 2027.1): inscrições de 23/11/2026 a 31/03/2027; prova em 07/04; resultado em 14/04.",
     como: "Prova online sobre dinheiro, consumo, poupança e matemática do dia a dia.",
     site: "https://www.seletaeducacao.com.br/obmf",
+    pelaEscola: true,
+    preparo: ["https://www.seletaeducacao.com.br/obmf-conteudos.html", "Guia de estudo da OBMF · Nível Júnior"],
   },
   {
     nome: "Torneio Brasileiro de Ciências (TBC)",
@@ -127,8 +144,9 @@ export const INDIVIDUAIS: Olimpiada[] = [
     inscricao: "Individual, pela plataforma da Seleta Educação, sem passar pela escola.",
     custo: "Em 2026, inscrição individual de R$ 29 a R$ 39, conforme o período.",
     quando: "Em 2026: inscrições de 25/11/2025 a 26/08/2026 e prova em 02/09. O site avisa que o TBC não terá novas edições.",
-    como: "Prova online de ciências da natureza. Combina com as trilhas de Ciências do Atlas.",
+    como: "Prova online de ciências da natureza. A organização informa que o torneio não terá novas edições.",
     site: "https://www.seletaeducacao.com.br/tbc",
+    preparo: ["/trilhas/ciencias/4-ano", "Apoio do Atlas · Ciências do 4º ano"],
   },
   {
     nome: "Olimpíada Brasileira de Língua Inglesa (OBLI)",
@@ -141,6 +159,7 @@ export const INDIVIDUAIS: Olimpiada[] = [
     quando: "Em 2027 (edição 2027.1): inscrições de 23/11/2026 a 12/05/2027; prova em 19/05; resultado em 26/05.",
     como: "Prova online de inglês.",
     site: "https://www.seletaeducacao.com.br/obli",
+    preparo: ["https://www.seletaeducacao.com.br/obli-conteudos.html", "Guia de estudo da OBLI · Nível Júnior"],
   },
   {
     nome: "Olimpíada Nacional de Nanotecnologia (ONANO)",
@@ -152,6 +171,7 @@ export const INDIVIDUAIS: Olimpiada[] = [
     quando: "Em 2026: inscrições de 02/03 a 02/06, 1ª fase em junho e etapa nacional em agosto. A próxima edição deve abrir em março.",
     como: "Tem uma trilha de estudos online antes da prova. Promovida com a Universidade Mackenzie.",
     site: "https://onanobrasil.com.br",
+    preparo: ["/trilhas/ciencias/5-ano", "Apoio do Atlas · Ciências do 5º ano"],
   },
   {
     nome: "TeenEagle (inglês)",
@@ -164,6 +184,8 @@ export const INDIVIDUAIS: Olimpiada[] = [
     quando: "Última edição: inscrições até 31/10 e prova em 07/11. Essa edição já passou; fique de olho no site para a próxima.",
     como: "Competição internacional de inglês, com etapa global para os melhores colocados.",
     site: "https://olimpiadasinternacionais.org/teeneagle/",
+    pelaEscola: true,
+    preparo: ["https://olimpiadasinternacionais.org/teeneagle-resourses/", "Material de estudo do representante"],
   },
   {
     nome: "TeenEagle Maths Competition (TMC)",
@@ -175,6 +197,7 @@ export const INDIVIDUAIS: Olimpiada[] = [
     quando: "Em 2026, as rodadas online foram de janeiro a abril, com finais em março a agosto. A próxima temporada segue o mesmo ritmo.",
     como: "Prova de matemática em inglês, online.",
     site: "https://teeneagle.org/online-maths",
+    preparo: ["https://olimpiadasinternacionais.org/teeneagle-math/", "Exemplos de provas TeenEagle Maths"],
   },
   {
     nome: "TIMO (Olimpíada Internacional de Matemática da Tailândia)",
@@ -186,6 +209,7 @@ export const INDIVIDUAIS: Olimpiada[] = [
     quando: "Em 2026: inscrições até 28/09 e prova de 02 a 04/10. A edição 2026 já passou; fique de olho no site para a próxima.",
     como: "Prova de raciocínio matemático, com questões traduzidas.",
     site: "https://olimpiadasinternacionais.org/timo/",
+    preparo: ["https://olimpiadamirim.obmep.org.br/provas-solucoes", "Apoio · problemas da OBMEP Mirim"],
   },
   {
     nome: "SASMO (Olimpíada de Matemática de Singapura)",
@@ -197,6 +221,7 @@ export const INDIVIDUAIS: Olimpiada[] = [
     quando: "Em 2026: inscrições até 30/03 e prova online de 03 a 05/04. A próxima edição deve seguir o mesmo calendário.",
     como: "Prova no estilo da matemática de Singapura, com problemas de lógica e raciocínio. Os premiados com bronze ou mais podem ser convidados para a SIMOC, a final internacional em Singapura (que tem uma divisão para o 1º ao 4º ano).",
     site: "https://olimpiadasinternacionais.org/sasmo/",
+    preparo: ["https://olimpiadasinternacionais.org/sasmo/", "Provas e materiais do representante"],
   },
   {
     nome: "GJMAT (Global Junior Math Aptitude Test)",
@@ -208,6 +233,7 @@ export const INDIVIDUAIS: Olimpiada[] = [
     quando: "Em 2026: inscrições até 20/03 e prova de 27 a 29/03.",
     como: "Teste de aptidão matemática, online.",
     site: "https://olimpiadasinternacionais.org/gjmat/",
+    preparo: ["https://olimpiadamirim.obmep.org.br/provas-solucoes", "Apoio · problemas da OBMEP Mirim"],
   },
   {
     nome: "AMO (American Mathematics Olympiad)",
@@ -219,6 +245,7 @@ export const INDIVIDUAIS: Olimpiada[] = [
     quando: "Em 2026: inscrições até 16/10 e prova de 23 a 25/10. Fique de olho para a próxima edição.",
     como: "Prova de matemática com etapa global para os melhores colocados. Assim como na SASMO, os premiados podem ser convidados para a SIMOC, em Singapura.",
     site: "https://olimpiadasinternacionais.org/amo/",
+    preparo: ["https://olimpiadasinternacionais.org/amo/", "Material de estudo da AMO, no site do representante"],
   },
   {
     nome: "Copernicus Mathematics Olympiad",
@@ -230,6 +257,7 @@ export const INDIVIDUAIS: Olimpiada[] = [
     quando: "Em 2026: inscrições até 07/04 e prova em 12/04. A etapa global foi em julho, em Nova York.",
     como: "Prova de matemática; os melhores vão para a etapa global nos EUA.",
     site: "https://olimpiadasinternacionais.org/copernicus-math/",
+    preparo: ["https://olimpiadamirim.obmep.org.br/provas-solucoes", "Apoio · problemas da OBMEP Mirim"],
   },
   {
     nome: "Copernicus Natural Science Olympiad",
@@ -242,6 +270,7 @@ export const INDIVIDUAIS: Olimpiada[] = [
     quando: "Etapas preliminares em 10/10 e 14/11/2026. Essas etapas já passaram; fique de olho no site para a próxima.",
     como: "Prova de ciências da natureza, em inglês. Os melhores vão para a etapa global.",
     site: "https://copernicusolympiad.com/natural-science/",
+    preparo: ["/trilhas/ciencias/4-ano", "Apoio do Atlas · Ciências do 4º ano"],
   },
   {
     nome: "Copernicus Physics & Astronomy Olympiad",
@@ -253,6 +282,7 @@ export const INDIVIDUAIS: Olimpiada[] = [
     quando: "A etapa global de 2026 foi em janeiro, em Houston (EUA). Confira no site as datas da próxima edição.",
     como: "Prova de física e astronomia; combina com a apostila Olhar o Céu.",
     site: "https://olimpiadasinternacionais.org/copernicus-physics-astronomy/",
+    preparo: ["/apostilas/olhar-o-ceu", "Apostila do Atlas · Olhar o Céu"],
   },
   {
     nome: "VANDA (International Science Competition)",
@@ -264,19 +294,76 @@ export const INDIVIDUAIS: Olimpiada[] = [
     quando: "Em 2026: inscrições até 08/06 e prova online de 12 a 14/06.",
     como: "Prova internacional de ciências.",
     site: "https://olimpiadasinternacionais.org/vanda/",
+    pelaEscola: true,
+    preparo: ["/trilhas/ciencias/4-ano", "Apoio do Atlas · Ciências do 4º ano"],
   },
 ];
 
-export const PELA_ESCOLA: [string, string, string][] = [
-  ["Canguru de Matemática", "a partir do 3º ano", "Prova em março; inscrições até o meio de março, só pela escola."],
-  ["OP Bê-á-bá (Olimpíada de Português)", "1º ao 5º ano", "Duas fases de múltipla escolha no 2º semestre; inscrição só pela escola. Para inscrever a criança sem a escola, use o Torneio Individual (TOP), na lista acima."],
-  ["OBMEP Mirim", "2º ao 5º ano", "A versão da OBMEP para os anos iniciais; inscrição pela escola."],
-  ["OBA (Astronomia e Astronáutica)", "do 1º ano ao ensino médio", "Prova em maio; inscrição pela escola, gratuita, até o começo de maio. Nível 1: 1º ao 3º ano; nível 2: 4º e 5º ano."],
-  ["OBAFOG (Olimpíada Brasileira de Foguetes, antiga MOBFOG)", "do 1º ano ao ensino médio", "Vem junto com a OBA: quem está inscrito na OBA já está na OBAFOG. No nível 1 (1º ao 3º ano) a criança lança um foguete de canudo; no nível 2 (4º e 5º ano), um foguete de papel. Lançamentos na escola até meados de maio. Para treinar em casa, veja o Foguete de canudo na aba Mão na massa."],
-  ["OBR (Olimpíada Brasileira de Robótica), modalidade teórica", "1º ao 5º ano", "Gratuita e inscrita pelo professor. Nível 0: 1º ano; nível 1: 2º e 3º ano; nível 2: 4º e 5º ano. Inscrições até junho e 1ª fase on-line ou na escola. Não precisa saber robótica: as questões usam situações com robôs para trabalhar lógica, ciências e matemática."],
-  ["OBI (Olimpíada Brasileira de Informática), modalidade Iniciação", "4º e 5º ano", "Nível Júnior, de raciocínio lógico e computacional, sem computador e sem saber programar. Inscrição pela escola, no primeiro semestre."],
-  ["OBEF (Olimpíada Brasileira de Educação Financeira)", "2º ao 5º ano", "Gratuita, organizada pela UFPB. Nível 1: 2º e 3º ano; nível 2: 4º e 5º ano. Só a escola inscreve, em junho; a 1ª fase é on-line, em agosto. Combina com o banco da família e o mercadinho, na aba Mão na massa."],
-  ["Matemática sem Fronteiras", "a partir do 4º ano", "A prova é feita pela turma inteira, em equipe, e não individualmente. Inscrição da classe pela escola, no primeiro semestre."],
+export const PELA_ESCOLA: Olimpiada[] = [
+  {
+    nome: "Canguru de Matemática", area: "mat", series: "a partir do 3º ano",
+    inscricao: "A inscrição é feita pela escola.",
+    como: "A criança resolve problemas de lógica e raciocínio matemático.",
+    site: "https://www.cangurudematematicabrasil.com.br/pt-br",
+    preparo: ["https://www.cangurudematematicabrasil.com.br/pt-br/o-concurso/provas-anteriores", "Provas anteriores do Canguru"],
+  },
+  {
+    nome: "OP Bê-á-bá (Olimpíada de Português)", area: "por", series: "1º ao 5º ano",
+    inscricao: "A escola inscreve. Para participar sem a escola, procure o Torneio Individual (TOP).",
+    como: "Duas fases de questões de múltipla escolha.",
+    site: "https://olimpiadadeportugues.org/",
+    preparo: ["https://olimpiadadeportugues.org/treinamento/op-be-a-ba/provas-anteriores", "Provas da OP Bê-á-bá"],
+  },
+  {
+    nome: "OBMEP Mirim", area: "mat", series: "2º ao 5º ano",
+    inscricao: "A inscrição é feita pela escola.",
+    como: "Olimpíada de matemática dos anos iniciais. Mirim 1 atende 2º e 3º anos e Mirim 2 atende 4º e 5º anos.",
+    site: "https://olimpiadamirim.obmep.org.br/",
+    preparo: ["https://olimpiadamirim.obmep.org.br/provas-solucoes", "Provas e soluções da OBMEP Mirim"],
+  },
+  {
+    nome: "OBA (Astronomia e Astronáutica)", area: "cie", series: "do 1º ano ao ensino médio",
+    inscricao: "A inscrição é gratuita e feita pela escola.",
+    como: "Nível 1 para 1º ao 3º ano e Nível 2 para 4º e 5º anos.",
+    site: "https://site.oba.org.br/",
+    preparo: ["https://site.oba.org.br/provas-e-gabaritos", "Provas e gabaritos da OBA"],
+  },
+  {
+    nome: "OBAFOG (Olimpíada Brasileira de Foguetes)", area: "cie", series: "do 1º ano ao ensino médio",
+    inscricao: "A inscrição é feita pela escola, junto com a da OBA.",
+    como: "Nos anos iniciais, as crianças constroem e lançam foguetes de canudo ou de papel, de acordo com o nível.",
+    site: "https://site.oba.org.br/oba",
+    preparo: ["/mao-na-massa/foguete-de-canudo", "Atividade do Atlas · Foguete de canudo"],
+  },
+  {
+    nome: "OBR (Olimpíada Brasileira de Robótica), modalidade teórica", area: "cie", series: "1º ao 5º ano",
+    inscricao: "Gratuita, feita pelo professor.",
+    como: "As questões usam situações com robôs para trabalhar lógica, ciências e matemática. Nível 0 para 1º ano, Nível 1 para 2º e 3º, Nível 2 para 4º e 5º.",
+    site: "https://obr.robocup.org.br/modalidade-teorica/",
+    preparo: ["https://obr.robocup.org.br/documentos-e-manuais/", "Provas e manual de estudo da OBR"],
+  },
+  {
+    nome: "OBI (Olimpíada Brasileira de Informática), modalidade Iniciação", area: "mat", series: "4º e 5º ano",
+    inscricao: "A inscrição é feita pela escola.",
+    como: "Nível Júnior, de raciocínio lógico e computacional, sem computador.",
+    site: "https://olimpiada.ic.unicamp.br/",
+    preparo: ["https://olimpiada.ic.unicamp.br/pratique/", "Questões de ediçães anteriores da OBI"],
+  },
+  {
+    nome: "OBEF (Olimpíada Brasileira de Educação Financeira)", area: "mat", series: "2º ao 5º ano",
+    inscricao: "Gratuita, com inscrição feita pela escola.",
+    como: "Educação financeira com situações do dia a dia. Nível 1 para 2º e 3º anos e Nível 2 para 4º e 5º.",
+    site: "https://www.ctdr.ufpb.br/educacaofinanceira",
+    preparo: ["/mao-na-massa/banco-da-familia", "Atividade do Atlas · Banco da família"],
+  },
+  {
+    nome: "Matemática sem Fronteiras", area: "mat", series: "a partir do 4º ano",
+    inscricao: "A inscrição da turma é feita pela escola.",
+    como: "A turma resolve a prova em equipe.",
+    site: "https://www.matematicasemfronteiras.org/",
+    preparo: ["https://www.matematicasemfronteiras.org/provas-anteriores.html", "Provas anteriores da Matemática sem Fronteiras"],
+  },
+  ...INDIVIDUAIS.filter((olimpiada) => olimpiada.pelaEscola),
 ];
 
 /** Materiais do Atlas para competições específicas. */

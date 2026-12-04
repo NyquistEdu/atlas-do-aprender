@@ -89,6 +89,13 @@ export default function Privacidade() {
         e você também pode mudar a escolha na página “E-mails do Atlas”. Nunca vendemos nem compartilhamos o seu e-mail.
       </p>
 
+      <h3 className="ini-h">Aviso de material da Olimpíada de Literatura</h3>
+      <p>
+        Se você pedir um aviso sobre o material da Candura 19, guardamos na sua conta o pedido, a data e se o aviso foi enviado.
+        Usamos o e-mail da sua conta para enviar esse aviso pelo Brevo. Você pode cancelar o pedido na página de Olimpíadas.
+        Pedir o aviso não inscreve você nos outros e-mails do Atlas.
+      </p>
+
       <h3 className="ini-h">Teste de fluência</h3>
       <p>
         O teste pergunta o ano escolar da criança e, se você quiser, a idade. Com conta, o resultado, o ano e a idade
