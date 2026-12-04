@@ -1524,37 +1524,43 @@
   "idade": "6 a 10 anos",
   "tm": "30 minutos",
   "nivel": 1,
-  "adulto": "Por perto o tempo todo",
+  "adulto": "Despeja o vinagre e acompanha a atividade",
   "sujeira": "Muita",
   "ideia": "Reação que faz gás",
   "mat": [
-   "Garrafa pequena (200 a 300 ml)",
+   "1 garrafa de plástico pequena (200 a 300 ml)",
    "Massinha ou argila",
    "Bandeja ou bacia funda",
    "2 colheres de sopa de bicarbonato de sódio",
-   "1 colher de detergente",
-   "Corante vermelho",
-   "1/2 copo de vinagre"
+   "1 colher de chá de detergente",
+   "Algumas gotas de corante vermelho (opcional)",
+   "½ copo de vinagre (cerca de 100 ml)",
+   "Óculos de proteção para todos"
   ],
   "comprar": "",
   "palpite": "O que vai sair do vulcão quando o vinagre encontrar o bicarbonato: nada, um pouco de espuma ou muita espuma?",
   "st": [
-   "Coloque a garrafa no meio da bandeja.",
-   "Modele a montanha de massinha em volta da garrafa, sem tampar a boca.",
-   "Coloque dentro da garrafa o bicarbonato, o detergente e algumas gotas de corante.",
-   "Despeje o vinagre de uma vez e se afaste um pouco.",
-   "Observe e conte quantos segundos dura a erupção."
+   "Retire a tampa e coloque a garrafa em pé no centro da bandeja.",
+   "Modele a montanha de massinha em volta da garrafa, com a boca livre no alto.",
+   "Coloque na garrafa o bicarbonato, o detergente e o corante, se quiser espuma colorida.",
+   "Com a garrafa aberta e o rosto afastado, o adulto despeja o vinagre com cuidado.",
+   "Observe de lado e conte quantos segundos a espuma dura. Compare com seu palpite."
   ],
-  "ad": [],
-  "como": "Vinagre e bicarbonato reagem e formam um gás, o gás carbônico, o mesmo das bolhas do refrigerante. O gás precisa de espaço e empurra tudo para fora. O detergente prende o gás em bolhas e faz a espuma.",
-  "turbine": "Faça de novo mudando uma coisa só: o dobro de bicarbonato, ou vinagre morno. A erupção ficou maior, menor ou mais rápida?",
-  "seg": "Faça ao ar livre ou dentro da bacia. Vinagre arde nos olhos: não fique com o rosto em cima da garrafa. Nada do vulcão é para comer.",
-  "dica": "Despeje o vinagre rápido, de uma vez só. Aos pouquinhos, a espuma sai fraca.",
-  "foto": "vulcão de massinha marrom numa bandeja com espuma vermelha escorrendo, criança sorrindo ao fundo",
+  "ad": [
+   4
+  ],
+  "como": "O vinagre reage com o bicarbonato e libera gás carbônico, o mesmo gás das bolhas do refrigerante. O detergente ajuda a prender o gás nas bolhas. Muitas bolhas juntas formam a espuma.",
+  "turbine": "Repita sem detergente e mantenha as outras quantidades. As bolhas duraram o mesmo tempo?",
+  "seg": "Façam a atividade com um adulto e com óculos de proteção. Deixem a garrafa aberta do começo ao fim e mantenham o rosto afastado. A mistura não é para comer.",
+  "dica": "Use uma bandeja funda e deixe a boca da garrafa visível no alto da montanha.",
+  "foto": "vulcão de argila em uma bandeja funda com espuma vermelha escorrendo pela garrafa aberta",
   "naocoma": true,
   "temas": [
    "cie4-3"
-  ]
+  ],
+  "fotoAlt": "Vulcão de argila com espuma vermelha saindo da garrafa aberta e escorrendo para a bandeja",
+  "guiaPdf": "/mao-na-massa/vulcao-de-bicarbonato.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado"
  },
  {
   "slug": "ovo-que-flutua",
