@@ -52,7 +52,9 @@ export function ConviteConta({ origem, titulo, texto, acao = "Criar conta gráti
 }
 
 /** Formulário de e-mail (link mágico). Usado na tela Entrar e dentro do diário. */
-export function FormAcesso({ volta, origem, botao = "Receber link de acesso" }: { volta: string; origem: string; botao?: string }) {
+export function FormAcesso({ volta, origem, botao = "Receber link de acesso", notaConta }: {
+  volta: string; origem: string; botao?: string; notaConta?: string;
+}) {
   const [email, setEmail] = useState("");
   const [querEmails, setQuerEmails] = useState(false);
   const [estado, setEstado] = useState<"" | "enviando" | "enviado" | "erro">("");
@@ -123,7 +125,9 @@ export function FormAcesso({ volta, origem, botao = "Receber link de acesso" }: 
           </span>
         )}
       </div>
-      <p className="meta" style={{ margin: 0 }}>Primeira vez? É só digitar seu e-mail: a conta é criada quando você abre o link. Já tem conta? O caminho é o mesmo.</p>
+      <p className="meta" style={{ margin: 0 }}>
+        {notaConta ?? "Primeira vez? É só digitar seu e-mail: a conta é criada quando você abre o link. Já tem conta? O caminho é o mesmo."}
+      </p>
     </form>
   );
 }
