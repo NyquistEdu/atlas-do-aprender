@@ -854,7 +854,51 @@ nav.tabs .mais-lista a[aria-current="page"]{background:var(--sun);color:#1d2433}
 .flu-num.d{background:var(--por-bg);border-color:transparent}
 .flu-num.d b{color:var(--por);font-size:2rem}
 .flu-recs{display:grid;gap:10px}
-.flu-oferta{border:2px solid var(--ink);border-top:6px solid #2a5db0;display:grid;gap:10px}
+.flu-oferta-atalho{justify-self:start;font-size:.92rem;font-weight:750;text-underline-offset:3px;text-decoration-thickness:2px}
+.flu-oferta{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"titulo previa" "texto previa";
+  grid-template-rows:auto 1fr;gap:14px clamp(18px,4vw,42px);align-items:start;
+  padding:clamp(16px,4vw,32px);border:2px solid #172644;border-radius:18px;
+  background:linear-gradient(140deg,#20396b,#162544 70%);color:#fff8ec;
+  box-shadow:5px 6px 0 #f2b33d;scroll-margin-top:8rem;
+}
+.flu-oferta-titulo{grid-area:titulo;display:grid;gap:6px}
+.flu-oferta-titulo p{color:#ffce72;font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.flu-oferta-titulo h2{color:inherit;font-size:clamp(1.85rem,5vw,3.1rem);font-weight:800;letter-spacing:-.035em;line-height:1.03;text-wrap:wrap}
+.flu-oferta-previa{
+  grid-area:previa;align-self:center;margin:0;min-width:0;padding:12px 14px 9px;display:grid;gap:2px;
+  overflow:hidden;border:1px solid #f7d587;border-radius:13px;color:#182a4b;
+  background:radial-gradient(ellipse at 50% 28%,#fff4d5,#f7cb72);
+}
+.flu-oferta-livro{position:relative;display:grid;place-items:center;padding:9px 0 12px}
+.flu-oferta-livro img{display:block;height:auto;border-radius:5px;border:1px solid #17264455;box-shadow:0 8px 18px #17264445}
+.flu-oferta-capa{width:48%;max-width:186px;position:relative;z-index:1;transform:rotate(-3deg)}
+.flu-oferta-pagina{position:absolute;bottom:13%;width:42%;max-width:160px}
+.flu-oferta-pagina:first-child{left:5%;transform:rotate(-14deg)}
+.flu-oferta-pagina:nth-child(2){right:5%;transform:rotate(13deg)}
+.flu-oferta-previa figcaption{text-align:center;font-size:.84rem;font-weight:750}
+.flu-oferta-texto{grid-area:texto;display:grid;gap:10px;min-width:0}
+.flu-oferta-foco{font-size:1.14rem;font-weight:800;line-height:1.25}
+.flu-oferta-formato{color:#dce7ff;font-size:.88rem}
+.flu-oferta-acoes{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:5px}
+.flu-oferta-acoes strong{font-size:1.35rem;white-space:nowrap}
+.flu-oferta-acoes .btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;max-width:100%;text-align:center;
+  background:#ffce72;border-color:#ffce72;color:#172644;box-shadow:0 3px 0 #b97a1e;
+}
+.flu-oferta-acoes .btn:hover{background:#ffdc9b;box-shadow:0 4px 0 #b97a1e}
+.flu-oferta-acoes .btn:focus-visible{outline:2px solid #fff8ec;outline-offset:4px}
+@media (max-width:620px){
+  .flu-oferta{grid-template-columns:minmax(0,1fr);grid-template-areas:"titulo" "previa" "texto";grid-template-rows:auto;gap:13px}
+  .flu-oferta-previa{width:100%;max-width:360px;justify-self:center}
+}
+@media print{
+  .flu-oferta{display:block;background:var(--card);color:var(--ink);box-shadow:none}
+  .flu-oferta-titulo p,.flu-oferta-formato{color:inherit}
+  .flu-oferta-texto{margin-top:8px}
+  .flu-oferta-previa,.flu-oferta-acoes,.flu-oferta-atalho{display:none}
+}
 .flu-rec{border-left:4px solid var(--por);padding:4px 0 4px 12px;display:grid;gap:6px;justify-items:start}
 .flu-rec p{margin:0}
 .flu-graf{display:block;width:100%;max-width:100%;height:auto}

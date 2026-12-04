@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import ReceberEmail from "./ReceberEmail";
 
 /** Liga a caixa "resultado por e-mail" (depende da tabela leads_fluencia no Supabase). */
@@ -15,27 +16,30 @@ import {
   type Etapa, type Nivel, type Resultado,
 } from "@/lib/fluencia";
 
-/** Produto pago indicado para cada perfil do teste. Só aparece quando o kit tem checkout. */
-const OFERTAS: Record<string, { slug: string; titulo: string; texto: (nome: string, ppm: number) => string; meta: string }> = {
+// Um programa do catálogo para cada perfil. Kits sem checkout ficam fora do resultado.
+const OFERTAS = {
   pre: {
     slug: "primeiras-leituras",
     titulo: "Primeiras Leituras",
-    texto: (nome, ppm) => `${nome} está aprendendo a juntar letras e sons. Hoje leu ${ppm} palavras por minuto na lista de palavras. O programa traz 30 dias de 15 minutos: som das letras, sílabas, palavras e as primeiras frases, com jogos e uma conquista por semana. No dia 30, você refaz este teste e compara.`,
-    meta: "PDF para imprimir, com guia para o adulto, jogos de sílabas e cartela de conquistas.",
+    foco: "Juntar sons e ler as primeiras palavras",
+    descricao: "Pratique os sons das letras e as sílabas com jogos, palavras e frases curtas. O guia mostra como o adulto pode ajudar em cada leitura.",
+    ritmo: "15 minutos por dia",
   },
   iniciante: {
     slug: "leitor-30-dias",
     titulo: "Leitor em 30 Dias",
-    texto: (nome, ppm) => `${nome} já lê sozinha e agora precisa ganhar ritmo e segurança. Hoje foram ${ppm} palavras corretas por minuto. O programa traz um texto novo por dia, lido três vezes com você, em 15 minutos, e uma medição por semana num gráfico para pintar. No dia 30, você refaz este teste e compara.`,
-    meta: "PDF de 37 páginas para imprimir, com 24 textos inéditos e guia para o adulto.",
+    foco: "Ganhar ritmo e segurança na leitura",
+    descricao: "Façam três leituras do mesmo texto: primeiro o adulto lê, depois vocês leem juntos e por último a criança lê sozinha. Acompanhem o progresso num gráfico semanal.",
+    ritmo: "15 minutos por dia",
   },
   fluente: {
     slug: "leitor-fluente",
     titulo: "Leitor Fluente",
-    texto: (nome, ppm) => `${nome} já lê com velocidade: ${ppm} palavras corretas por minuto. O próximo passo é ler com expressão e entender melhor o que lê. O programa traz 30 dias de 15 minutos com textos mais longos, teatro de leitura, poemas e perguntas de compreensão.`,
-    meta: "PDF para imprimir, com guia para o adulto e textos inéditos.",
+    foco: "Ler com expressão e entender o texto",
+    descricao: "Pratiquem com contos, poemas e teatro de leitura. O guia traz perguntas para conversar sobre o que o texto diz e o que dá para concluir.",
+    ritmo: "15 a 20 minutos por dia",
   },
-};
+} as const;
 
 type ParteId = "palavras" | "pseudo" | "texto";
 const PARTES: { id: ParteId; nome: string; prep: string }[] = [
@@ -395,6 +399,8 @@ export default function Fluencia() {
   // ------------------------------------------------------------- RESULTADO
   const r = fase.r;
   const pf = perfil(r);
+  const oferta = OFERTAS[pf.id];
+  const kit = KITS.find((k) => k.slug === oferta.slug && k.checkout);
   const todos = [r.palavras, r.pseudo, r.texto].flatMap((e) => Object.values(e.erros));
   const doNome = hist.filter((x) => x.crianca === r.crianca);
   const nv = nivelPorId(r.nivel);
@@ -404,6 +410,7 @@ export default function Fluencia() {
         <p className="eyebrow-i" style={{ margin: 0 }}>Resultado · {r.crianca} · {dataBR(r.data)} · {nv.nome} ({nv.anos}), versão {r.forma}</p>
         <h2 style={{ margin: 0 }}>{pf.nome}</h2>
         <p style={{ margin: 0 }}>{pf.desc}</p>
+        {kit && <a className="flu-oferta-atalho" href="#material-recomendado">Ver material pago recomendado ↓</a>}
         <div className="flu-nums">
           <Num v={porMinuto(r.texto)} l="palavras corretas por minuto no texto" destaque />
           <Num v={`${precisao(r.texto)}%`} l="de precisão no texto" />
@@ -418,29 +425,37 @@ export default function Fluencia() {
         <p className="meta" style={{ margin: 0 }}>Referência: no 2º ano, o leitor fluente lê mais de 65 palavras corretas por minuto, com pelo menos 90% de precisão. Nos anos seguintes, a velocidade continua crescendo; o mais importante é comparar a criança com ela mesma.</p>
       </section>
 
-      {(() => {
-        const o = OFERTAS[pf.id];
-        const kit = o && KITS.find((k) => k.slug === o.slug);
-        if (!o || !kit?.checkout) return null;
-        const nome = r.crianca === "Criança" ? "A criança" : r.crianca;
-        const ppm = pf.id === "pre" ? porMinuto(r.palavras) : porMinuto(r.texto);
-        return (
-          <section className="card flu-oferta">
-            <p className="eyebrow-i" style={{ margin: 0 }}>Indicado para este resultado</p>
-            <h2 style={{ margin: 0 }}>{o.titulo}</h2>
-            <p style={{ margin: 0 }}>{o.texto(nome, ppm)}</p>
-            <div className="row" style={{ gap: 10 }}>
-              <Link className="btn" href={`/apostilas/${kit.slug}`} data-rec={`fluencia ${pf.id}`}>Conhecer o programa · {kit.preco}</Link>
+      {kit && (
+        <section id="material-recomendado" className="card flu-oferta" aria-labelledby="flu-material-titulo">
+          <div className="flu-oferta-titulo">
+            <p>Material pago recomendado</p>
+            <h2 id="flu-material-titulo">{oferta.titulo}</h2>
+          </div>
+          <figure className="flu-oferta-previa">
+            <div className="flu-oferta-livro">
+              {kit.amostras.slice(0, 2).map((legenda, i) => (
+                <Image key={legenda} className="flu-oferta-pagina" src={`/apostilas/${kit.slug}/pagina-${i + 1}.webp`} alt={legenda} width={566} height={800} unoptimized />
+              ))}
+              <Image className="flu-oferta-capa" src={`/apostilas/${kit.slug}/capa.webp`} alt={`Capa de ${oferta.titulo}`} width={566} height={800} unoptimized />
             </div>
-            <p className="meta" style={{ margin: 0 }}>{o.meta}</p>
-          </section>
-        );
-      })()}
+            <figcaption>Capa e páginas do PDF</figcaption>
+          </figure>
+          <div className="flu-oferta-texto">
+            <p className="flu-oferta-foco">{oferta.foco}</p>
+            <p>{oferta.descricao}</p>
+            <p className="flu-oferta-formato">Programa de 30 dias · {oferta.ritmo} · PDF de {kit.paginas} páginas</p>
+            <div className="flu-oferta-acoes">
+              <strong>{kit.preco}</strong>
+              <Link className="btn" href={`/apostilas/${kit.slug}`} data-rec={`fluencia ${pf.id}`}>Ver material e amostras <span aria-hidden="true">→</span></Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       {CAPTURA_EMAIL && <ReceberEmail perfil={pf.id} ppm={Number(pf.id === "pre" ? porMinuto(r.palavras) : porMinuto(r.texto)) || 0} emailInicial={user?.email || undefined} />}
 
       <section className="card diag">
-        <h2 style={{ margin: 0 }}>O que fazer agora</h2>
+        <h2 style={{ margin: 0 }}>O que praticar em casa sem custo</h2>
         <div className="flu-recs">
           {recomendacoes(r).map((d) => (
             <div key={d.t} className="flu-rec">
