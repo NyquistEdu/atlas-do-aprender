@@ -8,6 +8,7 @@ import { url, jsonLd } from "@/lib/seo";
 import Caixote from "@/components/Caixote";
 import Acoes from "./Acoes";
 import { temasDaFicha } from "@/lib/maoNaMassaTemas";
+import styles from "./ficha.module.css";
 
 type P = { params: { slug: string } };
 
@@ -39,7 +40,7 @@ export default function Page({ params }: P) {
   const temas = temasDaFicha(x.slug);
 
   return (
-    <div className="wrap mm-ficha" data-e={x.est}>
+    <div className={`wrap mm-ficha${x.guiaPdf ? ` ${styles.impressaoComGuia}` : ""}`} data-e={x.est}>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
         "@context": "https://schema.org", "@type": "HowTo", name: x.n, description: x.sub, inLanguage: "pt-BR",
         url: url(`/mao-na-massa/${x.slug}`), ...(foto ? { image: url(caminhoFoto(x.slug)) } : {}),
@@ -62,7 +63,7 @@ export default function Page({ params }: P) {
         <div className={foto ? "mm-foto" : "mm-foto vazia"}>
           {foto
             // eslint-disable-next-line @next/next/no-img-element
-            ? <img src={caminhoFoto(x.slug)} alt={`${x.n} pronto`} width={800} height={600} />
+            ? <img src={caminhoFoto(x.slug)} alt={x.fotoAlt ?? `${x.n} pronto`} width={800} height={600} />
             : <><Caixote size={88} acenando={false} /><span>Foto em breve</span></>}
         </div>
         <dl className="mm-info">
@@ -84,7 +85,7 @@ export default function Page({ params }: P) {
         </div>
       )}
 
-      <Acoes area={x.a} titulo={x.n} />
+      <Acoes area={x.a} titulo={x.n} guiaPdf={x.guiaPdf} />
 
       <div className="mm-corpo">
         <div className="mm-col">
