@@ -364,6 +364,9 @@
   "seg": "Moedas são pequenas: longe de crianças menores de 3 anos.",
   "dica": "Coloque as moedas com calma, uma de cada vez, sempre no centro do copo.",
   "foto": "folha de papel dobrada em sanfona entre duas pilhas de livros segurando um copinho cheio de moedas",
+  "fotoAlt": "Folha dobrada em sanfona entre duas pilhas de livros, com um copo e moedas no meio",
+  "guiaPdf": "/mao-na-massa/ponte-de-papel.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
   "temas": [
    "cie1-3"
   ]
@@ -832,6 +835,9 @@
   "seg": "Use espelhos de plástico ou acrílico, nunca de vidro. Estilete só com o adulto. Nunca aponte o periscópio para o Sol.",
   "dica": "Os dois espelhos ficam paralelos, inclinados como as pontas de um Z. Se só vê a parede, ajuste a inclinação!",
   "foto": "criança agachada atrás do sofá espiando por um periscópio feito com caixas de leite decoradas com papel colorido",
+  "fotoAlt": "Criança olhando pela abertura de baixo de um periscópio de caixas de leite que se eleva acima do sofá",
+  "guiaPdf": "/mao-na-massa/periscopio-de-caixa.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
   "temas": [
    "cie2-3",
    "mat4-5"
