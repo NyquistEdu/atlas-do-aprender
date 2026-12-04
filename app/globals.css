@@ -813,12 +813,14 @@ nav.tabs .mais-lista a[aria-current="page"]{background:var(--sun);color:#1d2433}
 
 /* Teste de fluência leitora */
 .flu-lista{margin:0;padding-left:20px;display:grid;gap:6px}
-.flu-tela{gap:14px}
-.flu-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:var(--card);padding:6px 0;z-index:2}
-.flu-relogio{font-size:1.8rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--por)}
-.flu-relogio.fim{animation:flu-pisca 1s infinite}
-@keyframes flu-pisca{50%{opacity:.35}}
-.flu-aviso{color:var(--por);font-size:1rem}
+.flu-tela{gap:14px;padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+.flu-relogio{display:grid;justify-items:center;line-height:1;white-space:nowrap;border-radius:8px;padding:7px 9px;background:var(--paper)}
+.flu-relogio span{font-size:.69rem;line-height:1.2;color:var(--soft);margin-bottom:4px}
+.flu-relogio b{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--por)}
+.flu-relogio.fim{background:var(--por-bg)}
+.flu-aviso{display:grid;gap:2px;min-width:0;line-height:1.3}
+.flu-aviso span,.flu-aviso small{font-size:.84rem;color:var(--soft)}
+.tempo-encerrado .flu-aviso span{color:var(--por);font-weight:700}
 .flu-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .flu-grade.longas{grid-template-columns:repeat(3,1fr)}
 .flu-grade .flu-w{font-size:1.45rem;padding:10px 4px;border:1px solid var(--line);border-radius:10px;text-align:center}
@@ -829,7 +831,14 @@ nav.tabs .mais-lista a[aria-current="page"]{background:var(--sun);color:#1d2433}
 .flu-w.fim{outline:3px solid var(--por);outline-offset:1px}
 .flu-texto h3{margin:0 0 8px;font-size:1.5rem}
 .flu-texto p{font-size:1.4rem;line-height:1.9;margin:0 0 10px}
-.flu-rodape{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;bottom:0;background:var(--card);padding:8px 0;border-top:1px solid var(--line)}
+.flu-rodape{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 12px;position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom,0px));width:min(818px,calc(100% - 16px));background:var(--card);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 4px 18px #0002;padding:8px 12px}
+.flu-rodape.tempo-encerrado{border-color:var(--por)}
+.flu-rodape .btn{justify-self:end;text-align:center;min-height:44px}
+@media (max-width:560px){
+  .flu-rodape{grid-template-columns:auto minmax(0,1fr)}
+  .flu-rodape .btn{grid-column:2;grid-row:1}
+  .flu-aviso{grid-column:1/-1}
+}
 .flu-erros{display:grid;gap:10px}
 .flu-erro{display:grid;gap:6px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .flu-erro .seg button{font-size:.84rem}
@@ -860,7 +869,7 @@ nav.tabs .mais-lista a[aria-current="page"]{background:var(--sun);color:#1d2433}
 .flu-tab{width:100%;border-collapse:collapse;font-size:.88rem}
 .flu-tab th,.flu-tab td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
 @media (max-width:560px){.flu-grade{grid-template-columns:repeat(3,1fr)}.flu-grade.longas{grid-template-columns:repeat(2,1fr)}.flu-grade .flu-w{font-size:1.2rem}.flu-texto p{font-size:1.2rem}}
-@media print{.flu-rodape,.flu-res+section .row{display:none}}
+@media print{.flu-rodape,.flu-res+section .row{display:none}.flu-tela{padding-bottom:16px}}
 
 /* Montar planejamento (administradora) */
 .mt h2{margin:0 0 4px;font-size:1.25rem}
