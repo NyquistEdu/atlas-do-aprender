@@ -2516,29 +2516,33 @@
   "sujeira": "Pouca",
   "ideia": "Circuito fechado",
   "mat": [
-   "2 pilhas AA num suporte com fios (de loja de eletrônica)",
-   "1 LED comum de 5 mm",
+   "2 pilhas AA de 1,5 V num suporte com fios e interruptor",
+   "1 LED vermelho de 5 mm",
+   "1 resistor de 220 Ω (¼ W)",
    "Fita adesiva",
-   "Clipe, papel alumínio, borracha, palito, moeda, papel"
+   "Clipe, moeda, papel-alumínio, borracha, palito de madeira seco e papel seco"
   ],
-  "comprar": "Suporte para 2 pilhas AA com fios e LED (lojas de eletrônica ou papelarias grandes).",
+  "comprar": "O suporte, o LED e o resistor estão à venda em lojas de eletrônica.",
   "palpite": "Se você virar o LED ao contrário, ele vai acender?",
   "st": [
-   "Encoste a perna comprida do LED no fio vermelho e a perna curta no fio preto. Ele acende!",
-   "Troque as pernas de lado e veja o que acontece.",
-   "Prenda uma perna do LED num fio com fita, deixando a outra perna e o outro fio soltos.",
-   "Feche o caminho encostando um objeto ao mesmo tempo no fio solto e na perna solta.",
-   "Teste cada objeto e separe em dois grupos: acende e não acende."
+   "Com o suporte desligado, confira a posição das pilhas e encontre a perna mais longa do LED. Ela indica o lado positivo.",
+   "Ligue o fio vermelho a uma ponta do resistor. Una a outra ponta do resistor à perna longa do LED e a perna curta ao fio preto. Ligue o suporte.",
+   "Desligue o suporte e vire só o LED. Ligue e observe. Depois, desligue e devolva o LED à posição que acendeu.",
+   "Com o suporte desligado, solte o fio preto da perna curta. Deixe um espaço entre eles, mantendo o resistor ligado.",
+   "Encoste um objeto de teste nos dois pontos separados. Ligue, observe e desligue antes de trocar o objeto. Registre o que acende e o que não acende."
   ],
   "ad": [],
-  "como": "A eletricidade só anda quando existe um caminho fechado, um circuito, saindo da pilha e voltando para ela. Metais deixam passar: são condutores. Borracha, papel e madeira não deixam: são isolantes. E o LED só funciona num sentido.",
-  "turbine": "Faça um interruptor com papel alumínio e um prendedor de roupa: quando aperta, acende. Onde você usaria um alarme assim?",
-  "seg": "Nunca use tomada: ela mata. Não use bateria de botão (pilha redondinha): se uma criança engolir, é emergência grave. Se a pilha esquentar, solte os fios na hora.",
-  "dica": "Perna comprida do LED com o lado + da pilha. Não acendeu? Vire o LED antes de achar que queimou.",
+  "como": "Com o caminho fechado, a corrente circula e pode acender o LED. O resistor limita a corrente e o LED só acende quando está no sentido certo. Neste teste, metais costumam fechar o caminho e materiais secos como madeira, papel e borracha ficam no grupo que não acende.",
+  "turbine": "Com o suporte desligado, peça ao adulto para montar um interruptor de prendedor de roupa e papel-alumínio no espaço de teste. Ligue e compare o LED com o prendedor aberto e fechado.",
+  "seg": "Use só as duas pilhas AA, com um adulto por perto. Mantenha o resistor ligado, deixe os fios vermelho e preto separados e desligue o suporte se algo aquecer.",
+  "dica": "Se o LED não acender, desligue e confira se a perna longa está ligada ao resistor e se as partes metálicas se encostam em cada emenda.",
   "foto": "suporte de duas pilhas AA com fios vermelho e preto ligados a um LED aceso, clipes, borracha e papel alumínio espalhados na mesa",
   "temas": [
    "cie5-4"
-  ]
+  ],
+  "fotoAlt": "LED vermelho aceso ligado a duas pilhas AA por fios vermelho e preto e um resistor",
+  "guiaPdf": "/mao-na-massa/circuito-com-pilha-e-led.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado"
  },
  {
   "slug": "catavento",
