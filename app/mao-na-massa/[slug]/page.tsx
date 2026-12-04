@@ -85,7 +85,7 @@ export default function Page({ params }: P) {
         </div>
       )}
 
-      <Acoes area={x.a} titulo={x.n} guiaPdf={x.guiaPdf} />
+      <Acoes area={x.a} titulo={x.n} guiaPdf={x.guiaPdf} guiaPdfRotulo={x.guiaPdfRotulo} />
 
       <div className="mm-corpo">
         <div className="mm-col">
