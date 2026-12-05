@@ -6,7 +6,7 @@ import { temFoto } from "@/lib/fotosMaoNaMassa";
 import { MATERIAS } from "@/lib/data";
 import { url, jsonLd } from "@/lib/seo";
 import Caixote from "@/components/Caixote";
-import Acoes from "./Acoes";
+import Acoes, { FichaComLogin } from "./Acoes";
 import { temasDaFicha } from "@/lib/maoNaMassaTemas";
 import styles from "./ficha.module.css";
 
@@ -40,7 +40,7 @@ export default function Page({ params }: P) {
   const temas = temasDaFicha(x.slug);
 
   return (
-    <div className={`wrap mm-ficha${x.guiaPdf ? ` ${styles.impressaoComGuia}` : ""}`} data-e={x.est}>
+    <FichaComLogin className={`wrap mm-ficha${x.guiaPdf ? ` ${styles.impressaoComGuia}` : ""}`} estacao={x.est}>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
         "@context": "https://schema.org", "@type": "HowTo", name: x.n, description: x.sub, inLanguage: "pt-BR",
         url: url(`/mao-na-massa/${x.slug}`), ...(foto ? { image: url(caminhoFoto(x.slug)) } : {}),
@@ -152,6 +152,6 @@ export default function Page({ params }: P) {
           {prox && <Link className="btn small ghost" href={`/mao-na-massa/${prox.slug}`}>{prox.n} →</Link>}
         </nav>
       </section>
-    </div>
+    </FichaComLogin>
   );
 }

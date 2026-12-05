@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import { registrarDownload } from "@/lib/downloads";
 import { usePathname } from "next/navigation";
 import { useAtlas } from "./Providers";
-import { FormAcesso } from "./Acesso";
+import ModalAcesso from "./ModalAcesso";
 import { emBreve } from "@/lib/emBreve";
 
 const CHAVE = "atlas-baixar-pendente";
@@ -27,18 +27,13 @@ export function baixarAgora(href: string, nome?: string) {
   setTimeout(() => a.remove(), 500);
 }
 
-export default function BaixarComLogin({ href, nome, titulo, className = "btn", children = "Baixar grátis", onClick, ariaLabel }: {
-  href: string; nome?: string; titulo?: string; className?: string; children?: React.ReactNode; onClick?: () => void; ariaLabel?: string;
+export default function BaixarComLogin({ href, nome, titulo, className = "btn", children = "Baixar grátis", onClick, ariaLabel, exigirConta = false }: {
+  href: string; nome?: string; titulo?: string; className?: string; children?: React.ReactNode; onClick?: () => void; ariaLabel?: string; exigirConta?: boolean;
 }) {
   const { configurado, user } = useAtlas();
   const path = usePathname() || "/";
   const [aberto, setAberto] = useState(false);
   const pausado = emBreve(href);
-  useEffect(() => {
-    if (!aberto) return;
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && fechar();
-    window.addEventListener("keydown", esc); return () => window.removeEventListener("keydown", esc);
-  }, [aberto]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // material grátis pausado (lib/emBreve.ts): mostra "Em breve" no lugar do download
   if (pausado) {
@@ -51,7 +46,7 @@ export default function BaixarComLogin({ href, nome, titulo, className = "btn", 
   }
 
   // sem login configurado (ambiente de teste) ou já logado: baixa direto
-  if (!configurado || user) return (
+  if (user || (!configurado && !exigirConta)) return (
     <a className={className} href={href} download={nome || true} data-atlas-download=""
       onClick={(e) => {
         onClick?.();
@@ -69,20 +64,11 @@ export default function BaixarComLogin({ href, nome, titulo, className = "btn", 
   return (
     <>
       <a className={className} href="/entrar" onClick={abrir} aria-label={ariaLabel} aria-haspopup="dialog">{children}</a>
-      {aberto && (
-        <div className="baixar-fundo" onClick={fechar}>
-          <div className="baixar-caixa card" role="dialog" aria-modal="true" aria-labelledby="baixar-tit" onClick={(e) => e.stopPropagation()}>
-            <button type="button" className="baixar-x" onClick={fechar} aria-label="Fechar">✕</button>
-            <h3 id="baixar-tit" style={{ margin: 0 }}>Baixe seu PDF grátis</h3>
-            <p style={{ margin: 0 }}>
-              Informe seu e-mail e abra o link que vamos enviar. O PDF começa a baixar automaticamente.
-              Não precisa criar senha nem pagar nada.
-            </p>
-            <FormAcesso volta={path} origem="baixar-apostila" botao="Enviar link para baixar"
-              notaConta="Na primeira vez, sua conta gratuita é criada automaticamente quando você abre o link." />
-          </div>
-        </div>
-      )}
+      {aberto && <ModalAcesso
+        titulo="Baixe seu PDF grátis"
+        texto="Informe seu e-mail e abra o link que vamos enviar. O PDF começa a baixar automaticamente. Não precisa criar senha nem pagar nada."
+        volta={path} origem="baixar-apostila" botao="Enviar link para baixar" fechar={fechar}
+      />}
     </>
   );
 }
