@@ -1,4 +1,21 @@
+.acoes {
+  display: grid;
+  gap: 8px;
+}
+
+.avisoImpresso {
+  display: none;
+}
+
 @media print {
+  .impressaoBloqueada > :not(.avisoImpresso) {
+    display: none !important;
+  }
+
+  .impressaoBloqueada .avisoImpresso {
+    display: block;
+  }
+
   .impressaoComGuia :global(.mm-alto) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
