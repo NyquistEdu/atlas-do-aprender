@@ -772,7 +772,7 @@
   "mat": [
    "2 seringas de 20 ml SEM agulha",
    "40 cm de mangueirinha de aquário que encaixe nas seringas",
-   "Água com corante",
+   "Água com corante e uma tigela",
    "1 caixa de sapato sem tampa (a base)",
    "1 tampa de pote ou pedaço de papelão de 10 × 10 cm (a plataforma)",
    "Fita adesiva larga e tesoura"
@@ -780,9 +780,9 @@
   "comprar": "Talvez precise comprar: 2 seringas de 20 ml sem agulha (farmácia) e mangueirinha de aquário (pet shop).",
   "palpite": "Quando você empurrar a seringa da mão, o êmbolo da outra seringa vai subir, descer ou ficar parado?",
   "st": [
-   "Encaixe uma seringa vazia, com o êmbolo todo para dentro, numa ponta da mangueira.",
-   "Puxe 20 ml de água colorida com a outra seringa e encaixe na mangueira. Empurre devagar até a água encher a mangueira e entrar um pouco na primeira seringa, sem bolhas de ar. Pare quando a seringa da sua mão ainda tiver metade da água.",
-   "Prenda a primeira seringa em pé dentro da caixa com fita, com o êmbolo para cima.",
+   "Encha uma das seringas com cerca de 20 ml de água colorida. Essa será a seringa de controle.",
+   "Com um adulto, encaixe uma ponta da mangueira na seringa cheia. Empurre devagar até a água sair pela ponta livre sobre a tigela. Com as pontas molhadas, encaixe a outra seringa com o êmbolo todo para dentro.",
+   "Prenda o corpo da segunda seringa em pé na caixa com fita, com o êmbolo para cima. Deixe o êmbolo livre e a mangueira sem dobras.",
    "Cole a plataforma em cima do êmbolo dessa seringa.",
    "Coloque um objeto leve na plataforma, empurre a seringa da sua mão e veja o elevador subir. Puxe e ele desce."
   ],
@@ -794,6 +794,9 @@
   "seg": "Use só seringas SEM agulha, novas e compradas para isso. Não aponte a seringa para o rosto de ninguém. Forre a mesa: pode vazar água colorida.",
   "dica": "Bolha de ar deixa o elevador mole. Encha a mangueira com calma, com a ponta virada para cima.",
   "foto": "duas seringas ligadas por mangueirinha com água azul, uma presa em pé numa caixa de sapato com plataforma de papelão em cima levantando um bonequinho",
+  "fotoAlt": "Duas seringas sem agulha ligadas por uma mangueira com água azul, uma delas em pé numa caixa e sustentando uma plataforma de papelão",
+  "guiaPdf": "/mao-na-massa/elevador-hidraulico-de-seringas.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
   "temas": [
    "cie3-3"
   ],
