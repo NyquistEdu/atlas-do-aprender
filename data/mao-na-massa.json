@@ -1850,6 +1850,9 @@
   "seg": "Não mexa no formigueiro e não toque nas formigas: algumas picam forte, como a lava-pés. Observe de calçado fechado. Recolha os restos de comida no final.",
   "dica": "Sente quietinho e respire devagar. Formiga trabalha melhor sem plateia barulhenta!",
   "foto": "tampinhas com açúcar, pão e fruta perto de uma trilha de formigas na calçada, criança observando com lupa",
+  "fotoAlt": "Lupa acima de uma trilha de formigas, com quatro tampinhas de alimento ao lado, sobre o piso de pedra",
+  "guiaPdf": "/mao-na-massa/observar-formigas.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
   "temas": [
    "cie3-1",
    "cie2-4",
