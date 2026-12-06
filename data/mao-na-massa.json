@@ -5721,5 +5721,50 @@
   "temas": [
    "mat4-5"
   ]
+ },
+ {
+  "slug": "neve-de-mentira",
+  "n": "Neve de mentira",
+  "sub": "Misture bicarbonato e creme de cabelo e descubra o ponto em que a neve de mentira dá para moldar.",
+  "est": "lab",
+  "a": "cie",
+  "y": "2",
+  "idade": "6 a 10 anos",
+  "tm": "15 minutos",
+  "nivel": 1,
+  "adulto": "Mede os ingredientes e acompanha a atividade",
+  "sujeira": "Pouca",
+  "ideia": "A quantidade muda a textura",
+  "mat": [
+   "½ xícara de bicarbonato de sódio",
+   "Até 2 colheres de sopa de condicionador ou creme de cabelo branco",
+   "Xícara e colher de sopa para medir",
+   "Tigela, colher para misturar e bandeja"
+  ],
+  "comprar": "",
+  "palpite": "Será que a mistura vai ficar soltinha, dar para moldar ou virar uma pasta?",
+  "st": [
+   "Peça ao adulto para medir o bicarbonato e colocar na tigela. Observe como o pó fica antes da mistura.",
+   "Junte 1 colher de sopa de creme de cabelo branco. Mexa devagar com a colher.",
+   "Aperte um pouco da mistura com as costas da colher. Se continuar muito seca, adicione da segunda colher de creme um pouquinho por vez e misture de novo.",
+   "Quando a mistura ficar úmida e formar um montinho ao apertar, passe para a bandeja. Tente moldar uma bolinha com duas colheres.",
+   "Compare a mistura com o bicarbonato do começo. Ela ficou solta, moldável ou grudenta? O que aconteceu com seu palpite?"
+  ],
+  "ad": [
+   1
+  ],
+  "como": "O creme umedece os grãos de bicarbonato e ajuda a juntá-los. Por isso o pó solto passa a formar gruminhos que podemos moldar. Quanto mais creme você coloca, mais úmida e pastosa a mistura pode ficar.",
+  "turbine": "Divida uma porção em dois potinhos. Acrescente um pouquinho de creme a apenas um deles e compare qual é mais fácil de moldar.",
+  "seg": "Faça com um adulto. A mistura não é para comer. Mantenha o pó e a mistura longe do rosto e da boca. Lave as mãos e limpe a mesa depois.",
+  "dica": "Ficou grudenta? Misture uma pitadinha de bicarbonato por vez até ficar mais soltinha.",
+  "naocoma": true,
+  "foto": "bandeja azul com duas bolinhas de neve de mentira, montinhos granulados, potinho de bicarbonato e colher com creme branco",
+  "fotoAlt": "Duas bolinhas de neve de mentira numa bandeja azul, ao lado de bicarbonato e uma colher com creme branco",
+  "guiaPdf": "/mao-na-massa/neve-de-mentira.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "temas": [
+   "cie1-3",
+   "cie4-3"
+  ]
  }
 ]
