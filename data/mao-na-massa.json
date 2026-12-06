@@ -4827,6 +4827,9 @@
   "seg": "Na rua, sempre ao lado do adulto. Não corrija o cartaz de ninguém: o detetive só anota!",
   "dica": "Nem tudo que parece erro é erro. Nomes de lojas às vezes erram de propósito!",
   "foto": "criança com lupa de brinquedo e caderninho olhando um cartaz de loja na rua, adulto ao lado",
+  "fotoAlt": "Mãos de criança escrevendo em um caderno ao lado de uma lupa, na calçada em frente a uma loja",
+  "guiaPdf": "/mao-na-massa/detetive-da-ortografia.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
   "temas": [
    "por3-1"
   ]
