@@ -463,6 +463,7 @@ export default function Painel() {
         </div>
         <div className="pn-ctrl">
           <Link className="btn small ghost" href="/painel/clientes">Contas e PDFs</Link>
+          <Link className="btn small ghost" href="/painel/emails">E-mails</Link>
           <Link className="btn small" href="/painel/negocios">Gestão e Negócios</Link>
           <div className="seg" role="group" aria-label="Período">
             {PERIODOS.map(([id, r]) => <button key={id} type="button" aria-pressed={periodo === id} onClick={() => setPeriodo(id)}>{r}</button>)}
