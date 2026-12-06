@@ -16,7 +16,7 @@ export const SO_PARA: string[] = [];
  * - "teste": envia de verdade, mas só para os endereços de MOTOR_TESTE;
  * - "ligado": envia para todas as famílias e desliga as rotinas antigas (diario e fluencia).
  */
-export const MOTOR_MODO: "simulacao" | "teste" | "ligado" = "simulacao";
+export const MOTOR_MODO: "simulacao" | "teste" | "ligado" = "teste";
 export const MOTOR_TESTE = ["stephaniekamarryas@gmail.com"];
 
 /** Código irreversível do e-mail, o mesmo que o webhook da Kiwify grava em vendas.comprador. */
