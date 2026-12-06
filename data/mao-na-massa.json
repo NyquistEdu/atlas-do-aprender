@@ -965,6 +965,9 @@
   "seg": "Criança perto de água sempre com um adulto, mesmo numa bacia. Moedas e peças pequenas longe de crianças menores de 3 anos.",
   "dica": "Errou um palpite? Ótimo! Cientista aprende mais com o palpite errado.",
   "foto": "bacia de água com rolha, tampinha e folha boiando e moeda no fundo, tabela de palpites desenhada por criança ao lado",
+  "fotoAlt": "Bacia transparente com rolha e folha na superfície, moeda e pedra no fundo e uma tabela de observação ao lado",
+  "guiaPdf": "/mao-na-massa/flutua-ou-afunda.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
   "temas": [
    "cie1-3"
   ]
