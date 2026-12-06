@@ -3886,7 +3886,7 @@
    "Tinta guache de várias cores",
    "Pincel ou conta-gotas",
    "Jornal para forrar",
-   "Espelho pequeno (opcional)"
+   "Espelho pequeno de acrílico (opcional)"
   ],
   "comprar": "",
   "palpite": "Depois de dobrar, as duas asas vão ficar iguais, parecidas ou diferentes?",
@@ -3895,7 +3895,7 @@
    "Pingue gotas de tinta só de um lado da dobra.",
    "Dobre de novo e passe a mão por cima, apertando.",
    "Abra devagar e veja a borboleta.",
-   "Coloque um espelho na linha da dobra e compare com o desenho."
+   "Quando a tinta secar, compare as duas asas. Se tiver um espelho, coloque-o em pé sobre a dobra, voltado para uma asa, e observe o reflexo."
   ],
   "ad": [],
   "como": "A dobra virou um eixo de simetria: o que está de um lado aparece espelhado do outro. Muitas coisas da natureza são simétricas, como borboletas, folhas e o nosso rosto.",
@@ -3903,6 +3903,9 @@
   "seg": "Forre a mesa e use roupa velha. Tinta guache sai com água.",
   "dica": "Pouca tinta, perto da dobra. Tinta demais vira lagoa!",
   "foto": "pinturas de borboleta simétricas feitas com tinta guache em papéis dobrados secando sobre jornal",
+  "fotoAlt": "Borboleta de guache colorido com duas asas espelhadas em uma folha aberta, com o vinco no meio",
+  "guiaPdf": "/mao-na-massa/borboletas-de-tinta.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
   "temas": [
    "mat4-5"
   ]
