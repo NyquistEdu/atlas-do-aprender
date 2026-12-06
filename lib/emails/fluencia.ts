@@ -1,9 +1,11 @@
 /**
  * Sequência de e-mails para quem fez o teste de fluência e pediu o resultado por e-mail.
- * Dia 0: resultado · dia 2: dica 1 · dia 4: dica 2 · dia 6: o programa de 30 dias do perfil.
+ * Dia 0: resultado · dia 2: dica 1 · dia 4: dica 2 · dia 6: o programa de 30 dias do perfil
+ * · dia 12: atividade prática com um material grátis · dia 30: convite para refazer o teste.
  */
 import { base, botao, p, type Email } from "./modelos";
-import { KITS } from "@/lib/apostilas";
+import { APOSTILAS, KITS } from "@/lib/apostilas";
+import { amostras, cartaoProduto, comoCompra, dentro } from "./vitrine";
 
 export type PerfilId = "pre" | "iniciante" | "fluente";
 export const PERFIS: PerfilId[] = ["pre", "iniciante", "fluente"];
@@ -81,13 +83,47 @@ export function emailOferta(perfil: PerfilId, descadastro: string): Email | null
   if (!kit?.checkout) return null;
   const tipo = `flu_oferta_${perfil}`;
   const nome = kit.titulo.split(" · ")[0];
+  const prod = { tipo: "kit" as const, item: kit };
   const previa = `Um plano de 30 dias, 15 minutos por dia, para o perfil ${NOME[perfil]}.`;
-  const itens = kit.dentro.slice(0, 4).map((x) => `• ${x}`).join("<br>");
   const corpo = `${p("Nos últimos dias, mandei duas dicas para o perfil <b>" + NOME[perfil] + "</b>. Se vocês já estão colocando em prática, ótimo: continuem!")}
 ${p(`Para quem quer um caminho pronto, sem precisar pensar no que fazer cada dia, eu criei o <b>${nome}</b>: ${kit.subtitulo.charAt(0).toLowerCase() + kit.subtitulo.slice(1)}.`)}
-${p(itens)}
-${p(`É um PDF para imprimir, por <b>${kit.preco}</b>, com licença para todas as crianças da casa. No dia 30, vocês refazem o teste no site e comparam.`)}
+${cartaoProduto(prod, tipo)}
+${amostras(prod)}
+${dentro(prod, 4)}
+${p("No dia 30, vocês refazem o teste no site e comparam com o resultado de hoje.")}
 ${botao(`Ver o ${nome}`, `/apostilas/${kit.slug}`, tipo)}
+${comoCompra()}
 ${p('<span style="color:#56607a;font-size:14px">E se não for a hora, tudo bem. Refaça o teste daqui a um mês para ver o quanto a criança avançou: o teste continua gratuito.</span>')}`;
   return { assunto: `Um plano de 30 dias para o ${NOME[perfil].toLowerCase()}`, previa, html: base({ tipo, previa, kicker: "para os próximos 30 dias", titulo: `${nome}: 15 minutos por dia`, corpo, descadastro }) };
+}
+
+/** Atividade prática do dia 12, com um material grátis do catálogo adequado ao perfil. */
+const PRATICA: Record<PerfilId, { apostila: string; assunto: string; titulo: string; corpo: string }> = {
+  pre: { apostila: "brincar-com-as-palavras", assunto: "Uma brincadeira de rimas e sílabas para esta semana", titulo: "Palmas, rimas e sons",
+    corpo: "Antes de ler, a criança precisa <b>ouvir</b> as partes das palavras. Esta semana, experimentem: batam uma palma para cada sílaba do nome de cada pessoa da casa (“Ma-ri-a”: três palmas). Depois, procurem palavras que terminam igual (“pão”, “mão”, “avião”). Cinco minutos, no carro ou na mesa do jantar." },
+  iniciante: { apostila: "alem-do-ba-be-bi", assunto: "Uma atividade para destravar as sílabas difíceis", titulo: "As sílabas que fazem tropeçar",
+    corpo: "Quem já lê, mas tropeça, costuma travar nas sílabas com duas consoantes juntas (BR, PL) ou com NH, LH e CH. Esta semana, separem palavras com essas sílabas, leiam cada uma devagar, depois rápido, e por fim numa frase. Treinar a parte difícil isolada deixa a leitura do texto inteiro mais fluida." },
+  fluente: { apostila: "versos-de-bolso", assunto: "Poemas para ler com expressão", titulo: "Ler poemas em voz alta",
+    corpo: "Poemas são perfeitos para treinar a expressão: são curtos, têm ritmo e pedem que a voz mude. Esta semana, escolham um poema por dia. A criança lê uma vez para conhecer, ensaia e depois lê “para a plateia”, mudando a voz nas partes mais fortes. Gravar no celular e ouvir juntos ajuda muito." },
+};
+
+export function emailPratica(perfil: PerfilId, descadastro: string): Email {
+  const x = PRATICA[perfil];
+  const ap = APOSTILAS.find((a) => a.slug === x.apostila && a.arquivo);
+  const tipo = `flu_pratica_${perfil}`;
+  const previa = x.titulo;
+  const corpo = `${p(x.corpo)}
+${ap ? p(`Para continuar, a apostila <b>${ap.titulo}</b> é gratuita e traz atividades prontas sobre isso: ${ap.subtitulo.charAt(0).toLowerCase() + ap.subtitulo.slice(1)}.`) + botao(`Baixar ${ap.titulo}`, `/apostilas/${ap.slug}`, tipo) : ""}`;
+  return { assunto: x.assunto, previa, html: base({ tipo, previa, kicker: "atividade da semana", titulo: x.titulo, corpo, descadastro }) };
+}
+
+/** Dia 30: refazer o teste e comparar. */
+export function emailRefazer(perfil: PerfilId, ppm: number, descadastro: string): Email {
+  const tipo = `flu_refazer_${perfil}`;
+  const previa = "Um mês depois: refaça o teste e compare.";
+  const corpo = `${p(`Faz um mês que vocês fizeram o teste de fluência. Na época, o resultado foi <b>${NOME[perfil]}</b>, com <b>${ppm}</b> ${MEDIDA[perfil]}.`)}
+${p("Agora é um ótimo momento para refazer o teste e comparar a criança com ela mesma. Mesmo pequenos avanços contam: mais palavras por minuto, menos tropeços ou mais expressão.")}
+${p("Dica: façam o teste no mesmo horário do dia e num lugar tranquilo, como da primeira vez.")}
+${botao("Refazer o teste de fluência", "/fluencia", tipo)}`;
+  return { assunto: "Um mês depois: quanto a leitura avançou?", previa, html: base({ tipo, previa, kicker: "um mês depois", titulo: "Hora de refazer o teste", corpo, descadastro }) };
 }

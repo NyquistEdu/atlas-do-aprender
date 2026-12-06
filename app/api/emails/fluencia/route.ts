@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { admin, enviar, ENVIO_LIGADO, LIMITE_DIARIO, SO_PARA } from "@/lib/emails/servidor";
+import { admin, enviar, ENVIO_LIGADO, LIMITE_DIARIO, SO_PARA, MOTOR_MODO } from "@/lib/emails/servidor";
 import { emailDica, emailOferta, type PerfilId } from "@/lib/emails/fluencia";
 import { SITE, type Email } from "@/lib/emails/modelos";
 
@@ -16,6 +16,8 @@ const hoje = () => new Date().toISOString().slice(0, 10);
 export async function GET(req: Request) {
   const segredo = process.env.CRON_SECRET;
   if (segredo && req.headers.get("authorization") !== `Bearer ${segredo}`) return NextResponse.json({ erro: "Não autorizado." }, { status: 401 });
+  // Com o motor central ligado, esta rotina antiga não envia mais nada (o motor assume este fluxo).
+  if (MOTOR_MODO === "ligado") return NextResponse.json({ substituida_pelo_motor: true });
   const db = admin();
   if (!db) return NextResponse.json({ erro: "Falta SUPABASE_SERVICE_ROLE_KEY na Vercel." }, { status: 503 });
   const { data: leads, error } = await db.from("leads_fluencia").select("email,perfil,token,enviados,inicio").eq("quer", true);

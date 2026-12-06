@@ -1,11 +1,10 @@
 import { NextResponse } from "next/server";
-import { admin, enviar, linkDescadastro, proximaFase, ENVIO_LIGADO, LIMITE_DIARIO, SO_PARA } from "@/lib/emails/servidor";
+import { admin, enviar, linkDescadastro, proximaFase, ENVIO_LIGADO, LIMITE_DIARIO, SO_PARA, MOTOR_MODO } from "@/lib/emails/servidor";
 import { boasVindas, dia2, dia5, dia10, duendeNatal, mensal, saudade, type Email } from "@/lib/emails/modelos";
 
 /** Campanha pontual: vai para todas as famílias que aceitam e-mails, só no dia marcado, e tem prioridade sobre a sequência. */
 const CAMPANHA = { dia: "2026-11-30", tipo: "duende_natal", ligada: true, email: duendeNatal };
-import { desafioAtual } from "@/lib/desafios";
-import { NOVIDADES } from "@/lib/novidades";
+import { prepararMensal } from "@/lib/emails/dadosMensal";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -22,6 +21,8 @@ const diasDesde = (s: string | null | undefined, agora: number) => (s ? Math.flo
 export async function GET(req: Request) {
   const segredo = process.env.CRON_SECRET;
   if (segredo && req.headers.get("authorization") !== `Bearer ${segredo}`) return NextResponse.json({ erro: "Não autorizado." }, { status: 401 });
+  // Com o motor central ligado, esta rotina antiga não envia mais nada (o motor assume este fluxo).
+  if (MOTOR_MODO === "ligado") return NextResponse.json({ substituida_pelo_motor: true });
   const db = admin();
   if (!db) return NextResponse.json({ erro: "Falta SUPABASE_SERVICE_ROLE_KEY na Vercel." }, { status: 503 });
   if (ENVIO_LIGADO && !process.env.BREVO_API_KEY) return NextResponse.json({ erro: "Falta BREVO_API_KEY na Vercel." }, { status: 503 });
@@ -52,19 +53,7 @@ export async function GET(req: Request) {
   const mesId = hoje.slice(0, 7);
   const agora = Date.now();
   let dadosMensal: Parameters<typeof mensal>[0] | null = null;
-  const prepararMensal = async () => {
-    if (dadosMensal) return dadosMensal;
-    const d = desafioAtual();
-    const desde = new Date(agora - 45 * DIA).toISOString();
-    const { data: cs } = await db.from("conquistas").select("id,texto,autor").eq("status", "aprovada").gte("criado_em", desde).limit(200);
-    const { data: ps } = cs?.length ? await db.from("palmas").select("conquista_id").in("conquista_id", cs.map((c) => c.id)) : { data: [] };
-    const n = new Map<string, number>();
-    (ps || []).forEach((p) => n.set(p.conquista_id, (n.get(p.conquista_id) || 0) + 1));
-    const top = (cs || []).sort((a, b) => (n.get(b.id) || 0) - (n.get(a.id) || 0)).slice(0, 3).map((c) => ({ texto: c.texto, autor: c.autor }));
-    const { data: r } = await db.from("perguntas").select("id,titulo").eq("publica", true).eq("status", "respondida").neq("titulo", "").order("respondida_em", { ascending: false }).limit(1);
-    dadosMensal = { mes: d.mes, desafio: { titulo: d.titulo, resumo: d.resumo, emoji: d.emoji }, conquistas: top, novidades: NOVIDADES[mesId] || [], resposta: r?.[0] ? { id: r[0].id, titulo: r[0].titulo } : undefined };
-    return dadosMensal;
-  };
+  const prepararMensalUmaVez = async () => (dadosMensal ??= await prepararMensal(db, agora, mesId));
 
   const plano: Record<string, number> = {};
   let enviadosHoje = 0, falhas = 0;
@@ -82,7 +71,7 @@ export async function GET(req: Request) {
     const desdeBV = diasDesde(env.boas_vindas, agora); // a sequência conta a partir das boas-vindas
     if (CAMPANHA.ligada && hoje === CAMPANHA.dia && !env[CAMPANHA.tipo]) { tipo = CAMPANHA.tipo; email = CAMPANHA.email(desc); }
     else if (!env.boas_vindas && dias <= 30) { tipo = "boas_vindas"; email = boasVindas(desc, antiga); }
-    else if (hojeF.getDate() <= 5 && !env[`mensal_${mesId}`] && desdeBV >= 3) { tipo = `mensal_${mesId}`; email = mensal(await prepararMensal(), desc); }
+    else if (hojeF.getDate() <= 5 && !env[`mensal_${mesId}`] && desdeBV >= 3) { tipo = `mensal_${mesId}`; email = mensal(await prepararMensalUmaVez(), desc); }
     else if (!env.d2 && desdeBV >= 2 && desdeBV <= 20) { tipo = "d2"; email = dia2(desc); }
     else if (env.d2 && !env.d5 && desdeBV >= 5 && desdeBV <= 25) { tipo = "d5"; email = dia5(desc); }
     else if (env.d5 && !env.d10 && desdeBV >= 10 && desdeBV <= 35) { tipo = "d10"; email = dia10(desc); }

@@ -15,6 +15,14 @@
     {
       "path": "/api/emails/candura",
       "schedule": "45 13 * * *"
+    },
+    {
+      "path": "/api/emails/motor",
+      "schedule": "15 13 * * *"
+    },
+    {
+      "path": "/api/emails/motor",
+      "schedule": "15 16 * * *"
     }
   ],
   "redirects": [

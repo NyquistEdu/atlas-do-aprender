@@ -45,7 +45,7 @@ ${o.corpo}
 </td></tr>
 <tr><td style="padding:20px 8px 0;font-family:'Caveat','Comic Sans MS',cursive;font-size:21px;font-weight:700;line-height:1.25;color:#c4483b;text-align:center">${esc(LEMA)}</td></tr>
 <tr><td style="padding:12px 8px 0;${F}font-size:12.5px;line-height:1.6;color:#56607a;text-align:center">
-Você recebe este e-mail porque pediu dicas e novidades do Atlas do Aprender. É só responder para falar comigo.<br>
+Você recebe este e-mail porque tem uma conta ou fez um teste no Atlas do Aprender. É só responder para falar comigo.<br>
 <a href="${o.descadastro}" style="color:#56607a">Não quero mais receber estes e-mails</a> · <a href="${utm("/", o.tipo)}" style="color:#56607a">atlasdoaprender.com.br</a>
 </td></tr></table></td></tr></table></body></html>`;
 }
@@ -54,9 +54,10 @@ export function boasVindas(descadastro: string, contaAntiga = false): Email {
   const tipo = contaAntiga ? "boas_vindas_antiga" : "boas_vindas";
   const previa = contaAntiga ? "O Atlas mudou bastante desde o seu cadastro. Três passos para aproveitar." : "Três passos para começar: descobrir as lacunas, seguir o mapa e um pouquinho todo dia.";
   const abertura = contaAntiga
-    ? "Você criou sua conta no Atlas há um tempinho, e ele mudou bastante desde então: as trilhas viraram um mapa com fases, chegaram apostilas grátis, o desafio do mês e um espaço para perguntar direto para mim. Eu criei o Atlas quando precisei ensinar meu filho em casa, do jeito dele, sem pressão, e ele continua todo gratuito."
-    : "Que bom ter vocês aqui! Eu criei o Atlas quando precisei ensinar meu filho em casa, do jeito dele, sem pressão. Agora ele é de vocês também, e é todo gratuito.";
+    ? "Você criou sua conta no Atlas há um tempinho, e ele mudou bastante desde então: as trilhas viraram um mapa com fases, chegaram testes, apostilas grátis, o desafio do mês e um espaço para perguntar direto para mim. Eu criei o Atlas quando precisei ensinar meu filho em casa, do jeito dele, sem pressão."
+    : "Que bom ter vocês aqui! Eu criei o Atlas quando precisei ensinar meu filho em casa, do jeito dele, sem pressão. Agora ele é de vocês também.";
   const corpo = `${p(abertura)}
+${p("Muita coisa no Atlas é gratuita: o mapa das trilhas, o diagnóstico, os testes, os Laboratórios e a primeira apostila de cada matéria e série. Para quem quer ir mais longe, há materiais completos para imprimir, pagos, como as apostilas das fases seguintes e os programas de 30 dias.")}
 ${p("Para começar bem, sugiro três passos, um de cada vez:")}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 ${bloco("🧭", "1. Descubra as lacunas", "Um diagnóstico de uns 5 minutos mostra o que a criança já domina em Português, Matemática e Ciências e onde estão as lacunas.", "/diagnostico", tipo)}
