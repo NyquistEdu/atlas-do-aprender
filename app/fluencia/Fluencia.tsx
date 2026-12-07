@@ -443,6 +443,7 @@ function TelaResultado({ r, hist, emailConta, recomecar, apagar }: { r: Resultad
           <Num v={rel.principal.valor} l={rel.principal.rotulo} destaque />
         </div>
         <p style={{ margin: 0 }}>{pf.desc}</p>
+        {kit && <a className="flu-oferta-atalho" href="#material-recomendado">Ver o programa recomendado para este perfil ↓</a>}
       </section>
 
       {!aberto ? (
@@ -492,38 +493,39 @@ function TelaResultado({ r, hist, emailConta, recomecar, apagar }: { r: Resultad
             <p className="note" style={{ margin: 0 }}>{rel.aviso}</p>
           </section>
 
-          {kit && (
-            <section id="material-recomendado" className="card flu-oferta" aria-labelledby="flu-material-titulo">
-              <div className="flu-oferta-titulo">
-                <p>Programa completo para este perfil</p>
-                <h2 id="flu-material-titulo">{oferta.titulo}</h2>
-              </div>
-              <figure className="flu-oferta-previa">
-                <div className="flu-oferta-livro">
-                  {kit.amostras.slice(0, 2).map((legenda, i) => (
-                    <Image key={legenda} className="flu-oferta-pagina" src={`/apostilas/${kit.slug}/pagina-${i + 1}.webp`} alt={legenda} width={566} height={800} unoptimized />
-                  ))}
-                  <Image className="flu-oferta-capa" src={`/apostilas/${kit.slug}/capa.webp`} alt={`Capa de ${oferta.titulo}`} width={566} height={800} unoptimized />
-                </div>
-                <figcaption>Capa e páginas do PDF</figcaption>
-              </figure>
-              <div className="flu-oferta-texto">
-                <p className="flu-oferta-foco">{oferta.foco}</p>
-                <p>{oferta.descricao}</p>
-                <p className="flu-oferta-formato">Programa de 30 dias · {oferta.ritmo} · PDF de {kit.paginas} páginas</p>
-                <div className="flu-oferta-acoes">
-                  <strong>{kit.preco}</strong>
-                  <Link className="btn" href={`/apostilas/${kit.slug}`} data-rec={`fluencia ${pf.id}`} onClick={() => contar("flu_produto", pf.id)}>Ver material e amostras <span aria-hidden="true">→</span></Link>
-                </div>
-              </div>
-            </section>
-          )}
 
           <section className="card diag">
             <h2 style={{ margin: 0 }}>Para acompanhar a evolução</h2>
             <p style={{ margin: 0 }}>{rel.repetir}</p>
           </section>
         </>
+      )}
+
+      {kit && (
+        <section id="material-recomendado" className="card flu-oferta" aria-labelledby="flu-material-titulo">
+          <div className="flu-oferta-titulo">
+            <p>Programa completo para este perfil</p>
+            <h2 id="flu-material-titulo">{oferta.titulo}</h2>
+          </div>
+          <figure className="flu-oferta-previa">
+            <div className="flu-oferta-livro">
+              {kit.amostras.slice(0, 2).map((legenda, i) => (
+                <Image key={legenda} className="flu-oferta-pagina" src={`/apostilas/${kit.slug}/pagina-${i + 1}.webp`} alt={legenda} width={566} height={800} unoptimized />
+              ))}
+              <Image className="flu-oferta-capa" src={`/apostilas/${kit.slug}/capa.webp`} alt={`Capa de ${oferta.titulo}`} width={566} height={800} unoptimized />
+            </div>
+            <figcaption>Capa e páginas do PDF</figcaption>
+          </figure>
+          <div className="flu-oferta-texto">
+            <p className="flu-oferta-foco">{oferta.foco}</p>
+            <p>{oferta.descricao}</p>
+            <p className="flu-oferta-formato">Programa de 30 dias · {oferta.ritmo} · PDF de {kit.paginas} páginas</p>
+            <div className="flu-oferta-acoes">
+              <strong>{kit.preco}</strong>
+              <Link className="btn" href={`/apostilas/${kit.slug}`} data-rec={`fluencia ${pf.id}`} onClick={() => contar("flu_produto", pf.id)}>Ver material e amostras <span aria-hidden="true">→</span></Link>
+            </div>
+          </div>
+        </section>
       )}
 
       <div className="row" style={{ gap: 10 }}>
