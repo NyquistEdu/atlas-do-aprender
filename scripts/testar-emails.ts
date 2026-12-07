@@ -75,10 +75,10 @@ teste("fluência: oferta não sai para quem comprou o kit", () => {
     lead: { id: "l", quer: true, token: "t", perfil: "iniciante", ppm: 40, inicio: atras(7), enviados: { resultado: dia(7), dica1: dia(5), dica2: dia(3) } } };
   assert.equal(escolha(p), undefined);
 });
-teste("fluência: dia 30 convida a refazer o teste", () => {
+teste("fluência: dia 30 não sai para quem aceitou só três e-mails", () => {
   const p: Pessoa = { dest: "e".repeat(32), email: "x@y.com", historico: [], compras: { slugs: [], cliente: false },
     lead: { id: "l", quer: true, token: "t", perfil: "fluente", ppm: 90, inicio: atras(30), enviados: { resultado: dia(30), dica1: dia(28), dica2: dia(26), oferta: dia(24) } } };
-  assert.equal(escolha(p), `flu:${atras(30).slice(0, 10)}:refazer`);
+  assert.equal(escolha(p), undefined); // desligado até o formulário novo
 });
 teste("dia 11 só mostra o produto que saiu no dia 8", () => {
   const base = { inicio: atras(11), enviados: { boas_vindas: dia(11) } };

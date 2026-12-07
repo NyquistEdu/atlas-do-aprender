@@ -178,8 +178,10 @@ function fluencia(p: Pessoa, agora: Date, recebeu: Set<string>): Candidato[] {
   add("dica1", entre(d, 2, 14), 75, (x) => emailDica(l.perfil, 1, x));
   add("dica2", recebeu.has(k("dica1")) && entre(d, 4, 18), 75, (x) => emailDica(l.perfil, 2, x));
   add("oferta", recebeu.has(k("dica2")) && entre(d, 6, 25), 75, (x) => emailOferta(l.perfil, x), PRODUTO_DO_PERFIL[l.perfil]);
-  add("pratica", entre(d, 12, 20), 55, (x) => emailPratica(l.perfil, x));
-  add("refazer", entre(d, 30, 40), 55, (x) => emailRefazer(l.perfil, l.ppm, x));
+  // Dias 12 e 30 desligados: o formulário do teste prometia no máximo três e-mails depois do resultado.
+  // Voltam com o formulário novo, só para quem autorizar.
+  add("pratica", false && entre(d, 12, 20), 55, (x) => emailPratica(l.perfil, x));
+  add("refazer", false && entre(d, 30, 40), 55, (x) => emailRefazer(l.perfil, l.ppm, x));
   return out;
 }
 
