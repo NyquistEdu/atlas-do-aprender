@@ -45,7 +45,8 @@ export type Pessoa = {
     criancaDaFase?: string;
     ultimaAtividade?: string; // diário, progresso ou uso mais recente
   };
-  lead?: { id: string; quer: boolean; token: string; perfil: PerfilId; ppm: number; inicio: string; enviados: Record<string, string> };
+  /** marketing: autorizou dicas e recomendações. formulario "antigo": aceitou só resultado, duas dicas e uma oferta. */
+  lead?: { id: string; quer: boolean; token: string; perfil: PerfilId; ppm: number; inicio: string; enviados: Record<string, string>; marketing: boolean; formulario: "antigo" | "v2" };
   historico: Registro[];
   compras: { slugs: string[]; cliente: boolean };
 };
@@ -110,6 +111,9 @@ function cadastro(p: Pessoa, agora: Date): Candidato[] {
   const base = c.enviados.boas_vindas || c.inicio;
   const d = dias(base, agora);
   if (d > 36) return []; // contas antigas não recomeçam a sequência
+  // Conta criada há mais de 40 dias (ex.: "conta antiga" que só recebeu as boas-vindas depois) não entra na
+  // sequência de cadastro: ela fala de "duas semanas" e "um mês de Atlas", o que não vale para quem já está aqui há mais tempo.
+  if (dias(c.criada_em, agora) > 40) return [];
   const fez = new Set(c.usos.map((u) => u.tipo));
   const testou = fez.has("diagnostico") || fez.has("teste_fluencia") || fez.has("teste_cf") || !!p.lead;
   const baixou = c.downloads.length > 0 || fez.has("download");
@@ -169,7 +173,7 @@ function downloads(p: Pessoa, agora: Date): Candidato[] {
 /** Fluência: dicas nos dias 2 e 4, oferta no 6, atividade no 12, refazer o teste no 30. */
 function fluencia(p: Pessoa, agora: Date, recebeu: Set<string>): Candidato[] {
   const l = p.lead;
-  if (!l) return [];
+  if (!l || !l.marketing) return []; // sem autorização de marketing, só recebeu o relatório que pediu
   const d = dias(l.inicio, agora);
   const ciclo = l.inicio.slice(0, 10);
   const k = (n: string) => `flu:${ciclo}:${n}`;
@@ -178,10 +182,9 @@ function fluencia(p: Pessoa, agora: Date, recebeu: Set<string>): Candidato[] {
   add("dica1", entre(d, 2, 14), 75, (x) => emailDica(l.perfil, 1, x));
   add("dica2", recebeu.has(k("dica1")) && entre(d, 4, 18), 75, (x) => emailDica(l.perfil, 2, x));
   add("oferta", recebeu.has(k("dica2")) && entre(d, 6, 25), 75, (x) => emailOferta(l.perfil, x), PRODUTO_DO_PERFIL[l.perfil]);
-  // Dias 12 e 30 desligados: o formulário do teste prometia no máximo três e-mails depois do resultado.
-  // Voltam com o formulário novo, só para quem autorizar.
-  add("pratica", false && entre(d, 12, 20), 55, (x) => emailPratica(l.perfil, x));
-  add("refazer", false && entre(d, 30, 40), 55, (x) => emailRefazer(l.perfil, l.ppm, x));
+  // dias 12 e 30: só para quem autorizou pelo formulário novo (o antigo prometia no máximo três e-mails depois do resultado)
+  add("pratica", l.formulario === "v2" && entre(d, 12, 20), 55, (x) => emailPratica(l.perfil, x));
+  add("refazer", l.formulario === "v2" && entre(d, 30, 40), 55, (x) => emailRefazer(l.perfil, l.ppm, x));
   return out;
 }
 

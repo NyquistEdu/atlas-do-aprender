@@ -19,7 +19,8 @@
 - Prioridade: campanha (90) > boas-vindas (85) > fluência dias 2–6 (75) > downloads (65–70) > novidades do mês (60) > fluência dias 12 e 30 (55) > cadastro (40–45) > sentimos sua falta (10).
 - Limite diário global: `LIMITE_DIARIO` (150; o plano grátis do Brevo permite 300).
 - Falha de envio: tenta de novo na próxima execução, até 3 vezes.
-- Transacionais pedidos pela pessoa (resultado do teste de fluência, boas-vindas imediatas, aviso da Candura) continuam nas rotas próprias e não entram no limite.
+- Transacionais pedidos pela pessoa (relatório do teste de fluência, boas-vindas imediatas, aviso da Candura) continuam nas rotas próprias e não entram no limite.
+- Teste de fluência: o relatório (dia 0) sai para quem pede, com ou sem autorização. Só quem marcou "quero receber dicas, novidades e recomendações" (`leads_fluencia.marketing`) entra nas dicas e na oferta; os dias 12 e 30 só para o formulário novo (`formulario = v2`). Quem entrou pelo formulário antigo aceitou só "resultado + até três e-mails".
 
 ## Fluxos e gatilhos
 

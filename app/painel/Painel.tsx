@@ -572,6 +572,7 @@ export default function Painel() {
               <FluenciaPerfis detalhes={dados.detalhes.filter((x) => x.e === "fluencia_fim")} />
               {dados.historico && <p className="pn-hist">Desde o início: <b>{fmt(dados.historico.fluencia_testes)}</b> testes salvos no histórico, de <b>{fmt(dados.historico.fluencia_criancas)}</b> crianças (só famílias com conta salvam).</p>}
             </div>
+            <FunilFluencia origens={dados.origens} acessos={calc.pg.get("/fluencia") || 0} vendas={vendas} />
             <div className="card">
               <h3 style={{ margin: 0 }}>👁️ Olhar Atento</h3>
               <EventosAgregados eventos={[["Abriram a página", calc.pg.get("/olhar-atento") || 0], ["Crianças com respostas", calc.tot("olhar_inicio")], ["Fichas terminadas", calc.tot("olhar_ficha")], ["Abriram o relatório", calc.tot("olhar_relatorio")]]} />
@@ -722,6 +723,48 @@ export default function Painel() {
 }
 
 /** Testes de fluência concluídos no período, por perfil, ano escolar e idade (detalhe "1a-iniciante-a2-i7"). */
+/** Funil do teste de fluência: do acesso à venda, com filtro de origem (contagem anônima). */
+function FunilFluencia({ origens, acessos, vendas }: { origens: { o: string; e: string; n: number }[]; acessos: number; vendas: Venda[] | null }) {
+  const [origem, setOrigem] = useState("");
+  const lista = [...new Set(origens.filter((x) => x.e === "fluencia_inicio").map((x) => x.o))].sort();
+  const t = (e: string) => origens.filter((x) => x.e === e && (!origem || x.o === origem)).reduce((a, x) => a + x.n, 0);
+  const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "–");
+  const ini = t("fluencia_inicio"), fim = t("fluencia_fim"), resumo = t("flu_resumo"), form = t("flu_form"), pedidos = t("flu_pedido"), mkt = t("flu_marketing");
+  const enviados = origem ? null : t("flu_enviado");
+  const vendasFunil = (vendas || []).filter((v) => /flu/i.test(v.o || "") && (!v.s || /(paid|approved|aprovad)/i.test(v.s)));
+  const fat = vendasFunil.reduce((a, v) => (v.v === null || a === null ? null : a + v.v), 0 as number | null);
+  const linhas: [string, string, string][] = [
+    ["Abriram a página", origem ? "–" : fmt(acessos), ""],
+    ["Começaram o teste", fmt(ini), ""],
+    ["Terminaram o teste", fmt(fim), `conclusão ${pct(fim, ini)}`],
+    ["Viram o resultado resumido", fmt(resumo), ""],
+    ["Viram o formulário", fmt(form), ""],
+    ["Pediram o relatório (e-mails captados)", fmt(pedidos), `captação ${pct(pedidos, fim)}`],
+    ["Autorizaram marketing", fmt(mkt), `autorização ${pct(mkt, pedidos)}`],
+    ["Relatórios enviados", enviados === null ? "–" : fmt(enviados), ""],
+    ["Viram o resultado completo", fmt(t("flu_completo")), ""],
+    ["Clicaram no programa recomendado", fmt(t("flu_produto")), ""],
+  ];
+  return (
+    <div className="card">
+      <h3 style={{ margin: 0 }}>🎯 Funil do teste de fluência</h3>
+      {lista.length > 1 && (
+        <label className="meta">Origem{" "}
+          <select value={origem} onChange={(e) => setOrigem(e.target.value)}>
+            <option value="">Todas</option>
+            {lista.map((o) => <option key={o} value={o}>{o ? nomeAtribuicao(o) : "Direto / sem origem"}</option>)}
+          </select>
+        </label>
+      )}
+      <table className="pn-table"><tbody>
+        {linhas.map(([l, v, x]) => <tr key={l}><td>{l}</td><td style={{ textAlign: "right" }}><b>{v}</b></td><td className="meta" style={{ textAlign: "right" }}>{x}</td></tr>)}
+        <tr><td>Vendas atribuídas ao funil</td><td style={{ textAlign: "right" }}><b>{vendas ? fmt(vendasFunil.length) : "–"}</b></td><td className="meta" style={{ textAlign: "right" }}>{vendas ? brl(fat) : ""}</td></tr>
+      </tbody></table>
+      <p className="meta" style={{ margin: 0 }}>Contagem anônima, sem e-mail. Vendas atribuídas: compras na Kiwify que chegaram por um link dos e-mails do teste (campanha começando com “flu”). Compras feitas depois de clicar no programa dentro do site ficam com a origem da visita. Os passos de captação começam a ser contados a partir da publicação do relatório por e-mail.</p>
+    </div>
+  );
+}
+
 function FluenciaPerfis({ detalhes }: { detalhes: { k: string; n: number }[] }) {
   if (!detalhes.length) return null;
   const NOMES: Record<string, string> = { pre: "Pré-leitor", iniciante: "Leitor iniciante", fluente: "Leitor fluente" };

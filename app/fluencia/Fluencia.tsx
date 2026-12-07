@@ -2,17 +2,16 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import ReceberEmail from "./ReceberEmail";
-
-/** Liga a caixa "resultado por e-mail" (depende da tabela leads_fluencia no Supabase). */
-const CAPTURA_EMAIL = true;
+import CapturaRelatorio from "@/components/CapturaRelatorio";
 import { KITS } from "@/lib/apostilas";
+import { contar } from "@/lib/contagem";
+import { dadosDoTeste, montarRelatorio } from "@/lib/relatorioFluencia";
 import { useEffect, useRef, useState } from "react";
 import { useAtlas } from "@/components/Providers";
 import { supabase } from "@/lib/supabase";
 import { rastrear } from "@/lib/rastreio";
 import {
-  NIVEL_DO_ANO, PROSODIA, TIPOS_ERRO, corretas, nivelPorId, perfil, porMinuto, precisao, recomendacoes, tokens,
+  NIVEL_DO_ANO, PROSODIA, TIPOS_ERRO, corretas, nivelPorId, perfil, porMinuto, precisao, tokens,
   type Etapa, type Nivel, type Resultado,
 } from "@/lib/fluencia";
 
@@ -71,6 +70,14 @@ function gravarHist(h: Resultado[]) {
 const novoId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
 const hojeISO = () => new Date().toISOString().slice(0, 10);
 const dataBR = (d: string) => d.split("-").reverse().join("/");
+/** Resultados cujo relatório já foi pedido neste navegador (para não pedir de novo ao recarregar). */
+const CHAVE_LIBERADOS = "atlas-fluencia-relatorio";
+function liberados(): string[] {
+  try { const v = JSON.parse(localStorage.getItem(CHAVE_LIBERADOS) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; }
+}
+function liberar(id: string) {
+  try { localStorage.setItem(CHAVE_LIBERADOS, JSON.stringify([...liberados().filter((x) => x !== id), id].slice(-30))); } catch {}
+}
 
 export default function Fluencia() {
   const { user, criancas, crianca: criancaAtual } = useAtlas();
@@ -256,6 +263,7 @@ export default function Fluencia() {
             <button className="btn" type="button" disabled={!ano || !nome.trim()} onClick={() => { rastrear("FluenciaIniciada", { tipo: `${nivel.id}${forma}` }); setFase({ f: "prep", p: 0 }); topo(); }}>Começar o teste</button>
           </div>
           <p className="note" style={{ margin: 0 }}>{user ? "O resultado fica salvo na sua conta, no histórico desta criança." : "O resultado fica guardado neste navegador. Com a conta gratuita, o histórico fica salvo em qualquer aparelho."}</p>
+          <p className="meta" style={{ margin: 0 }}>O teste é gratuito e não precisa de conta. O resultado resumido aparece na hora, e o relatório detalhado pode ir para o seu e-mail, também de graça.</p>
         </section>
         {doNome.length > 0 && <Historico lista={doNome} nome={nome.trim()} apagar={apagar} />}
       </div>
@@ -397,38 +405,106 @@ export default function Fluencia() {
   }
 
   // ------------------------------------------------------------- RESULTADO
-  const r = fase.r;
+  return <TelaResultado r={fase.r} hist={hist} emailConta={user?.email || undefined} recomecar={recomecar} apagar={apagar} />;
+}
+
+/** Resultado: resumo na hora; relatório detalhado (tela e e-mail) depois do pedido. */
+function TelaResultado({ r, hist, emailConta, recomecar, apagar }: { r: Resultado; hist: Resultado[]; emailConta?: string; recomecar: () => void; apagar: (id: string) => void }) {
   const pf = perfil(r);
+  const rel = montarRelatorio(r);
   const oferta = OFERTAS[pf.id];
   const kit = KITS.find((k) => k.slug === oferta.slug && k.checkout);
-  const todos = [r.palavras, r.pseudo, r.texto].flatMap((e) => Object.values(e.erros));
   const doNome = hist.filter((x) => x.crianca === r.crianca);
   const nv = nivelPorId(r.nivel);
+  const [aberto, setAberto] = useState(false);
+  const [enviadoPara, setEnviadoPara] = useState("");
+  const contouCompleto = useRef(false);
+
+  useEffect(() => {
+    contar("flu_resumo", pf.id);
+    if (liberados().includes(r.id)) setAberto(true);
+  }, [r.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (aberto && !contouCompleto.current) { contouCompleto.current = true; contar("flu_completo", pf.id); }
+  }, [aberto, pf.id]);
+
+  const pedir = async (email: string, marketing: boolean) => {
+    const res = await fetch("/api/fluencia/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, marketing, dados: dadosDoTeste(r) }) });
+    const j = await res.json().catch(() => ({}));
+    return { ok: res.ok && j.ok === true, motivo: j.motivo };
+  };
+
   return (
     <div style={{ display: "grid", gap: 16 }}>
       <section className={`card diag flu-res ${pf.id}`}>
         <p className="eyebrow-i" style={{ margin: 0 }}>Resultado · {r.crianca} · {dataBR(r.data)} · {nv.nome} ({nv.anos}), versão {r.forma}</p>
         <h2 style={{ margin: 0 }}>{pf.nome}</h2>
-        <p style={{ margin: 0 }}>{pf.desc}</p>
-        {kit && <a className="flu-oferta-atalho" href="#material-recomendado">Ver material pago recomendado ↓</a>}
         <div className="flu-nums">
-          <Num v={porMinuto(r.texto)} l="palavras corretas por minuto no texto" destaque />
-          <Num v={`${precisao(r.texto)}%`} l="de precisão no texto" />
-          <Num v={porMinuto(r.palavras)} l="palavras por minuto" />
-          <Num v={porMinuto(r.pseudo)} l="palavras inventadas por minuto" />
-          {r.prosodia > 0 && <Num v={`${r.prosodia}/4`} l="ritmo e expressão" />}
-          {r.comp.length > 0 && <Num v={`${r.comp.filter(Boolean).length}/${r.comp.length}`} l="perguntas de compreensão" />}
+          <Num v={rel.principal.valor} l={rel.principal.rotulo} destaque />
         </div>
-        {todos.length > 0 && (
-          <p className="meta" style={{ margin: 0 }}>Erros: {TIPOS_ERRO.map(([t, l]) => [l.split(" (")[0], todos.filter((x) => x === t).length] as [string, number]).filter(([, n]) => n).map(([l, n]) => `${l.toLowerCase()} (${n})`).join(" · ") || `${todos.length} sem tipo marcado`}</p>
-        )}
-        <p className="meta" style={{ margin: 0 }}>Referência: no 2º ano, o leitor fluente lê mais de 65 palavras corretas por minuto, com pelo menos 90% de precisão. Nos anos seguintes, a velocidade continua crescendo; o mais importante é comparar a criança com ela mesma.</p>
+        <p style={{ margin: 0 }}>{pf.desc}</p>
+        {kit && <a className="flu-oferta-atalho" href="#material-recomendado">Ver o programa recomendado para este perfil ↓</a>}
       </section>
+
+      {!aberto ? (
+        <CapturaRelatorio
+          titulo="Descubra como ajudar seu filho a desenvolver a leitura!"
+          texto="Receba gratuitamente um relatório personalizado com orientações para desenvolver as habilidades de leitura do seu filho."
+          beneficios={["Interpretação detalhada do resultado", "Habilidades que precisam ser desenvolvidas", "Orientações práticas para estudar em casa", "Sugestões de atividades adequadas ao perfil de leitura", "Recomendações de materiais educativos"]}
+          botao="Receber meu relatório gratuito"
+          emailInicial={emailConta}
+          detalhe={pf.id}
+          eventos={{ form: "flu_form", pedido: "flu_pedido", marketing: "flu_marketing" }}
+          pedir={pedir}
+          enviado={(email, marketing) => {
+            liberar(r.id); setEnviadoPara(email); setAberto(true);
+            try { (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq?.("track", "Lead", { content_name: `fluencia_${pf.id}${marketing ? "_mkt" : ""}` }); } catch {}
+          }}
+        />
+      ) : (
+        <>
+          {enviadoPara && (
+            <section className="card flu-ok" role="status">
+              <b>Relatório enviado para {enviadoPara}.</b>
+              <span className="meta">Se não aparecer em alguns minutos, olhe a caixa de promoções ou de spam. O relatório completo também está logo abaixo.</span>
+            </section>
+          )}
+
+          <section className="card diag">
+            <h2 style={{ margin: 0 }}>Relatório detalhado</h2>
+            <ul className="flu-ind">
+              {rel.indicadores.map((i) => <li key={i.nome}><b className="v">{i.valor}</b><div><b>{i.nome}</b><span>{i.leitura}</span></div></li>)}
+            </ul>
+            {rel.erros && <p className="meta" style={{ margin: 0 }}>Erros marcados: {rel.erros}.</p>}
+            <p className="meta" style={{ margin: 0 }}>{rel.referencia}</p>
+            <h3 style={{ margin: "8px 0 0" }}>O que vale estimular agora</h3>
+            <ul style={{ margin: 0 }}>{rel.habilidades.map((h) => <li key={h}>{h}</li>)}</ul>
+          </section>
+
+          <section className="card diag">
+            <h2 style={{ margin: 0 }}>Três atividades para fazer em casa</h2>
+            <div className="flu-recs">
+              {rel.atividades.map((d) => <div key={d.t} className="flu-rec"><b>{d.t}</b><p>{d.d}</p></div>)}
+            </div>
+            <h3 style={{ margin: "8px 0 0" }}>Materiais para continuar</h3>
+            <ul className="flu-mats">
+              {rel.materiais.map((m) => <li key={m.href}><Link href={m.href}>{m.titulo}</Link> {m.gratis ? <b>· grátis</b> : m.preco ? <span className="meta">· {m.preco}</span> : null}</li>)}
+            </ul>
+            <p className="note" style={{ margin: 0 }}>{rel.aviso}</p>
+          </section>
+
+
+          <section className="card diag">
+            <h2 style={{ margin: 0 }}>Para acompanhar a evolução</h2>
+            <p style={{ margin: 0 }}>{rel.repetir}</p>
+          </section>
+        </>
+      )}
 
       {kit && (
         <section id="material-recomendado" className="card flu-oferta" aria-labelledby="flu-material-titulo">
           <div className="flu-oferta-titulo">
-            <p>Material pago recomendado</p>
+            <p>Programa completo para este perfil</p>
             <h2 id="flu-material-titulo">{oferta.titulo}</h2>
           </div>
           <figure className="flu-oferta-previa">
@@ -446,31 +522,16 @@ export default function Fluencia() {
             <p className="flu-oferta-formato">Programa de 30 dias · {oferta.ritmo} · PDF de {kit.paginas} páginas</p>
             <div className="flu-oferta-acoes">
               <strong>{kit.preco}</strong>
-              <Link className="btn" href={`/apostilas/${kit.slug}`} data-rec={`fluencia ${pf.id}`}>Ver material e amostras <span aria-hidden="true">→</span></Link>
+              <Link className="btn" href={`/apostilas/${kit.slug}`} data-rec={`fluencia ${pf.id}`} onClick={() => contar("flu_produto", pf.id)}>Ver material e amostras <span aria-hidden="true">→</span></Link>
             </div>
           </div>
         </section>
       )}
 
-      {CAPTURA_EMAIL && <ReceberEmail perfil={pf.id} ppm={Number(pf.id === "pre" ? porMinuto(r.palavras) : porMinuto(r.texto)) || 0} emailInicial={user?.email || undefined} />}
-
-      <section className="card diag">
-        <h2 style={{ margin: 0 }}>O que praticar em casa sem custo</h2>
-        <div className="flu-recs">
-          {recomendacoes(r).map((d) => (
-            <div key={d.t} className="flu-rec">
-              <b>{d.t}</b>
-              <p>{d.d}</p>
-            </div>
-          ))}
-        </div>
-        <p className="note" style={{ margin: 0 }}>Este teste mostra onde treinar, não é diagnóstico. Se a leitura não evolui depois de alguns meses de treino, ou se a criança troca letras também ao falar, converse com a escola e procure um fonoaudiólogo.</p>
-        <div className="row" style={{ gap: 10 }}>
-          <button className="btn" type="button" onClick={recomecar}>Fazer outro teste</button>
-          <button className="btn ghost" type="button" onClick={() => window.print()}>Imprimir</button>
-        </div>
-      </section>
-
+      <div className="row" style={{ gap: 10 }}>
+        <button className="btn" type="button" onClick={recomecar}>Fazer outro teste</button>
+        {aberto && <button className="btn ghost" type="button" onClick={() => window.print()}>Imprimir</button>}
+      </div>
 
       {doNome.length > 0 && <Historico lista={doNome} nome={r.crianca} apagar={apagar} />}
     </div>

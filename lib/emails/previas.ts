@@ -2,13 +2,15 @@
 import { boasVindas, saudade, type Email } from "./modelos";
 import { cadContinuidade, cadDemonstracao, cadEvolucao, cadGratis, cadIncentivo, cadProduto, cadRotina, cadTestes } from "./sequencia";
 import { dlAlem, dlComoUsar, dlOferta } from "./downloads";
-import { emailDica, emailOferta, emailPratica, emailRefazer } from "./fluencia";
+import { emailDica, emailOferta, emailPratica, emailRefazer, emailRelatorio } from "./fluencia";
+import { montarRelatorio, resultadoDosDados } from "@/lib/relatorioFluencia";
 import { materialDoArquivo, produtoPorSlug, todosOsMateriais } from "./recomendacoes";
 
 const D = "#descadastro";
 const produto = produtoPorSlug("leitor-30-dias")!;
 const interesse = { produto, motivo: "Pelo resultado do teste de fluência (perfil <b>Leitor iniciante</b>)" };
 const material = materialDoArquivo("/apostilas-pdf/brincar-com-as-palavras.pdf") || todosOsMateriais().find((m) => m.oferta)!;
+const exemplo = resultadoDosDados({ nivel: "1", forma: "A", palavras: { lidas: 30, seg: 60, erros: { "2": "troca", "5": "troca" } }, pseudo: { lidas: 12, seg: 60, erros: {} }, texto: { lidas: 45, seg: 60, erros: { "1": "pulou" } }, prosodia: 2, comp: [true, false, true, true, false], ano: "2" })!;
 const fase = { nome: "Letras e seus sons", href: "/trilhas/portugues/1-ano#tema-2", emoji: "🔤" };
 
 export const PREVIAS: { id: string; grupo: string; nome: string; montar: () => Email | null }[] = [
@@ -25,6 +27,8 @@ export const PREVIAS: { id: string; grupo: string; nome: string; montar: () => E
   { id: "dl_d1", grupo: "Depois do download", nome: "Dia 1 · Como usar", montar: () => dlComoUsar(D, [material]) },
   { id: "dl_d3", grupo: "Depois do download", nome: "Dia 3 · Para ir além", montar: () => dlAlem(D, [material]) },
   { id: "dl_d5", grupo: "Depois do download", nome: "Dia 5 · Produto relacionado", montar: () => dlOferta(D, [material]) },
+  { id: "flu_relatorio", grupo: "Teste de fluência", nome: "Dia 0 · Relatório (autorizou marketing)", montar: () => emailRelatorio(montarRelatorio(exemplo), { marketing: true, descadastro: D }) },
+  { id: "flu_relatorio_so", grupo: "Teste de fluência", nome: "Dia 0 · Relatório (só o relatório)", montar: () => emailRelatorio(montarRelatorio(exemplo), { marketing: false, descadastro: D }) },
   { id: "flu_dica1", grupo: "Teste de fluência", nome: "Dia 2 · Dica 1 (iniciante)", montar: () => emailDica("iniciante", 1, D) },
   { id: "flu_dica2", grupo: "Teste de fluência", nome: "Dia 4 · Dica 2 (iniciante)", montar: () => emailDica("iniciante", 2, D) },
   { id: "flu_oferta", grupo: "Teste de fluência", nome: "Dia 6 · Oferta (iniciante)", montar: () => emailOferta("iniciante", D) },
