@@ -111,6 +111,9 @@ function cadastro(p: Pessoa, agora: Date): Candidato[] {
   const base = c.enviados.boas_vindas || c.inicio;
   const d = dias(base, agora);
   if (d > 36) return []; // contas antigas não recomeçam a sequência
+  // Conta criada há mais de 40 dias (ex.: "conta antiga" que só recebeu as boas-vindas depois) não entra na
+  // sequência de cadastro: ela fala de "duas semanas" e "um mês de Atlas", o que não vale para quem já está aqui há mais tempo.
+  if (dias(c.criada_em, agora) > 40) return [];
   const fez = new Set(c.usos.map((u) => u.tipo));
   const testou = fez.has("diagnostico") || fez.has("teste_fluencia") || fez.has("teste_cf") || !!p.lead;
   const baixou = c.downloads.length > 0 || fez.has("download");

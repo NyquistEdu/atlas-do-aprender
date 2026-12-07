@@ -44,6 +44,8 @@ teste("descadastro no teste de fluência bloqueia a conta com o mesmo e-mail", (
   p.lead = { id: "l1", quer: false, token: "t2", perfil: "iniciante", ppm: 50, inicio: atras(6), enviados: {}, marketing: true, formulario: "antigo" };
   assert.equal(escolha(p), undefined);
 });
+teste("conta criada há meses não recebe 'um mês de Atlas' mesmo com boas-vindas recentes", () =>
+  assert.equal(escolha(conta({ inicio: atras(30), criada_em: atras(200), ultimo_acesso: atras(1), enviados: { boas_vindas: dia(30) } })), undefined));
 teste("conta antiga não recomeça a sequência de cadastro", () =>
   assert.equal(escolha(conta({ inicio: atras(100), criada_em: atras(100), ultimo_acesso: atras(1), enviados: { boas_vindas: dia(100) } })), undefined));
 teste("download de ontem: e-mail de como usar, com prioridade sobre o cadastro", () =>
