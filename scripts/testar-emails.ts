@@ -5,6 +5,8 @@ import assert from "node:assert/strict";
 import { gruposDeDownload, planejar, type Pessoa } from "../lib/emails/motor";
 import { materialDoArquivo, todosOsMateriais } from "../lib/emails/recomendacoes";
 import { PREVIAS } from "../lib/emails/previas";
+import { montarRelatorio, resultadoDosDados } from "../lib/relatorioFluencia";
+import { emailRelatorio } from "../lib/emails/fluencia";
 
 const AGORA = new Date("2026-12-10T13:15:00Z");
 const ctx = { agora: AGORA, hoje: "2026-12-10", limite: 150 };
@@ -39,7 +41,7 @@ teste("transacional não conta no limite", () =>
   assert.equal(escolha(conta({ inicio: atras(6), enviados: { boas_vindas: dia(6) } }, { historico: [{ chave: "t", fluxo: "x", categoria: "transacional", status: "enviado", quando: atras(0, 2) }] })), "cad_d6"));
 teste("descadastro no teste de fluência bloqueia a conta com o mesmo e-mail", () => {
   const p = conta({ inicio: atras(6), enviados: { boas_vindas: dia(6) } });
-  p.lead = { id: "l1", quer: false, token: "t2", perfil: "iniciante", ppm: 50, inicio: atras(6), enviados: {} };
+  p.lead = { id: "l1", quer: false, token: "t2", perfil: "iniciante", ppm: 50, inicio: atras(6), enviados: {}, marketing: true, formulario: "antigo" };
   assert.equal(escolha(p), undefined);
 });
 teste("conta antiga não recomeça a sequência de cadastro", () =>
@@ -67,18 +69,40 @@ teste("não oferece produto já comprado", () => {
 });
 teste("fluência: registro antigo de dica1 libera a dica2 no dia 4", () => {
   const p: Pessoa = { dest: "e".repeat(32), email: "x@y.com", historico: [], compras: { slugs: [], cliente: false },
-    lead: { id: "l", quer: true, token: "t", perfil: "pre", ppm: 10, inicio: atras(4), enviados: { resultado: dia(4), dica1: dia(2) } } };
+    lead: { id: "l", quer: true, token: "t", perfil: "pre", ppm: 10, inicio: atras(4), enviados: { resultado: dia(4), dica1: dia(2) }, marketing: true, formulario: "antigo" } };
   assert.equal(escolha(p), `flu:${atras(4).slice(0, 10)}:dica2`);
 });
 teste("fluência: oferta não sai para quem comprou o kit", () => {
   const p: Pessoa = { dest: "e".repeat(32), email: "x@y.com", historico: [], compras: { slugs: ["leitor-30-dias"], cliente: true },
-    lead: { id: "l", quer: true, token: "t", perfil: "iniciante", ppm: 40, inicio: atras(7), enviados: { resultado: dia(7), dica1: dia(5), dica2: dia(3) } } };
+    lead: { id: "l", quer: true, token: "t", perfil: "iniciante", ppm: 40, inicio: atras(7), enviados: { resultado: dia(7), dica1: dia(5), dica2: dia(3) }, marketing: true, formulario: "antigo" } };
   assert.equal(escolha(p), undefined);
 });
-teste("fluência: dia 30 não sai para quem aceitou só três e-mails", () => {
+teste("fluência: dia 30 só sai pelo formulário novo", () => {
   const p: Pessoa = { dest: "e".repeat(32), email: "x@y.com", historico: [], compras: { slugs: [], cliente: false },
-    lead: { id: "l", quer: true, token: "t", perfil: "fluente", ppm: 90, inicio: atras(30), enviados: { resultado: dia(30), dica1: dia(28), dica2: dia(26), oferta: dia(24) } } };
-  assert.equal(escolha(p), undefined); // desligado até o formulário novo
+    lead: { id: "l", quer: true, token: "t", perfil: "fluente", ppm: 90, inicio: atras(30), enviados: { resultado: dia(30), dica1: dia(28), dica2: dia(26), oferta: dia(24) }, marketing: true, formulario: "antigo" } };
+  assert.equal(escolha(p), undefined);
+  p.lead!.formulario = "v2";
+  assert.equal(escolha(p), `flu:${atras(30).slice(0, 10)}:refazer`);
+});
+teste("fluência: sem autorização de marketing, nenhuma dica nem oferta", () => {
+  const p: Pessoa = { dest: "e".repeat(32), email: "x@y.com", historico: [], compras: { slugs: [], cliente: false },
+    lead: { id: "l", quer: true, token: "t", perfil: "pre", ppm: 10, inicio: atras(2), enviados: { resultado: dia(2) }, marketing: false, formulario: "v2" } };
+  assert.equal(escolha(p), undefined);
+});
+teste("relatório de fluência: tela e e-mail, com e sem marketing", () => {
+  const dados = { nivel: "1", forma: "A", palavras: { lidas: 30, seg: 60, erros: { "2": "troca", "5": "troca" } }, pseudo: { lidas: 10, seg: 60, erros: {} }, texto: { lidas: 40, seg: 60, erros: { "1": "pulou" } }, prosodia: 2, comp: [true, false, true], ano: "2" };
+  const r = resultadoDosDados(dados)!;
+  assert.ok(r);
+  const rel = montarRelatorio(r);
+  assert.equal(rel.perfil.id, "iniciante");
+  assert.equal(rel.atividades.length, 3);
+  assert.ok(rel.materiais.some((m) => m.gratis));
+  assert.ok(rel.materiais.filter((m) => !m.gratis).every((m) => m.preco), "material pago sempre com preço");
+  const com = emailRelatorio(rel, { marketing: true, descadastro: "#d" }).html, sem = emailRelatorio(rel, { marketing: false, descadastro: "#d" }).html;
+  assert.ok(com.includes("Leitor em 30 Dias") && !sem.includes("Conhecer o programa"));
+  assert.ok(!/undefined|NaN/.test(com));
+  assert.equal(resultadoDosDados({ ...dados, nivel: "9" }), null);
+  assert.equal(resultadoDosDados({ ...dados, texto: { lidas: 9999, seg: 60, erros: {} } }), null);
 });
 teste("dia 11 só mostra o produto que saiu no dia 8", () => {
   const base = { inicio: atras(11), enviados: { boas_vindas: dia(11) } };

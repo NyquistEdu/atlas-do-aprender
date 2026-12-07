@@ -12,10 +12,11 @@ as $$
                      'convite_visto','abriu_entrar','pediu_link','entrou','registrou_atividade','pedido_apostila',
                      'loja','diag_inicio','diag_fim','primeira_atividade','plano_pedido','plano_criado',
                      'pagina','fluencia_inicio','fluencia_fim','cf_inicio','cf_fim','olhar_inicio','olhar_ficha','olhar_relatorio',
-                     'viva_jogou','viva_treino','viva_chefao','busca','recomendacao')
+                     'viva_jogou','viva_treino','viva_chefao','busca','recomendacao',
+                     'flu_resumo','flu_form','flu_pedido','flu_marketing','flu_enviado','flu_completo','flu_produto')
   on conflict (dia, evento, detalhe, origem) do update set total = public.contagens.total + 1;
 $$;
 revoke all on function public.contar(text, text, text) from public;
-grant execute on function public.contar(text, text, text) to anon, authenticated;
+grant execute on function public.contar(text, text, text) to anon, authenticated, service_role;
 
 -- As funções do painel são instaladas exclusivamente por periodo-painel.sql.

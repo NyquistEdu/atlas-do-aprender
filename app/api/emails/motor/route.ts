@@ -63,7 +63,7 @@ async function rodar(db: Db, modo: "simulacao" | "teste" | "ligado") {
   const desde40 = new Date(agora.getTime() - 40 * 86400000).toISOString();
   const [prefs, leads, hist, usos, progresso, criancas, diario, pdfs, vendas] = await Promise.all([
     db.from("preferencias_email").select("user_id,quer,token,enviados,inicio,origem"),
-    db.from("leads_fluencia").select("id,email,perfil,ppm,quer,token,enviados,inicio"),
+    db.from("leads_fluencia").select("id,email,perfil,ppm,quer,token,enviados,inicio,marketing,formulario"),
     db.from("emails_envios").select("dest,chave,fluxo,categoria,status,produto,criado_em,enviado_em"),
     db.from("uso_familia").select("user_id,tipo,dia").in("user_id", ids),
     db.from("progresso").select("user_id,crianca,chave,feito_em").in("user_id", ids),
@@ -126,7 +126,8 @@ async function rodar(db: Db, modo: "simulacao" | "teste" | "ligado") {
     };
   }
   for (const l of leads.data || []) {
-    pessoa(l.email).lead = { id: l.id, quer: l.quer, token: l.token, perfil: l.perfil as PerfilId, ppm: l.ppm, inicio: l.inicio, enviados: (l.enviados || {}) as Record<string, string> };
+    pessoa(l.email).lead = { id: l.id, quer: l.quer, token: l.token, perfil: l.perfil as PerfilId, ppm: l.ppm, inicio: l.inicio, enviados: (l.enviados || {}) as Record<string, string>,
+      marketing: l.marketing !== false, formulario: l.formulario === "v2" ? "v2" : "antigo" };
   }
 
   // Limite diário global: desconta o que já saiu hoje pelo motor.
