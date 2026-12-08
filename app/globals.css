@@ -1423,3 +1423,4 @@ nav.tabs .mais-lista a[aria-current="page"]{background:var(--sun);color:#1d2433}
 .loja-comprar .note{margin:0}
 .loja-preco{margin:0;font-family:var(--f-disp);font-weight:800;font-size:1.5rem}
 .loja-comprar-fim{display:grid;gap:4px}
+.loja-comprar-topo{padding-bottom:0}

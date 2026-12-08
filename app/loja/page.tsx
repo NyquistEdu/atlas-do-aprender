@@ -12,13 +12,26 @@ export const metadata: Metadata = {
   alternates: { canonical: "/loja" },
 };
 
+/** Botão de compra (com o preço, quando informado): logo abaixo das fotos e de novo no fim do cartão. */
+function comprar(p: (typeof LOJA)[number]) {
+  return (
+    <div className="loja-comprar" style={{ marginTop: 0 }}>
+      {p.preco && <p className="loja-preco">R$ {p.preco}</p>}
+      <div className="row">
+        {p.mercadoLivre && <BotaoLoja slug={p.slug} loja="mercadolivre" href={p.mercadoLivre} rotulo="Ver no Mercado Livre" />}
+        {p.shopee && <BotaoLoja slug={p.slug} loja="shopee" href={p.shopee} rotulo="Ver na Shopee" ghost={!!p.mercadoLivre} />}
+      </div>
+    </div>
+  );
+}
+
 export default function Loja() {
   return (
     <div className="wrap largo">
       <p className="eyebrow-i">Para pegar com a mão</p>
       <h1 className="hero-t">Jogos do Atlas</h1>
       <p className="lead">Jogos que criamos para usar junto com as trilhas do Atlas: frações que se encaixam, contas que viram partida e um esqueleto para montar. Cada um diz o que trabalha, em que tema entra e como aproveitar.</p>
-      <p className="meta">A compra é feita no Mercado Livre, com pagamento protegido, frete e troca pela própria plataforma.</p>
+      <p className="meta">A compra é feita no Mercado Livre ou na Shopee, com pagamento protegido, frete e troca pela própria plataforma.</p>
 
       <div className="vitrine loja">
         {LOJA.map((p) => (
@@ -36,6 +49,7 @@ export default function Loja() {
               )}
             </div>
             {(p.fotos || 0) > 1 && <p className="meta loja-dica">Arraste a foto para o lado: são {p.fotos} fotos →</p>}
+            <div className="produto-info loja-comprar-topo">{comprar(p)}</div>
             <div className="produto-info">
               <span className="meta">{MATERIAS[p.area]} · {p.idade}</span>
               <h3><Link href={`/loja/${p.slug}`}>{p.nome}</Link></h3>
@@ -51,10 +65,7 @@ export default function Loja() {
                   </span>
                 ))}
               </p>
-              <div className="row">
-                {p.mercadoLivre && <BotaoLoja slug={p.slug} loja="mercadolivre" href={p.mercadoLivre} rotulo="Ver no Mercado Livre" />}
-                {p.shopee && <BotaoLoja slug={p.slug} loja="shopee" href={p.shopee} rotulo="Ver na Shopee" ghost={!!p.mercadoLivre} />}
-              </div>
+              {comprar(p)}
             </div>
           </article>
         ))}
