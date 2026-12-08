@@ -150,6 +150,27 @@ export const LOJA: ProdutoLoja[] = [
     temas: [["mat", "1", 1], ["mat", "1", 2], ["por", "1", 2]],
     shopee: "https://shopee.com.br/product/1933090137/58272570483/",
   },
+  {
+    slug: "kit-de-angulos",
+    seo: {
+      titulo: "Kit de ângulos de 0° a 360° em 3D para o 4º e 5º ano",
+      descricao: "Molduras de triângulo, quadrado, paralelogramo, hexágono e círculo com peças de 60°, 90°, 120°, 240°, 270° e 300° para encaixar, comparar e completar a volta inteira. Com cubo e pirâmide. Para o 4º e 5º ano.",
+    },
+    bncc: [
+      { codigo: "EF04MA18", texto: "Reconhecer ângulos retos e não retos em figuras poligonais com o uso de dobraduras, esquadros ou softwares de geometria." },
+    ],
+    nome: "Kit Educativo de Ângulos 0° a 360°",
+    emoji: "📐",
+    area: "mat",
+    idade: "a partir do 4º ano",
+    resumo: "Ângulo é difícil de entender só no papel. Neste kit, cada ângulo vira uma peça colorida com o valor escrito, para encaixar nos cantos das figuras: triângulo, quadrado, paralelogramo, hexágono e círculo. Vêm 4 peças de 90°, 3 de 60°, 6 de 120° e uma de 240°, uma de 270° e uma de 300°, além de um cubo e uma pirâmide vazados. A criança vê e sente que o canto do quadrado é reto, que o do triângulo é mais fechado e o do hexágono mais aberto, e que duas peças podem completar a volta inteira de 360°. Feito em impressão 3D.",
+    trabalha: ["Ângulo como abertura e giro", "Ângulo reto (90°) e ângulos menores e maiores que ele", "Os ângulos do triângulo, do quadrado, do paralelogramo e do hexágono", "A volta completa: 300° + 60°, 270° + 90°, 240° + 120°", "Visão espacial com o cubo e a pirâmide"],
+    comoUsar: "Comece pelo quadrado: encaixe as quatro peças de 90° e mostre que é o mesmo canto de uma folha de papel, o ângulo reto. Depois compare com o triângulo (60°, mais fechado) e o hexágono (120°, mais aberto). No paralelogramo, a criança descobre que os cantos têm dois tamanhos. No círculo, desafie: qual peça pequena completa a de 300°? E a de 270°? Para terminar, saiam caçando ângulos retos pela casa: portas, livros, a quina da mesa.",
+    fotos: 5,
+    temas: [["mat", "4", 5]],
+    shopee: "https://shopee.com.br/product/1933090137/58274897604/",
+    preco: "59,90",
+  },
 ];
 
 export const jogosDoTema = (m: Materia, ano: string, tema: number) =>
