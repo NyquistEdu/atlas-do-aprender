@@ -32,7 +32,18 @@ export default function ProdutoPagina({ params }: P) {
 
   const idadeMin = Number(p.idade.match(/\d+/)?.[0]) || undefined;
   const imagens = p.fotos ? Array.from({ length: p.fotos }, (_, i) => url(foto(p.slug, i))) : [];
-  const plataformas = [p.mercadoLivre && "Mercado Livre", p.shopee && "Shopee"].filter(Boolean).join(" e na ");
+  const plataformas = [p.mercadoLivre && "no Mercado Livre", p.shopee && "na Shopee"].filter(Boolean).join(" ou ");
+  // Botão de compra: logo abaixo das fotos e de novo no fim da descrição.
+  const comprar = (
+    <div className="loja-comprar">
+      {p.preco && <p className="loja-preco">R$ {p.preco}</p>}
+      <div className="row">
+        {p.mercadoLivre && <BotaoLoja slug={p.slug} loja="mercadolivre" href={p.mercadoLivre} rotulo="Ver no Mercado Livre" />}
+        {p.shopee && <BotaoLoja slug={p.slug} loja="shopee" href={p.shopee} rotulo="Ver na Shopee" ghost={!!p.mercadoLivre} />}
+      </div>
+      <p className="note">A compra é feita {plataformas}, com pagamento, frete e troca pela própria plataforma.</p>
+    </div>
+  );
   const outros = LOJA.filter((x) => x.slug !== p.slug).sort((a, b) => Number(b.area === p.area) - Number(a.area === p.area)).slice(0, 3);
 
   return (
@@ -72,16 +83,12 @@ export default function ProdutoPagina({ params }: P) {
             <div className="loja-capa" aria-hidden="true">{p.emoji}</div>
           )}
           {(p.fotos || 0) > 1 && <p className="meta loja-dica">Arraste a foto para o lado: são {p.fotos} fotos →</p>}
+          {comprar}
         </div>
         <div className="produto-txt">
           <div className="tags"><span className="tag">{MATERIAS[p.area]}</span><span className="tag">{p.idade}</span></div>
           <h1 className="hero-t">{p.nome}</h1>
           <p className="lead">{p.resumo}</p>
-          <div className="row">
-            {p.mercadoLivre && <BotaoLoja slug={p.slug} loja="mercadolivre" href={p.mercadoLivre} rotulo="Ver no Mercado Livre" />}
-            {p.shopee && <BotaoLoja slug={p.slug} loja="shopee" href={p.shopee} rotulo="Ver na Shopee" ghost={!!p.mercadoLivre} />}
-          </div>
-          <p className="note">A compra é feita no {plataformas}, com pagamento, frete e troca pela própria plataforma.</p>
         </div>
       </div>
 
@@ -104,6 +111,11 @@ export default function ProdutoPagina({ params }: P) {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="card loja-comprar-fim">
+        <h3 style={{ marginTop: 0 }}>Quer levar para casa?</h3>
+        {comprar}
       </section>
 
       <div className="feedback">

@@ -1418,3 +1418,8 @@ nav.tabs .mais-lista a[aria-current="page"]{background:var(--sun);color:#1d2433}
 .flu-ind b.v{font-family:var(--f-disp);font-size:1.35rem}
 .flu-ind span{color:var(--soft);font-size:.92rem;display:block}
 .flu-mats{margin:0;padding-left:18px;display:grid;gap:4px}
+/* Loja: botão de compra abaixo das fotos e no fim da descrição */
+.loja-comprar{display:grid;gap:8px;margin-top:12px}
+.loja-comprar .note{margin:0}
+.loja-preco{margin:0;font-family:var(--f-disp);font-weight:800;font-size:1.5rem}
+.loja-comprar-fim{display:grid;gap:4px}
