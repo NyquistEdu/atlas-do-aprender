@@ -3673,6 +3673,9 @@
   "seg": "Não esconda o tesouro em lugar alto, dentro de eletrodomésticos ou perto de tomadas.",
   "dica": "Os passos de criança e de adulto são diferentes! Combine de quem serão os passos das pistas.",
   "foto": "mapa de casa desenhado à mão visto de cima com cômodos, setas e um X vermelho, criança segurando o mapa na sala",
+  "fotoAlt": "Planta da casa desenhada à mão com cômodos, setas e um X vermelho, ao lado de lápis, régua e fita crepe",
+  "guiaPdf": "/mao-na-massa/caca-ao-tesouro-com-mapa.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
   "temas": [
    "mat4-5",
    "mat5-5",
