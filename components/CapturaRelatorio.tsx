@@ -24,13 +24,16 @@ export default function CapturaRelatorio(props: {
   beneficios: string[];
   botao: string;
   emailInicial?: string;
+  /** Se informado, não há caixa de escolha: pedir já inclui os e-mails de marketing, e este aviso aparece junto do botão. */
+  aceiteEmbutido?: string;
   detalhe: string; // vai junto dos eventos anônimos (ex.: o perfil); nunca dados pessoais
   eventos: EventosCaptura;
   pedir: (email: string, marketing: boolean) => Promise<{ ok: boolean; motivo?: string }>;
   enviado: (email: string, marketing: boolean) => void;
 }) {
   const [email, setEmail] = useState(props.emailInicial || "");
-  const [marketing, setMarketing] = useState(false);
+  const [marketingMarcado, setMarketing] = useState(false);
+  const marketing = !!props.aceiteEmbutido || marketingMarcado;
   const [site, setSite] = useState("");
   const [estado, setEstado] = useState<"" | "enviando" | "erro" | "limite">("");
   const ref = useRef<HTMLFormElement>(null);
@@ -90,14 +93,16 @@ export default function CapturaRelatorio(props: {
         <input type="email" required value={email} onInvalid={() => { comecar(); contar(ev.tentativa, detalhe); contar(ev.erro, "email_invalido"); }} onFocus={comecar} onChange={(e) => { comecar(); setEmail(e.target.value); }} placeholder="seu@email.com" autoComplete="email" inputMode="email" />
       </label>
       <input type="text" value={site} onChange={(e) => setSite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: -9999, width: 1, height: 1, opacity: 0 }} />
-      <label className="meta captura-aceite">
-        <input type="checkbox" checked={marketing} onChange={(e) => { comecar(); setMarketing(e.target.checked); }} />
-        <span>Quero receber também dicas educativas, novidades e recomendações de materiais do Atlas do Aprender.</span>
-      </label>
+      {!props.aceiteEmbutido && (
+        <label className="meta captura-aceite">
+          <input type="checkbox" checked={marketingMarcado} onChange={(e) => { comecar(); setMarketing(e.target.checked); }} />
+          <span>Quero receber também dicas educativas, novidades e recomendações de materiais do Atlas do Aprender.</span>
+        </label>
+      )}
       <button className="btn captura-botao" type="submit" disabled={estado === "enviando"}>{estado === "enviando" ? "Enviando…" : props.botao}</button>
       {estado === "erro" && <p className="captura-erro" role="alert">Não conseguimos enviar agora. Confira o e-mail e toque no botão de novo: o resultado continua aqui.</p>}
       {estado === "limite" && <p className="captura-erro" role="alert">Este e-mail já recebeu vários envios hoje. Tente amanhã ou use outro endereço.</p>}
-      <p className="meta" style={{ margin: 0 }}>Sem senha, sem cadastro e sem telefone. O plano chega mesmo sem marcar a caixa acima. <Link href="/privacidade">Privacidade</Link></p>
+      <p className="meta" style={{ margin: 0 }}>{props.aceiteEmbutido || "Sem senha, sem cadastro e sem telefone. O plano chega mesmo sem marcar a caixa acima."} <Link href="/privacidade">Privacidade</Link></p>
     </form>
   );
 }

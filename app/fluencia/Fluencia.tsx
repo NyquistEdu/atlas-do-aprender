@@ -474,6 +474,7 @@ function TelaResultado({ r, hist, emailConta, recomecar, apagar }: { r: Resultad
           beneficios={plano.dias.slice(0, 3).map((d, i) => `Dia ${i + 1}: ${d.t}`).concat([`e mais ${plano.dias.length - 3} dias, com dicas para cada um`])}
           botao="Quero o plano grátis de 7 dias"
           emailInicial={emailConta}
+          aceiteEmbutido="Sem senha, cadastro ou telefone. Ao pedir o plano, você também passa a receber dicas de leitura e recomendações de materiais do Atlas. Dá para sair com um clique em qualquer e-mail."
           detalhe={pf.id}
           eventos={{ form: "flu_form", preench: "flu_preench", tentativa: "flu_tentativa", erro: "flu_erro", captura: "flu_captura", marketing: "flu_marketing" }}
           pedir={pedir}
