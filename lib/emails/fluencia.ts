@@ -6,7 +6,7 @@
 import { SITE, base, botao, p, type Email } from "./modelos";
 import { APOSTILAS, KITS } from "@/lib/apostilas";
 import { amostras, cartaoProduto, comoCompra, dentro } from "./vitrine";
-import type { Relatorio } from "@/lib/relatorioFluencia";
+import { PLANOS, type DiaPlano } from "@/lib/plano7dias";
 
 export type PerfilId = "pre" | "iniciante" | "fluente";
 export const PERFIS: PerfilId[] = ["pre", "iniciante", "fluente"];
@@ -61,43 +61,32 @@ const F = "font-family:Arial,Helvetica,sans-serif;";
 const h3 = (t: string) => `<p style="${F}font-size:17px;font-weight:800;color:#1d2433;margin:22px 0 8px">${t}</p>`;
 
 /**
- * Relatório detalhado (dia 0). É o que a família pediu: sai mesmo sem autorização de marketing.
- * O programa pago só aparece para quem autorizou receber recomendações de materiais.
+ * Plano gratuito de 7 dias (dia 0), a isca do teste de fluência. É o que a família pediu: sai mesmo sem
+ * autorização de marketing. O programa pago só aparece para quem autorizou receber recomendações.
  */
-export function emailRelatorio(rel: Relatorio, opcoes: { marketing: boolean; descadastro: string }): Email {
-  const perfil = rel.perfil.id;
-  const tipo = `flu_relatorio_${perfil}`;
+export function emailPlano7(perfil: PerfilId, ppm: number, opcoes: { marketing: boolean; descadastro: string }): Email {
+  const plano = PLANOS[perfil];
+  const tipo = `flu_plano_${perfil}`;
   const kit = KITS.find((k) => k.slug === PRODUTO[perfil] && k.checkout);
-  const previa = `${NOME[perfil]}: o que o resultado quer dizer e como ajudar em casa.`;
-  const linhas = rel.indicadores.map((i) => `<tr><td valign="top" style="${F}padding:10px 12px;border-top:1px solid #e8e1d2;width:30%"><b style="font-size:20px;color:#1d2433">${esc(i.valor)}</b></td>
-<td style="${F}padding:10px 12px 10px 0;border-top:1px solid #e8e1d2;font-size:14px;line-height:1.5;color:#1d2433"><b>${esc(i.nome)}</b><br><span style="color:#56607a">${esc(i.leitura)}</span></td></tr>`).join("");
-  const mats = rel.materiais.map((m) => `• <a href="${SITE}${m.href}?utm_source=email&utm_medium=email&utm_campaign=${tipo}" style="color:#1d2433">${esc(m.titulo)}</a> ${m.gratis ? "<b>(grátis)</b>" : m.preco ? `(${esc(m.preco)})` : ""}`).join("<br>");
-  const corpo = `${p("Aqui está o relatório do teste de fluência que vocês fizeram no Atlas do Aprender.")}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 16px"><tr><td style="background:#FFF8EC;border:2px solid #1d2433;border-radius:14px;padding:16px 18px">
-<p style="${F}font-size:13px;color:#56607a;margin:0 0 4px;text-transform:uppercase;letter-spacing:.08em;font-weight:700">Perfil de leitura</p>
-<p style="${F}font-size:24px;font-weight:800;color:#1d2433;margin:0 0 6px">${NOME[perfil]}</p>
-<p style="${F}font-size:15px;color:#1d2433;margin:0"><b>${rel.principal.valor}</b> ${esc(rel.principal.rotulo)}</p></td></tr></table>
-${p(SIGNIFICA[perfil])}
-${h3("Os números, um por um")}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 8px;border-bottom:1px solid #e8e1d2">${linhas}</table>
-${rel.erros ? p(`<span style="color:#56607a;font-size:14px">Erros marcados: ${esc(rel.erros)}.</span>`) : ""}
-${p(`<span style="color:#56607a;font-size:14px">${esc(rel.referencia)}</span>`)}
-${h3("O que vale estimular agora")}
-${p(rel.habilidades.map((h) => `• ${esc(h)}`).join("<br>"))}
-${h3("Três atividades para fazer em casa")}
-${rel.atividades.map((a, i) => p(`<b>${i + 1}. ${esc(a.t)}</b><br>${esc(a.d)}`)).join("")}
-${h3("Materiais para continuar")}
-${p(mats)}
-${h3("Para acompanhar a evolução")}
-${p(esc(rel.repetir))}
-${botao("Refazer o teste depois", "/fluencia", tipo)}
-${p(`<span style="color:#56607a;font-size:14px">${esc(rel.aviso)}</span>`)}
-${opcoes.marketing && kit ? `${h3("Se quiser um plano pronto")}
+  const previa = `${plano.dias.length} dias de atividades curtas para o perfil ${NOME[perfil]}.`;
+  const dia = (d: DiaPlano, i: number) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px"><tr><td style="background:#FFF8EC;border:2px solid #1d2433;border-radius:14px;padding:14px 16px">
+<p style="${F}font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#56607a;margin:0 0 4px">Dia ${i + 1} · ${d.minutos} minutos</p>
+<p style="${F}font-size:18px;font-weight:800;color:#1d2433;margin:0 0 8px">${esc(d.t)}</p>
+<p style="${F}font-size:15px;line-height:1.55;color:#1d2433;margin:0">${d.passos.map((x, k) => `${k + 1}. ${esc(x)}`).join("<br>")}</p>
+${d.dica ? `<p style="${F}font-size:14px;line-height:1.5;color:#56607a;margin:8px 0 0">💡 ${esc(d.dica)}</p>` : ""}
+</td></tr></table>`;
+  const corpo = `${p(`Aqui está o plano de 7 dias para o perfil <b>${NOME[perfil]}</b>${ppm ? ` (no teste: ${ppm} ${MEDIDA[perfil]})` : ""}.`)}
+${p(esc(plano.intro))}
+${plano.dias.map(dia).join("")}
+${p(`Para continuar depois da semana, a apostila <b>${esc(plano.material.nome)}</b> é gratuita no Atlas.`)}
+${botao(`Baixar ${plano.material.nome}`, `/apostilas/${plano.material.slug}`, tipo)}
+${p('<span style="color:#56607a;font-size:14px">Dica: imprima este e-mail ou deixe aberto no celular e marque cada dia feito. Refaça o teste de fluência daqui a algumas semanas para comparar. O teste é educativo, não é diagnóstico: se a leitura não evolui depois de alguns meses de treino, converse com a escola e procure um fonoaudiólogo.</span>')}
+${opcoes.marketing && kit ? `${h3("Se quiser os 30 dias completos")}
 ${p(`Para este perfil, eu criei o <b>${esc(kit.titulo.split(" · ")[0])}</b>: ${esc(kit.subtitulo.charAt(0).toLowerCase() + kit.subtitulo.slice(1))}.`)}
 ${cartaoProduto({ tipo: "kit", item: kit }, tipo)}
 ${botao("Conhecer o programa", `/apostilas/${kit.slug}`, tipo)}
 ${comoCompra()}` : ""}`;
-  return { assunto: `Relatório do teste de fluência: ${NOME[perfil]}`, previa, html: base({ tipo, previa, kicker: "o seu relatório", titulo: `Perfil: ${NOME[perfil]}`, corpo, descadastro: opcoes.descadastro }) };
+  return { assunto: `Seu plano de 7 dias de leitura: ${NOME[perfil]}`, previa, html: base({ tipo, previa, kicker: "plano gratuito", titulo: plano.titulo, corpo, descadastro: opcoes.descadastro }) };
 }
 
 export function emailResultado(perfil: PerfilId, ppm: number, descadastro: string): Email {

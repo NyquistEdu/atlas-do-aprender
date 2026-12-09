@@ -106,12 +106,11 @@ export default function Privacidade() {
 
       <h3 className="ini-h">Resultado do teste de fluência por e-mail</h3>
       <p>
-        No fim do teste de fluência, você pode pedir o relatório detalhado por e-mail, mesmo sem conta. Nesse caso,
-        guardamos só o e-mail, o perfil de leitura (pré-leitor, leitor iniciante ou leitor fluente), o número de palavras
-        por minuto e as datas do pedido. As medidas do teste são usadas para montar o relatório e não ficam guardadas; o
-        nome da criança não é enviado. O relatório chega na hora. Só se você marcar a caixa “quero receber também dicas
-        educativas, novidades e recomendações de materiais”, recebe depois dicas para o perfil, a apresentação do
-        programa de 30 dias indicado e, mais adiante, um convite para refazer o teste. Os e-mails saem pelo Brevo e todos
+        No fim do teste de fluência, você pode pedir um plano grátis de 7 dias de atividades por e-mail, mesmo sem conta.
+        Nesse caso, guardamos só o e-mail, o perfil de leitura (pré-leitor, leitor iniciante ou leitor fluente), o número
+        de palavras por minuto e as datas do pedido. O nome da criança não é enviado. O plano chega na hora e, ao pedi-lo, você também
+        passa a receber dicas para o perfil, a apresentação do programa de 30 dias indicado e, mais adiante, um convite
+        para refazer o teste. Os e-mails saem pelo Brevo e todos
         têm um link para parar de receber com um clique.
       </p>
 

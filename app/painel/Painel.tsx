@@ -572,7 +572,7 @@ export default function Painel() {
               <FluenciaPerfis detalhes={dados.detalhes.filter((x) => x.e === "fluencia_fim")} />
               {dados.historico && <p className="pn-hist">Desde o início: <b>{fmt(dados.historico.fluencia_testes)}</b> testes salvos no histórico, de <b>{fmt(dados.historico.fluencia_criancas)}</b> crianças (só famílias com conta salvam).</p>}
             </div>
-            <FunilFluencia origens={dados.origens} acessos={calc.pg.get("/fluencia") || 0} vendas={vendas} />
+            <FunilFluencia origens={dados.origens} detalhes={dados.detalhes} acessos={calc.pg.get("/fluencia") || 0} vendas={vendas} />
             <div className="card">
               <h3 style={{ margin: 0 }}>👁️ Olhar Atento</h3>
               <EventosAgregados eventos={[["Abriram a página", calc.pg.get("/olhar-atento") || 0], ["Crianças com respostas", calc.tot("olhar_inicio")], ["Fichas terminadas", calc.tot("olhar_ficha")], ["Abriram o relatório", calc.tot("olhar_relatorio")]]} />
@@ -723,13 +723,27 @@ export default function Painel() {
 }
 
 /** Testes de fluência concluídos no período, por perfil, ano escolar e idade (detalhe "1a-iniciante-a2-i7"). */
-/** Funil do teste de fluência: do acesso à venda, com filtro de origem (contagem anônima). */
-function FunilFluencia({ origens, acessos, vendas }: { origens: { o: string; e: string; n: number }[]; acessos: number; vendas: Venda[] | null }) {
+/** Erros do formulário que dependem da pessoa (e não do sistema). */
+const ERRO_DA_PESSOA = new Set(["email_invalido", "email", "limite"]);
+const ERRO_NOME: Record<string, string> = {
+  email_invalido: "e-mail incompleto (o navegador barrou)", email: "e-mail recusado pelo servidor", limite: "limite de envios do dia",
+  envio: "falha no envio (Brevo)", banco: "falha no banco", indisponivel: "servidor sem configuração", rede: "sem conexão", dados: "dados do teste inválidos",
+};
+
+/**
+ * Funil do teste de fluência: do acesso à venda, com filtro de origem (contagem anônima de eventos,
+ * não de pessoas; aparelhos marcados como internos não entram). Separa abandono de falha técnica.
+ */
+function FunilFluencia({ origens, detalhes, acessos, vendas }: { origens: { o: string; e: string; n: number }[]; detalhes: { e: string; k: string; n: number }[]; acessos: number; vendas: Venda[] | null }) {
   const [origem, setOrigem] = useState("");
   const lista = [...new Set(origens.filter((x) => x.e === "fluencia_inicio").map((x) => x.o))].sort();
   const t = (e: string) => origens.filter((x) => x.e === e && (!origem || x.o === origem)).reduce((a, x) => a + x.n, 0);
   const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "–");
-  const ini = t("fluencia_inicio"), fim = t("fluencia_fim"), resumo = t("flu_resumo"), form = t("flu_form"), pedidos = t("flu_pedido"), mkt = t("flu_marketing");
+  const ini = t("fluencia_inicio"), fim = t("fluencia_fim"), resumo = t("flu_resumo"), form = t("flu_form"), preench = t("flu_preench");
+  const tent = t("flu_tentativa"), capt = t("flu_captura"), mkt = t("flu_marketing"), erros = t("flu_erro");
+  const porMotivo = detalhes.filter((d) => d.e === "flu_erro");
+  const errosPessoa = porMotivo.filter((d) => ERRO_DA_PESSOA.has(d.k)).reduce((a, d) => a + d.n, 0);
+  const errosTecnicos = porMotivo.filter((d) => !ERRO_DA_PESSOA.has(d.k)).reduce((a, d) => a + d.n, 0);
   const enviados = origem ? null : t("flu_enviado");
   const vendasFunil = (vendas || []).filter((v) => /flu/i.test(v.o || "") && (!v.s || /(paid|approved|aprovad)/i.test(v.s)));
   const fat = vendasFunil.reduce((a, v) => (v.v === null || a === null ? null : a + v.v), 0 as number | null);
@@ -737,13 +751,13 @@ function FunilFluencia({ origens, acessos, vendas }: { origens: { o: string; e: 
     ["Abriram a página", origem ? "–" : fmt(acessos), ""],
     ["Começaram o teste", fmt(ini), ""],
     ["Terminaram o teste", fmt(fim), `conclusão ${pct(fim, ini)}`],
-    ["Viram o resultado resumido", fmt(resumo), ""],
-    ["Viram o formulário", fmt(form), ""],
-    ["Pediram o relatório (e-mails captados)", fmt(pedidos), `captação ${pct(pedidos, fim)}`],
-    ["Autorizaram marketing", fmt(mkt), `autorização ${pct(mkt, pedidos)}`],
-    ["Relatórios enviados", enviados === null ? "–" : fmt(enviados), ""],
-    ["Viram o resultado completo", fmt(t("flu_completo")), ""],
-    ["Clicaram no programa recomendado", fmt(t("flu_produto")), ""],
+    ["Viram o resultado", fmt(resumo), ""],
+    ["Clicaram no programa recomendado", fmt(t("flu_produto")), pct(t("flu_produto"), resumo)],
+    ["Viram o formulário do plano (de fato na tela)", fmt(form), ""],
+    ["Começaram a preencher", fmt(preench), pct(preench, form)],
+    ["Tentaram enviar", fmt(tent), pct(tent, preench)],
+    ["Planos enviados (e-mails captados)", fmt(capt), `captação ${pct(capt, fim)}`],
+    ["Autorizaram marketing", fmt(mkt), `autorização ${pct(mkt, capt)}`],
   ];
   return (
     <div className="card">
@@ -760,7 +774,15 @@ function FunilFluencia({ origens, acessos, vendas }: { origens: { o: string; e: 
         {linhas.map(([l, v, x]) => <tr key={l}><td>{l}</td><td style={{ textAlign: "right" }}><b>{v}</b></td><td className="meta" style={{ textAlign: "right" }}>{x}</td></tr>)}
         <tr><td>Vendas atribuídas ao funil</td><td style={{ textAlign: "right" }}><b>{vendas ? fmt(vendasFunil.length) : "–"}</b></td><td className="meta" style={{ textAlign: "right" }}>{vendas ? brl(fat) : ""}</td></tr>
       </tbody></table>
-      <p className="meta" style={{ margin: 0 }}>Contagem anônima, sem e-mail. Vendas atribuídas: compras na Kiwify que chegaram por um link dos e-mails do teste (campanha começando com “flu”). Compras feitas depois de clicar no programa dentro do site ficam com a origem da visita. Os passos de captação começam a ser contados a partir da publicação do relatório por e-mail.</p>
+      <h3 style={{ margin: "12px 0 4px", fontSize: "1rem" }}>Abandono ou falha?</h3>
+      <ul className="dentro" style={{ margin: 0 }}>
+        <li>Viram o formulário e não tocaram nele: <b>{fmt(Math.max(0, form - preench))}</b> (abandono)</li>
+        <li>Começaram a preencher e não enviaram: <b>{fmt(Math.max(0, preench - tent))}</b> (abandono)</li>
+        <li>Erros no envio: <b>{fmt(erros)}</b>{!origem && erros > 0 && <> · da pessoa: {fmt(errosPessoa)} · <b style={{ color: errosTecnicos ? "#b3302a" : undefined }}>técnicos: {fmt(errosTecnicos)}</b></>}</li>
+        {!origem && enviados !== null && <li>Envios confirmados pelo servidor: <b>{fmt(enviados)}</b>{capt !== enviados ? " (diferença para os planos enviados: robôs barrados ou contagem do navegador bloqueada)" : ""}</li>}
+      </ul>
+      {!origem && porMotivo.length > 0 && <p className="meta" style={{ margin: 0 }}>Motivos: {porMotivo.map((d) => `${ERRO_NOME[d.k] || d.k} (${fmt(d.n)})`).join(" · ")}</p>}
+      <p className="meta" style={{ margin: 0 }}>Contagem anônima de eventos, não de pessoas: quem faz o teste duas vezes conta duas. Aparelhos marcados como internos (o seu, depois de abrir o painel) não entram. Os passos do formulário começam a ser contados a partir da publicação do plano de 7 dias. Vendas atribuídas: compras na Kiwify que chegaram por um link dos e-mails do teste (campanha começando com “flu”).</p>
     </div>
   );
 }

@@ -13,7 +13,8 @@ as $$
                      'loja','diag_inicio','diag_fim','primeira_atividade','plano_pedido','plano_criado',
                      'pagina','fluencia_inicio','fluencia_fim','cf_inicio','cf_fim','olhar_inicio','olhar_ficha','olhar_relatorio',
                      'viva_jogou','viva_treino','viva_chefao','busca','recomendacao',
-                     'flu_resumo','flu_form','flu_pedido','flu_marketing','flu_enviado','flu_completo','flu_produto')
+                     'flu_resumo','flu_form','flu_pedido','flu_marketing','flu_enviado','flu_completo','flu_produto',
+                     'flu_preench','flu_tentativa','flu_erro','flu_captura')
   on conflict (dia, evento, detalhe, origem) do update set total = public.contagens.total + 1;
 $$;
 revoke all on function public.contar(text, text, text) from public;

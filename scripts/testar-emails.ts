@@ -6,7 +6,8 @@ import { gruposDeDownload, planejar, type Pessoa } from "../lib/emails/motor";
 import { materialDoArquivo, todosOsMateriais } from "../lib/emails/recomendacoes";
 import { PREVIAS } from "../lib/emails/previas";
 import { montarRelatorio, resultadoDosDados } from "../lib/relatorioFluencia";
-import { emailRelatorio } from "../lib/emails/fluencia";
+import { emailPlano7 } from "../lib/emails/fluencia";
+import { PLANOS } from "../lib/plano7dias";
 
 const AGORA = new Date("2026-12-10T13:15:00Z");
 const ctx = { agora: AGORA, hoje: "2026-12-10", limite: 150 };
@@ -91,7 +92,7 @@ teste("fluência: sem autorização de marketing, nenhuma dica nem oferta", () =
     lead: { id: "l", quer: true, token: "t", perfil: "pre", ppm: 10, inicio: atras(2), enviados: { resultado: dia(2) }, marketing: false, formulario: "v2" } };
   assert.equal(escolha(p), undefined);
 });
-teste("relatório de fluência: tela e e-mail, com e sem marketing", () => {
+teste("resultado completo e plano de 7 dias, com e sem marketing", () => {
   const dados = { nivel: "1", forma: "A", palavras: { lidas: 30, seg: 60, erros: { "2": "troca", "5": "troca" } }, pseudo: { lidas: 10, seg: 60, erros: {} }, texto: { lidas: 40, seg: 60, erros: { "1": "pulou" } }, prosodia: 2, comp: [true, false, true], ano: "2" };
   const r = resultadoDosDados(dados)!;
   assert.ok(r);
@@ -100,11 +101,17 @@ teste("relatório de fluência: tela e e-mail, com e sem marketing", () => {
   assert.equal(rel.atividades.length, 3);
   assert.ok(rel.materiais.some((m) => m.gratis));
   assert.ok(rel.materiais.filter((m) => !m.gratis).every((m) => m.preco), "material pago sempre com preço");
-  const com = emailRelatorio(rel, { marketing: true, descadastro: "#d" }).html, sem = emailRelatorio(rel, { marketing: false, descadastro: "#d" }).html;
-  assert.ok(com.includes("Leitor em 30 Dias") && !sem.includes("Conhecer o programa"));
-  assert.ok(!/undefined|NaN/.test(com));
+  const com = emailPlano7("iniciante", 40, { marketing: true, descadastro: "#d" }).html, sem = emailPlano7("iniciante", 40, { marketing: false, descadastro: "#d" }).html;
+  assert.ok(com.includes("Leitor em 30 Dias") && !sem.includes("Conhecer o programa"), "programa só com autorização");
+  assert.ok(sem.includes("Dia 7") && !/undefined|NaN/.test(com));
   assert.equal(resultadoDosDados({ ...dados, nivel: "9" }), null);
   assert.equal(resultadoDosDados({ ...dados, texto: { lidas: 9999, seg: 60, erros: {} } }), null);
+});
+teste("planos de 7 dias: três perfis diferentes, 7 dias cada, passo a passo", () => {
+  const ps = Object.values(PLANOS);
+  assert.equal(ps.length, 3);
+  ps.forEach((p) => { assert.equal(p.dias.length, 7); p.dias.forEach((d) => assert.ok(d.passos.length >= 2 && d.minutos > 0)); });
+  assert.equal(new Set(ps.flatMap((p) => p.dias.map((d) => d.t))).size, 21, "sem dia repetido entre perfis");
 });
 teste("dia 11 só mostra o produto que saiu no dia 8", () => {
   const base = { inicio: atras(11), enviados: { boas_vindas: dia(11) } };
