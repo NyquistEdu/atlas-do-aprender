@@ -6,6 +6,7 @@ import CapturaRelatorio from "@/components/CapturaRelatorio";
 import { KITS } from "@/lib/apostilas";
 import { contar } from "@/lib/contagem";
 import { dadosDoTeste, montarRelatorio } from "@/lib/relatorioFluencia";
+import { PLANOS } from "@/lib/plano7dias";
 import { useEffect, useRef, useState } from "react";
 import { useAtlas } from "@/components/Providers";
 import { supabase } from "@/lib/supabase";
@@ -70,14 +71,6 @@ function gravarHist(h: Resultado[]) {
 const novoId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
 const hojeISO = () => new Date().toISOString().slice(0, 10);
 const dataBR = (d: string) => d.split("-").reverse().join("/");
-/** Resultados cujo relatório já foi pedido neste navegador (para não pedir de novo ao recarregar). */
-const CHAVE_LIBERADOS = "atlas-fluencia-relatorio";
-function liberados(): string[] {
-  try { const v = JSON.parse(localStorage.getItem(CHAVE_LIBERADOS) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; }
-}
-function liberar(id: string) {
-  try { localStorage.setItem(CHAVE_LIBERADOS, JSON.stringify([...liberados().filter((x) => x !== id), id].slice(-30))); } catch {}
-}
 
 export default function Fluencia() {
   const { user, criancas, crianca: criancaAtual } = useAtlas();
@@ -263,7 +256,7 @@ export default function Fluencia() {
             <button className="btn" type="button" disabled={!ano || !nome.trim()} onClick={() => { rastrear("FluenciaIniciada", { tipo: `${nivel.id}${forma}` }); setFase({ f: "prep", p: 0 }); topo(); }}>Começar o teste</button>
           </div>
           <p className="note" style={{ margin: 0 }}>{user ? "O resultado fica salvo na sua conta, no histórico desta criança." : "O resultado fica guardado neste navegador. Com a conta gratuita, o histórico fica salvo em qualquer aparelho."}</p>
-          <p className="meta" style={{ margin: 0 }}>O teste é gratuito e não precisa de conta. O resultado resumido aparece na hora, e o relatório detalhado pode ir para o seu e-mail, também de graça.</p>
+          <p className="meta" style={{ margin: 0 }}>O teste é gratuito e não precisa de conta. O resultado completo aparece na hora, e você ainda pode receber por e-mail um plano grátis de 7 dias de atividades para o perfil da criança.</p>
         </section>
         {doNome.length > 0 && <Historico lista={doNome} nome={nome.trim()} apagar={apagar} />}
       </div>
@@ -408,7 +401,10 @@ export default function Fluencia() {
   return <TelaResultado r={fase.r} hist={hist} emailConta={user?.email || undefined} recomecar={recomecar} apagar={apagar} />;
 }
 
-/** Resultado: resumo na hora; relatório detalhado (tela e e-mail) depois do pedido. */
+/**
+ * Resultado: tudo na hora, sem pedir e-mail. Ordem: resumo → programa recomendado → plano grátis de 7 dias
+ * (isca, por e-mail) → resultado detalhado. A recomendação comercial aparece com ou sem o formulário.
+ */
 function TelaResultado({ r, hist, emailConta, recomecar, apagar }: { r: Resultado; hist: Resultado[]; emailConta?: string; recomecar: () => void; apagar: (id: string) => void }) {
   const pf = perfil(r);
   const rel = montarRelatorio(r);
@@ -416,22 +412,15 @@ function TelaResultado({ r, hist, emailConta, recomecar, apagar }: { r: Resultad
   const kit = KITS.find((k) => k.slug === oferta.slug && k.checkout);
   const doNome = hist.filter((x) => x.crianca === r.crianca);
   const nv = nivelPorId(r.nivel);
-  const [aberto, setAberto] = useState(false);
+  const plano = PLANOS[pf.id];
   const [enviadoPara, setEnviadoPara] = useState("");
-  const contouCompleto = useRef(false);
 
-  useEffect(() => {
-    contar("flu_resumo", pf.id);
-    if (liberados().includes(r.id)) setAberto(true);
-  }, [r.id]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    if (aberto && !contouCompleto.current) { contouCompleto.current = true; contar("flu_completo", pf.id); }
-  }, [aberto, pf.id]);
+  useEffect(() => { contar("flu_resumo", pf.id); }, [r.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const pedir = async (email: string, marketing: boolean) => {
     const res = await fetch("/api/fluencia/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, marketing, dados: dadosDoTeste(r) }) });
     const j = await res.json().catch(() => ({}));
-    return { ok: res.ok && j.ok === true, motivo: j.motivo };
+    return { ok: res.ok && j.ok === true, motivo: j.motivo || (res.ok ? undefined : `http_${res.status}`) };
   };
 
   return (
@@ -443,63 +432,8 @@ function TelaResultado({ r, hist, emailConta, recomecar, apagar }: { r: Resultad
           <Num v={rel.principal.valor} l={rel.principal.rotulo} destaque />
         </div>
         <p style={{ margin: 0 }}>{pf.desc}</p>
-        {kit && <a className="flu-oferta-atalho" href="#material-recomendado">Ver o programa recomendado para este perfil ↓</a>}
+        <a className="flu-oferta-atalho" href="#resultado-detalhado">Ver o resultado completo ↓</a>
       </section>
-
-      {!aberto ? (
-        <CapturaRelatorio
-          titulo="Descubra como ajudar seu filho a desenvolver a leitura!"
-          texto="Receba gratuitamente um relatório personalizado com orientações para desenvolver as habilidades de leitura do seu filho."
-          beneficios={["Interpretação detalhada do resultado", "Habilidades que precisam ser desenvolvidas", "Orientações práticas para estudar em casa", "Sugestões de atividades adequadas ao perfil de leitura", "Recomendações de materiais educativos"]}
-          botao="Receber meu relatório gratuito"
-          emailInicial={emailConta}
-          detalhe={pf.id}
-          eventos={{ form: "flu_form", pedido: "flu_pedido", marketing: "flu_marketing" }}
-          pedir={pedir}
-          enviado={(email, marketing) => {
-            liberar(r.id); setEnviadoPara(email); setAberto(true);
-            try { (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq?.("track", "Lead", { content_name: `fluencia_${pf.id}${marketing ? "_mkt" : ""}` }); } catch {}
-          }}
-        />
-      ) : (
-        <>
-          {enviadoPara && (
-            <section className="card flu-ok" role="status">
-              <b>Relatório enviado para {enviadoPara}.</b>
-              <span className="meta">Se não aparecer em alguns minutos, olhe a caixa de promoções ou de spam. O relatório completo também está logo abaixo.</span>
-            </section>
-          )}
-
-          <section className="card diag">
-            <h2 style={{ margin: 0 }}>Relatório detalhado</h2>
-            <ul className="flu-ind">
-              {rel.indicadores.map((i) => <li key={i.nome}><b className="v">{i.valor}</b><div><b>{i.nome}</b><span>{i.leitura}</span></div></li>)}
-            </ul>
-            {rel.erros && <p className="meta" style={{ margin: 0 }}>Erros marcados: {rel.erros}.</p>}
-            <p className="meta" style={{ margin: 0 }}>{rel.referencia}</p>
-            <h3 style={{ margin: "8px 0 0" }}>O que vale estimular agora</h3>
-            <ul style={{ margin: 0 }}>{rel.habilidades.map((h) => <li key={h}>{h}</li>)}</ul>
-          </section>
-
-          <section className="card diag">
-            <h2 style={{ margin: 0 }}>Três atividades para fazer em casa</h2>
-            <div className="flu-recs">
-              {rel.atividades.map((d) => <div key={d.t} className="flu-rec"><b>{d.t}</b><p>{d.d}</p></div>)}
-            </div>
-            <h3 style={{ margin: "8px 0 0" }}>Materiais para continuar</h3>
-            <ul className="flu-mats">
-              {rel.materiais.map((m) => <li key={m.href}><Link href={m.href}>{m.titulo}</Link> {m.gratis ? <b>· grátis</b> : m.preco ? <span className="meta">· {m.preco}</span> : null}</li>)}
-            </ul>
-            <p className="note" style={{ margin: 0 }}>{rel.aviso}</p>
-          </section>
-
-
-          <section className="card diag">
-            <h2 style={{ margin: 0 }}>Para acompanhar a evolução</h2>
-            <p style={{ margin: 0 }}>{rel.repetir}</p>
-          </section>
-        </>
-      )}
 
       {kit && (
         <section id="material-recomendado" className="card flu-oferta" aria-labelledby="flu-material-titulo">
@@ -528,9 +462,59 @@ function TelaResultado({ r, hist, emailConta, recomecar, apagar }: { r: Resultad
         </section>
       )}
 
+      {enviadoPara ? (
+        <section className="card flu-ok" role="status">
+          <b>Plano de 7 dias enviado para {enviadoPara}.</b>
+          <span className="meta">Já dá para começar o dia 1 hoje. Se não aparecer em alguns minutos, olhe a caixa de promoções ou de spam.</span>
+        </section>
+      ) : (
+        <CapturaRelatorio
+          titulo={`Plano grátis: ${plano.titulo.charAt(0).toLowerCase() + plano.titulo.slice(1)}`}
+          texto={`Uma atividade curta por dia, pensada para o perfil ${pf.nome.toLowerCase()}, com o passo a passo para fazer em casa. Chega no seu e-mail agora.`}
+          beneficios={plano.dias.slice(0, 3).map((d, i) => `Dia ${i + 1}: ${d.t}`).concat([`e mais ${plano.dias.length - 3} dias, com dicas para cada um`])}
+          botao="Quero o plano grátis de 7 dias"
+          emailInicial={emailConta}
+          detalhe={pf.id}
+          eventos={{ form: "flu_form", preench: "flu_preench", tentativa: "flu_tentativa", erro: "flu_erro", captura: "flu_captura", marketing: "flu_marketing" }}
+          pedir={pedir}
+          enviado={(email, marketing) => {
+            setEnviadoPara(email);
+            try { (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq?.("track", "Lead", { content_name: `fluencia_plano_${pf.id}${marketing ? "_mkt" : ""}` }); } catch {}
+          }}
+        />
+      )}
+
+      <section id="resultado-detalhado" className="card diag">
+        <h2 style={{ margin: 0 }}>Resultado completo</h2>
+        <ul className="flu-ind">
+          {rel.indicadores.map((i) => <li key={i.nome}><b className="v">{i.valor}</b><div><b>{i.nome}</b><span>{i.leitura}</span></div></li>)}
+        </ul>
+        {rel.erros && <p className="meta" style={{ margin: 0 }}>Erros marcados: {rel.erros}.</p>}
+        <p className="meta" style={{ margin: 0 }}>{rel.referencia}</p>
+        <h3 style={{ margin: "8px 0 0" }}>O que vale estimular agora</h3>
+        <ul style={{ margin: 0 }}>{rel.habilidades.map((h) => <li key={h}>{h}</li>)}</ul>
+      </section>
+
+      <section className="card diag">
+        <h2 style={{ margin: 0 }}>Três atividades para fazer em casa</h2>
+        <div className="flu-recs">
+          {rel.atividades.map((d) => <div key={d.t} className="flu-rec"><b>{d.t}</b><p>{d.d}</p></div>)}
+        </div>
+        <h3 style={{ margin: "8px 0 0" }}>Materiais para continuar</h3>
+        <ul className="flu-mats">
+          {rel.materiais.map((m) => <li key={m.href}><Link href={m.href}>{m.titulo}</Link> {m.gratis ? <b>· grátis</b> : m.preco ? <span className="meta">· {m.preco}</span> : null}</li>)}
+        </ul>
+        <p className="note" style={{ margin: 0 }}>{rel.aviso}</p>
+      </section>
+
+      <section className="card diag">
+        <h2 style={{ margin: 0 }}>Para acompanhar a evolução</h2>
+        <p style={{ margin: 0 }}>{rel.repetir}</p>
+      </section>
+
       <div className="row" style={{ gap: 10 }}>
         <button className="btn" type="button" onClick={recomecar}>Fazer outro teste</button>
-        {aberto && <button className="btn ghost" type="button" onClick={() => window.print()}>Imprimir</button>}
+        <button className="btn ghost" type="button" onClick={() => window.print()}>Imprimir</button>
       </div>
 
       {doNome.length > 0 && <Historico lista={doNome} nome={r.crianca} apagar={apagar} />}
