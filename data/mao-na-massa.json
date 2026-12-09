@@ -3761,6 +3761,9 @@
   "seg": "Tesoura com cuidado.",
   "dica": "Dobrar o círculo ao meio e de novo ao meio dá quartos perfeitos, sem régua!",
   "foto": "pizzas de papel coloridas divididas em metades, quartos e oitavos sobre uma mesa, pedaços sobrepostos para comparar",
+  "fotoAlt": "Pizza feita de papel colorido, ao lado de folhas, lápis de cor, régua e tesoura",
+  "guiaPdf": "/mao-na-massa/pizza-de-papel-das-fracoes.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
   "temas": [
    "mat4-2",
    "mat3-5"
