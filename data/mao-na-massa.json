@@ -1882,30 +1882,34 @@
    "3 garrafas PET iguais",
    "3 pedaços de pano fino ou filtro de café",
    "Elásticos",
+   "Fita adesiva para cobrir as bordas, tesoura para o adulto e bandeja",
    "Areia, terra de jardim e argila (ou terra barrenta)",
-   "1 copo medidor com água",
+   "1 copo medidor com marcações em mililitros e água",
    "Cronômetro"
   ],
   "comprar": "",
   "palpite": "Em qual solo a água vai passar mais rápido: areia, terra ou argila?",
   "st": [
-   "Corte cada garrafa ao meio e encaixe a parte de cima, de boca para baixo, na parte de baixo, como funil.",
-   "Prenda o pano na boca de cada funil com elástico.",
-   "Coloque a mesma quantidade de cada solo em um funil.",
-   "Despeje a mesma quantidade de água em cada um ao mesmo tempo e ligue o cronômetro.",
-   "Anote em quanto tempo a água começa a pingar e quanto passou depois de 5 minutos."
+   "Corte as três garrafas ao meio e cubra as bordas com fita.",
+   "Tire as tampas. Prenda o mesmo tipo de pano fino ou filtro em cada bocal com elástico. Encaixe as pontas viradas para baixo nas bases das garrafas.",
+   "Coloque 100 mL de areia, terra de jardim ou argila esfarelada em cada funil, uma amostra por funil. Use materiais com umidade parecida e evite apertá-los.",
+   "Teste um solo por vez. Despeje 100 mL de água devagar, do mesmo jeito em cada funil, e inicie o cronômetro quando começar a despejar.",
+   "Registre o tempo até a primeira gota e meça a água da base aos 5 minutos. Se não pingar, escreva «não pingou em 5 min». Repita nos outros dois solos."
   ],
   "ad": [
    1
   ],
-  "como": "A areia tem grãos grandes com espaços entre eles, e a água passa rápido. A argila tem grãos muito pequenos e grudados, e a água quase não passa. A terra de jardim fica no meio. Isso é a permeabilidade.",
+  "como": "Permeabilidade é a facilidade com que a água passa pelo solo. Ela depende do tamanho e da ligação dos espaços entre os grãos. A água costuma atravessar a areia mais rápido que a argila. O resultado da terra de jardim varia com sua composição e com o quanto ela está compactada.",
   "turbine": "Plante uma semente em cada tipo de solo. Em qual ela cresce melhor? Por quê?",
-  "seg": "O adulto corta as garrafas e passa fita nas bordas. Lave as mãos depois de mexer na terra.",
+  "seg": "O adulto corta as garrafas e cobre as bordas. Use solos limpos, lave as mãos depois e descarte a água do teste.",
   "dica": "Mesma quantidade de solo e de água em todos. Senão a comparação não vale!",
   "foto": "três funis de garrafa pet com areia, terra e argila lado a lado, água pingando em quantidades diferentes nos recipientes de baixo",
   "temas": [
    "cie3-3"
-  ]
+  ],
+  "fotoAlt": "Três funis de garrafa PET com areia, terra escura e argila avermelhada, sobre bases que recolhem a água",
+  "guiaPdf": "/mao-na-massa/permeabilidade-do-solo.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado"
  },
  {
   "slug": "visita-a-um-planetario",
