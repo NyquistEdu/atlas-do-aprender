@@ -906,30 +906,33 @@
   "mat": [
    "1 prato fundo",
    "Leite integral (o suficiente para cobrir o fundo)",
-   "Corantes de 3 cores",
-   "Cotonetes",
-   "Detergente de louça"
+   "Corante alimentício de 3 cores",
+   "2 cotonetes",
+   "Detergente de louça e 1 potinho"
   ],
   "comprar": "",
   "palpite": "Quando o cotonete com detergente encostar no leite, as cores vão ficar paradas, fugir ou se misturar?",
   "st": [
-   "Despeje o leite no prato até cobrir o fundo e espere ele parar de mexer.",
-   "Pingue gotas de corante perto do centro, de cores diferentes.",
-   "Encoste um cotonete seco no meio. Repare: nada acontece.",
-   "Molhe a ponta de outro cotonete no detergente.",
-   "Encoste no centro do leite e segure parado por 10 segundos. Observe."
+   "Despeje o leite no prato até cobrir o fundo. Espere a superfície ficar parada.",
+   "Pingue uma ou duas gotas de cada cor bem perto do centro, sem misturar.",
+   "Encoste um cotonete seco no meio sem mexer, observe as cores e depois retire.",
+   "Coloque um pouco de detergente no potinho e molhe só a ponta de outro cotonete.",
+   "Encoste a ponta com detergente no centro do leite e segure o cotonete parado por 10 segundos. Compare com o primeiro teste."
   ],
   "ad": [],
-  "como": "O leite tem gordura e uma película na superfície. O detergente quebra essa película e corre atrás da gordura, e esse movimento arrasta as cores. Quando o detergente se espalha todo, o movimento para.",
-  "turbine": "Faça com leite desnatado e com água. Onde as cores se mexem mais? O que isso conta sobre a gordura?",
-  "seg": "Depois do detergente, o leite não é para beber: jogue fora.",
-  "dica": "Leite integral funciona muito melhor. Quanto mais gordura, mais dança!",
+  "como": "O detergente se espalha pela superfície e interage com a gordura do leite. O líquido se move e leva junto o corante. As cores mostram esse movimento.",
+  "turbine": "Repita com leite desnatado. Use a mesma quantidade de leite e de corante para comparar.",
+  "seg": "Faça com um adulto por perto. Não beba o leite do experimento. Descarte a mistura e lave as mãos no final.",
+  "dica": "Comece com leite integral e deixe as gotas bem pertinho do centro para ver melhor o movimento.",
   "foto": "prato fundo com leite e redemoinhos de corante colorido, mão de criança encostando um cotonete no centro",
   "naocoma": true,
   "temas": [
    "cie4-3",
    "cie1-2"
-  ]
+  ],
+  "fotoAlt": "Cotonete encostando no centro de um prato branco com leite e redemoinhos de corante azul, rosa e amarelo",
+  "guiaPdf": "/mao-na-massa/leite-magico.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado"
  },
  {
   "slug": "flutua-ou-afunda",
