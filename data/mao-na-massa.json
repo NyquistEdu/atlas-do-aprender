@@ -4338,6 +4338,9 @@
   "seg": "Combine com a família antes de enviar o áudio para alguém.",
   "dica": "Bata palmas em cada sílaba. Se a palma sobrar, a linha precisa de ajuste!",
   "foto": "família sentada no sofá batendo palmas, celular gravando sobre a mesa, folha com parlenda escrita à mão",
+  "fotoAlt": "Família batendo palmas no sofá, com um caderno aberto e um celular gravando sobre a mesa",
+  "guiaPdf": "/mao-na-massa/parlenda-da-familia.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
   "temas": [
    "por1-1",
    "por1-4"
