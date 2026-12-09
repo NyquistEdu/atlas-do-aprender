@@ -15,9 +15,9 @@ const artigo: Artigo = {
       "A velocidade importa porque, quando a criança ainda decifra palavra por palavra, sobra pouca atenção para entender o texto. A fluência é a ponte entre decifrar e compreender. Por isso o National Reading Panel, a grande revisão de pesquisas sobre ensino da leitura feita nos Estados Unidos, tratou a fluência como um dos pilares da alfabetização, e a Política Nacional de Alfabetização brasileira também a inclui entre os seus componentes essenciais.",
     ] },
     { kick: "perfis", h: "Os perfis de leitor nas avaliações do 2º ano", cards: [
-      ["Pré-leitor", "Ainda não lê, reconhece letras soltas ou lê sílaba por sílaba."],
-      ["Leitor iniciante", "Já lê palavras e pseudopalavras, mas no texto ainda não chega a 65 palavras por minuto com 90% de acerto."],
-      ["Leitor fluente", "Lê mais de 65 palavras em 1 minuto no texto, com mais de 90% de precisão."],
+      ["Pré-leitor", "Ainda não lê, reconhece letras soltas ou lê sílaba por sílaba.", "primeiras-leituras"],
+      ["Leitor iniciante", "Já lê palavras e pseudopalavras, mas no texto ainda não chega a 65 palavras por minuto com 90% de acerto.", "leitor-30-dias"],
+      ["Leitor fluente", "Lê mais de 65 palavras em 1 minuto no texto, com mais de 90% de precisão.", "leitor-fluente"],
     ] },
     { kick: "outros anos", h: "E do 3º ao 5º ano?", p: [
       "Para os anos seguintes, a referência mais citada é a tabela de Hasbrouck e Tindal (2017), feita nos Estados Unidos com textos em inglês. Na mediana, ela vai de cerca de 100 palavras corretas por minuto no fim do 2º ano a perto de 146 no fim do 5º. Como é outra língua, com palavras de tamanhos diferentes, ela serve só como ordem de grandeza: a velocidade continua crescendo ano a ano, e não vale comparar número a número.",

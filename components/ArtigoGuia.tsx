@@ -2,9 +2,24 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { GradeMateriais, type Cartao } from "@/components/Linhas";
 import { cartaoDe } from "@/lib/linhas";
+import { APOSTILAS, KITS } from "@/lib/apostilas";
 import { AUTORA, AUTORA_DESC, TEMAS_GUIA, dataBR, type Artigo, type Secao } from "@/lib/guia/tipos";
 import { tituloDe } from "@/lib/guia";
 import { jsonLd, url } from "@/lib/seo";
+
+/** Material pago indicado dentro de um cartão (capa, nome, preço e link), lido do catálogo. */
+function ProdutoDoCartao({ slug }: { slug: string }) {
+  const it = KITS.find((k) => k.slug === slug && k.checkout) || APOSTILAS.find((x) => x.slug === slug && x.checkout && !x.arquivo);
+  if (!it) return null;
+  const nome = it.titulo.split(" · ")[0];
+  return (
+    <Link className="ag-prod" href={`/apostilas/${it.slug}`} data-rec={`guia ${slug}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/apostilas/${it.slug}/capa.webp`} alt="" width={56} height={79} loading="lazy" />
+      <span><small>Material indicado</small><b>{nome}</b><em>{it.preco} · Ver o material →</em></span>
+    </Link>
+  );
+}
 
 function Bloco({ s }: { s: Secao }) {
   return (
@@ -13,7 +28,7 @@ function Bloco({ s }: { s: Secao }) {
       {s.p?.map((t) => <p key={t.slice(0, 32)}>{t}</p>)}
       {s.lista && <ul>{s.lista.map((t) => <li key={t}>{t}</li>)}</ul>}
       {s.numerada && <ol className="sup-casa">{s.numerada.map((t) => <li key={t}>{t}</li>)}</ol>}
-      {s.cards && <div className="sup-causas">{s.cards.map(([t, d]) => <article key={t} className="card"><h3 style={{ marginTop: 0 }}>{t}</h3><p style={{ margin: 0 }}>{d}</p></article>)}</div>}
+      {s.cards && <div className="sup-causas">{s.cards.map(([t, d, prod]) => <article key={t} className="card"><h3 style={{ marginTop: 0 }}>{t}</h3><p style={{ margin: 0 }}>{d}</p>{prod && <ProdutoDoCartao slug={prod} />}</article>)}</div>}
     </section>
   );
 }

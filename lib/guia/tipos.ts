@@ -19,7 +19,8 @@ export const TEMAS_GUIA: { id: TemaGuia; nome: string; emoji: string; desc: stri
 ];
 
 /** Bloco de texto: parágrafos, lista, lista numerada ou cartões [título, texto]. */
-export type Secao = { h: string; kick?: string; p?: string[]; lista?: string[]; numerada?: string[]; cards?: [string, string][] };
+/** cards: [título, texto, slug opcional de um kit ou apostila paga do catálogo, mostrado no cartão]. */
+export type Secao = { h: string; kick?: string; p?: string[]; lista?: string[]; numerada?: string[]; cards?: [string, string, string?][] };
 
 /** Referência verificável: só entra o que foi aberto e conferido. */
 export type Ref = { autor: string; ano: string; titulo: string; fonte?: string; url: string };
