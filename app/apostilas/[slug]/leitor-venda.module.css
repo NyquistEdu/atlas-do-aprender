@@ -26,6 +26,17 @@
   --stage-end: #f4bb74;
 }
 :global([data-theme="dark"]) .page[data-produto="primeiras-leituras"] { --detail: #f9b58c; }
+.page[data-produto="ler-bonito"] {
+  --offer-bg: #20594e;
+  --hero-bg: #163d38;
+  --light-text: #f1fbf5;
+  --offer-text: #e8f5ee;
+  --light-detail: #d5ede1;
+  --detail: #286b57;
+  --stage-start: #f6eabe;
+  --stage-end: #d5d699;
+}
+:global([data-theme="dark"]) .page[data-produto="ler-bonito"] { --detail: #99dabc; }
 .page p, .page h3 { margin: 0; }
 .page a:focus-visible { outline: 3px solid #ce7c13; outline-offset: 4px; }
 .breadcrumb { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; font-size: .88rem; color: var(--soft); padding-bottom: 16px; }
@@ -157,6 +168,7 @@
 .buyBox { background: #fff4df; color: #231a14; border-radius: 19px; padding: clamp(19px, 3.2vw, 35px); display: grid; gap: 12px; justify-items: start; }
 .buyBox h3 { font: 700 clamp(1.4rem, 2.6vw, 2rem)/1.15 Georgia, serif; letter-spacing: -.025em; }
 .buyBox .delivery { margin-top: 3px; color: #534330; }
+.extras { max-width: 840px; margin: clamp(48px, 7vw, 92px) auto 0; display: grid; gap: 18px; }
 .faq { max-width: 840px; margin-inline: auto; }
 .faq h2 { margin-bottom: 20px; }
 .faq details { border-top: 1px solid var(--border); }
