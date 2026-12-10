@@ -118,6 +118,7 @@ function PaginaGratuito({ g }: { g: Gratuito }) {
 }
 
 function PaginaKit({ k }: { k: Kit }) {
+  const faqFluencia = ["leitor-30-dias", "primeiras-leituras", "leitor-fluente"].includes(k.slug);
   const comprar = <Comprar slug={k.slug} titulo={k.titulo} checkout={k.checkout} preco={k.preco} grande />;
   return (
     <div className="wrap">
@@ -167,8 +168,10 @@ function PaginaKit({ k }: { k: Kit }) {
           <dd>Depois que o pagamento é confirmado, a plataforma envia o link do PDF para o seu e-mail. No Pix, costuma ser em poucos minutos.</dd>
           <dt>Posso imprimir mais de uma vez?</dt>
           <dd>Pode. A licença permite imprimir quantas cópias precisar para as crianças da sua casa, inclusive para repetir no ano que vem.</dd>
-          <dt>Comecei depois do dia 1º. E agora?</dt>
-          <dd>Sem problema: faça dois ou três cartões por dia até alcançar a data. O importante é todas as letras chegarem ao painel até o dia 24.</dd>
+          <dt>{faqFluencia ? "Preciso começar no dia 1º do mês?" : "Comecei depois do dia 1º. E agora?"}</dt>
+          <dd>{faqFluencia
+            ? "Não. Comece quando quiser e faça uma atividade por dia, seguindo a ordem da apostila."
+            : "Sem problema: faça dois ou três cartões por dia até alcançar a data. O importante é todas as letras chegarem ao painel até o dia 24."}</dd>
           <dt>Sou professora. Posso usar com a turma?</dt>
           <dd>A licença comum é só para uso familiar. Para turmas, escreva para {CONTATO.email ? <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a> : "o e-mail do rodapé"} e combinamos uma licença.</dd>
         </dl>
