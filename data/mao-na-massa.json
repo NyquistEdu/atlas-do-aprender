@@ -119,17 +119,20 @@
    "Dobre e feche com fita uma das pontas do tubo: é o bico do foguete.",
    "Tire o lápis e cole duas ou três aletas de papel na parte de trás.",
    "Encaixe o foguete no canudo.",
-   "Sopre forte e rápido pelo canudo. Marque com fita crepe onde ele caiu e tente de novo."
+   "Aponte para um espaço livre e sopre pelo canudo. Marque com fita crepe onde o foguete tocou o chão e tente de novo."
   ],
   "ad": [],
-  "como": "O sopro enche o tubo de ar, e o ar empurra o foguete para fora pela única saída. As aletas ajudam o foguete a voar reto, sem girar no ar, como as penas de uma flecha.",
+  "como": "O ar do sopro encontra a ponta fechada do tubo e empurra o foguete de papel para fora do canudo. As aletas podem ajudar a manter o voo mais estável.",
   "turbine": "Faça foguetes de tamanhos diferentes: curto, médio e comprido. Qual vai mais longe? Lance de ângulos diferentes: reto, inclinado, quase para cima.",
-  "seg": "Nunca mire o foguete no rosto de ninguém nem em animais.",
+  "seg": "Brinque com um adulto por perto. Lance só em direção a um espaço livre, longe de pessoas e animais.",
   "dica": "Tubo bem fechado no bico. Se o ar escapar pela frente, o foguete fica com preguiça!",
   "foto": "criança soprando um canudo com um foguetinho de papel colorido com aletas voando pela sala",
   "temas": [
    "cie3-3"
-  ]
+  ],
+  "fotoAlt": "Foguete de papel amarelo com duas aletas azuis e um canudo encaixado na abertura, ao lado de lápis e fita adesiva",
+  "guiaPdf": "/mao-na-massa/foguete-de-canudo.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado"
  },
  {
   "slug": "piao-de-tampinha",
