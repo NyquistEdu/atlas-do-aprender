@@ -1436,3 +1436,21 @@ nav.tabs .mais-lista a[aria-current="page"]{background:var(--sun);color:#1d2433}
 .mm-ferias{display:grid;gap:10px;margin-top:18px;border:2px solid var(--ink);background:color-mix(in srgb,#F2B33D 10%,var(--card))}
 .mm-ferias-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
 .mm-ferias-lista .ag-prod{margin-top:0;background:var(--card)}
+
+/* Página de vendas das apostilas de férias */
+.ferias-vendas{display:grid;gap:18px}
+.fv-destaques{list-style:none;padding:0;margin:4px 0 6px;display:grid;gap:6px}
+.fv-destaques li{padding-left:26px;position:relative;line-height:1.4}
+.fv-destaques li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--por);color:#fff;font-size:.75rem;display:grid;place-items:center;font-weight:700}
+.fv-materias{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.fv-materia{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.fv-materia h3{margin:0 0 6px}
+.fv-materia.por{border-color:var(--por)}
+.fv-materia.mat{border-color:var(--mat)}
+.fv-materia .dentro{margin:0}
+.fv-passos{margin:0;padding-left:22px;display:grid;gap:8px}
+.fv-oferta{display:grid;gap:8px;text-align:center;justify-items:center;border:2px solid var(--ink)}
+.fv-oferta .row{justify-content:center}
+.fv-preco{font-family:var(--f-disp);font-size:2rem;margin:4px 0}
+.fv-outros{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.fv-outros .ag-prod{margin-top:0}
