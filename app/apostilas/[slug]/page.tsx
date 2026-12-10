@@ -5,6 +5,7 @@ import { APOSTILAS, GRATUITOS, KITS, anoNome, treinoDaApostila, treinoIncluso, T
 import { MATERIAS, SLUG, anoSlug } from "@/lib/data";
 import { CONTATO } from "@/lib/contato";
 import Comprar from "@/components/Comprar";
+import LeitorVenda from "./LeitorVenda";
 import Programa from "@/components/Programa";
 import PaginaFerias from "@/components/PaginaFerias";
 import { GuiaFamilia, ProximoPasso, Sequencia } from "@/components/Sequencia";
@@ -122,14 +123,18 @@ function PaginaGratuito({ g }: { g: Gratuito }) {
 function PaginaKit({ k }: { k: Kit }) {
   const faqFluencia = ["leitor-30-dias", "primeiras-leituras", "leitor-fluente"].includes(k.slug);
   const comprar = <Comprar slug={k.slug} titulo={k.titulo} checkout={k.checkout} preco={k.preco} grande />;
+  const produto = (
+    <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
+      "@context": "https://schema.org", "@type": "Product", name: k.titulo, description: k.resumo,
+      image: url(`/apostilas/${k.slug}/capa.webp`), brand: { "@type": "Brand", name: "Atlas do Aprender" },
+      audience: { "@type": "PeopleAudience", suggestedMinAge: 6, suggestedMaxAge: 10 },
+      ...(k.checkout ? { offers: { "@type": "Offer", price: k.preco.replace(/[^0-9,]/g, "").replace(",", "."), priceCurrency: "BRL", availability: "https://schema.org/InStock", url: url(`/apostilas/${k.slug}`) } } : {}),
+    })} />
+  );
+  if (k.slug === "leitor-30-dias") return <>{produto}<LeitorVenda kit={k} /></>;
   return (
     <div className="wrap">
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
-        "@context": "https://schema.org", "@type": "Product", name: k.titulo, description: k.resumo,
-        image: url(`/apostilas/${k.slug}/capa.webp`), brand: { "@type": "Brand", name: "Atlas do Aprender" },
-        audience: { "@type": "PeopleAudience", suggestedMinAge: 6, suggestedMaxAge: 10 },
-        ...(k.checkout ? { offers: { "@type": "Offer", price: k.preco.replace(/[^0-9,]/g, "").replace(",", "."), priceCurrency: "BRL", availability: "https://schema.org/InStock", url: url(`/apostilas/${k.slug}`) } } : {}),
-      })} />
+      {produto}
       <p className="meta"><Link href="/apostilas">Apostilas</Link> › {k.titulo}</p>
       <div className="produto-topo" style={{ ["--sc" as string]: "var(--por)" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
