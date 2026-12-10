@@ -148,13 +148,13 @@ export default function Page({ params }: P) {
         <section className="no-print card mm-ferias">
           <p className="eyebrow-i" style={{ margin: 0 }}>Para as férias</p>
           <h2 style={{ margin: 0 }}>Gostou? Continue nas férias, 15 minutos por dia</h2>
-          <p style={{ margin: 0 }}>Esta atividade conversa com temas {anosTexto}. O caderno de férias revisa o ano inteiro de Português e Matemática em 30 dias de 15 minutos, para a criança não esquecer o que aprendeu e chegar pronta à série seguinte.</p>
+          <p style={{ margin: 0 }}>Esta atividade conversa com temas {anosTexto}. A apostila de férias revisa o ano de Português e Matemática em 30 dias de 15 minutos, para a criança chegar ao próximo ano mais preparada.</p>
           <div className="mm-ferias-lista">
             {ferias.map((f) => (
               <Link key={f.slug} className="ag-prod" href={`/apostilas/${f.slug}`} data-rec={`maonamassa ${f.slug}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/apostilas/${f.slug}/capa.webp`} alt="" width={56} height={79} loading="lazy" />
-                <span><small>{f.publico}</small><b>{f.titulo.split(" · ")[0]} · {f.ano === "1" ? "1º ano" : `${f.ano}º ano`}</b><em>{f.preco} · Ver o caderno →</em></span>
+                <span><small>{f.publico}</small><b>{f.titulo}</b><em>{f.preco} · Ver a apostila →</em></span>
               </Link>
             ))}
           </div>

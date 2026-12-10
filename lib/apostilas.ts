@@ -280,6 +280,10 @@ export type Kit = {
   publico: string;
   selo: string; // ex.: "Natal"
   comoUsar: string[];
+  /** Título e descrição para o Google e texto alternativo da capa, quando diferentes do nome do produto. */
+  seo?: { titulo: string; descricao: string; altCapa: string };
+  /** Apostilas de férias: o ano revisado, o ano seguinte e os conteúdos de cada matéria (página de vendas própria). */
+  ferias?: { revisa: string; prepara: string; por: string[]; mat: string[] };
 };
 
 export const KITS: Kit[] = [
@@ -354,12 +358,12 @@ export const KITS: Kit[] = [
   },
   {
     slug: "ferias-1-ano",
-    titulo: "Férias do Atlas · 1º ano",
-    subtitulo: "Caderno de férias: 30 dias de Português e Matemática, 15 minutos por dia, para revisar o 1º ano",
+    titulo: "Apostila de Férias – Preparação para o 2º Ano",
+    subtitulo: "Revisão do 1º ano e preparação para a volta às aulas",
     paginas: 37,
     preco: "R$ 19,90",
     checkout: "https://pay.kiwify.com.br/7I8vrth",
-    resumo: "Para a criança que acabou de terminar o 1º ano não esquecer o que aprendeu nas férias e chegar pronta ao 2º ano. Cada página leva 15 minutos: uma atividade de Português, uma de Matemática, um problema do dia a dia e um desafio de férias para fazer fora do papel. São 8 textos inéditos com perguntas de compreensão, atividades de sílabas, leitura de palavras e frases, ordem alfabética, frases embaralhadas e escrita de nomes e, em Matemática, adição e subtração até 20, sequências, dezenas e unidades, comparação de números e dinheiro. No fim, gabarito completo para o adulto corrigir junto.",
+    resumo: "Revisão dos conteúdos do 1º ano de Português e Matemática para a criança chegar ao 2º ano mais preparada, sem esquecer nas férias o que aprendeu. Cada página leva 15 minutos: uma atividade de Português, uma de Matemática, um problema do dia a dia e um desafio de férias para fazer fora do papel. São 8 textos inéditos com perguntas de compreensão, atividades de sílabas, leitura de palavras e frases, ordem alfabética, frases embaralhadas e escrita de nomes e, em Matemática, adição e subtração até 20, sequências, dezenas e unidades, comparação de números e dinheiro. No fim, gabarito completo para o adulto corrigir junto.",
     dentro: [
       "Guia para o adulto: como usar nas férias, como ajudar sem fazer pela criança e o calendário com prêmio",
       "30 páginas temáticas (praia, sorvete, acampamento, estrelas…), cada uma com Português, Matemática e um problema",
@@ -368,21 +372,27 @@ export const KITS: Kit[] = [
       "Desafios de férias fora do papel, gabarito completo e certificado",
     ],
     amostras: ["Um dia de férias", "Dia de leitura", "Meu calendário de férias", "Como usar o caderno"],
-    publico: "Quem terminou o 1º ano",
+    publico: "Quem terminou o 1º ano e vai para o 2º",
     selo: "Férias",
     comoUsar: [
       "Uma página por dia, de preferência de manhã, antes das brincadeiras. Não precisa ser todo dia: as 30 páginas cabem em 6 semanas de férias.",
       "Corrija junto com a criança usando o gabarito do fim e pinte o calendário a cada dia concluído. Combine um prêmio simbólico para o calendário completo.",
     ],
+    seo: {
+      titulo: "Apostila de Férias para o 2º Ano – Atividades em PDF",
+      descricao: "Apostila de férias com atividades educativas de Português e Matemática para revisar o 1º ano e preparar seu filho para o 2º ano. PDF para imprimir.",
+      altCapa: "Apostila de férias com atividades de preparação para o 2º ano",
+    },
+    ferias: { revisa: "1", prepara: "2", por: ["Leitura de palavras e frases", "Sílabas", "Ordem alfabética", "Frases embaralhadas", "Escrita de nomes"], mat: ["Adição e subtração até 20", "Sequências", "Dezenas e unidades", "Comparação de números", "Dinheiro"] },
   },
   {
     slug: "ferias-2-ano",
-    titulo: "Férias do Atlas · 2º ano",
-    subtitulo: "Caderno de férias: 30 dias de Português e Matemática, 15 minutos por dia, para revisar o 2º ano",
+    titulo: "Apostila de Férias – Preparação para o 3º Ano",
+    subtitulo: "Revisão do 2º ano e preparação para a volta às aulas",
     paginas: 37,
     preco: "R$ 19,90",
     checkout: "https://pay.kiwify.com.br/vS1gPR0",
-    resumo: "Para a criança que acabou de terminar o 2º ano não esquecer o que aprendeu nas férias e chegar pronta ao 3º ano. Cada página leva 15 minutos: uma atividade de Português, uma de Matemática, um problema do dia a dia e um desafio de férias para fazer fora do papel. São 8 textos inéditos com perguntas de compreensão, atividades de R ou RR, S ou SS, pontuação, singular e plural, ordem alfabética e frases embaralhadas e, em Matemática, adição e subtração com contas armadas, tabuada do 2 ao 5, dobro e metade, horas e centenas. No fim, gabarito completo para o adulto corrigir junto.",
+    resumo: "Revisão dos conteúdos do 2º ano de Português e Matemática para a criança chegar ao 3º ano mais preparada, sem esquecer nas férias o que aprendeu. Cada página leva 15 minutos: uma atividade de Português, uma de Matemática, um problema do dia a dia e um desafio de férias para fazer fora do papel. São 8 textos inéditos com perguntas de compreensão, atividades de R ou RR, S ou SS, pontuação, singular e plural, ordem alfabética e frases embaralhadas e, em Matemática, adição e subtração com contas armadas, tabuada do 2 ao 5, dobro e metade, horas e centenas. No fim, gabarito completo para o adulto corrigir junto.",
     dentro: [
       "Guia para o adulto: como usar nas férias, como ajudar sem fazer pela criança e o calendário com prêmio",
       "30 páginas temáticas (praia, sorvete, acampamento, estrelas…), cada uma com Português, Matemática e um problema",
@@ -391,21 +401,27 @@ export const KITS: Kit[] = [
       "Desafios de férias fora do papel, gabarito completo e certificado",
     ],
     amostras: ["Um dia de férias", "Dia de leitura", "Meu calendário de férias", "Como usar o caderno"],
-    publico: "Quem terminou o 2º ano",
+    publico: "Quem terminou o 2º ano e vai para o 3º",
     selo: "Férias",
     comoUsar: [
       "Uma página por dia, de preferência de manhã, antes das brincadeiras. Não precisa ser todo dia: as 30 páginas cabem em 6 semanas de férias.",
       "Corrija junto com a criança usando o gabarito do fim e pinte o calendário a cada dia concluído. Combine um prêmio simbólico para o calendário completo.",
     ],
+    seo: {
+      titulo: "Apostila de Férias para o 3º Ano – Atividades em PDF",
+      descricao: "Apostila de férias com atividades educativas de Português e Matemática para revisar o 2º ano e preparar seu filho para o 3º ano. PDF para imprimir.",
+      altCapa: "Apostila de férias com atividades de preparação para o 3º ano",
+    },
+    ferias: { revisa: "2", prepara: "3", por: ["R ou RR", "S ou SS", "Pontuação", "Singular e plural", "Ordem alfabética", "Frases embaralhadas"], mat: ["Adição e subtração com contas armadas", "Tabuada do 2 ao 5", "Dobro e metade", "Horas", "Centenas"] },
   },
   {
     slug: "ferias-3-ano",
-    titulo: "Férias do Atlas · 3º ano",
-    subtitulo: "Caderno de férias: 30 dias de Português e Matemática, 15 minutos por dia, para revisar o 3º ano",
+    titulo: "Apostila de Férias – Preparação para o 4º Ano",
+    subtitulo: "Revisão do 3º ano e preparação para a volta às aulas",
     paginas: 37,
     preco: "R$ 19,90",
     checkout: "https://pay.kiwify.com.br/5DdjSI5",
-    resumo: "Para a criança que acabou de terminar o 3º ano não esquecer o que aprendeu nas férias e chegar pronta ao 4º ano. Cada página leva 15 minutos: uma atividade de Português, uma de Matemática, um problema do dia a dia e um desafio de férias para fazer fora do papel. São 8 textos inéditos com perguntas de compreensão, atividades de substantivo e adjetivo, sinônimos e antônimos, Ç ou SS, X ou CH, masculino e feminino e, em Matemática, contas armadas até 1.000, tabuada completa, divisão, frações de quantidades e medidas. No fim, gabarito completo para o adulto corrigir junto.",
+    resumo: "Revisão dos conteúdos do 3º ano de Português e Matemática para a criança chegar ao 4º ano mais preparada, sem esquecer nas férias o que aprendeu. Cada página leva 15 minutos: uma atividade de Português, uma de Matemática, um problema do dia a dia e um desafio de férias para fazer fora do papel. São 8 textos inéditos com perguntas de compreensão, atividades de substantivo e adjetivo, sinônimos e antônimos, Ç ou SS, X ou CH, masculino e feminino e, em Matemática, contas armadas até 1.000, tabuada completa, divisão, frações de quantidades e medidas. No fim, gabarito completo para o adulto corrigir junto.",
     dentro: [
       "Guia para o adulto: como usar nas férias, como ajudar sem fazer pela criança e o calendário com prêmio",
       "30 páginas temáticas (praia, sorvete, acampamento, estrelas…), cada uma com Português, Matemática e um problema",
@@ -414,21 +430,27 @@ export const KITS: Kit[] = [
       "Desafios de férias fora do papel, gabarito completo e certificado",
     ],
     amostras: ["Um dia de férias", "Dia de leitura", "Meu calendário de férias", "Como usar o caderno"],
-    publico: "Quem terminou o 3º ano",
+    publico: "Quem terminou o 3º ano e vai para o 4º",
     selo: "Férias",
     comoUsar: [
       "Uma página por dia, de preferência de manhã, antes das brincadeiras. Não precisa ser todo dia: as 30 páginas cabem em 6 semanas de férias.",
       "Corrija junto com a criança usando o gabarito do fim e pinte o calendário a cada dia concluído. Combine um prêmio simbólico para o calendário completo.",
     ],
+    seo: {
+      titulo: "Apostila de Férias para o 4º Ano – Atividades em PDF",
+      descricao: "Apostila de férias com atividades educativas de Português e Matemática para revisar o 3º ano e preparar seu filho para o 4º ano. PDF para imprimir.",
+      altCapa: "Apostila de férias com atividades de preparação para o 4º ano",
+    },
+    ferias: { revisa: "3", prepara: "4", por: ["Substantivo e adjetivo", "Sinônimos e antônimos", "Ç ou SS", "X ou CH", "Masculino e feminino"], mat: ["Contas armadas até 1.000", "Tabuada completa", "Divisão", "Frações de quantidades", "Medidas"] },
   },
   {
     slug: "ferias-4-ano",
-    titulo: "Férias do Atlas · 4º ano",
-    subtitulo: "Caderno de férias: 30 dias de Português e Matemática, 15 minutos por dia, para revisar o 4º ano",
+    titulo: "Apostila de Férias – Preparação para o 5º Ano",
+    subtitulo: "Revisão do 4º ano e preparação para a volta às aulas",
     paginas: 37,
     preco: "R$ 19,90",
     checkout: "https://pay.kiwify.com.br/P0yR0RU",
-    resumo: "Para a criança que acabou de terminar o 4º ano não esquecer o que aprendeu nas férias e chegar pronta ao 5º ano. Cada página leva 15 minutos: uma atividade de Português, uma de Matemática, um problema do dia a dia e um desafio de férias para fazer fora do papel. São 8 textos inéditos com perguntas de compreensão, atividades de tempos verbais, acentuação, diminutivo e aumentativo, G ou J e sinônimos e, em Matemática, multiplicação e divisão com resto, frações equivalentes, dinheiro com centavos, perímetro e tabuada do 6 ao 9. No fim, gabarito completo para o adulto corrigir junto.",
+    resumo: "Revisão dos conteúdos do 4º ano de Português e Matemática para a criança chegar ao 5º ano mais preparada, sem esquecer nas férias o que aprendeu. Cada página leva 15 minutos: uma atividade de Português, uma de Matemática, um problema do dia a dia e um desafio de férias para fazer fora do papel. São 8 textos inéditos com perguntas de compreensão, atividades de tempos verbais, acentuação, diminutivo e aumentativo, G ou J e sinônimos e, em Matemática, multiplicação e divisão com resto, frações equivalentes, dinheiro com centavos, perímetro e tabuada do 6 ao 9. No fim, gabarito completo para o adulto corrigir junto.",
     dentro: [
       "Guia para o adulto: como usar nas férias, como ajudar sem fazer pela criança e o calendário com prêmio",
       "30 páginas temáticas (praia, sorvete, acampamento, estrelas…), cada uma com Português, Matemática e um problema",
@@ -437,21 +459,27 @@ export const KITS: Kit[] = [
       "Desafios de férias fora do papel, gabarito completo e certificado",
     ],
     amostras: ["Um dia de férias", "Dia de leitura", "Meu calendário de férias", "Como usar o caderno"],
-    publico: "Quem terminou o 4º ano",
+    publico: "Quem terminou o 4º ano e vai para o 5º",
     selo: "Férias",
     comoUsar: [
       "Uma página por dia, de preferência de manhã, antes das brincadeiras. Não precisa ser todo dia: as 30 páginas cabem em 6 semanas de férias.",
       "Corrija junto com a criança usando o gabarito do fim e pinte o calendário a cada dia concluído. Combine um prêmio simbólico para o calendário completo.",
     ],
+    seo: {
+      titulo: "Apostila de Férias para o 5º Ano – Atividades em PDF",
+      descricao: "Apostila de férias com atividades educativas de Português e Matemática para revisar o 4º ano e preparar seu filho para o 5º ano. PDF para imprimir.",
+      altCapa: "Apostila de férias com atividades de preparação para o 5º ano",
+    },
+    ferias: { revisa: "4", prepara: "5", por: ["Tempos verbais", "Acentuação", "Diminutivo e aumentativo", "G ou J", "Sinônimos"], mat: ["Multiplicação e divisão com resto", "Frações equivalentes", "Dinheiro com centavos", "Perímetro", "Tabuada do 6 ao 9"] },
   },
   {
     slug: "ferias-5-ano",
-    titulo: "Férias do Atlas · 5º ano",
-    subtitulo: "Caderno de férias: 30 dias de Português e Matemática, 15 minutos por dia, para revisar o 5º ano",
+    titulo: "Apostila de Férias – Preparação para o 6º Ano",
+    subtitulo: "Revisão do 5º ano e preparação para a volta às aulas",
     paginas: 37,
     preco: "R$ 19,90",
     checkout: "https://pay.kiwify.com.br/7bQ3YeD",
-    resumo: "Para a criança que acabou de terminar o 5º ano não esquecer o que aprendeu nas férias e chegar pronta ao 6º ano. Cada página leva 15 minutos: uma atividade de Português, uma de Matemática, um problema do dia a dia e um desafio de férias para fazer fora do papel. São 8 textos inéditos com perguntas de compreensão, atividades de mas e mais, mal e mau, por que e porque, pronomes, concordância e coletivos e, em Matemática, multiplicação e divisão maiores, números decimais, porcentagem, frações, área e média. No fim, gabarito completo para o adulto corrigir junto.",
+    resumo: "Revisão dos conteúdos do 5º ano de Português e Matemática para a criança chegar ao 6º ano mais preparada, sem esquecer nas férias o que aprendeu. Cada página leva 15 minutos: uma atividade de Português, uma de Matemática, um problema do dia a dia e um desafio de férias para fazer fora do papel. São 8 textos inéditos com perguntas de compreensão, atividades de mas e mais, mal e mau, por que e porque, pronomes, concordância e coletivos e, em Matemática, multiplicação e divisão maiores, números decimais, porcentagem, frações, área e média. No fim, gabarito completo para o adulto corrigir junto.",
     dentro: [
       "Guia para o adulto: como usar nas férias, como ajudar sem fazer pela criança e o calendário com prêmio",
       "30 páginas temáticas (praia, sorvete, acampamento, estrelas…), cada uma com Português, Matemática e um problema",
@@ -460,12 +488,18 @@ export const KITS: Kit[] = [
       "Desafios de férias fora do papel, gabarito completo e certificado",
     ],
     amostras: ["Um dia de férias", "Dia de leitura", "Meu calendário de férias", "Como usar o caderno"],
-    publico: "Quem terminou o 5º ano",
+    publico: "Quem terminou o 5º ano e vai para o 6º",
     selo: "Férias",
     comoUsar: [
       "Uma página por dia, de preferência de manhã, antes das brincadeiras. Não precisa ser todo dia: as 30 páginas cabem em 6 semanas de férias.",
       "Corrija junto com a criança usando o gabarito do fim e pinte o calendário a cada dia concluído. Combine um prêmio simbólico para o calendário completo.",
     ],
+    seo: {
+      titulo: "Apostila de Férias para o 6º Ano – Atividades em PDF",
+      descricao: "Apostila de férias com atividades educativas de Português e Matemática para revisar o 5º ano e preparar seu filho para o 6º ano. PDF para imprimir.",
+      altCapa: "Apostila de férias com atividades de preparação para o 6º ano",
+    },
+    ferias: { revisa: "5", prepara: "6", por: ["Mas e mais", "Mal e mau", "Por que e porque", "Pronomes", "Concordância", "Coletivos"], mat: ["Multiplicação e divisão maiores", "Números decimais", "Porcentagem", "Frações", "Área", "Média"] },
   },
   {
     slug: "rapunzel-olimpiada",
