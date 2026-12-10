@@ -14,8 +14,6 @@ const nextConfig = {
   },
   async headers() {
     return [
-      // TEMP upload Kiwify
-      { source: "/kb7407246330d0c2b/:f*", headers: [{ key: "Access-Control-Allow-Origin", value: "https://dashboard.kiwify.com.br" }] },
       // PDFs ficam fora da busca: quem procura cai na página da apostila (que pede a conta grátis)
       { source: "/(.*\\.pdf)", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       {
