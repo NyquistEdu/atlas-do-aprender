@@ -131,7 +131,7 @@ function PaginaKit({ k }: { k: Kit }) {
       ...(k.checkout ? { offers: { "@type": "Offer", price: k.preco.replace(/[^0-9,]/g, "").replace(",", "."), priceCurrency: "BRL", availability: "https://schema.org/InStock", url: url(`/apostilas/${k.slug}`) } } : {}),
     })} />
   );
-  if (k.slug === "leitor-30-dias") return <>{produto}<LeitorVenda kit={k} /></>;
+  if (k.slug === "leitor-30-dias" || k.slug === "primeiras-leituras") return <>{produto}<LeitorVenda kit={k} /></>;
   return (
     <div className="wrap">
       {produto}
