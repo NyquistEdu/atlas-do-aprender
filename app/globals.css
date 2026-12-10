@@ -1432,3 +1432,7 @@ nav.tabs .mais-lista a[aria-current="page"]{background:var(--sun);color:#1d2433}
 .ag-prod b{font-family:var(--f-disp);font-size:1rem;line-height:1.2}
 .ag-prod em{font-style:normal;font-weight:700;font-size:.88rem}
 .ag-prod:hover b{text-decoration:underline}
+/* Mão na massa: caderno de férias no fim da ficha */
+.mm-ferias{display:grid;gap:10px;margin-top:18px;border:2px solid var(--ink);background:color-mix(in srgb,#F2B33D 10%,var(--card))}
+.mm-ferias-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.mm-ferias-lista .ag-prod{margin-top:0;background:var(--card)}

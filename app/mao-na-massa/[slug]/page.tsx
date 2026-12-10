@@ -9,6 +9,7 @@ import Caixote from "@/components/Caixote";
 import Acoes, { FichaComLogin } from "./Acoes";
 import { temasDaFicha } from "@/lib/maoNaMassaTemas";
 import styles from "./ficha.module.css";
+import { KITS } from "@/lib/apostilas";
 
 type P = { params: { slug: string } };
 
@@ -38,6 +39,12 @@ export default function Page({ params }: P) {
   const est = ESTACOES[x.est];
   const adulto = new Set(x.ad);
   const temas = temasDaFicha(x.slug);
+  // Cadernos de férias dos anos dos temas desta atividade (o mais baixo primeiro).
+  const ferias = [...new Set(temas.map((t) => t.ano))].sort()
+    .map((ano) => ({ ano, kit: KITS.find((k) => k.slug === `ferias-${ano}-ano` && k.checkout) }))
+    .flatMap(({ ano, kit }) => (kit ? [{ ano, slug: kit.slug, titulo: kit.titulo, preco: kit.preco, publico: kit.publico }] : []));
+  const anos = ferias.map((f) => `${f.ano}º`);
+  const anosTexto = anos.length === 1 ? `do ${anos[0]} ano` : `do ${anos.slice(0, -1).join(", ")} e ${anos.at(-1)} ano`;
 
   return (
     <FichaComLogin className={`wrap mm-ficha${x.guiaPdf ? ` ${styles.impressaoComGuia}` : ""}`} estacao={x.est}>
@@ -136,6 +143,23 @@ export default function Page({ params }: P) {
       </div>
 
       <p className="mm-rodape">Atlas do Aprender · Mão na massa · © {new Date().getFullYear()} Stephanie Kamarry · Uso pessoal e familiar · atlasdoaprender.com.br</p>
+
+      {ferias.length > 0 && (
+        <section className="no-print card mm-ferias">
+          <p className="eyebrow-i" style={{ margin: 0 }}>Para as férias</p>
+          <h2 style={{ margin: 0 }}>Gostou? Continue nas férias, 15 minutos por dia</h2>
+          <p style={{ margin: 0 }}>Esta atividade conversa com temas {anosTexto}. O caderno de férias revisa o ano inteiro de Português e Matemática em 30 dias de 15 minutos, para a criança não esquecer o que aprendeu e chegar pronta à série seguinte.</p>
+          <div className="mm-ferias-lista">
+            {ferias.map((f) => (
+              <Link key={f.slug} className="ag-prod" href={`/apostilas/${f.slug}`} data-rec={`maonamassa ${f.slug}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/apostilas/${f.slug}/capa.webp`} alt="" width={56} height={79} loading="lazy" />
+                <span><small>{f.publico}</small><b>{f.titulo.split(" · ")[0]} · {f.ano === "1" ? "1º ano" : `${f.ano}º ano`}</b><em>{f.preco} · Ver o caderno →</em></span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="no-print mm-mais">
         <h2>Mais da {est.nome}</h2>
