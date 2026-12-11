@@ -12,13 +12,33 @@ export default function PaginaFerias({ k }: { k: Kit & { ferias: NonNullable<Kit
   const { revisa, prepara, por, mat } = k.ferias;
   const comprar = <Comprar slug={k.slug} titulo={k.titulo} checkout={k.checkout} preco={k.preco} grande />;
   const outros = KITS.filter((x) => x.ferias && x.slug !== k.slug && x.checkout);
+  // Artigo do Guia dos Pais sobre esta passagem (do 1º ao 4º ano); a passagem para o 6º usa o artigo geral.
+  const guia = Number(prepara) <= 5 ? `/duvidas/o-que-revisar-nas-ferias-antes-do-${prepara}-ano` : "/duvidas/preparar-para-o-proximo-ano";
+  const email = CONTATO.email || "o e-mail do rodapé";
+  const faq: [string, string][] = [
+    ["Para qual ano é esta apostila?", `Para a criança que terminou o ${revisa}º ano e vai começar o ${prepara}º. Ela revisa os conteúdos do ${revisa}º ano que são a base do ${prepara}º.`],
+    [`Meu filho teve dificuldade no ${revisa}º ano. Serve?`, "Serve, e ajuda justamente a firmar o que ficou fraco. Se ele travar muito, vale começar pela apostila do ano anterior. Se a dificuldade for grande, converse com a escola."],
+    ["Precisa fazer todos os dias?", "Não. As 30 páginas cabem em 6 semanas de férias. O que importa é a constância: pouco e quase todo dia."],
+    ["Como recebo?", "Depois que o pagamento é confirmado, a plataforma envia o link do PDF para o seu e-mail. No Pix, costuma ser em poucos minutos."],
+    ["Posso imprimir mais de uma vez?", "Pode. A licença permite imprimir quantas cópias precisar para as crianças da sua casa."],
+    ["Sou professora. Posso usar com a turma?", `A licença comum é só para uso familiar. Para turmas, escreva para ${email} e combinamos uma licença.`],
+  ];
   return (
     <div className="wrap ferias-vendas">
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
-        "@context": "https://schema.org", "@type": "Product", name: k.titulo, description: k.seo?.descricao || k.resumo,
-        image: url(`/apostilas/${k.slug}/capa.webp`), brand: { "@type": "Brand", name: "Atlas do Aprender" },
-        ...(k.checkout ? { offers: { "@type": "Offer", price: k.preco.replace(/[^0-9,]/g, "").replace(",", "."), priceCurrency: "BRL", availability: "https://schema.org/InStock", url: url(`/apostilas/${k.slug}`) } } : {}),
-      })} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([
+        {
+          "@context": "https://schema.org", "@type": "Product", name: k.titulo, description: k.seo?.descricao || k.resumo, sku: k.slug,
+          category: "Apostila de férias · Português e Matemática", url: url(`/apostilas/${k.slug}`),
+          image: url(`/apostilas/${k.slug}/capa.webp`), brand: { "@type": "Brand", name: "Atlas do Aprender" },
+          ...(k.checkout ? { offers: { "@type": "Offer", price: k.preco.replace(/[^0-9,]/g, "").replace(",", "."), priceCurrency: "BRL", availability: "https://schema.org/InStock", url: url(`/apostilas/${k.slug}`), seller: { "@id": url("/") + "/#org" } } } : {}),
+        },
+        { "@context": "https://schema.org", "@type": "FAQPage", url: url(`/apostilas/${k.slug}`), mainEntity: faq.map(([q, r]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: r } })) },
+        { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: url("/") },
+          { "@type": "ListItem", position: 2, name: "Apostilas", item: url("/apostilas") },
+          { "@type": "ListItem", position: 3, name: k.titulo, item: url(`/apostilas/${k.slug}`) },
+        ] },
+      ])} />
       <p className="meta"><Link href="/apostilas">Apostilas</Link> › {k.titulo}</p>
 
       <div className="produto-topo" style={{ ["--sc" as string]: "var(--por)" }}>
@@ -60,6 +80,12 @@ export default function PaginaFerias({ k }: { k: Kit & { ferias: NonNullable<Kit
       </section>
 
       <section className="card">
+        <h2 style={{ marginTop: 0 }}>Antes de comprar: descubra o que revisar</h2>
+        <p>No Guia dos Pais, o artigo <Link href={guia}>{Number(prepara) <= 5 ? `O que revisar nas férias antes do ${prepara}º ano` : "Como preparar a criança para o próximo ano escolar"}</Link> mostra as habilidades do {revisa}º ano que mais pesam no {prepara}º, um teste rápido para fazer em casa e uma semana de exemplo.</p>
+        <p style={{ marginBottom: 0 }}>Para saber em que ponto a criança está em cada matéria, faça o <Link href="/diagnostico">diagnóstico gratuito</Link>, que também mostra temas de anos anteriores.</p>
+      </section>
+
+      <section className="card">
         <h2 style={{ marginTop: 0 }}>Como funciona: 15 minutos por dia</h2>
         <ol className="fv-passos">
           <li><b>Uma página por dia.</b> Cada página tem uma atividade de Português, uma de Matemática, um problema do dia a dia e um desafio de férias para fazer fora do papel.</li>
@@ -98,18 +124,9 @@ export default function PaginaFerias({ k }: { k: Kit & { ferias: NonNullable<Kit
       <section className="card">
         <h2 style={{ marginTop: 0 }}>Perguntas frequentes</h2>
         <dl>
-          <dt>Para qual ano é esta apostila?</dt>
-          <dd>Para a criança que terminou o {revisa}º ano e vai começar o {prepara}º. Ela revisa os conteúdos do {revisa}º ano que são a base do {prepara}º.</dd>
-          <dt>Meu filho teve dificuldade no {revisa}º ano. Serve?</dt>
-          <dd>Serve, e ajuda justamente a firmar o que ficou fraco. Se ele travar muito, vale começar pela apostila do ano anterior. Se a dificuldade for grande, converse com a escola.</dd>
-          <dt>Precisa fazer todos os dias?</dt>
-          <dd>Não. As 30 páginas cabem em 6 semanas de férias. O que importa é a constância: pouco e quase todo dia.</dd>
-          <dt>Como recebo?</dt>
-          <dd>Depois que o pagamento é confirmado, a plataforma envia o link do PDF para o seu e-mail. No Pix, costuma ser em poucos minutos.</dd>
-          <dt>Posso imprimir mais de uma vez?</dt>
-          <dd>Pode. A licença permite imprimir quantas cópias precisar para as crianças da sua casa.</dd>
-          <dt>Sou professora. Posso usar com a turma?</dt>
-          <dd>A licença comum é só para uso familiar. Para turmas, escreva para {CONTATO.email ? <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a> : "o e-mail do rodapé"} e combinamos uma licença.</dd>
+          {faq.map(([q, r]) => (
+            <div key={q}><dt>{q}</dt><dd>{q.startsWith("Sou professora") && CONTATO.email ? <>A licença comum é só para uso familiar. Para turmas, escreva para <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a> e combinamos uma licença.</> : r}</dd></div>
+          ))}
         </dl>
       </section>
 
