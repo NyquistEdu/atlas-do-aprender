@@ -109,8 +109,8 @@ export default function Mao({ itens }: { itens: Cartao[] }) {
             <label>
               <span>Estação</span>
               <select value={estacao} onChange={(ev) => setEstacao(ev.target.value as "all" | Estacao)}>
-                <option value="all">Todas as estações</option>
-                {ORDEM_ESTACOES.map((k) => <option key={k} value={k}>{ESTACOES[k].nome}</option>)}
+                <option value="all">Todas</option>
+                {ORDEM_ESTACOES.map((k) => <option key={k} value={k}>{ESTACOES[k].curto}</option>)}
               </select>
             </label>
             <label>
