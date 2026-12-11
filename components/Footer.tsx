@@ -33,7 +33,7 @@ export default function Footer() {
         <p className="lema lema-rod">{LEMA}</p>
         <p>
           <b>Atlas do Aprender</b> foi criado por <b>Stephanie Kamarry</b>, com base na experiência de acompanhar a
-          formação dos próprios filhos e em anos de estudo sobre educação e aprendizagem.
+          formação dos próprios filhos e em anos de estudo sobre educação e aprendizagem. <Link href="/sobre-a-autora">Sobre a autora</Link>.
         </p>
         {AMAZON_TAG && <p className="afiliado">{AVISO_AFILIADO}</p>}
         {PEDIR_CONSENTIMENTO && <p className="footer-links"><Link href="/privacidade">Privacidade</Link> <PreferenciasCookies /></p>}
