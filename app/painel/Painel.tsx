@@ -4,6 +4,7 @@ import Link from "next/link";
 import DicasCard from "./DicasCard";
 import PerguntasCard from "./PerguntasCard";
 import ConquistasCard from "./ConquistasCard";
+import Aquisicao from "./Aquisicao";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { useAtlas } from "@/components/Providers";
@@ -525,6 +526,8 @@ export default function Painel() {
               <EventosAgregados eventos={[["Entradas por sessão", calc.tot("visita")], ["Inícios de diagnóstico", calc.tot("diag_inicio")], ["Conclusões de diagnóstico", calc.tot("diag_fim")], ["Cadastros", calc.tot("cadastros")]]} />
             </div>
           </section>
+
+          <Aquisicao dias={dias} ate={ate} origens={dados.origens} vendas={vendas} />
 
           {([true, false] as const).map((sessao) => {
             const origens = calc.origens.filter(({ o }) => !o.startsWith("c1|") && o.startsWith("v2|") === sessao);
