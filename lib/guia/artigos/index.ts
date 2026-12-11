@@ -5,6 +5,10 @@
 import type { Artigo } from "../tipos";
 import ferias from "./atividades-educativas-para-as-ferias";
 import proximoAno from "./preparar-para-o-proximo-ano";
+import revisar2 from "./o-que-revisar-nas-ferias-antes-do-2-ano";
+import revisar3 from "./o-que-revisar-nas-ferias-antes-do-3-ano";
+import revisar4 from "./o-que-revisar-nas-ferias-antes-do-4-ano";
+import revisar5 from "./o-que-revisar-nas-ferias-antes-do-5-ano";
 import palavrasPorMinuto from "./quantas-palavras-por-minuto";
 import estaAlfabetizado from "./como-saber-se-meu-filho-esta-alfabetizado";
 import alfabetizarEmCasa from "./como-alfabetizar-meu-filho-em-casa";
@@ -15,7 +19,7 @@ import tabuada from "./como-ensinar-a-tabuada";
 import dificuldadeMatematica from "./dificuldade-em-matematica";
 
 export const NOVOS: Artigo[] = [
-  ferias, proximoAno,
+  ferias, proximoAno, revisar2, revisar3, revisar4, revisar5,
   alfabetizarEmCasa, estaAlfabetizado, palavrasPorMinuto, bED,
   adicaoSubtracao, sensoNumerico, tabuada, dificuldadeMatematica,
 ];

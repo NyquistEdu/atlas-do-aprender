@@ -17,6 +17,14 @@ const artigo: Artigo = {
     { kick: "como", h: "Pouco e todo dia rende mais", p: [
       "Rever um pouco em vários dias seguidos fixa melhor o que foi aprendido do que estudar muito de uma vez. A prática espaçada é uma das técnicas com mais evidência na pesquisa sobre aprendizagem (Dunlosky e colegas, 2013). Nas férias, isso quer dizer 15 a 20 minutos por dia, de preferência no mesmo horário, e o resto do tempo livre para brincar.",
     ] },
+    { kick: "por ano", h: "O que revisar antes de cada ano", p: [
+      "Revisar vale mais do que adiantar. Cada passagem tem pontos que pesam mais, e há um artigo para cada uma, com as habilidades do ano que terminou, um teste rápido para fazer em casa e uma semana de exemplo.",
+    ], cards: [
+      ["Antes do 2º ano", "Sons das letras, sílabas, escrita do nome e de palavras simples, contagem até 100 e contas pequenas com objetos.", "ferias-1-ano"],
+      ["Antes do 3º ano", "Leitura de pequenos textos com ritmo, sílabas difíceis e pontuação; dezenas, centenas e contas com reagrupamento.", "ferias-2-ano"],
+      ["Antes do 4º ano", "Compreensão de textos maiores, ortografia, tabuadas, divisão em partes iguais e frações simples.", "ferias-3-ano"],
+      ["Antes do 5º ano", "Inferência, tempos verbais e acentuação; multiplicação e divisão, frações equivalentes e decimais.", "ferias-4-ano"],
+    ] },
     { kick: "telas", h: "Tempo de tela nas férias", p: [
       "Com mais tempo livre, as telas tendem a ocupar o dia. O Manual #MenosTelas #MaisSaúde, da Sociedade Brasileira de Pediatria, recomenda para crianças de 6 a 10 anos no máximo 1 a 2 horas por dia, sempre com supervisão, e nenhuma tela durante as refeições nem nas 1 a 2 horas antes de dormir.",
       "Combinar as regras antes das férias começarem evita a negociação diária. Deixar à mão alternativas (livros, jogos, material de desenho, sucata para inventar) ajuda mais do que só proibir.",
@@ -45,8 +53,8 @@ const artigo: Artigo = {
     ["Quanto tempo de tela é recomendado?", "Para crianças de 6 a 10 anos, a Sociedade Brasileira de Pediatria recomenda no máximo 1 a 2 horas por dia, com supervisão, sem telas nas refeições e nas 1 a 2 horas antes de dormir."],
   ],
   referencias: [REF.cooper, REF.kimQuinn, REF.dunlosky, REF.sbpTelas],
-  atualizado: "2026-11-30",
+  atualizado: "2026-12-11",
   publicado: "2026-11-30",
-  relacionados: ["/duvidas/preparar-para-o-proximo-ano", "/mao-na-massa", "/duvidas/jogos-de-tabuleiro-para-aprender", "/duvidas/como-criar-o-habito-de-leitura", "/duvidas/quanto-tempo-estudar-em-casa"],
+  relacionados: ["/duvidas/o-que-revisar-nas-ferias-antes-do-2-ano", "/duvidas/o-que-revisar-nas-ferias-antes-do-3-ano", "/duvidas/o-que-revisar-nas-ferias-antes-do-4-ano", "/duvidas/o-que-revisar-nas-ferias-antes-do-5-ano", "/duvidas/preparar-para-o-proximo-ano", "/mao-na-massa", "/duvidas/jogos-de-tabuleiro-para-aprender", "/duvidas/como-criar-o-habito-de-leitura", "/duvidas/quanto-tempo-estudar-em-casa"],
 };
 export default artigo;

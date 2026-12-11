@@ -62,6 +62,16 @@ export type Artigo = {
 
 export const AUTORA = "Stephanie Kamarry";
 export const AUTORA_DESC = "professora, pesquisadora e mãe de três";
+/** Página de autoria (credenciais e método editorial). */
+export const AUTORA_URL = "/sobre-a-autora";
+/** Dados da autora para schema.org: só o que ela mesma informou e já aparece em /sobre-a-autora. */
+export const autoraJsonLd = () => ({
+  "@type": "Person", "@id": "https://www.atlasdoaprender.com.br/sobre-a-autora#autora", name: AUTORA,
+  url: "https://www.atlasdoaprender.com.br/sobre-a-autora", description: AUTORA_DESC,
+  jobTitle: "Professora e pesquisadora", worksFor: { "@type": "EducationalOrganization", name: "Instituto Federal de Sergipe (IFS)" },
+  knowsAbout: ["Alfabetização", "Matemática nos anos iniciais", "BNCC", "Robótica"],
+  sameAs: ["https://www.instagram.com/stephaniekamarry"],
+});
 
 /** Referências já conferidas, para reaproveitar entre artigos. */
 export const REF = {
@@ -79,6 +89,8 @@ export const REF = {
   dehaene: { autor: "Dehaene, S.; Nakamura, K.; Jobert, A.; Kuroki, C.; Ogawa, S.; Cohen, L.", ano: "2010", titulo: "Why do children make mirror errors in reading? Neural correlates of mirror invariance in the visual word form area", fonte: "NeuroImage, 49, 1837–1848", url: "https://doi.org/10.1016/j.neuroimage.2009.09.024" },
   iesMat: { autor: "Fuchs, L. S.; Bucka, N.; Clarke, B.; Dougherty, B.; Jordan, N. C.; Karp, K. S.; Woodward, J.", ano: "2021", titulo: "Assisting students struggling with mathematics: Intervention in the elementary grades (WWC 2021006)", fonte: "Institute of Education Sciences, What Works Clearinghouse", url: "https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/WWC2021006-Math-PG.pdf" },
   jordan: { autor: "Jordan, N. C.; Kaplan, D.; Ramineni, C.; Locuniak, M. N.", ano: "2009", titulo: "Early math matters: Kindergarten number competence and later mathematics outcomes", fonte: "Developmental Psychology, 45(3), 850–867", url: "https://doi.org/10.1037/a0014939" },
+  shanahanCompreensao: { autor: "Shanahan, T.; Callison, K.; Carriere, C.; Duke, N. K.; Pearson, P. D.; Schatschneider, C.; Torgesen, J.", ano: "2010", titulo: "Improving reading comprehension in kindergarten through 3rd grade (NCEE 2010-4038)", fonte: "Institute of Education Sciences, What Works Clearinghouse", url: "https://ies.ed.gov/sites/default/files/rel-west/document/2025/01/Improving%20Reading%20Comprehension%20in%20Kindergarten%20Through%203rd%20Grade.pdf" },
+  sieglerFracoes: { autor: "Siegler, R.; Carpenter, T.; Fennell, F.; Geary, D.; Lewis, J.; Okamoto, Y.; Thompson, L.; Wray, J.", ano: "2010", titulo: "Developing effective fractions instruction for kindergarten through 8th grade (Practice Guide)", fonte: "Institute of Education Sciences, What Works Clearinghouse", url: "https://ies.ed.gov/ncee/wwc/PracticeGuide/15" },
   siegler: { autor: "Siegler, R. S.; Ramani, G. B.", ano: "2008", titulo: "Playing linear numerical board games promotes low-income children's numerical development", fonte: "Developmental Science, 11(5), 655–661", url: "https://doi.org/10.1111/j.1467-7687.2008.00714.x" },
 } satisfies Record<string, Ref>;
 
