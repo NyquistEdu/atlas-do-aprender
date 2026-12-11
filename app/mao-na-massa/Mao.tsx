@@ -1,82 +1,171 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ANOS, anoCurto } from "@/lib/data";
 import { ESTACOES, NIVEIS, ORDEM_ESTACOES, caminhoFoto, type Cartao, type Estacao } from "@/lib/maoNaMassaInfo";
 import { ConviteConta } from "@/components/Acesso";
-import Caixote from "@/components/Caixote";
+import styles from "./catalogo.module.css";
+
+const fotosEstacoes: Record<Estacao, string> = {
+  inv: "roda-dagua",
+  lab: "neve-de-mentira",
+  num: "pizza-de-papel-das-fracoes",
+  pal: "detetive-da-ortografia",
+};
+
+const destaques = ["leite-magico", "caixote-o-robo-de-caixa", "borboletas-de-tinta"];
+
+const normalizar = (texto: string) => texto.toLowerCase().normalize("NFD")
+  .replace(/\p{Diacritic}/gu, "").replace(/[^a-z0-9]+/g, " ").trim();
+
+function Foto({ slug, destaque = false }: { slug: string; destaque?: boolean }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={caminhoFoto(slug)} alt="" width={400} height={300} loading={destaque ? "eager" : "lazy"} />
+  );
+}
 
 export default function Mao({ itens }: { itens: Cartao[] }) {
-  const [e, setE] = useState<"all" | Estacao>("all");
-  const [y, setY] = useState("all");
+  const [estacao, setEstacao] = useState<"all" | Estacao>("all");
+  const [ano, setAno] = useState("all");
+  const [busca, setBusca] = useState("");
   const [soTrilha, setSoTrilha] = useState(false);
-  const xs = itens.filter((x) => (e === "all" || x.est === e) && (y === "all" || +x.y <= +y) && (!soTrilha || x.tema));
-  const grupos = ORDEM_ESTACOES.map((k) => [k, xs.filter((x) => x.est === k)] as const).filter(([, l]) => l.length);
+  const [soGuia, setSoGuia] = useState(false);
+  const tituloCatalogo = useRef<HTMLHeadingElement>(null);
+
+  const consulta = normalizar(busca);
+  const termos = consulta ? consulta.split(" ") : [];
+  const filtrados = itens.filter((x) => (
+    (estacao === "all" || x.est === estacao) &&
+    (ano === "all" || Number(x.y) <= Number(ano)) &&
+    (!soTrilha || x.tema) &&
+    (!soGuia || x.guia) &&
+    termos.every((termo) => normalizar(`${x.n} ${x.sub} ${ESTACOES[x.est].nome}`).includes(termo))
+  ));
+  const grupos = ORDEM_ESTACOES.map((k) => [k, filtrados.filter((x) => x.est === k)] as const).filter(([, lista]) => lista.length);
+  const sugestoes = destaques.flatMap((slug) => itens.filter((x) => x.slug === slug && x.foto));
+  const temFiltros = estacao !== "all" || ano !== "all" || Boolean(busca) || soTrilha || soGuia;
+
+  function abrirEstacao(est: Estacao) {
+    setEstacao(est);
+    tituloCatalogo.current?.focus({ preventScroll: true });
+    tituloCatalogo.current?.scrollIntoView({ block: "start" });
+  }
+
+  function limpar() {
+    setEstacao("all");
+    setAno("all");
+    setBusca("");
+    setSoTrilha(false);
+    setSoGuia(false);
+  }
+
   return (
-    <div className="wrap largo">
-      <div className="mm-topo">
-        <div>
-          <h1>Mão na massa</h1>
-          <p className="lead">{itens.length} experimentos, invenções e atividades com material de casa. Cada uma tem a sua página: palpite antes de começar, passo a passo, a explicação de como funciona e um desafio para criar a própria versão.</p>
+    <div className={styles.page}>
+      <section className={styles.hero} aria-labelledby="mao-titulo">
+        <div className={styles.heroText}>
+          <h1 id="mao-titulo">Mão na massa</h1>
+          <p>O que vamos criar hoje?</p>
+          <span>Experimentos, invenções e brincadeiras para fazer com materiais que você tem em casa.</span>
+          <a className={styles.heroButton} href="#catalogo-mao-na-massa">Explorar atividades <span aria-hidden="true">↓</span></a>
         </div>
-        <Caixote size={96} />
-      </div>
+        <ul className={styles.highlights} aria-label="Ideias para começar">
+          {sugestoes.map((x, i) => (
+            <li key={x.slug}>
+              <Link href={`/mao-na-massa/${x.slug}`} className={styles.highlight}>
+                <Foto slug={x.slug} destaque={i === 0} />
+                <span className={styles.highlightText}>
+                  <span>{x.tm}</span>
+                  <strong>{x.n}</strong>
+                </span>
+                <span className={styles.highlightArrow} aria-hidden="true">↗</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      <ol className="mm-metodo" aria-label="Como funciona cada atividade">
-        <li><b>1. Palpite</b><span>A criança diz o que acha que vai acontecer.</span></li>
-        <li><b>2. Construa e teste</b><span>Passos numerados; os do adulto vêm marcados.</span></li>
-        <li><b>3. Descubra</b><span>A grande ideia explicada em palavras simples.</span></li>
-        <li><b>4. Turbine</b><span>Um desafio para mudar algo e criar a própria versão.</span></li>
-      </ol>
+      <section className={styles.areasSection} aria-labelledby="mao-areas">
+        <h2 id="mao-areas">Escolha o tipo de atividade</h2>
+        <div className={styles.areas}>
+          {ORDEM_ESTACOES.map((k) => (
+            <button key={k} type="button" className={styles.area} data-e={k} aria-pressed={estacao === k} aria-controls="catalogo-mao-na-massa" onClick={() => abrirEstacao(k)}>
+              <Foto slug={fotosEstacoes[k]} />
+              <span><strong>{ESTACOES[k].nome}</strong><span aria-hidden="true">→</span></span>
+            </button>
+          ))}
+        </div>
+      </section>
 
+      <section className={styles.catalog} aria-labelledby="catalogo-mao-na-massa">
+        <h2 id="catalogo-mao-na-massa" ref={tituloCatalogo} tabIndex={-1}>Catálogo de atividades</h2>
+        <div className={styles.filters}>
+          <div className={styles.filterGrid}>
+            <label className={styles.search}>
+              <span>Buscar atividade</span>
+              <input type="search" placeholder="Ex.: pizza, água ou papel" value={busca} onChange={(ev) => setBusca(ev.target.value)} />
+            </label>
+            <label>
+              <span>Estação</span>
+              <select value={estacao} onChange={(ev) => setEstacao(ev.target.value as "all" | Estacao)}>
+                <option value="all">Todas as estações</option>
+                {ORDEM_ESTACOES.map((k) => <option key={k} value={k}>{ESTACOES[k].nome}</option>)}
+              </select>
+            </label>
+            <label>
+              <span>Ano escolar</span>
+              <select value={ano} onChange={(ev) => setAno(ev.target.value)}>
+                <option value="all">Todos os anos</option>
+                {ANOS.map(([v, l]) => <option key={v} value={v}>Para o {anoCurto(l)}</option>)}
+              </select>
+            </label>
+          </div>
+          <div className={styles.filterFooter}>
+            <label><input type="checkbox" checked={soGuia} onChange={(ev) => setSoGuia(ev.target.checked)} /> Com guia ilustrado</label>
+            <label><input type="checkbox" checked={soTrilha} onChange={(ev) => setSoTrilha(ev.target.checked)} /> Sugeridas nas trilhas</label>
+            {temFiltros && <button type="button" onClick={limpar}>Limpar filtros</button>}
+          </div>
+        </div>
+        <p className={styles.count} role="status">{filtrados.length === 1 ? "1 atividade" : `${filtrados.length} atividades`}</p>
+        {grupos.length ? grupos.map(([k, lista]) => (
+          <section key={k} className={styles.group} data-e={k} aria-labelledby={`mao-grupo-${k}`}>
+            <h3 id={`mao-grupo-${k}`}>{ESTACOES[k].nome} <span>{lista.length}</span></h3>
+            <ul className={styles.grid}>
+              {lista.map((x) => (
+                <li key={x.slug}>
+                  <Link href={`/mao-na-massa/${x.slug}`} className={styles.card}>
+                    {x.foto && <Foto slug={x.slug} />}
+                    <div className={styles.cardText}>
+                      <h4>{x.n}</h4>
+                      <p>{x.sub}</p>
+                      <div className={styles.cardMeta}>
+                        <span>{x.idade}</span>
+                        <span>{x.tm}</span>
+                        <span>{NIVEIS[x.nivel]}</span>
+                      </div>
+                      {x.guia && <span className={styles.guide}>Guia ilustrado para imprimir</span>}
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )) : <div className={styles.empty}><h3>Nenhuma atividade encontrada</h3><p>Tente outro termo ou ajuste os filtros.</p></div>}
+      </section>
+
+      <details className={styles.method}>
+        <summary>Como funciona cada atividade?</summary>
+        <ol>
+          <li><strong>Dê um palpite.</strong> O que a criança acha que vai acontecer?</li>
+          <li><strong>Construa e teste.</strong> Siga os passos e confira onde o adulto ajuda.</li>
+          <li><strong>Descubra.</strong> Conversem sobre o que aconteceu.</li>
+          <li><strong>Turbine.</strong> Mudem alguma coisa e criem outra versão.</li>
+        </ol>
+      </details>
       <ConviteConta origem="mao-na-massa" titulo="Guarde o que a criança descobriu"
         texto="Anote as frases e perguntas dela em um minuto e releia quando quiser."
         acao="Ver como funciona o diário" href="/diario" />
-
-      <div className="seg mm-est" role="group" aria-label="Estação">
-        {([["all", "Todas"], ...ORDEM_ESTACOES.map((k) => [k, ESTACOES[k].curto])] as [string, string][]).map(([v, l]) => (
-          <button key={v} type="button" data-e={v} aria-pressed={e === v} onClick={() => setE(v as "all" | Estacao)}>{l}</button>
-        ))}
-      </div>
-      <div className="seg yr" role="group" aria-label="Ano escolar">
-        {[["all", "Todos os anos"], ...ANOS.map(([v, l]) => [v, `para o ${anoCurto(l)}`])].map(([v, l]) => (
-          <button key={v} type="button" aria-pressed={y === v} onClick={() => setY(v)}>{l}</button>
-        ))}
-      </div>
-      <label className="mm-check"><input type="checkbox" checked={soTrilha} onChange={(ev) => setSoTrilha(ev.target.checked)} /> Só as sugeridas nos temas das trilhas</label>
-      {e === "all" && y === "all" && <p className="dica">Para começar nesta semana: construa o <Link href="/mao-na-massa/caixote-o-robo-de-caixa">Caixote, o robô de caixa</Link>, ou faça o <Link href="/mao-na-massa/leite-magico">Leite mágico</Link>, que leva 15 minutos.</p>}
-
-      {grupos.length ? grupos.map(([k, lista]) => (
-        <section key={k} className="mm-grupo" data-e={k}>
-          <div className="mm-grupo-t">
-            <h2>{ESTACOES[k].nome}</h2>
-            <p className="meta">{ESTACOES[k].desc} · {lista.length} atividades</p>
-          </div>
-          <div className="mm-grid">
-            {lista.map((x) => (
-              <Link key={x.slug} href={`/mao-na-massa/${x.slug}`} className="mm-card" data-e={x.est}>
-                <div className="mm-card-img">
-                  {x.foto
-                    // eslint-disable-next-line @next/next/no-img-element
-                    ? <img src={caminhoFoto(x.slug)} alt="" loading="lazy" width={400} height={300} />
-                    : <span className="mm-card-num" aria-hidden="true">{x.num}</span>}
-                </div>
-                <div className="mm-card-txt">
-                  <h3>{x.n}</h3>
-                  <p>{x.sub}</p>
-                  <div className="tags">
-                    <span className="tag mm-tag">{x.idade}</span>
-                    <span className="tag mm-tag-n">{x.tm}</span>
-                    <span className="tag mm-tag-n">{NIVEIS[x.nivel]}</span>
-                    {x.tema && <span className="tag mm-tag-n">na trilha</span>}
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )) : <div className="empty">Nenhuma atividade com esse filtro.</div>}
     </div>
   );
 }

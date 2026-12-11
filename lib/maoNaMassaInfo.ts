@@ -1,5 +1,3 @@
-import type { Materia } from "@/lib/data";
-
 /** Estações da aba Mão na massa. Sem os dados, para poder ir para o navegador sem peso. */
 export type Estacao = "inv" | "lab" | "num" | "pal";
 
@@ -17,4 +15,4 @@ export const NIVEIS: Record<1 | 2 | 3, string> = { 1: "Primeiros passos", 2: "M�
 export const caminhoFoto = (slug: string) => `/mao-na-massa/${slug}.webp`;
 
 /** O que a lista precisa de cada atividade. */
-export type Cartao = { slug: string; n: string; sub: string; est: Estacao; y: string; idade: string; tm: string; nivel: 1 | 2 | 3; num: string; foto: boolean; a: Materia; tema: boolean };
+export type Cartao = { slug: string; n: string; sub: string; est: Estacao; y: string; idade: string; tm: string; nivel: 1 | 2 | 3; foto: boolean; guia: boolean; tema: boolean };
