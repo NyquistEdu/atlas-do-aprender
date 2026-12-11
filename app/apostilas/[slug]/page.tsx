@@ -228,14 +228,30 @@ export default function Apostila({ params }: P) {
   if (!a) notFound();
   const trilha = `/trilhas/${SLUG[a.materia]}/${anoSlug(a.ano)}#tema-${a.tema}`;
   const botao = a.arquivo ? <BaixarComLogin href={a.arquivo} nome={a.nomeArquivo} titulo={a.titulo} /> : <Comprar slug={a.slug} titulo={a.titulo} checkout={a.checkout} preco={a.preco} grande />;
+  const produto = (
+    <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
+      "@context": "https://schema.org", "@type": "Product", name: `Apostila ${a.titulo}`, description: a.resumo,
+      image: url(`/apostilas/${a.slug}/capa.webp`), brand: { "@type": "Brand", name: "Atlas do Aprender" },
+      category: `${MATERIAS[a.materia]} · ${anoNome(a.ano)}`, audience: { "@type": "PeopleAudience", suggestedMinAge: 6, suggestedMaxAge: 11 },
+      ...(a.arquivo ? { offers: { "@type": "Offer", price: "0", priceCurrency: "BRL", availability: "https://schema.org/InStock", url: url(`/apostilas/${a.slug}`) } } : a.checkout ? { offers: { "@type": "Offer", price: a.preco.replace(/[^0-9,]/g, "").replace(",", "."), priceCurrency: "BRL", availability: "https://schema.org/InStock", url: url(`/apostilas/${a.slug}`) } } : {}),
+    })} />
+  );
+  if (a.slug === "ler-bonito" && !a.arquivo && a.checkout) {
+    return (
+      <>
+        {produto}
+        <LeitorVenda kit={a}>
+          <Sequencia materia={a.materia} ano={a.ano} tema={a.tema} />
+          <Programa slug={a.slug} materia={a.materia} ano={a.ano} tema={a.tema} nomeTema={a.nomeTema} />
+          <TreinoNaApostila a={a} />
+          <ProximoPasso materia={a.materia} ano={a.ano} tema={a.tema} slug={a.slug} />
+        </LeitorVenda>
+      </>
+    );
+  }
   return (
     <div className="wrap">
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
-        "@context": "https://schema.org", "@type": "Product", name: `Apostila ${a.titulo}`, description: a.resumo,
-        image: url(`/apostilas/${a.slug}/capa.webp`), brand: { "@type": "Brand", name: "Atlas do Aprender" },
-        category: `${MATERIAS[a.materia]} · ${anoNome(a.ano)}`, audience: { "@type": "PeopleAudience", suggestedMinAge: 6, suggestedMaxAge: 11 },
-        ...(a.arquivo ? { offers: { "@type": "Offer", price: "0", priceCurrency: "BRL", availability: "https://schema.org/InStock", url: url(`/apostilas/${a.slug}`) } } : a.checkout ? { offers: { "@type": "Offer", price: a.preco.replace(/[^0-9,]/g, "").replace(",", "."), priceCurrency: "BRL", availability: "https://schema.org/InStock", url: url(`/apostilas/${a.slug}`) } } : {}),
-      })} />
+      {produto}
       <p className="meta"><Link href="/apostilas">Apostilas</Link> › {a.titulo}</p>
       <div className="produto-topo" style={{ ["--sc" as string]: `var(--${a.materia})` }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}

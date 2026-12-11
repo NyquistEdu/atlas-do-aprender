@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { type Kit } from "@/lib/apostilas";
+import { type ReactNode } from "react";
+import { treinoIncluso, type Kit } from "@/lib/apostilas";
 import { CONTATO } from "@/lib/contato";
 import Comprar from "@/components/Comprar";
 import { GuiaFamilia } from "@/components/Sequencia";
@@ -11,6 +12,7 @@ const leitor = {
   chamada: "Fluência leitora para iniciantes",
   pergunta: "Seu filho já lê, mas ainda vai devagar?",
   pratica: "Pratiquem juntos por",
+  destaque: "15 minutos por dia",
   complemento: "com textos curtos e um passo a passo para você acompanhar.",
   destaques: [{ valor: "24", rotulo: "textos inéditos" }, { valor: "4", rotulo: "semanas com medição" }],
   publicoTitulo: "Para quem já lê frases e textos curtos",
@@ -37,6 +39,7 @@ const primeiras = {
   chamada: "Alfabetização · Primeiros passos",
   pergunta: "Seu filho conhece algumas letras e está aprendendo a juntar os sons?",
   pratica: "Brinquem com letras e sílabas por",
+  destaque: "15 minutos por dia",
   complemento: "até chegar às primeiras palavras, frases e uma história inteira.",
   destaques: [{ valor: "20", rotulo: "sons e dígrafos" }, { valor: "4", rotulo: "semanas de prática" }],
   publicoTitulo: "Para quem está começando a juntar os sons",
@@ -57,8 +60,39 @@ const primeiras = {
   ],
 };
 
-export default function LeitorVenda({ kit }: { kit: Kit }) {
-  const pagina = kit.slug === "primeiras-leituras" ? primeiras : leitor;
+const lerBonito = {
+  titulo: "Ler Bonito",
+  linhasTitulo: ["Ler", "Bonito"] as const,
+  chamada: "Fluência leitora · Português do 2º ano",
+  pergunta: "Seu filho já lê as palavras, mas ainda tropeça nas pausas ou na pontuação?",
+  pratica: "Pratiquem juntos para",
+  destaque: "ler com ritmo e expressão",
+  complemento: "e conversem sobre o que o texto conta.",
+  destaques: [{ valor: "7", rotulo: "partes de estudo" }, { valor: "5", rotulo: "treinos na apostila" }],
+  publicoTitulo: "Para quem já lê frases e quer dar vida ao texto",
+  publico: "A apostila é para a criança que já lê frases e textos curtos e está aprendendo a respeitar as pausas, mudar o tom de voz e contar o que entendeu. O material faz parte da trilha de Português do 2º ano.",
+  metodoTitulo: "As pausas e a voz mudam a leitura",
+  metodo: "Leiam um trecho juntos e testem jeitos diferentes de dizer a mesma frase.",
+  etapas: [
+    { titulo: "Leiam em blocos", texto: "Juntem as palavras que fazem sentido juntas. A criança ouve o adulto, lê com ele e depois tenta sozinha." },
+    { titulo: "Usem a pontuação", texto: "Compare «Choveu.», «Choveu?» e «Choveu!». O ponto mudou. O que aconteceu com a voz?" },
+    { titulo: "Conversem sobre o texto", texto: "Brinquem de dar voz aos personagens. Depois, conversem sobre quem apareceu, onde a história aconteceu e o que mudou." },
+  ],
+  amostras: ["Ler em blocos", "A pontuação manda na voz", "A voz dos personagens", "Minha leitura cronometrada"],
+  conteudo: [
+    { titulo: "Sete partes com explicações e exercícios", texto: "Leitura em blocos, pontuação, voz, compreensão, pistas para palavras novas e leitura repetida." },
+    { titulo: "Textos e jogos para praticar", texto: "A sopa de pedra, cartões de voz, régua de leitura, quatro jogos e ideias de teatro de leitura." },
+    { titulo: "Cinco treinos e registro de leitura", texto: "Exercícios guiados e um gráfico para acompanhar leituras de um minuto ao longo do tempo." },
+    { titulo: "Gabarito e certificado", texto: "Respostas para o adulto conferir junto com a criança e um certificado para o final da apostila." },
+  ],
+};
+
+type ProdutoVenda = Pick<Kit, "slug" | "titulo" | "checkout" | "preco" | "paginas">;
+
+export default function LeitorVenda({ kit, children }: { kit: ProdutoVenda; children?: ReactNode }) {
+  const apostilaAvulsa = kit.slug === "ler-bonito";
+  const comTreino = apostilaAvulsa && Boolean(treinoIncluso(kit.slug));
+  const pagina = apostilaAvulsa ? lerBonito : kit.slug === "primeiras-leituras" ? primeiras : leitor;
   const capa = `/apostilas/${kit.slug}/capa.webp`;
   const amostra = (index: number) => `/apostilas/${kit.slug}/pagina-${index + 1}.webp`;
   const comprar = <Comprar slug={kit.slug} titulo={kit.titulo} checkout={kit.checkout} preco={kit.preco} grande />;
@@ -70,12 +104,12 @@ export default function LeitorVenda({ kit }: { kit: Kit }) {
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>{pagina.chamada}</p>
           <h1 id="leitor-titulo">{pagina.linhasTitulo[0]}<br />{pagina.linhasTitulo[1]}</h1>
-          <p className={styles.intro}>{pagina.pergunta} {pagina.pratica} <strong>15 minutos por dia</strong>, {pagina.complemento}</p>
+          <p className={styles.intro}>{pagina.pergunta} {pagina.pratica} <strong>{pagina.destaque}</strong>, {pagina.complemento}</p>
           <div className={styles.actions}>
             {comprar}
             <a className={styles.sampleLink} href="#amostras-leitor">Ver páginas da apostila <span aria-hidden="true">↓</span></a>
           </div>
-          <p className={styles.delivery}>PDF para imprimir · Enviado por e-mail após a compra</p>
+          <p className={styles.delivery}>{comTreino ? "Apostila e treino diário em PDF · Entrega por e-mail" : "PDF para imprimir · Enviado por e-mail após a compra"}</p>
         </div>
         <div className={styles.stage}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -147,25 +181,34 @@ export default function LeitorVenda({ kit }: { kit: Kit }) {
         </div>
         <div className={styles.buyBox}>
           <h3>{pagina.titulo}</h3>
-          <p>{kit.paginas} páginas em PDF A4 para imprimir em casa.</p>
+          <p>{kit.paginas} páginas em PDF A4 para imprimir em casa.{comTreino && " O caderno de treino diário vem junto em um segundo PDF."}</p>
           {comprar}
           <p className={styles.delivery}>Pagamento pela Kiwify · Pix, cartão ou boleto</p>
         </div>
       </section>
 
+      {children && <div className={styles.extras}>{children}</div>}
+
       <section className={styles.faq} aria-labelledby="leitor-faq">
         <h2 id="leitor-faq">Perguntas frequentes</h2>
+        {apostilaAvulsa ? (
+          <details>
+            <summary>Preciso de algum material especial?</summary>
+            <p>Para começar, separe o PDF impresso e um lápis. Para a leitura de um minuto, use o cronômetro do celular.</p>
+          </details>
+        ) : (
+          <details>
+            <summary>Preciso começar no dia 1º do mês?</summary>
+            <p>Não. Comece quando quiser e faça uma atividade por dia, seguindo a ordem da apostila.</p>
+          </details>
+        )}
         <details>
-          <summary>Preciso começar no dia 1º do mês?</summary>
-          <p>Não. Comece quando quiser e faça uma atividade por dia, seguindo a ordem da apostila.</p>
-        </details>
-        <details>
-          <summary>Como recebo o kit?</summary>
+          <summary>{apostilaAvulsa ? "Como recebo a apostila?" : "Como recebo o kit?"}</summary>
           <p>Depois que o pagamento é confirmado, a plataforma envia o link do PDF para o seu e-mail. No Pix, costuma ser em poucos minutos.</p>
         </details>
         <details>
           <summary>Posso imprimir mais de uma vez?</summary>
-          <p>Pode. A licença permite imprimir quantas cópias precisar para as crianças da sua casa, inclusive para repetir no ano que vem.</p>
+          <p>Pode. A licença permite imprimir quantas cópias precisar para as crianças da sua casa, {apostilaAvulsa ? "inclusive para refazer os exercícios." : "inclusive para repetir no ano que vem."}</p>
         </details>
         <details>
           <summary>Sou professora. Posso usar com a turma?</summary>
