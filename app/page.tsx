@@ -58,7 +58,7 @@ export default async function Inicio() {
   return (
     <div className="wrap largo">
       <section className="ini-hero">
-        <span className="selo" aria-hidden="true">grátis para famílias</span>
+        <span className="selo" aria-hidden="true">diagnóstico grátis</span>
         <p className="eyebrow-i">feito por uma professora e mãe de&nbsp;3</p>
         <h1 className="hero-t">Seu filho tem dificuldade para aprender?</h1>
         <p className="lead">Descubra o que ele já sabe e o que falta, e receba <b>o caminho e o material</b> para ajudar em casa, em <b>15 minutos por dia</b>. Da alfabetização ao 5º ano.</p>
@@ -70,7 +70,7 @@ export default async function Inicio() {
           <input type="search" name="q" placeholder="O que vamos aprender hoje? Ex.: meu filho lê devagar" aria-label="Buscar no Atlas" />
           <button className="btn small ghost" type="submit">Buscar</button>
         </form>
-        <p className="meta" style={{ margin: 0 }}>A maior parte é gratuita, e a primeira fase de cada matéria também. A conta grátis serve para guardar o progresso de cada criança.</p>
+        <p className="meta" style={{ margin: 0 }}>Os testes, o diagnóstico, as trilhas e vários materiais são gratuitos; apostilas e kits completos são pagos. A conta grátis serve para guardar o progresso de cada criança.</p>
       </section>
 
       <h2 className="ini-h"><span className="ini-kick">comece pelo que importa para você</span><span className="marca">O que mais preocupa você hoje?</span></h2>

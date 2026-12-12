@@ -5,7 +5,7 @@
  * instagram: o usuário sem @ (ex.: "atlasdoaprender").
  */
 export const CONTATO = {
-  email: "stephaniekamarryas@gmail.com",
+  email: "contato@atlasdoaprender.com.br",
   whatsapp: "",
-  instagram: "stephaniekamarry",
+  instagram: "atlasaprender",
 };
