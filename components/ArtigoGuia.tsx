@@ -21,6 +21,52 @@ function ProdutoDoCartao({ slug }: { slug: string }) {
   );
 }
 
+/** Destaque da apostila correspondente ao artigo (ex.: apostila de férias do ano), lido do catálogo. */
+function Destaque({ slug, artigo }: { slug: string; artigo: string }) {
+  if (slug === "/apostilas-de-ferias") {
+    const fs = KITS.filter((x) => x.ferias && x.checkout);
+    return (
+      <section className="card ag-destaque ag-destaque-col">
+        <div className="ag-destaque-capas">{fs.map((x) => (
+          <Link key={x.slug} href={`/apostilas/${x.slug}`} data-rec={`guia-destaque ${artigo}`} aria-label={x.titulo}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/apostilas/${x.slug}/capa.webp`} alt={x.seo?.altCapa || x.titulo} width={566} height={800} loading="lazy" />
+          </Link>
+        ))}</div>
+        <div>
+          <p className="eyebrow-i" style={{ margin: 0 }}>Para revisar com um caminho pronto</p>
+          <h2 style={{ margin: "2px 0 6px" }}>Apostilas de Férias, do 2º ao 6º ano</h2>
+          <p style={{ margin: "0 0 10px" }}>Uma para cada passagem: revisão de Português e Matemática do ano que terminou, 30 dias de 15 minutos, com gabarito{fs[0] ? `, por ${fs[0].preco} cada` : ""}.</p>
+          <div className="row"><Link className="btn" href="/apostilas-de-ferias" data-rec={`guia-destaque ${artigo}`}>Ver as apostilas de férias</Link></div>
+          <p className="meta" style={{ margin: "8px 0 0" }}>Opcional: o teste e os materiais gratuitos deste artigo funcionam sem a apostila.</p>
+        </div>
+      </section>
+    );
+  }
+  const k = KITS.find((x) => x.slug === slug && x.checkout);
+  if (!k) return null;
+  const itens = k.ferias ? [...k.ferias.por.slice(0, 3), ...k.ferias.mat.slice(0, 3)] : k.dentro.slice(0, 5);
+  return (
+    <section className="card ag-destaque" style={{ ["--sc" as string]: "var(--por)" }}>
+      <Link href={`/apostilas/${k.slug}`} className="ag-destaque-capa" data-rec={`guia-destaque ${artigo}`} aria-label={`Ver a ${k.titulo}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/apostilas/${k.slug}/capa.webp`} alt={k.seo?.altCapa || `Capa da ${k.titulo}`} width={566} height={800} loading="lazy" />
+      </Link>
+      <div>
+        <p className="eyebrow-i" style={{ margin: 0 }}>{k.ferias ? "Para revisar com um caminho pronto" : "Material indicado"}</p>
+        <h2 style={{ margin: "2px 0 6px" }}>{k.titulo}</h2>
+        <p style={{ margin: "0 0 8px" }}>{k.subtitulo}{k.ferias ? ": 30 dias de Português e Matemática, 15 minutos por dia, com gabarito." : "."}</p>
+        <ul className="ag-destaque-lista">{itens.map((t) => <li key={t}>{t}</li>)}</ul>
+        <div className="row" style={{ alignItems: "center" }}>
+          <Link className="btn" href={`/apostilas/${k.slug}`} data-rec={`guia-destaque ${artigo}`}>Ver a apostila · {k.preco}</Link>
+          {k.ferias && <Link className="btn small ghost" href="/apostilas-de-ferias">Todas as apostilas de férias</Link>}
+        </div>
+        <p className="meta" style={{ margin: "8px 0 0" }}>Opcional: o teste e os materiais gratuitos deste artigo funcionam sem a apostila.</p>
+      </div>
+    </section>
+  );
+}
+
 function Bloco({ s }: { s: Secao }) {
   return (
     <section className="ag-sec">
@@ -41,7 +87,7 @@ function Bloco({ s }: { s: Secao }) {
  */
 export default function ArtigoGuia({ a, depoisDaExplicacao, migalha }: { a: Artigo; depoisDaExplicacao?: ReactNode; migalha?: [string, string] }) {
   const tema = TEMAS_GUIA.find((t) => t.id === a.tema)!;
-  const itens = (a.recomendados || []).map(cartaoDe).filter((c): c is Cartao => !!c).filter((c) => c.href !== a.teste?.href);
+  const itens = (a.recomendados || []).map(cartaoDe).filter((c): c is Cartao => !!c).filter((c) => c.href !== a.teste?.href && c.href !== (a.destaque ? `/apostilas/${a.destaque}` : ""));
   const ehFerramenta = (c: Cartao) => c.etiqueta === "Teste grátis" || c.etiqueta === "Jogo interativo";
   const pago = (c: Cartao) => !!c.preco && !/gr[aá]tis/i.test(c.preco);
   const ferramentas = itens.filter(ehFerramenta);
@@ -57,7 +103,7 @@ export default function ArtigoGuia({ a, depoisDaExplicacao, migalha }: { a: Arti
         {
           "@context": "https://schema.org", "@type": "Article", headline: a.titulo || a.pergunta, description: a.descricao, inLanguage: "pt-BR",
           author: autoria === AUTORA ? autoraJsonLd() : { "@type": "Person", name: autoria }, dateModified: a.atualizado, ...(a.publicado ? { datePublished: a.publicado } : {}),
-          publisher: { "@type": "Organization", name: "Atlas do Aprender", logo: { "@type": "ImageObject", url: url("/logo.png") } },
+          publisher: { "@type": "Organization", "@id": url("/") + "/#org", name: "Atlas do Aprender", url: url("/"), logo: { "@type": "ImageObject", url: url("/logo.png") } },
           mainEntityOfPage: url(a.caminho), image: url("/og-v2.png"),
           ...(a.referencias?.length ? { citation: a.referencias.map((r) => ({ "@type": "CreativeWork", name: r.titulo, author: r.autor, datePublished: r.ano, url: r.url })) } : {}),
         },
@@ -83,6 +129,7 @@ export default function ArtigoGuia({ a, depoisDaExplicacao, migalha }: { a: Arti
       {a.explicacao.map((s) => <Bloco key={s.h} s={s} />)}
       {depoisDaExplicacao}
       {a.exemplos && <Bloco s={{ kick: "na prática", ...a.exemplos }} />}
+      {a.destaque && <Destaque slug={a.destaque} artigo={a.slug} />}
 
       {a.teste && (
         <section className="card sup-teste">
@@ -128,7 +175,7 @@ export default function ArtigoGuia({ a, depoisDaExplicacao, migalha }: { a: Arti
           <span className="ag-quem-sigla" aria-hidden="true">SK</span>
           <div>
             <p className="ag-quem-kick">Quem escreveu</p>
-            <p style={{ margin: 0 }}><Link href={AUTORA_URL} rel="author"><b>{AUTORA}</b></Link> é professora do Instituto Federal de Sergipe (IFS) e pesquisadora, doutora em sistemas de múltiplos robôs, e mãe de três. Criou o Atlas do Aprender ao organizar a formação dos próprios filhos. Os artigos seguem a BNCC e se apoiam nas pesquisas citadas nas referências.</p>
+            <p style={{ margin: 0 }}><Link href={AUTORA_URL} rel="author"><b>{AUTORA}</b></Link> é professora do Instituto Federal de Sergipe (IFS), Campus Lagarto, doutora em Engenharia Elétrica pela UFCG, com pesquisa em robótica, e mãe de três. Criou o Atlas do Aprender ao organizar a formação dos próprios filhos. Os artigos seguem a BNCC e se apoiam nas pesquisas citadas nas referências.</p>
             <p className="meta" style={{ margin: "6px 0 0" }}><Link href={AUTORA_URL}>Conheça a autora e como os artigos são feitos →</Link></p>
           </div>
         </aside>

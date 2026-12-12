@@ -62,6 +62,7 @@ const artigo: Artigo = {
   ],
   teste: { href: "/diagnostico", botao: "Fazer o diagnóstico gratuito", texto: "Em poucos minutos, o diagnóstico mostra em que fase a criança está em Português, Matemática e Ciências, inclusive com temas de anos anteriores, para você revisar só o que ainda não está firme." },
   recomendados: ["/diagnostico", "/fluencia", "divide-ai", "versos-de-bolso", "treino-versos-de-bolso", "viva:divide-ai", "viva:pedaco-por-pedaco", "mao:caixa-de-ovos-da-tabuada", "mao:dividir-a-pizza", "ferias-3-ano", "pedaco-por-pedaco", "medir-o-mundo", "nomear-e-descrever"],
+  destaque: "ferias-3-ano",
   ajuda: "Se, ao fim do 3º ano, a criança ainda lê sílaba por sílaba, não entende textos curtos lidos sozinha ou não soma com segurança, converse com a escola. Se a dificuldade continuar mesmo com prática, vale procurar uma avaliação com psicopedagogo ou fonoaudiólogo. Os testes do Atlas são educativos e não substituem um diagnóstico.",
   faq: [
     ["Meu filho não sabe a tabuada toda. Vai ter problema no 4º ano?", "A tabuada é usada o tempo todo no 4º ano, na divisão e nas frações. Nas férias, revise poucas tabuadas por vez, todos os dias, com jogos rápidos. Antes de memorizar, confira se ele entende que multiplicar é juntar grupos iguais."],

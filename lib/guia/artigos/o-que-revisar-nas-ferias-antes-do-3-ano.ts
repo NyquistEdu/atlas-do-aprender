@@ -60,6 +60,7 @@ const artigo: Artigo = {
   ],
   teste: { href: "/fluencia", botao: "Fazer o teste de fluência leitora", texto: "O teste gratuito mede quantas palavras por minuto a criança lê, com que precisão e se entende o texto, e mostra o perfil de leitor e o que treinar nas férias." },
   recomendados: ["/fluencia", "/diagnostico", "alem-do-ba-be-bi", "treino-alem-do-ba-be-bi", "mao:mercadinho-em-casa", "mao:batida-da-silaba-forte", "ferias-2-ano", "ler-bonito", "leitor-30-dias"],
+  destaque: "ferias-2-ano",
   ajuda: "Se, ao fim do 2º ano, a criança ainda não lê palavras simples sozinha, troca muitas letras ao escrever ou fica bem abaixo do esperado no teste de fluência, converse com a escola. Se a dificuldade continuar mesmo com prática regular, procure uma avaliação com fonoaudiólogo ou psicopedagogo. Os testes do Atlas são educativos e não substituem um diagnóstico.",
   faq: [
     ["Quantas palavras por minuto a criança deve ler ao fim do 2º ano?", "Não existe um número único. O artigo sobre palavras por minuto mostra os perfis de leitor usados nas avaliações do 2º ano e como interpretar o resultado do teste de fluência."],
