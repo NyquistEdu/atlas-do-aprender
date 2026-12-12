@@ -1,5 +1,5 @@
 import { normalizar } from "./busca";
-import { APOSTILAS, FERIAS, GRATUITOS, KITS, TREINOS_DO_KIT, anoNome, kitDoTreino } from "@/lib/apostilas";
+import { APOSTILAS, FERIAS, GRATUITOS, KITS, NOVOS, TREINOS_DO_KIT, anoNome, kitDoTreino } from "@/lib/apostilas";
 import { ANOS, MATERIAS, type Materia } from "@/lib/data";
 import { emBreve } from "@/lib/emBreve";
 import { PREOCUPACOES, hrefGuia } from "@/lib/preocupacoes";
@@ -122,9 +122,11 @@ function selecionar(slugs: string[], acesso?: Acesso) {
 
 export const LIVROS_FERIAS = selecionar(FERIAS.map((k) => k.slug));
 export const LIVROS_CAMPANHA = selecionar(CAMPANHA.materiais);
-// Entradas divulgadas na edição de dezembro e títulos recém-incorporados ao catálogo.
-// A data do anúncio ou da atualização do site não é exibida como data de publicação.
-export const NOVIDADES = selecionar(["duende-tico", "a-caminho-do-presepio", "detetives-de-dados", "ontem-hoje-e-amanha"]);
+/**
+ * Novidades: os 4 materiais publicados mais recentemente (pela data em NOVOS, em lib/apostilas.ts).
+ * Para um material novo aparecer aqui, basta pôr o slug e a data em NOVOS ao publicá-lo.
+ */
+export const NOVIDADES = selecionar(Object.entries(NOVOS).sort((a, b) => b[1].localeCompare(a[1])).map(([slug]) => slug)).slice(0, 4);
 export const AMOSTRA_GRATUITA = selecionar(["brincar-com-as-palavras", "separar-e-comparar", "de-que-e-feito", "textos-do-dia-a-dia"], "gratis");
 export const TEMAS_ATIVOS = TEMAS.map(({ id, titulo }) => ({
   id, titulo, total: CATALOGO.filter((item) => item.temas.includes(id) && item.acesso !== "breve").length,

@@ -126,7 +126,7 @@ export default function Vitrine({ itens, anos, materias, categorias, temas, vitr
     <>
       <section className={styles.hero} aria-labelledby="livraria-titulo">
         <h1 id="livraria-titulo">Encontre a apostila <em>ideal para seu filho</em></h1>
-        <p>Materiais educativos para aprender, revisar e superar dificuldades, da alfabetização aos primeiros anos do Ensino Fundamental.</p>
+        <p>Materiais educativos para aprender, revisar e superar dificuldades, da alfabetização ao 5º ano.</p>
         <Busca topo valor={buscaTopo} mudar={setBuscaTopo} enviar={(e) => pesquisar(e, true)} />
       </section>
       {vitrines}

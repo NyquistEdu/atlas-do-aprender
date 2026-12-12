@@ -1088,3 +1088,18 @@ export const FERIAS = KITS.filter((k): k is Kit & { ferias: NonNullable<Kit["fer
 /** Destaque temporário das férias na página inicial: some sozinho depois deste dia (AAAA-MM-DD). */
 export const FERIAS_NA_HOME_ATE = "2027-02-15";
 export const feriasNaHome = () => Date.now() < new Date(`${FERIAS_NA_HOME_ATE}T23:59:59-03:00`).getTime();
+
+/**
+ * Data em que cada material entrou no site (AAAA-MM-DD), para a estante "Novidades do Atlas" em /apostilas,
+ * que mostra os 4 mais recentes. Ao publicar um material novo, acrescente uma linha aqui. A data não aparece no site.
+ */
+export const NOVOS: Record<string, string> = {
+  "cem-dez-e-um": "2026-12-12",
+  "a-caminho-do-presepio": "2026-11-20",
+  "versos-de-bolso": "2026-11-20",
+  "divide-ai": "2026-11-18",
+  "textos-do-dia-a-dia": "2026-11-07",
+  "duende-tico": "2026-11-05",
+  "ontem-hoje-e-amanha": "2026-11-05",
+  "detetives-de-dados": "2026-11-05",
+};
