@@ -32,6 +32,7 @@ export type Apostila = {
 export const APOSTILAS: Apostila[] = [
   {
     slug: "brincar-com-as-palavras",
+    seo: { titulo: "Apostila de Consciência Fonológica: Rimas e Sílabas – Grátis", descricao: "Apostila grátis para a alfabetização: rimas, sílabas e sons das palavras antes de ler, com jogos, exercícios e gabarito. PDF para imprimir em casa." },
     titulo: "Brincar com as Palavras",
     subtitulo: "Rimas, sílabas e sons antes de ler",
     materia: "por", ano: "1", tema: 1, nomeTema: "Consciência fonológica: rimas e sílabas",
@@ -44,6 +45,7 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "ouvir-as-letras",
+    seo: { titulo: "Apostila do Alfabeto e Som das Letras – Alfabetização", descricao: "Apostila para imprimir com o alfabeto ilustrado, vogais e consoantes, o som de cada letra e traçado de A a Z. Alfabetização em PDF, com gabarito." },
     titulo: "Ouvir as Letras",
     subtitulo: "O alfabeto e o som de cada letra",
     materia: "por", ano: "1", tema: 2, nomeTema: "Letras e seus sons",
@@ -55,6 +57,7 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "escrever-o-nome",
+    seo: { titulo: "Apostila para Escrever o Nome – Alfabetização em PDF", descricao: "Atividades para a criança escrever o próprio nome sem copiar, conhecer as letras dele e escrever as primeiras palavras, listas e bilhetes. Apostila em PDF." },
     titulo: "Escrever o Nome",
     subtitulo: "O próprio nome, as letras que ele tem e as primeiras palavras",
     materia: "por", ano: "1", tema: 3, nomeTema: "Escrita do nome e primeiras palavras",
@@ -65,6 +68,7 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "ler-o-que-eu-sei",
+    seo: { titulo: "Apostila de Primeiras Leituras: Parlendas e Cantigas", descricao: "Primeiras leituras com parlendas, cantigas e listas: a criança lê o que sabe de cor e chega às primeiras palavras e frases. Apostila de alfabetização em PDF." },
     titulo: "Ler o que Eu Sei",
     subtitulo: "Parlendas, cantigas e listas para as primeiras leituras",
     materia: "por", ano: "1", tema: 4, nomeTema: "Primeiras leituras: parlendas, cantigas e listas",
@@ -75,6 +79,7 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "contar-ate-cem",
+    seo: { titulo: "Apostila Números até 100 e Contagem – 1º Ano em PDF", descricao: "Apostila de contagem e números até 100 para o 1º ano: dezenas, quadro dos 100, contagem em saltos, jogos e gabarito. PDF para imprimir em casa." },
     titulo: "Contar até Cem",
     subtitulo: "Contagem, dezenas e o quadro dos 100",
     materia: "mat", ano: "1", tema: 1, nomeTema: "Contagem e números até 100",
@@ -85,6 +90,7 @@ export const APOSTILAS: Apostila[] = [
     viva: "/vivas/contar-ate-cem",
   },  {
     slug: "separar-e-comparar",
+    seo: { titulo: "Apostila Comparar e Classificar – Matemática 1º Ano Grátis", descricao: "Apostila grátis de matemática para o 1º ano: separar por cor, forma e tamanho, comparar quantidades e ordenar, com jogos e gabarito. PDF para imprimir." },
     titulo: "Separar e Comparar",
     subtitulo: "Agrupar, comparar quantidades e colocar em ordem",
     materia: "mat", ano: "1", tema: 2, nomeTema: "Comparar, classificar e ordenar",
@@ -98,6 +104,7 @@ export const APOSTILAS: Apostila[] = [
 
   {
     slug: "juntar-e-tirar",
+    seo: { titulo: "Apostila de Adição e Subtração até 10 – 1º Ano em PDF", descricao: "Apostila de soma e subtração para o 1º ano com objetos, desenhos e reta numérica: juntar, tirar, comparar e os amigos do 10. PDF com jogos e gabarito." },
     titulo: "Juntar e Tirar",
     subtitulo: "Adição e subtração com objetos, desenhos e a reta numérica",
     materia: "mat", ano: "1", tema: 3, nomeTema: "Adição e subtração com material",
@@ -110,6 +117,7 @@ export const APOSTILAS: Apostila[] = [
 
   {
     slug: "formas-e-padroes",
+    seo: { titulo: "Apostila de Formas Geométricas e Sequências – 1º Ano", descricao: "Círculo, quadrado, triângulo e retângulo, Tangram e as sequências que se repetem: apostila de matemática para o 1º ano em PDF, com jogos e gabarito." },
     titulo: "Formas e Padrões",
     subtitulo: "Círculo, quadrado, triângulo e retângulo, e as sequências que se repetem",
     materia: "mat", ano: "1", tema: 4, nomeTema: "Formas geométricas e padrões",
@@ -121,6 +129,7 @@ export const APOSTILAS: Apostila[] = [
 
   {
     slug: "medir-o-mundo",
+    seo: { titulo: "Apostila de Medidas 3º Ano: Comprimento, Massa e Litro", descricao: "Apostila de medidas para o 3º ano: metro e centímetro, quilo e grama, litro e mililitro, com régua para medir, receitas e problemas. PDF com gabarito." },
     titulo: "Medir o Mundo",
     subtitulo: "Medidas e conversões sem travar",
     materia: "mat", ano: "3", tema: 3, nomeTema: "Medidas: comprimento, massa e capacidade",
@@ -132,6 +141,7 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "de-que-e-feito",
+    seo: { titulo: "Apostila Materiais do Dia a Dia – Ciências 1º Ano Grátis", descricao: "Apostila grátis de ciências para o 1º ano: objetos de madeira, metal, plástico, vidro, tecido e papel, reciclagem e experimentos. PDF com gabarito." },
     titulo: "De Que É Feito?",
     subtitulo: "Materiais do dia a dia e o jeito de cada um",
     materia: "cie", ano: "1", tema: 3, nomeTema: "Materiais do dia a dia",
@@ -144,6 +154,7 @@ export const APOSTILAS: Apostila[] = [
 
   {
     slug: "ouvir-o-mundo",
+    seo: { titulo: "Apostila Som e Vibração – Ciências 3º Ano Grátis em PDF", descricao: "Apostila grátis de ciências do 3º ano: o som nasce da vibração, como ele viaja, grave e agudo e o cuidado com a audição, com experimentos e gabarito." },
     titulo: "Ouvir o Mundo",
     subtitulo: "Som e vibração: de onde vem o som e como ele viaja",
     materia: "cie", ano: "3", tema: 2, nomeTema: "Som e vibração",
@@ -155,6 +166,7 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "olhar-o-ceu",
+    seo: { titulo: "Apostila O Céu: Sol, Lua e Estrelas – Ciências 3º Ano", descricao: "Apostila de ciências para o 3º ano: o caminho do Sol e as sombras, dia e noite, fases da Lua, estrelas e constelações, com diário da Lua. PDF." },
     titulo: "Olhar o Céu",
     subtitulo: "O Sol, a Lua, as estrelas e as constelações",
     materia: "cie", ano: "3", tema: 4, nomeTema: "O céu e as estrelas",
@@ -166,6 +178,7 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "alem-do-ba-be-bi",
+    seo: { titulo: "Apostila Sílabas Complexas 2º Ano: BR, PL, NH, LH – Grátis", descricao: "Apostila grátis do 2º ano com sílabas complexas e ortografia inicial: BR, PL, NH, LH, CH e mais, com exercícios, jogos e gabarito. PDF para imprimir." },
     titulo: "Além do Ba-Be-Bi",
     subtitulo: "Sílabas complexas e ortografia inicial: BR, PL, NH, LH, CH e mais",
     materia: "por", ano: "2", tema: 1, nomeTema: "Sílabas complexas e ortografia inicial",
@@ -177,6 +190,7 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "ler-bonito",
+    seo: { titulo: "Apostila de Fluência Leitora 2º Ano – Ler com Ritmo", descricao: "Leitura fluente para o 2º ano: ler em blocos, entonação, voz dos personagens e entender o que leu, com leitura repetida e gráfico de palavras por minuto." },
     titulo: "Ler Bonito",
     subtitulo: "Leitura fluente: ritmo, entonação e entender o que leu",
     materia: "por", ano: "2", tema: 2, nomeTema: "Leitura fluente de frases e pequenos textos",
@@ -187,6 +201,7 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "nomear-e-descrever",
+    seo: { titulo: "Apostila Substantivos e Adjetivos – Português 3º Ano", descricao: "Apostila de substantivos e adjetivos para o 3º ano: comum e próprio, singular e plural, concordância e descrever um personagem, com jogos e gabarito." },
     titulo: "Nomear e Descrever",
     subtitulo: "Substantivos e adjetivos para dar nome e cor às coisas",
     materia: "por", ano: "3", tema: 5, nomeTema: "Substantivos e adjetivos",
@@ -210,6 +225,7 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "versos-de-bolso",
+    seo: { titulo: "Apostila de Poesia 3º Ano: Rima, Ritmo e Poemas – Grátis", descricao: "Apostila grátis de poesia para o 3º ano: verso, estrofe, rima, ritmo e imagem, acróstico e quadrinha, com poemas inéditos e gabarito. PDF para imprimir." },
     titulo: "Versos de Bolso",
     subtitulo: "Ler e criar poemas, percebendo rima, ritmo e imagem",
     materia: "por", ano: "3", tema: 4, nomeTema: "Poesia e jogo com as palavras",
@@ -221,6 +237,7 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "textos-do-dia-a-dia",
+    seo: { titulo: "Apostila Notícia, Carta e Receita – Português 4º Ano Grátis", descricao: "Apostila grátis de gêneros textuais do 4º ano: notícia, carta e receita, para que serve e como se organiza cada um, com exercícios e gabarito. PDF." },
     titulo: "Textos do Dia a Dia",
     subtitulo: "Notícia, carta e receita: para que serve e como se organiza cada gênero",
     materia: "por", ano: "4", tema: 1, nomeTema: "Gêneros do cotidiano: notícia, carta e receita",
@@ -257,6 +274,7 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "divide-ai",
+    seo: { titulo: "Apostila de Divisão 3º Ano: Repartir e Agrupar – Grátis", descricao: "Apostila grátis de divisão para o 3º ano: repartir em partes iguais, formar grupos, divisão com resto e problemas, com jogo e gabarito. PDF para imprimir." },
     titulo: "Divide Aí!",
     subtitulo: "Repartir em partes iguais, formar grupos e descobrir o que sobra",
     materia: "mat", ano: "3", tema: 2, nomeTema: "Divisão como repartir e agrupar",
@@ -269,6 +287,7 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "detetives-de-dados",
+    seo: { titulo: "Apostila de Tabelas e Gráficos 3º Ano – Matemática PDF", descricao: "Apostila do 3º ano para pesquisar, organizar dados em tabela e fazer gráfico de barras e pictograma, com malha para gráficos e gabarito. PDF para imprimir." },
     titulo: "Detetives de Dados",
     subtitulo: "Pesquisar, organizar em tabela e fazer gráfico de barras",
     materia: "mat", ano: "3", tema: 4, nomeTema: "Tabelas e gráficos",
@@ -280,6 +299,7 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "pedaco-por-pedaco",
+    seo: { titulo: "Apostila de Frações 3º Ano: Metade, Terço e Quarto", descricao: "Apostila de frações para o 3º ano: metade, terço e quarto, partes iguais, comparar frações e frações do dia a dia, com recortes e gabarito. PDF." },
     titulo: "Pedaço por Pedaço",
     subtitulo: "Metade, terço, quarto e as frações do dia a dia",
     materia: "mat", ano: "3", tema: 5, nomeTema: "Frações do dia a dia",
@@ -291,6 +311,7 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "ontem-hoje-e-amanha",
+    seo: { titulo: "Apostila de Verbos e Tempos Verbais – Português 4º Ano", descricao: "Apostila de verbos para o 4º ano: passado, presente e futuro para contar o que foi, o que é e o que será, com jogos e gabarito. PDF para imprimir." },
     titulo: "Ontem, Hoje e Amanhã",
     subtitulo: "Verbos e tempos verbais para contar o que foi, o que é e o que será",
     materia: "por", ano: "4", tema: 2, nomeTema: "Verbos e tempos verbais",
@@ -333,6 +354,7 @@ export type Kit = {
 export const KITS: Kit[] = [
   {
     slug: "leitor-30-dias",
+    seo: { titulo: "Fluência Leitora em 30 Dias – Programa para Leitor Iniciante", descricao: "Programa de fluência leitora em 30 dias para o leitor iniciante: um texto novo por dia, lido três vezes, com medição semanal. PDF para imprimir.", altCapa: "Capa do programa Leitor em 30 Dias, de fluência leitora" },
     titulo: "Leitor em 30 Dias · Fluência leitora para o leitor iniciante",
     subtitulo: "Programa de 30 dias: um texto novo por dia, lido três vezes, com medição semanal",
     paginas: 37,
@@ -356,6 +378,7 @@ export const KITS: Kit[] = [
   },
   {
     slug: "primeiras-leituras",
+    seo: { titulo: "Primeiras Leituras: Fluência para o Pré-Leitor em 30 Dias", descricao: "30 dias de som das letras, sílabas e primeiras palavras para o pré-leitor, só com palavras que a criança consegue ler. Programa em PDF para imprimir.", altCapa: "Capa do programa Primeiras Leituras, para o pré-leitor" },
     titulo: "Primeiras Leituras · Fluência leitora para o pré-leitor",
     subtitulo: "30 dias de som das letras, sílabas e primeiras palavras, só com palavras que a criança consegue ler",
     paginas: 37,
@@ -379,6 +402,7 @@ export const KITS: Kit[] = [
   },
   {
     slug: "leitor-fluente",
+    seo: { titulo: "Leitor Fluente: Leitura com Expressão e Compreensão", descricao: "Para a criança que já lê rápido: 30 dias para ler com expressão e entender textos de vários gêneros, com medição semanal. Programa em PDF.", altCapa: "Capa do programa Leitor Fluente, de leitura com expressão" },
     titulo: "Leitor Fluente · Fluência leitora com expressão e compreensão",
     subtitulo: "Para a criança que já lê rápido: ler com expressão e entender textos de vários gêneros",
     paginas: 37,
@@ -547,6 +571,7 @@ export const KITS: Kit[] = [
   },
   {
     slug: "rapunzel-olimpiada",
+    seo: { titulo: "Rapunzel: Preparação para a Olimpíada de Literatura Mirim", descricao: "Kit de preparação para a Olimpíada de Literatura, categoria Mirim: o conto Rapunzel estudado cena por cena, mapa para a prova e dois simulados.", altCapa: "Capa do kit Rapunzel de preparação para a Olimpíada de Literatura" },
     titulo: "Rapunzel · Kit de preparação para a Olimpíada de Literatura (Mirim)",
     subtitulo: "O conto dos Irmãos Grimm (edição de 1857) estudado cena por cena, com mapa para a prova com consulta e dois simulados",
     paginas: 25,
@@ -570,6 +595,7 @@ export const KITS: Kit[] = [
   },
   {
     slug: "duende-tico",
+    seo: { titulo: "Calendário do Advento para Imprimir: Missão do Duende Tico", descricao: "Calendário do Advento para crianças de 6 a 10 anos: um cartão por dia até o Natal e uma caça ao presente na noite de 24. PDF para imprimir.", altCapa: "Capa do calendário do Advento A Grande Missão do Duende Tico" },
     titulo: "A Grande Missão do Duende Tico",
     subtitulo: "Calendário do Advento e caça ao presente de Natal",
     paginas: 31,
@@ -620,6 +646,7 @@ export type Gratuito = {
 const TODOS_GRATUITOS: Gratuito[] = [
   {
     slug: "treino-t-ou-d",
+    seo: { titulo: "Atividades Troca de T e D – 30 Folhas Grátis para Imprimir", descricao: "30 folhas para a criança parar de trocar o T pelo D: o truque da mão na garganta, pares de palavras, ditados e frases. PDF grátis com gabarito." },
     titulo: "Treino Diário · T ou D?",
     subtitulo: "30 folhas para parar de trocar o T pelo D, uma por dia",
     paginas: 35,
@@ -637,6 +664,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-ouvir-as-letras",
+    seo: { titulo: "Atividades do Alfabeto e Som das Letras – 30 Folhas", descricao: "30 folhas curtas para conhecer o alfabeto e o som de cada letra, uma por dia. Treino diário que vem com a apostila Ouvir as Letras, em PDF." },
     titulo: "Treino Diário · Ouvir as Letras",
     subtitulo: "30 folhas para conhecer o alfabeto e o som das letras, uma por dia",
     paginas: 35,
@@ -654,6 +682,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-escrever-o-nome",
+    seo: { titulo: "Atividades para Escrever o Nome – 30 Folhas de Alfabetização", descricao: "30 folhas para escrever o próprio nome e as primeiras palavras, uma por dia. Treino diário que vem com a apostila Escrever o Nome, em PDF." },
     titulo: "Treino Diário · Escrever o Nome",
     subtitulo: "30 folhas para escrever o nome e as primeiras palavras, uma por dia",
     paginas: 35,
@@ -671,6 +700,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-ler-o-que-eu-sei",
+    seo: { titulo: "Atividades de Primeiras Leituras – 30 Folhas para Imprimir", descricao: "30 folhas de primeiras leituras com parlendas, cantigas e listas, uma por dia. Treino diário que vem com a apostila Ler o que Eu Sei, em PDF." },
     titulo: "Treino Diário · Ler o que Eu Sei",
     subtitulo: "30 folhas para as primeiras leituras, uma por dia",
     paginas: 35,
@@ -688,6 +718,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-brincar-com-as-palavras",
+    seo: { titulo: "Atividades de Rimas e Sílabas – 30 Folhas Grátis", descricao: "30 folhas de consciência fonológica para a alfabetização: rimas, sílabas e sons, poucos minutos por dia. PDF grátis para imprimir, com gabarito." },
     titulo: "Treino Diário · Brincar com as Palavras",
     subtitulo: "30 folhas de rimas, sílabas e sons, uma por dia",
     paginas: 35,
@@ -705,6 +736,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-nomear-e-descrever",
+    seo: { titulo: "Atividades de Substantivos e Adjetivos 3º Ano – 30 Folhas", descricao: "30 folhas de substantivos e adjetivos para o 3º ano, uma por dia. Treino diário que vem com a apostila Nomear e Descrever, em PDF." },
     titulo: "Treino Diário · Nomear e Descrever",
     subtitulo: "30 folhas de substantivos e adjetivos, uma por dia",
     paginas: 36,
@@ -722,6 +754,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-contar-ate-cem",
+    seo: { titulo: "Atividades de Números até 100 – 1º Ano, 30 Folhas", descricao: "30 folhas de contagem e números até 100 para o 1º ano, em pequenos passos, uma por dia. Treino diário que vem com a apostila Contar até Cem." },
     titulo: "Treino Diário · Contar até Cem",
     subtitulo: "30 folhas de exercícios em pequenos passos, uma por dia",
     paginas: 35,
@@ -793,6 +826,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-versos-de-bolso",
+    seo: { titulo: "Atividades de Poesia 3º Ano – 30 Folhas Grátis", descricao: "30 folhas de poesia para o 3º ano: rima, ritmo, imagem, acrósticos e quadrinhas, até escrever um poema. PDF grátis para imprimir, com gabarito." },
     titulo: "Treino Diário · Versos de Bolso",
     subtitulo: "30 folhas de rima, ritmo, imagem e poemas, uma por dia",
     paginas: 35,
@@ -810,6 +844,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-textos-do-dia-a-dia",
+    seo: { titulo: "Atividades de Notícia, Carta e Receita 4º Ano – Grátis", descricao: "30 folhas de gêneros textuais para o 4º ano: ler e escrever notícia, carta e receita, uma por dia. PDF grátis para imprimir, com gabarito." },
     titulo: "Treino Diário · Textos do Dia a Dia",
     subtitulo: "30 folhas de notícia, carta e receita, uma por dia",
     paginas: 35,
@@ -827,6 +862,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-ontem-hoje-e-amanha",
+    seo: { titulo: "Atividades de Verbos e Tempos Verbais 4º Ano – 30 Folhas", descricao: "30 folhas de verbos e tempos verbais para o 4º ano, uma por dia. Treino diário que vem com a apostila Ontem, Hoje e Amanhã, em PDF." },
     titulo: "Treino Diário · Ontem, Hoje e Amanhã",
     subtitulo: "30 folhas de verbos e tempos verbais, uma por dia",
     paginas: 35,
@@ -844,6 +880,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-olhar-o-ceu",
+    seo: { titulo: "Atividades sobre Sol, Lua e Estrelas – 3º Ano, 30 Folhas", descricao: "30 folhas sobre o Sol, a Lua e as estrelas para o 3º ano, uma por dia. Treino diário que vem com a apostila Olhar o Céu, em PDF." },
     titulo: "Treino Diário · Olhar o Céu",
     subtitulo: "30 folhas sobre o Sol, a Lua e as estrelas, uma por dia",
     paginas: 35,
@@ -861,6 +898,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-formas-e-padroes",
+    seo: { titulo: "Atividades de Formas Geométricas e Padrões – 1º Ano", descricao: "30 folhas de formas geométricas e sequências para o 1º ano, uma por dia. Treino diário que vem com a apostila Formas e Padrões, em PDF." },
     titulo: "Treino Diário · Formas e Padrões",
     subtitulo: "30 folhas de formas geométricas e padrões, uma por dia",
     paginas: 35,
@@ -878,6 +916,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-alem-do-ba-be-bi",
+    seo: { titulo: "Atividades de Sílabas Complexas 2º Ano – 30 Folhas Grátis", descricao: "30 folhas de sílabas complexas e ortografia para o 2º ano: BR, PL, NH, LH, CH e mais, uma por dia. PDF grátis para imprimir, com gabarito." },
     titulo: "Treino Diário · Além do Ba-Be-Bi",
     subtitulo: "30 folhas de sílabas complexas e ortografia, uma por dia",
     paginas: 35,
@@ -895,6 +934,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-ler-bonito",
+    seo: { titulo: "Textos Curtos para Fluência Leitora 2º Ano – 30 Folhas", descricao: "30 textos curtos para ler com ritmo e entender, um por dia, para o 2º ano. Treino diário que vem com a apostila Ler Bonito, em PDF." },
     titulo: "Treino Diário · Ler Bonito",
     subtitulo: "30 textos curtos para ler com ritmo e entender, um por dia",
     paginas: 35,
@@ -912,6 +952,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-separar-e-comparar",
+    seo: { titulo: "Atividades Comparar e Ordenar 1º Ano – 30 Folhas Grátis", descricao: "30 folhas de matemática para o 1º ano: separar, comparar quantidades e ordenar, poucos minutos por dia. PDF grátis para imprimir, com gabarito." },
     titulo: "Treino Diário · Separar e Comparar",
     subtitulo: "30 folhas para separar, comparar e ordenar, uma por dia",
     paginas: 35,
@@ -929,6 +970,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-juntar-e-tirar",
+    seo: { titulo: "Atividades de Soma e Subtração até 10 – 1º Ano, 30 Folhas", descricao: "30 folhas de adição e subtração até 10 para o 1º ano, uma por dia. Treino diário que vem com a apostila Juntar e Tirar, em PDF." },
     titulo: "Treino Diário · Juntar e Tirar",
     subtitulo: "30 folhas de soma e subtração até 10, uma por dia",
     paginas: 35,
@@ -946,6 +988,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-medir-o-mundo",
+    seo: { titulo: "Atividades de Medidas 3º Ano: Conversões – 30 Folhas", descricao: "30 folhas de medidas e conversões para o 3º ano, uma por dia, com réguas em tamanho real. Treino diário que vem com a apostila Medir o Mundo." },
     titulo: "Treino Diário · Medir o Mundo",
     subtitulo: "30 folhas de medidas e conversões, uma por dia",
     paginas: 35,
@@ -963,6 +1006,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-detetives-de-dados",
+    seo: { titulo: "Atividades de Tabelas e Gráficos 3º Ano – 30 Folhas", descricao: "30 folhas de tabelas, gráficos de barras e pictogramas para o 3º ano, uma por dia. Treino diário que vem com a apostila Detetives de Dados." },
     titulo: "Treino Diário · Detetives de Dados",
     subtitulo: "30 folhas de tabelas e gráficos, uma por dia",
     paginas: 35,
@@ -980,6 +1024,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-pedaco-por-pedaco",
+    seo: { titulo: "Atividades de Frações 3º Ano – 30 Folhas para Imprimir", descricao: "30 folhas de frações em pequenos passos para o 3º ano, uma por dia. Treino diário que vem com a apostila Pedaço por Pedaço, em PDF." },
     titulo: "Treino Diário · Pedaço por Pedaço",
     subtitulo: "30 folhas de frações em pequenos passos, uma por dia",
     paginas: 35,
@@ -997,6 +1042,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "olimpiada-gato-de-botas",
+    seo: { titulo: "Olimpíada de Literatura Candura 17: O Gato de Botas – Grátis", descricao: "Material grátis de preparação para a Candura 17 (2026) com O Gato de Botas, para crianças que estão aprendendo a ler. PDF para imprimir." },
     titulo: "Olimpíada de Literatura · O Gato de Botas",
     subtitulo: "Preparação para a Candura 17 (2026), para quem está aprendendo a ler",
     paginas: 20,
@@ -1013,6 +1059,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "olimpiada-gato-de-botas-simulado-30",
+    seo: { titulo: "Simulado O Gato de Botas – Candura 17, 30 Questões Grátis", descricao: "Simulado grátis de 30 questões sobre O Gato de Botas para a Olimpíada de Literatura Candura 17 (2026): 10 fáceis, 10 médias e 10 difíceis." },
     titulo: "Simulado de 30 questões · O Gato de Botas",
     subtitulo: "Olimpíada de Literatura, Candura 17 (2026): 10 fáceis, 10 médias e 10 difíceis",
     paginas: 10,
@@ -1029,6 +1076,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "olimpiada-enquanto-ana-espera",
+    seo: { titulo: "Olimpíada Candura 16: Enquanto Ana Espera – Material Grátis", descricao: "Material grátis de preparação para a Candura 16 (2026) com Enquanto Ana Espera, para crianças do 1º ao 3º ano que já leem. PDF para imprimir." },
     titulo: "Olimpíada de Literatura · Enquanto Ana Espera",
     subtitulo: "Preparação para a Candura 16 (2026), para quem já lê",
     paginas: 20,
@@ -1045,6 +1093,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "olimpiada-enquanto-ana-espera-simulado-30",
+    seo: { titulo: "Simulado Enquanto Ana Espera – Candura 16, 30 Questões", descricao: "Simulado grátis de 30 questões sobre Enquanto Ana Espera para a Olimpíada de Literatura Candura 16 (2026): 10 fáceis, 10 médias e 10 difíceis." },
     titulo: "Simulado de 30 questões · Enquanto Ana Espera",
     subtitulo: "Olimpíada de Literatura, Candura 16 (2026): 10 fáceis, 10 médias e 10 difíceis",
     paginas: 10,
@@ -1061,6 +1110,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "olimpiada-enquanto-ana-espera-simulado-40",
+    seo: { titulo: "Simulado Enquanto Ana Espera – Candura 16, 40 Questões", descricao: "Simulado grátis de 40 questões sobre Enquanto Ana Espera para a Olimpíada de Literatura Candura 16 (2026): 10 fáceis, 20 médias e 10 difíceis." },
     titulo: "Simulado de 40 questões · Enquanto Ana Espera",
     subtitulo: "Olimpíada de Literatura, Candura 16 (2026): 10 fáceis, 20 médias e 10 difíceis",
     paginas: 12,
@@ -1077,6 +1127,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "a-caminho-do-presepio",
+    seo: { titulo: "Livro de Natal Grátis para Imprimir: A Caminho do Presépio", descricao: "Livro de Natal gratuito para a família: textos, tradições, poemas, histórias, arte e oficinas do Advento ao Dia de Reis, para crianças de 4 a 10 anos." },
     titulo: "A Caminho do Presépio",
     subtitulo: "Textos, tradições, poemas, histórias, arte e oficinas para preparar o Natal em família",
     paginas: 41,

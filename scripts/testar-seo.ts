@@ -11,7 +11,7 @@ import { canalDe, vendaAprovada } from "../lib/canais";
 import { ARTIGOS, tituloDe } from "../lib/guia";
 import { REF } from "../lib/guia/tipos";
 import { cartaoDe } from "../lib/linhas";
-import { KITS } from "../lib/apostilas";
+import { APOSTILAS, KITS, TODOS_MATERIAIS } from "../lib/apostilas";
 
 let falhas = 0;
 const teste = (nome: string, fn: () => void) => {
@@ -19,6 +19,17 @@ const teste = (nome: string, fn: () => void) => {
   catch (e) { falhas++; console.log("FALHA", nome, "\n     ", (e as Error).message); }
 };
 
+teste("catálogo: todo material no ar tem título e descrição de busca no tamanho certo", () => {
+  const titulos = new Set<string>();
+  const itens = [...APOSTILAS, ...KITS, ...TODOS_MATERIAIS.filter((g) => !g.foraDoAr)];
+  for (const m of itens) {
+    assert.ok(m.seo, `${m.slug}: falta seo (título e descrição para o Google)`);
+    assert.ok(m.seo!.titulo.length >= 30 && m.seo!.titulo.length <= 65, `${m.slug}: título com ${m.seo!.titulo.length} caracteres`);
+    assert.ok(m.seo!.descricao.length >= 110 && m.seo!.descricao.length <= 160, `${m.slug}: descrição com ${m.seo!.descricao.length} caracteres`);
+    assert.ok(!titulos.has(m.seo!.titulo), `${m.slug}: título repetido`);
+    titulos.add(m.seo!.titulo);
+  }
+});
 teste("canais: assistentes de IA", () => {
   assert.equal(canalDe("v2|s:chatgpt.com").id, "chatgpt");
   assert.equal(canalDe("v2|s:chatgpt.com|m:referral").grupo, "ia");
