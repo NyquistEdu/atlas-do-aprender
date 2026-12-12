@@ -27,8 +27,8 @@ export default function GuiaDosPais() {
     <div className="wrap" style={{ maxWidth: 1000, ["--lc" as string]: "var(--sup)" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
         "@context": "https://schema.org", "@type": "CollectionPage", name: "Guia dos Pais", url: url("/guia-dos-pais"), inLanguage: "pt-BR",
-        author: { "@type": "Person", name: AUTORA },
-        hasPart: ARTIGOS.map((a) => ({ "@type": "Article", headline: a.pergunta, url: url(a.caminho), dateModified: a.atualizado })),
+        author: { "@type": "Person", "@id": url("/sobre-a-autora") + "#autora", name: AUTORA, url: url("/sobre-a-autora") },
+        hasPart: ARTIGOS.map((a) => ({ "@type": "Article", headline: a.pergunta, url: url(a.caminho), dateModified: a.atualizado, ...(a.publicado ? { datePublished: a.publicado } : {}), author: { "@id": url("/sobre-a-autora") + "#autora" } })),
       })} />
       <section className="linha-hero">
         <p className="eyebrow-i" style={{ margin: 0 }}>Guia dos Pais</p>

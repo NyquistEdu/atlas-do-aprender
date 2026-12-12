@@ -19,7 +19,7 @@ export default function Tema({ params }: { params: { slug: string } }) {
     <div className="wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
         "@context": "https://schema.org", "@type": "Article", headline: t.titulo, description: t.resumo, inLanguage: "pt-BR",
-        author: { "@type": "Person", name: "Stephanie Kamarry" }, publisher: { "@type": "Organization", name: "Atlas do Aprender" }, mainEntityOfPage: url(`/tematicas/${t.slug}`),
+        author: { "@type": "Person", "@id": url("/sobre-a-autora") + "#autora", name: "Stephanie Kamarry", url: url("/sobre-a-autora") }, publisher: { "@type": "Organization", "@id": url("/") + "/#org", name: "Atlas do Aprender", url: url("/") }, mainEntityOfPage: url(`/tematicas/${t.slug}`), image: url("/og-v2.png"),
       })} />
       <p className="eyebrow-i"><Link href="/tematicas">Temáticas</Link> · {t.quando}</p>
       <h1 className="hero-t">{t.emoji} {t.titulo}</h1>
