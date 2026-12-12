@@ -59,9 +59,15 @@ function origemReferencia(url: URL): Origem {
   try {
     const ref = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, "");
     if (ref === url.hostname.replace(/^www\./, "") || /(^|\.)atlasdoaprender\.com\.br$/.test(ref)) return DIRETO;
-    const fonte = /(^|\.)(facebook\.com|instagram\.com|fb\.com)$/.test(ref) ? "meta-referencia"
+    // Assistentes de IA vêm antes do Google: gemini.google.com não é busca orgânica.
+    const ia = /(^|\.)(gemini|bard)\.google\.com$/.test(ref) ? "gemini.google.com"
+      : /(^|\.)(chatgpt\.com|chat\.openai\.com)$/.test(ref) ? "chatgpt.com"
+      : /(^|\.)perplexity\.ai$/.test(ref) ? "perplexity.ai"
+      : /(^|\.)copilot\.microsoft\.com$/.test(ref) ? "copilot.microsoft.com"
+      : /(^|\.)claude\.ai$/.test(ref) ? "claude.ai" : null;
+    const fonte = ia ?? (/(^|\.)(facebook\.com|instagram\.com|fb\.com)$/.test(ref) ? "meta-referencia"
       : /(^|\.)(whatsapp\.com|wa\.me)$/.test(ref) ? "whatsapp"
-      : /(^|\.)google\.[a-z.]+$/.test(ref) ? "google" : ref;
+      : /(^|\.)google\.[a-z.]+$/.test(ref) ? "google" : ref);
     return lerUtms((campo) => campo === "utm_source" ? fonte : null);
   } catch { return DIRETO; }
 }

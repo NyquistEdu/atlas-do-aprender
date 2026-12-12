@@ -156,6 +156,7 @@ const porAno: Duvida[] = ["1", "2", "3", "4", "5"].map((a) => ({
     ...(a === "1" ? ["/duvidas/como-alfabetizar-meu-filho-em-casa", "/duvidas/senso-numerico"] : []),
     ...(a === "2" ? ["/duvidas/como-saber-se-meu-filho-esta-alfabetizado", "/duvidas/como-ensinar-adicao-e-subtracao"] : []),
     ...(a === "3" ? ["/duvidas/crianca-no-3-ano-nao-sabe-ler", "/duvidas/como-ensinar-a-tabuada"] : []),
+    ...(a !== "5" ? [`/duvidas/o-que-revisar-nas-ferias-antes-do-${Number(a) + 1}-ano`] : []),
     "/duvidas/preparar-para-o-proximo-ano", "/duvidas/o-que-e-a-bncc",
   ],
 }));

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { GradeMateriais, type Cartao } from "@/components/Linhas";
 import { cartaoDe } from "@/lib/linhas";
 import { APOSTILAS, KITS } from "@/lib/apostilas";
-import { AUTORA, AUTORA_DESC, TEMAS_GUIA, dataBR, type Artigo, type Secao } from "@/lib/guia/tipos";
+import { AUTORA, AUTORA_DESC, AUTORA_URL, autoraJsonLd, TEMAS_GUIA, dataBR, type Artigo, type Secao } from "@/lib/guia/tipos";
 import { tituloDe } from "@/lib/guia";
 import { jsonLd, url } from "@/lib/seo";
 
@@ -56,7 +56,7 @@ export default function ArtigoGuia({ a, depoisDaExplicacao, migalha }: { a: Arti
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([
         {
           "@context": "https://schema.org", "@type": "Article", headline: a.titulo || a.pergunta, description: a.descricao, inLanguage: "pt-BR",
-          author: { "@type": "Person", name: autoria, description: AUTORA_DESC }, dateModified: a.atualizado, ...(a.publicado ? { datePublished: a.publicado } : {}),
+          author: autoria === AUTORA ? autoraJsonLd() : { "@type": "Person", name: autoria }, dateModified: a.atualizado, ...(a.publicado ? { datePublished: a.publicado } : {}),
           publisher: { "@type": "Organization", name: "Atlas do Aprender", logo: { "@type": "ImageObject", url: url("/logo.png") } },
           mainEntityOfPage: url(a.caminho), image: url("/og-v2.png"),
           ...(a.referencias?.length ? { citation: a.referencias.map((r) => ({ "@type": "CreativeWork", name: r.titulo, author: r.autor, datePublished: r.ano, url: r.url })) } : {}),
@@ -72,7 +72,7 @@ export default function ArtigoGuia({ a, depoisDaExplicacao, migalha }: { a: Arti
       <header className="linha-hero">
         <p className="eyebrow-i" style={{ margin: 0 }}><Link href={migHref}>{migNome}</Link> · <Link href={`/guia-dos-pais#${tema.id}`}>{tema.nome}</Link></p>
         <h1 className="hero-t" style={{ margin: 0 }}>{a.emoji && <span aria-hidden="true">{a.emoji} </span>}{a.pergunta}</h1>
-        <p className="meta ag-autor" style={{ margin: 0 }}>Por <b>{autoria}</b>, {AUTORA_DESC} · Atualizado em <time dateTime={a.atualizado}>{dataBR(a.atualizado)}</time></p>
+        <p className="meta ag-autor" style={{ margin: 0 }}>Por {autoria === AUTORA ? <Link href={AUTORA_URL} rel="author"><b>{autoria}</b></Link> : <b>{autoria}</b>}, {AUTORA_DESC} · Atualizado em <time dateTime={a.atualizado}>{dataBR(a.atualizado)}</time></p>
       </header>
 
       <section className="card ag-resposta">

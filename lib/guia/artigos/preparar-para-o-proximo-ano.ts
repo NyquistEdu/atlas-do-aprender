@@ -44,8 +44,8 @@ const artigo: Artigo = {
     ["Meu filho vai para o 6º ano. O que muda?", "Muitos professores, mais matérias e mais autonomia. Ajude a montar uma agenda e um horário de estudo e combine como ele vai pedir ajuda quando precisar."],
   ],
   referencias: [REF.dunlosky, REF.bncc],
-  atualizado: "2026-11-30",
+  atualizado: "2026-12-11",
   publicado: "2026-11-30",
-  relacionados: ["/duvidas/atividades-educativas-para-as-ferias", "/duvidas/o-que-a-crianca-aprende-no-1-ano", "/duvidas/o-que-a-crianca-aprende-no-2-ano", "/duvidas/o-que-a-crianca-aprende-no-3-ano", "/duvidas/o-que-a-crianca-aprende-no-4-ano", "/duvidas/o-que-a-crianca-aprende-no-5-ano"],
+  relacionados: ["/duvidas/atividades-educativas-para-as-ferias", "/duvidas/o-que-revisar-nas-ferias-antes-do-2-ano", "/duvidas/o-que-revisar-nas-ferias-antes-do-3-ano", "/duvidas/o-que-revisar-nas-ferias-antes-do-4-ano", "/duvidas/o-que-revisar-nas-ferias-antes-do-5-ano", "/duvidas/o-que-a-crianca-aprende-no-1-ano", "/duvidas/o-que-a-crianca-aprende-no-2-ano", "/duvidas/o-que-a-crianca-aprende-no-3-ano", "/duvidas/o-que-a-crianca-aprende-no-4-ano", "/duvidas/o-que-a-crianca-aprende-no-5-ano"],
 };
 export default artigo;
