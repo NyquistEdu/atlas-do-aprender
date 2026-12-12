@@ -13,6 +13,11 @@ export const PROGRAMA: Record<string, Programa> = {
     { titulo: "Nível B · Números até 100 (folhas 11 a 20)", itens: ["Escrever os números de 31 a 100", "O quadro dos 100", "Antes, depois e entre dois números", "Virar a dezena (29, 30, 31…)", "Dezenas e unidades"] },
     { titulo: "Nível C · Contar em saltos e comparar (folhas 21 a 30)", itens: ["Contar de 10 em 10, de 5 em 5 e de 2 em 2", "Descobrir a regra de uma sequência", "Maior e menor, do menor para o maior", "Separar dezena e unidade", "Andar no quadro dos 100", "Desafio final: escrever de 1 a 100"] },
   ] },
+  "treino-cem-dez-e-um": { blocos: [
+    { titulo: "Nível A · Dezenas e unidades (folhas 1 a 10)", itens: ["Montinhos de 10", "Barras e cubinhos", "Dezenas e unidades viram número e número vira dezenas e unidades", "No quadro", "Do extenso para o número e do número para o extenso", "Sequências e circular grupos de 10"] },
+    { titulo: "Nível B · A centena (folhas 11 a 20)", itens: ["Placas, barras e cubinhos", "Centenas, dezenas e unidades", "O zero guarda o lugar", "Extenso e algarismos", "Quanto vale cada algarismo?", "Compor e decompor", "Pulos grandes"] },
+    { titulo: "Nível C · Comparar e trocar (folhas 21 a 30)", itens: ["Maior, menor ou igual", "Vizinhos: antecessor e sucessor", "Ordem crescente e decrescente", "Na reta numérica", "Trocas e dinheiro", "O maior e o menor, charadas e desafio final"] },
+  ] },
   "treino-versos-de-bolso": { blocos: [
     { titulo: "Nível A · Reconhecer (folhas 1 a 10)", itens: ["Poema ou prosa? Versos e estrofes", "Rima ou não rima? Ache o par e feche a rima", "Esquema de rimas (AABB, ABAB, ABCB)", "Caça-onomatopeia e qual som se repete", "Comparação, metáfora ou coisa que ganha vida"] },
     { titulo: "Nível B · Ler e analisar (folhas 11 a 20)", itens: ["Lendo um poema e bater o ritmo", "Refrão e o que o poeta quis dizer", "Versos em ordem e que palavra se esconde (acróstico)", "Lendo classificados poéticos", "O mapa da leitura: pausas e voz para declamar", "Que formato é?"] },
@@ -121,6 +126,10 @@ export const PROGRAMA: Record<string, Programa> = {
   "versos-de-bolso": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · O que é um poema: verso, estrofe, título e poema × prosa", "Parte 2 · A rima: sons que voltam (esquemas AABB e ABAB)", "Parte 3 · O ritmo: palmas, repetição e refrão", "Parte 4 · Sons que brincam: aliteração, trava-língua e onomatopeia", "Parte 5 · A imagem: comparação, metáfora e coisas que ganham vida", "Parte 6 · Poemas que brincam com a forma: quadrinha, acróstico, poema visual, classificado poético e poema de lista", "Parte 7 · Ler em voz alta: declamar"] },
     { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias com leitura em voz alta", "Leitura: A caixa de palavras do Téo", "Oficina do poeta e jogo Memória das rimas", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "cem-dez-e-um": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Contar agrupando de 10 em 10", "Parte 2 · Dezenas e unidades (material dourado e quadro)", "Parte 3 · A centena e os números até 999", "Parte 4 · Cada algarismo no seu lugar e o zero", "Parte 5 · Compor e decompor de vários jeitos (trocas e dinheiro)", "Parte 6 · Maior, menor e em ordem (antecessor, sucessor e reta numérica)", "Parte 7 · Números no dia a dia"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: As tampinhas da turma", "Material dourado e fichas para recortar e jogo Nunca 10", "Mão na massa, certificado e gabarito"] },
   ] },
   "divide-ai": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · Repartir em partes iguais", "Parte 2 · Agrupar: quantos grupos cabem?", "Parte 3 · O sinal da divisão: uma conta, duas histórias", "Parte 4 · Divisão e multiplicação são parceiras (família de contas, reta numérica e tabuada)", "Parte 5 · Divisão com resto e o que fazer com o que sobra", "Parte 6 · Dividir números maiores separando dezenas e unidades", "Parte 7 · Divisão no dia a dia"] },
