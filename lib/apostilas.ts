@@ -229,6 +229,17 @@ export const APOSTILAS: Apostila[] = [
     amostras: ["Contar agrupando de 10 em 10", "A centena e os números até 999", "Cada algarismo no seu lugar", "Jogo: Nunca 10"],
   },
   {
+    slug: "tabuada-sem-decoreba",
+    titulo: "Tabuada sem Decoreba",
+    subtitulo: "Multiplicar é juntar grupos iguais: entender primeiro, para depois saber de cor",
+    materia: "mat", ano: "3", tema: 1, nomeTema: "Multiplicação e tabuada",
+    paginas: 33, preco: "Grátis", checkout: "",
+    arquivo: "/apostilas-pdf/tabuada-sem-decoreba.pdf", nomeArquivo: "Tabuada-sem-Decoreba-Atlas-do-Aprender.pdf",
+    resumo: "Antes de decorar, a criança entende o que é multiplicar: juntar grupos iguais. Ela troca a soma de parcelas iguais pela multiplicação, vê a conta em linhas e colunas (caixa de ovos e malha quadriculada), descobre que a ordem não muda o resultado e aprende os segredos das tabuadas do 2, 5 e 10 e o caminho para as do 3 e do 4 (o dobro e mais um, o dobro do dobro). Por fim, usa o que já sabe para chegar numa conta esquecida e resolve problemas do dia a dia.",
+    dentro: ["7 partes com explicação e exercícios: grupos iguais, linhas e colunas, o sinal ×, tabuadas do 2, 5 e 10, tabuadas do 3 e 4, estratégias e dia a dia", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura A horta em fileiras", "Malha quadriculada, cartas da tabuada, tabela da multiplicação para completar e o jogo Captura de retângulos", "Mão na massa, certificado e gabarito"],
+    amostras: ["Grupos iguais: da soma à multiplicação", "Linhas e colunas", "Tabuadas do 2, do 5 e do 10", "Jogo: Captura de retângulos"],
+  },
+  {
     slug: "divide-ai",
     titulo: "Divide Aí!",
     subtitulo: "Repartir em partes iguais, formar grupos e descobrir o que sobra",
@@ -1094,6 +1105,7 @@ export const feriasNaHome = () => Date.now() < new Date(`${FERIAS_NA_HOME_ATE}T2
  * que mostra os 4 mais recentes. Ao publicar um material novo, acrescente uma linha aqui. A data não aparece no site.
  */
 export const NOVOS: Record<string, string> = {
+  "tabuada-sem-decoreba": "2026-12-12",
   "cem-dez-e-um": "2026-12-12",
   "a-caminho-do-presepio": "2026-11-20",
   "versos-de-bolso": "2026-11-20",
