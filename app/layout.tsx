@@ -41,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           "@context": "https://schema.org",
           "@graph": [
             { "@type": "WebSite", "@id": `${SITE}/#site`, url: SITE, name: "Atlas do Aprender", inLanguage: "pt-BR", description: DESC, publisher: { "@id": `${SITE}/#org` } },
-            { "@type": "Organization", "@id": `${SITE}/#org`, name: "Atlas do Aprender", url: SITE, logo: `${SITE}/logo.png`, founder: { "@type": "Person", "@id": `${SITE}/sobre-a-autora#autora`, name: "Stephanie Kamarry", url: `${SITE}/sobre-a-autora` }, email: "contato@atlasdoaprender.com.br", sameAs: ["https://www.instagram.com/atlasaprender"] },
+            { "@type": "Organization", "@id": `${SITE}/#org`, name: "Atlas do Aprender", url: SITE, logo: `${SITE}/logo.png`, founder: { "@type": "Person", "@id": `${SITE}/sobre-a-autora#autora`, name: "Stephanie Kamarry", url: `${SITE}/sobre-a-autora` }, email: "stephaniekamarryas@gmail.com", sameAs: ["https://www.instagram.com/atlasaprender"] },
           ],
         })} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
