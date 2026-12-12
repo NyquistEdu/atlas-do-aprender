@@ -737,6 +737,23 @@ const TODOS_GRATUITOS: Gratuito[] = [
     materia: "mat", ano: "2", tema: 1, apostila: "cem-dez-e-um",
   },
   {
+    slug: "treino-tabuada-sem-decoreba",
+    titulo: "Treino Diário · Tabuada sem Decoreba",
+    subtitulo: "30 folhas de multiplicação e tabuada, uma por dia",
+    paginas: 35,
+    arquivo: "/treinos/treino-tabuada-sem-decoreba.pdf",
+    nomeArquivo: "Treino-Diario-Tabuada-sem-Decoreba-Atlas-do-Aprender.pdf",
+    resumo: "Folhas curtas para fazer um pouco por dia, com tempo-meta e correção até acertar tudo. Começa entendendo a multiplicação (grupos iguais, soma de parcelas, linhas e colunas, ordem trocada, dobro e triplo) e as tabuadas do 2, 5 e 10; passa pelas tabuadas do 4 e do 3, pela tabela, pelo número escondido e por contas misturadas; e termina usando estratégias (quebrar em partes, conta vizinha), retângulos na malha, problemas de grupos, fileiras e dinheiro e charadas.",
+    dentro: ["30 folhas em 3 níveis, de 3 a 8 minutos cada", "Entender: grupos iguais, soma de parcelas, linhas e colunas, ordem trocada, dobro, triplo e tabuadas do 2, 5 e 10", "As tabuadas: do 4 pelo dobro do dobro, do 3 pelo dobro e mais um, tabela, número escondido e contas misturadas", "Usar: quebrar em partes, conta vizinha, malha, problemas, comparar e charadas", "Registro de progresso, certificado e gabarito"],
+    amostras: ["Grupos iguais", "Tabuada do 4: dobro do dobro", "Complete a tabela", "Retângulos na malha"],
+    publico: "3º ano",
+    comoUsar: [
+      "Uma folha por dia, de 3 a 8 minutos, de preferência no mesmo horário. No começo vale desenhar grupos, usar a malha ou contar nos dedos; com o tempo, a resposta vem de cabeça. A criança anota a hora de início e de fim, e o adulto corrige junto com o gabarito.",
+      "Passe para a próxima folha quando ela fizer dentro do tempo-meta e com no máximo 1 erro. Se errar, pergunte “quantos grupos? quantos em cada?” e deixe que ela desenhe antes de corrigir.",
+    ],
+    materia: "mat", ano: "3", tema: 1, apostila: "tabuada-sem-decoreba",
+  },
+  {
     slug: "treino-versos-de-bolso",
     titulo: "Treino Diário · Versos de Bolso",
     subtitulo: "30 folhas de rima, ritmo, imagem e poemas, uma por dia",

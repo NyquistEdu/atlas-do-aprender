@@ -18,6 +18,11 @@ export const PROGRAMA: Record<string, Programa> = {
     { titulo: "Nível B · A centena (folhas 11 a 20)", itens: ["Placas, barras e cubinhos", "Centenas, dezenas e unidades", "O zero guarda o lugar", "Extenso e algarismos", "Quanto vale cada algarismo?", "Compor e decompor", "Pulos grandes"] },
     { titulo: "Nível C · Comparar e trocar (folhas 21 a 30)", itens: ["Maior, menor ou igual", "Vizinhos: antecessor e sucessor", "Ordem crescente e decrescente", "Na reta numérica", "Trocas e dinheiro", "O maior e o menor, charadas e desafio final"] },
   ] },
+  "treino-tabuada-sem-decoreba": { blocos: [
+    { titulo: "Nível A · Entender (folhas 1 a 10)", itens: ["Grupos iguais e da soma para a multiplicação", "Linhas e colunas", "A ordem não muda", "Dobro e triplo", "Tabuadas do 2, do 10 e do 5", "Contar pulando"] },
+    { titulo: "Nível B · As tabuadas (folhas 11 a 20)", itens: ["Tabuada do 4: dobro do dobro", "Tabuada do 3: dobro e mais um", "De 3 em 3 e de 4 em 4", "Complete a tabela", "O número escondido", "Vezes 1, vezes 0 e tudo misturado"] },
+    { titulo: "Nível C · Usar (folhas 21 a 30)", itens: ["Quebrar em partes e conta vizinha", "Retângulos na malha", "Problemas de grupos, de fileiras e com dinheiro", "Certo ou errado? e qual dá mais?", "Charadas e desafio final"] },
+  ] },
   "treino-versos-de-bolso": { blocos: [
     { titulo: "Nível A · Reconhecer (folhas 1 a 10)", itens: ["Poema ou prosa? Versos e estrofes", "Rima ou não rima? Ache o par e feche a rima", "Esquema de rimas (AABB, ABAB, ABCB)", "Caça-onomatopeia e qual som se repete", "Comparação, metáfora ou coisa que ganha vida"] },
     { titulo: "Nível B · Ler e analisar (folhas 11 a 20)", itens: ["Lendo um poema e bater o ritmo", "Refrão e o que o poeta quis dizer", "Versos em ordem e que palavra se esconde (acróstico)", "Lendo classificados poéticos", "O mapa da leitura: pausas e voz para declamar", "Que formato é?"] },
