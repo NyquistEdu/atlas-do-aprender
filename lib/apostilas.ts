@@ -1053,3 +1053,10 @@ export const treinoDaApostila = (slug: string) => GRATUITOS.find((g) => g.aposti
 /** Treino diário de um tema, gratuito ou incluído no kit pago da apostila (para planos e trilhas). */
 export const treinoDoTemaComKit = (m: Materia, ano: string, tema: number) =>
   treinoDoTema(m, ano, tema) || TREINOS_DO_KIT.find((g) => g.materia === m && g.ano === ano && g.tema === tema);
+
+/** Apostilas de férias (do 2º ao 6º ano), na ordem do ano que preparam. */
+export const FERIAS = KITS.filter((k): k is Kit & { ferias: NonNullable<Kit["ferias"]> } => !!k.ferias)
+  .sort((a, b) => Number(a.ferias.prepara) - Number(b.ferias.prepara));
+/** Destaque temporário das férias na página inicial: some sozinho depois deste dia (AAAA-MM-DD). */
+export const FERIAS_NA_HOME_ATE = "2027-02-15";
+export const feriasNaHome = () => Date.now() < new Date(`${FERIAS_NA_HOME_ATE}T23:59:59-03:00`).getTime();

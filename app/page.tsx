@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ESTANTE, EXPERIMENTOS, JOGOS, TRILHAS } from "@/lib/data";
-import { GRATUITOS, KITS } from "@/lib/apostilas";
+import { FERIAS, GRATUITOS, KITS, feriasNaHome } from "@/lib/apostilas";
 import s from "./inicio.module.css";
 import { desafioAtual } from "@/lib/desafios";
 import { ultimasConquistas } from "@/lib/comunidade";
@@ -72,6 +72,29 @@ export default async function Inicio() {
         </form>
         <p className="meta" style={{ margin: 0 }}>Os testes, o diagnóstico, as trilhas e vários materiais são gratuitos; apostilas e kits completos são pagos. A conta grátis serve para guardar o progresso de cada criança.</p>
       </section>
+
+      {/* Destaque temporário das apostilas de férias: some sozinho depois de FERIAS_NA_HOME_ATE (lib/apostilas.ts). */}
+      {feriasNaHome() && (
+        <section className={s.fer} aria-labelledby="ferias-home">
+          <div className={s.ferTxt}>
+            <span className="ini-kick">férias de verão · 15 minutos por dia</span>
+            <h2 id="ferias-home" className={s.ferT}>Apostilas de Férias: revise o ano e chegue pronto ao próximo</h2>
+            <p>30 dias de atividades de Português e Matemática para quem terminou do 1º ao 5º ano, com gabarito, calendário de férias e certificado. PDF para imprimir, {FERIAS[0]?.preco} cada.</p>
+            <div className="row">
+              <Link className="btn" href="/apostilas#ferias">Escolher o ano do meu filho →</Link>
+              <Link className="ini-sec" href="/apostilas-de-ferias">ou conhecer a coleção</Link>
+            </div>
+          </div>
+          <div className={s.ferCapas}>
+            {FERIAS.map((k) => (
+              <Link key={k.slug} href={`/apostilas/${k.slug}`} aria-label={k.titulo}>
+                <img src={`/apostilas/${k.slug}/capa.webp`} alt="" width={566} height={800} loading="lazy" />
+                <small>{k.ferias.prepara}º ano</small>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <h2 className="ini-h"><span className="ini-kick">comece pelo que importa para você</span><span className="marca">O que mais preocupa você hoje?</span></h2>
       <div className={s.preoc}>

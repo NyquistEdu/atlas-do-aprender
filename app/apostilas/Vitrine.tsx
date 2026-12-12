@@ -13,6 +13,8 @@ import { emBreve } from "@/lib/emBreve";
 type Cat = Materia | "gerais";
 const GERAIS = GRATUITOS.filter((g) => !g.materia);
 const TREINOS = [...GRATUITOS.filter((g) => g.materia), ...TREINOS_DO_KIT];
+// As apostilas de férias ficam na seção própria, acima da vitrine (#ferias).
+const KITS_GERAIS = KITS.filter((k) => !k.ferias);
 type Filtro = { m: Cat | null; y: string | null };
 
 /** Vitrine com filtro de matéria e ano, guardado no endereço (?materia=…&ano=…) para poder compartilhar. */
@@ -45,10 +47,10 @@ export default function Vitrine() {
 
   // Os materiais gerais (gratuitos) valem para todas as séries: aparecem em "Todas" e em "Gerais", com qualquer série.
   const conta = (m: Cat | null, y: string | null) =>
-    (m === "gerais" ? 0 : [...APOSTILAS, ...TREINOS].filter((a) => (!m || a.materia === m) && (!y || a.ano === y)).length) + (!m || m === "gerais" ? GERAIS.length + KITS.length : 0);
+    (m === "gerais" ? 0 : [...APOSTILAS, ...TREINOS].filter((a) => (!m || a.materia === m) && (!y || a.ano === y)).length) + (!m || m === "gerais" ? GERAIS.length + KITS_GERAIS.length : 0);
   const gratis = !f.m || f.m === "gerais" ? GERAIS : [];
   const treinos = f.m === "gerais" ? [] : TREINOS.filter((t) => (!f.m || t.materia === f.m) && (!f.y || t.ano === f.y));
-  const kits = !f.m || f.m === "gerais" ? KITS : [];
+  const kits = !f.m || f.m === "gerais" ? KITS_GERAIS : [];
   const lista = f.m === "gerais" ? [] : APOSTILAS.filter((a) => (!f.m || a.materia === f.m) && (!f.y || a.ano === f.y));
   const total = kits.length + gratis.length + treinos.length + lista.length;
 

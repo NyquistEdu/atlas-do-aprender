@@ -24,3 +24,15 @@
 .g i{grid-row:span 2;font-style:normal;font-size:1.6rem;line-height:1.2}
 .g b{font-family:var(--f-disp);font-weight:800;font-size:1.05rem}
 .g span{color:var(--soft);font-size:.9rem}
+
+/* Destaque temporário das apostilas de férias */
+.fer{display:grid;gap:18px;align-items:center;background:var(--card);border:2px solid var(--ink);border-left:10px solid var(--por);border-radius:20px;padding:22px 22px 20px;box-shadow:5px 5px 0 rgba(29,36,51,.14);margin:6px 0 4px}
+.ferTxt{display:grid;gap:10px}
+.ferTxt p{margin:0;color:var(--soft)}
+.ferT{margin:0;font-family:var(--f-disp);font-weight:800;font-size:clamp(1.35rem,2.6vw,1.8rem);line-height:1.12;letter-spacing:-.02em}
+.ferCapas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ferCapas a{display:grid;gap:4px;text-decoration:none;color:inherit;text-align:center}
+.ferCapas img{width:100%;height:auto;border-radius:8px;border:1.5px solid var(--ink);box-shadow:0 3px 0 var(--ink);display:block;transition:transform .12s}
+.ferCapas a:hover img{transform:translateY(-3px)}
+.ferCapas small{font-size:.78rem;font-weight:700;color:var(--soft)}
+@media(min-width:900px){.fer{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;padding:26px 28px}}
