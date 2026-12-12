@@ -4,6 +4,8 @@ import { CONTATO } from "@/lib/contato";
 import PreferenciasCookies from "./PreferenciasCookies";
 import { PEDIR_CONSENTIMENTO } from "@/lib/consentimento";
 import { AMAZON_TAG, AVISO_AFILIADO } from "@/lib/afiliados";
+import { PIXEL_OPENAI_ATIVO } from "@/lib/pixelOpenAI";
+import { PreferenciasOpenAI } from "./OpenAIAdsPixel";
 
 export default function Footer() {
   const { email, whatsapp, instagram } = CONTATO;
@@ -37,6 +39,7 @@ export default function Footer() {
         </p>
         {AMAZON_TAG && <p className="afiliado">{AVISO_AFILIADO}</p>}
         {PEDIR_CONSENTIMENTO && <p className="footer-links"><Link href="/privacidade">Privacidade</Link> <PreferenciasCookies /></p>}
+        {PIXEL_OPENAI_ATIVO && <p className="footer-links"><Link href="/privacidade#pixel-openai">Privacidade do Pixel da OpenAI</Link> <PreferenciasOpenAI /></p>}
       </div>
     </footer>
   );

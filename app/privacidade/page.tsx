@@ -2,15 +2,60 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CONTATO } from "@/lib/contato";
 import { PEDIR_CONSENTIMENTO } from "@/lib/consentimento";
+import { PIXEL_OPENAI_ATIVO } from "@/lib/pixelOpenAI";
 
-export const metadata: Metadata = { title: "Privacidade", description: "Como o Atlas do Aprender trata dados, cookies, links de afiliado e compras de apostilas.", alternates: { canonical: "/privacidade" } };
+export const metadata: Metadata = {
+  title: PEDIR_CONSENTIMENTO ? "Privacidade" : "Privacidade do Pixel da OpenAI",
+  description: PEDIR_CONSENTIMENTO
+    ? "Como o Atlas do Aprender trata dados, cookies, links de afiliado e compras de apostilas."
+    : "Como o Atlas do Aprender usa o Pixel da OpenAI para medir anúncios do ChatGPT.",
+  alternates: { canonical: "/privacidade" },
+  ...(!PEDIR_CONSENTIMENTO && { robots: { index: false, follow: true } }),
+};
+
+function AvisoOpenAI() {
+  return (
+    <>
+      <p>
+        Nas páginas de venda selecionadas, visitantes de 18 anos ou mais podem autorizar o Pixel da OpenAI.
+        Ele mede visitas, visualizações de apostilas e cliques para iniciar a compra. Ele pode ler a referência do
+        anúncio no endereço e usar cookies para relacionar essas ações a anúncios no ChatGPT.
+      </p>
+      <p>
+        O Atlas envia informações do produto e a atividade de navegação ligada a esses eventos. A integração do Atlas
+        não inclui campos de identificação, dados das crianças, resultados de testes ou informações de pagamento nesses eventos.
+        Quando a correspondência automática está habilitada na OpenAI, o Pixel pode reconhecer informações de contato
+        disponíveis em formulários e transformá-las em códigos antes de enviá-las. As páginas selecionadas para esta
+        integração são páginas comerciais sem formulário de cadastro.
+      </p>
+      <p>
+        A escolha pode ser alterada em “Preferências de anúncios da OpenAI”, no rodapé. Você pode recusar e seguir navegando ou comprar normalmente.
+      </p>
+      <p><a href="https://developers.openai.com/ads/measurement-pixel">Como funciona o Pixel da OpenAI</a> · <a href="https://openai.com/policies/privacy-policy/">Política de Privacidade da OpenAI</a></p>
+    </>
+  );
+}
 
 export default function Privacidade() {
-  if (!PEDIR_CONSENTIMENTO) notFound(); // fora do ar durante a fase de medição (lib/consentimento.ts)
+  if (!PEDIR_CONSENTIMENTO) {
+    if (!PIXEL_OPENAI_ATIVO) notFound();
+    return (
+      <div className="wrap" style={{ maxWidth: 760 }}>
+        <h1 id="pixel-openai">Privacidade do Pixel da OpenAI</h1>
+        <AvisoOpenAI />
+        {CONTATO.email && <p>Dúvidas sobre seus dados? Escreva para <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a>.</p>}
+      </div>
+    );
+  }
   return (
     <div className="wrap" style={{ maxWidth: 760 }}>
       <h1>Privacidade</h1>
       <p className="lead">Como o Atlas do Aprender trata as informações de quem usa o site.</p>
+
+      {PIXEL_OPENAI_ATIVO && <section aria-labelledby="pixel-openai">
+        <h2 id="pixel-openai" className="ini-h">Medição de anúncios da OpenAI</h2>
+        <AvisoOpenAI />
+      </section>}
 
       <h3 className="ini-h">O que é aberto, sem cadastro</h3>
       <p>Trilhas, livros, jogos, experimentos e o guia podem ser consultados sem criar conta e sem informar nenhum dado. Para <b>baixar apostilas, treinos e chefões em PDF</b>, é preciso uma conta gratuita, que pede só o e-mail.</p>

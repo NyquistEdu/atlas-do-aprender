@@ -6,9 +6,11 @@ import { BaixarPendente } from "@/components/BaixarComLogin";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Analytics from "@/components/Analytics";
+import OpenAIAdsPixel from "@/components/OpenAIAdsPixel";
 import ConsentimentoEmail from "@/components/ConsentimentoEmail";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/react";
 import { SITE, jsonLd } from "@/lib/seo";
+import { PIXEL_OPENAI_ATIVO } from "@/lib/pixelOpenAI";
 
 const DESC = "O Atlas do Aprender encontra as lacunas de aprendizagem da criança e entrega o caminho e o material para resolvê-las, 15 minutos por dia, da alfabetização ao 5º ano. Diagnóstico, testes e vários materiais gratuitos; apostilas e kits à venda.";
 
@@ -59,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main>{children}</main>
           <Footer />
           <Analytics />
+          {PIXEL_OPENAI_ATIVO && <OpenAIAdsPixel />}
           <Rastro />
           <ConsentimentoEmail />
         </Providers>
