@@ -23,6 +23,11 @@ export const PROGRAMA: Record<string, Programa> = {
     { titulo: "Nível B · As tabuadas (folhas 11 a 20)", itens: ["Tabuada do 4: dobro do dobro", "Tabuada do 3: dobro e mais um", "De 3 em 3 e de 4 em 4", "Complete a tabela", "O número escondido", "Vezes 1, vezes 0 e tudo misturado"] },
     { titulo: "Nível C · Usar (folhas 21 a 30)", itens: ["Quebrar em partes e conta vizinha", "Retângulos na malha", "Problemas de grupos, de fileiras e com dinheiro", "Certo ou errado? e qual dá mais?", "Charadas e desafio final"] },
   ] },
+  "treino-detetive-da-ortografia": { blocos: [
+    { titulo: "Nível A · Ouvir e escolher (folhas 1 a 10)", itens: ["Som forte ou fraco? R ou RR?", "Uma letra muda tudo (caro e carro)", "Um R só e um S só", "Som de S ou de Z? S ou SS?", "M ou N?", "Qual é a diferente?"] },
+    { titulo: "Nível B · Escrever palavras (folhas 11 a 20)", itens: ["Nomes de figuras com R/RR, S/SS e M/N", "No diminutivo", "Corrija as palavras", "Cada palavra na sua casa", "Complete as frases e palavra puxa palavra", "Ditado de palavras"] },
+    { titulo: "Nível C · Frases e textos (folhas 21 a 30)", itens: ["Complete o texto", "Caça aos erros no bilhete", "Uma frase para cada par", "Ditado de frases", "Lista do mercado e explique a regra", "Detetive de placas, adivinhas e meu texto revisado"] },
+  ] },
   "treino-versos-de-bolso": { blocos: [
     { titulo: "Nível A · Reconhecer (folhas 1 a 10)", itens: ["Poema ou prosa? Versos e estrofes", "Rima ou não rima? Ache o par e feche a rima", "Esquema de rimas (AABB, ABAB, ABCB)", "Caça-onomatopeia e qual som se repete", "Comparação, metáfora ou coisa que ganha vida"] },
     { titulo: "Nível B · Ler e analisar (folhas 11 a 20)", itens: ["Lendo um poema e bater o ritmo", "Refrão e o que o poeta quis dizer", "Versos em ordem e que palavra se esconde (acróstico)", "Lendo classificados poéticos", "O mapa da leitura: pausas e voz para declamar", "Que formato é?"] },
@@ -127,6 +132,10 @@ export const PROGRAMA: Record<string, Programa> = {
   "detetives-de-dados": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · Perguntar e contar: a pesquisa e os risquinhos de 5 em 5", "Parte 2 · Organizar em tabela: título, linhas, colunas e total", "Parte 3 · Ler um gráfico de barras", "Parte 4 · Fazer um gráfico de barras na malha", "Parte 5 · Pictograma e escala de 2 em 2", "Parte 6 · Tabela de dupla entrada", "Parte 7 · Gráficos e tabelas no dia a dia"] },
     { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e problemas", "5 treinos diários", "Leitura: A horta da escola", "Malha para gráficos e jogo Corrida dos dados", "Pesquisas para fazer em casa e gabarito"] },
+  ] },
+  "detetive-da-ortografia": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · R ou RR entre vogais: som forte ou fraco", "Parte 2 · Um R só: no começo, depois de consoante e no fim da sílaba", "Parte 3 · S ou SS entre vogais: som de S ou de Z", "Parte 4 · Um S só: no começo e depois de consoante", "Parte 5 · M antes de P e B; N antes das outras consoantes", "Parte 6 · Revisar o próprio texto, uma regra por rodada", "Parte 7 · Ortografia no dia a dia"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: O carrinho do Seu Rosário", "Palavras para recortar, caderno de regras e jogo Bingo das regras", "Mão na massa, certificado e gabarito"] },
   ] },
   "versos-de-bolso": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · O que é um poema: verso, estrofe, título e poema × prosa", "Parte 2 · A rima: sons que voltam (esquemas AABB e ABAB)", "Parte 3 · O ritmo: palmas, repetição e refrão", "Parte 4 · Sons que brincam: aliteração, trava-língua e onomatopeia", "Parte 5 · A imagem: comparação, metáfora e coisas que ganham vida", "Parte 6 · Poemas que brincam com a forma: quadrinha, acróstico, poema visual, classificado poético e poema de lista", "Parte 7 · Ler em voz alta: declamar"] },

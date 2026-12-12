@@ -195,6 +195,17 @@ export const APOSTILAS: Apostila[] = [
     viva: "/vivas/nomear-e-descrever",
   },
   {
+    slug: "detetive-da-ortografia",
+    titulo: "Detetive da Ortografia",
+    subtitulo: "R ou RR, S ou SS, M ou N: as pistas que mostram a letra certa",
+    materia: "por", ano: "3", tema: 1, nomeTema: "Ortografia: R/RR, S/SS, M antes de P e B",
+    paginas: 33, preco: "Grátis", checkout: "",
+    arquivo: "/apostilas-pdf/detetive-da-ortografia.pdf", nomeArquivo: "Detetive-da-Ortografia-Atlas-do-Aprender.pdf",
+    resumo: "A ortografia começa no ouvido. A criança aprende a escutar se o R é forte ou fraco e se o S soa como S ou como Z, descobre que as letras dobradas (RR e SS) só moram entre duas vogais, entende por que se usa M antes de P e B e vira detetive dos próprios textos, caçando uma regra de cada vez. Com pares que mudam o sentido (caro e carro, asa e assa) e muitos exemplos do dia a dia.",
+    dentro: ["7 partes com explicação e exercícios: R ou RR, um R só, S ou SS, um S só, M ou N, revisar o próprio texto e ortografia no dia a dia", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura O carrinho do Seu Rosário", "32 palavras para recortar, caderno de regras para colar e o jogo Bingo das regras", "Mão na massa, certificado e gabarito"],
+    amostras: ["R ou RR? Som forte ou fraco", "S ou SS? Som de S ou de Z", "M antes de P e B", "Jogo: Bingo das regras"],
+  },
+  {
     slug: "versos-de-bolso",
     titulo: "Versos de Bolso",
     subtitulo: "Ler e criar poemas, percebendo rima, ritmo e imagem",
@@ -754,6 +765,23 @@ const TODOS_GRATUITOS: Gratuito[] = [
     materia: "mat", ano: "3", tema: 1, apostila: "tabuada-sem-decoreba",
   },
   {
+    slug: "treino-detetive-da-ortografia",
+    titulo: "Treino Diário · Detetive da Ortografia",
+    subtitulo: "30 folhas de R/RR, S/SS e M/N, uma por dia",
+    paginas: 35,
+    arquivo: "/treinos/treino-detetive-da-ortografia.pdf",
+    nomeArquivo: "Treino-Diario-Detetive-da-Ortografia-Atlas-do-Aprender.pdf",
+    resumo: "Folhas curtas para fazer um pouco por dia, com correção até acertar tudo. Começa ouvindo se o R é forte ou fraco e se o S soa como S ou como Z e escolhendo entre R e RR, S e SS, M e N; passa por escrever nomes de figuras, diminutivos, corrigir palavras, separar por regra e um ditado; e termina com textos para completar, bilhete e placas com erros, frases com pares que mudam o sentido, lista do mercado, adivinhas e a revisão de um texto da própria criança.",
+    dentro: ["30 folhas em 3 níveis, de 3 a 10 minutos cada", "Ouvir e escolher: som forte ou fraco, R ou RR, som de S ou de Z, S ou SS, M ou N", "Escrever palavras: figuras, diminutivos, corrigir, separar por regra e ditado", "Frases e textos: completar, caçar erros, placas, adivinhas e meu texto revisado", "Registro de progresso, certificado e gabarito com as palavras do ditado"],
+    amostras: ["Som forte ou fraco?", "S ou SS?", "Nomes com S e SS", "Detetive de placas"],
+    publico: "3º ano",
+    comoUsar: [
+      "Uma folha por dia, de 3 a 10 minutos, de preferência no mesmo horário. Antes de escrever, a criança fala a palavra baixinho: a ortografia começa no ouvido. Nas folhas de ditado, o adulto lê as palavras e frases que estão no gabarito.",
+      "Passe para a próxima folha quando ela fizer com no máximo 1 erro. Na correção, pergunte “que som você ouviu?” e “quem são as letras vizinhas?” antes de mostrar a resposta.",
+    ],
+    materia: "por", ano: "3", tema: 1, apostila: "detetive-da-ortografia",
+  },
+  {
     slug: "treino-versos-de-bolso",
     titulo: "Treino Diário · Versos de Bolso",
     subtitulo: "30 folhas de rima, ritmo, imagem e poemas, uma por dia",
@@ -1122,6 +1150,7 @@ export const feriasNaHome = () => Date.now() < new Date(`${FERIAS_NA_HOME_ATE}T2
  * que mostra os 4 mais recentes. Ao publicar um material novo, acrescente uma linha aqui. A data não aparece no site.
  */
 export const NOVOS: Record<string, string> = {
+  "detetive-da-ortografia": "2026-12-12",
   "tabuada-sem-decoreba": "2026-12-12",
   "cem-dez-e-um": "2026-12-12",
   "a-caminho-do-presepio": "2026-11-20",
