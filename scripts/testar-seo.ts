@@ -7,7 +7,7 @@
  * 3. Catálogo das apostilas de férias: títulos comerciais e SEO preenchidos, URLs preservadas.
  */
 import { strict as assert } from "node:assert";
-import { canalDe } from "../lib/canais";
+import { canalDe, vendaAprovada } from "../lib/canais";
 import { ARTIGOS, tituloDe } from "../lib/guia";
 import { REF } from "../lib/guia/tipos";
 import { cartaoDe } from "../lib/linhas";
@@ -45,8 +45,17 @@ teste("canais: redes, e-mail, direto e sem dado", () => {
   assert.equal(canalDe(null).grupo, "sem-dado");
   assert.equal(canalDe("").grupo, "sem-dado");
   assert.equal(canalDe("v2|s:exemplo.com.br").grupo, "outros");
+  assert.equal(canalDe("meta / 01-gancho").id, "meta-ads");
+  assert.equal(canalDe("v2|s:outlook.live.com").id, "email");
+  assert.equal(canalDe("v2|s:bing.com").id, "bing");
+  assert.equal(canalDe("v2|s:facebook").id, "meta");
 });
 
+teste("canais: a primeira venda real (ChatGPT, paid) entra como ChatGPT e aprovada", () => {
+  assert.equal(canalDe("v2|s:chatgpt.com").id, "chatgpt");
+  assert.ok(vendaAprovada("paid"));
+  assert.ok(!vendaAprovada("refunded") && !vendaAprovada("waiting_payment"));
+});
 teste("guia: slugs, caminhos e títulos únicos", () => {
   const dup = (xs: string[]) => xs.filter((x, i) => xs.indexOf(x) !== i);
   assert.deepEqual(dup(ARTIGOS.map((a) => a.slug)), []);
@@ -92,6 +101,16 @@ teste("férias: títulos comerciais, SEO e URLs preservadas", () => {
     assert.ok(k.ferias && k.ferias.revisa === String(n) && k.ferias.prepara === String(n + 1));
     assert.ok(/^R\$ \d+,\d{2}$/.test(k.preco), `ferias-${n}-ano: preço fora do padrão`);
   }
+});
+
+teste("férias: artigos de preparação destacam a apostila certa e a coleção existe", () => {
+  for (const n of [2, 3, 4, 5]) {
+    const a = ARTIGOS.find((x) => x.slug === `o-que-revisar-nas-ferias-antes-do-${n}-ano`)!;
+    assert.equal(a.destaque, `ferias-${n - 1}-ano`);
+    assert.ok(a.teste && a.recomendados?.some((r) => !r.startsWith("ferias-")), `${a.slug}: sem recursos gratuitos`);
+  }
+  assert.equal(ARTIGOS.find((x) => x.slug === "preparar-para-o-proximo-ano")!.destaque, "/apostilas-de-ferias");
+  for (const k of KITS.filter((x) => x.ferias)) assert.ok(!k.video || (k.video.src && k.video.poster && /^\d{4}-\d{2}-\d{2}$/.test(k.video.publicado)), `${k.slug}: vídeo incompleto`);
 });
 
 console.log(falhas ? `\n${falhas} teste(s) falharam.` : "\nTodos os testes passaram.");
