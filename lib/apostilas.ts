@@ -236,6 +236,18 @@ export const APOSTILAS: Apostila[] = [
     amostras: ["A rima: sons que voltam", "Palavras que viram desenho", "Poemas que brincam com a forma", "Jogo: Memória das rimas"],
   },
   {
+    slug: "tres-jeitos-de-dizer-metade",
+    seo: { titulo: "Apostila Frações, Decimais e Porcentagem 5º Ano – Grátis", descricao: "Apostila grátis de frações, números decimais e porcentagem para o 5º ano: décimos, centésimos, 10%, 25%, 50% e descontos. PDF para imprimir, com gabarito." },
+    titulo: "Três Jeitos de Dizer Metade",
+    subtitulo: "Frações, números decimais e porcentagem: o mesmo pedaço escrito de três jeitos",
+    materia: "mat", ano: "5", tema: 1, nomeTema: "Frações, decimais e porcentagem",
+    paginas: 33, preco: "Grátis", checkout: "",
+    arquivo: "/apostilas-pdf/tres-jeitos-de-dizer-metade.pdf", nomeArquivo: "Tres-Jeitos-de-Dizer-Metade-Atlas-do-Aprender.pdf",
+    resumo: "1/2, 0,5 e 50% são o mesmo pedaço escrito de três jeitos. A criança retoma as frações (de uma quantidade e como divisão), descobre que décimos e centésimos são frações com vírgula, como os centavos, aprende a comparar e ordenar decimais e a passar de fração para decimal. Depois conhece a porcentagem como “de cada 100”, calcula 10%, 25%, 50% e 75% de cabeça e usa tudo isso para descobrir qual desconto vale mais a pena.",
+    dentro: ["7 partes com explicação e exercícios: frações, décimos e centésimos, comparar decimais, fração para decimal, porcentagem, calcular porcentagens e dia a dia", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura O sábado das promoções", "Grades de 100 para pintar, cartas para recortar e o jogo Trinca dos iguais", "Mão na massa, certificado e gabarito"],
+    amostras: ["Décimos e centésimos", "O que é porcentagem", "Calcular porcentagens de cabeça", "Jogo: Trinca dos iguais"],
+  },
+  {
     slug: "contas-grandes-sem-medo",
     seo: { titulo: "Apostila Multiplicação e Divisão 4º Ano – PDF Grátis", descricao: "Apostila grátis de multiplicação e divisão para o 4º ano: separar em partes, conta armada, proporção e divisão na chave. PDF para imprimir, com gabarito." },
     titulo: "Contas Grandes sem Medo",
@@ -837,6 +849,24 @@ const TODOS_GRATUITOS: Gratuito[] = [
     materia: "por", ano: "3", tema: 1, apostila: "detetive-da-ortografia",
   },
   {
+    slug: "treino-tres-jeitos-de-dizer-metade",
+    seo: { titulo: "Atividades de Porcentagem e Decimais 5º Ano – 30 Folhas", descricao: "30 folhas para treinar frações, decimais e porcentagem no 5º ano: décimos, centésimos, 10%, 25% e 50%, descontos e gráficos. PDF grátis com gabarito." },
+    titulo: "Treino Diário · Três Jeitos de Dizer Metade",
+    subtitulo: "30 folhas de frações, decimais e porcentagem, uma por dia",
+    paginas: 35,
+    arquivo: "/treinos/treino-tres-jeitos-de-dizer-metade.pdf",
+    nomeArquivo: "Treino-Diario-Tres-Jeitos-de-Dizer-Metade-Atlas-do-Aprender.pdf",
+    resumo: "Folhas curtas para fazer um pouco por dia, com tempo-meta e correção até acertar tudo. Começa nas frações e decimais (fração pintada, de quantidade e como divisão, décimos, centésimos, reais e centavos, comparar e ordenar); passa pelos três jeitos de escrever o mesmo número e pelo cálculo de 10%, 25%, 50%, 75%, 20% e 5%; e termina com problemas de desconto, pesquisas, receitas, gráficos de setores, certo ou errado e charadas.",
+    dentro: ["30 folhas em 3 níveis, de 3 a 10 minutos cada", "Frações e decimais: fração pintada, de quantidade e como divisão, décimos, centésimos, dinheiro, comparar e ordenar", "Os três jeitos: fração, decimal e porcentagem, grade de 100 e porcentagens de cabeça", "Problemas: descontos, qual vale mais, pesquisas, receitas, gráfico de setores e charadas", "Registro de progresso, certificado e gabarito"],
+    amostras: ["Que fração está pintada?", "Os três jeitos", "Calcular porcentagens", "Gráfico de setores"],
+    publico: "5º ano",
+    comoUsar: [
+      "Uma folha por dia, de 3 a 10 minutos, de preferência no mesmo horário. Deixe moedas por perto: ler 0,45 como “45 centavos” ajuda a comparar e a entender os decimais. O adulto corrige junto com o gabarito.",
+      "Passe para a próxima folha quando ela fizer dentro do tempo-meta e com no máximo 1 erro. Nos problemas de desconto, peça sempre para conferir se a resposta é o desconto ou o preço final.",
+    ],
+    materia: "mat", ano: "5", tema: 1, apostila: "tres-jeitos-de-dizer-metade",
+  },
+  {
     slug: "treino-contas-grandes-sem-medo",
     seo: { titulo: "Atividades de Multiplicação e Divisão 4º Ano – 30 Folhas", descricao: "30 folhas para treinar contas grandes no 4º ano: vezes 10 e 100, conta armada, divisão na chave, proporção e problemas. PDF grátis com gabarito." },
     titulo: "Treino Diário · Contas Grandes sem Medo",
@@ -1241,6 +1271,7 @@ export const feriasNaHome = () => Date.now() < new Date(`${FERIAS_NA_HOME_ATE}T2
  * que mostra os 4 mais recentes. Ao publicar um material novo, acrescente uma linha aqui. A data não aparece no site.
  */
 export const NOVOS: Record<string, string> = {
+  "tres-jeitos-de-dizer-metade": "2026-12-12",
   "contas-grandes-sem-medo": "2026-12-12",
   "detetive-da-ortografia": "2026-12-12",
   "tabuada-sem-decoreba": "2026-12-12",
