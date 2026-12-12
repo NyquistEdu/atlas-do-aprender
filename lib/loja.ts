@@ -51,6 +51,7 @@ export const LOJA: ProdutoLoja[] = [
     fotos: 1,
     temas: [["mat", "3", 5], ["mat", "4", 2], ["mat", "5", 1]],
     mercadoLivre: `https://www.mercadolivre.com.br/jogo-educativo-de-fracoes--estimula-raciocinio-logico/up/MLBU5372493260${ML}`,
+    preco: "71,90",
   },
   {
     slug: "domino-matematico",
@@ -72,6 +73,7 @@ export const LOJA: ProdutoLoja[] = [
     fotos: 3,
     temas: [["mat", "1", 3], ["mat", "2", 2], ["mat", "3", 1]],
     mercadoLivre: `https://www.mercadolivre.com.br/domino-matematico-math-match-educativo/up/MLBU5331165987${ML}`,
+    preco: "65,00",
   },
   {
     slug: "giragenio",
@@ -92,6 +94,7 @@ export const LOJA: ProdutoLoja[] = [
     fotos: 1,
     temas: [["mat", "1", 3], ["mat", "2", 2], ["mat", "3", 1]],
     mercadoLivre: `https://www.mercadolivre.com.br/giragenio-spinner-matematico-para-criancas--fidget-spinner/up/MLBU5331645429${ML}`,
+    preco: "79,90",
   },
   {
     slug: "esqueleto-3d",
@@ -111,6 +114,7 @@ export const LOJA: ProdutoLoja[] = [
     comoUsar: "Monte junto na primeira vez, nomeando cada parte: crânio, costelas, coluna, braço, perna. Depois peça que a criança encontre os mesmos ossos no próprio corpo, apalpando. Na segunda montagem, ela já faz sozinha.",
     temas: [["cie", "1", 1], ["cie", "5", 1]],
     mercadoLivre: `https://www.mercadolivre.com.br/quebracabeca-corpo-humano-esqueleto-3d/up/MLBU5569140592${ML}`,
+    preco: "49,90",
   },
   {
     slug: "quebra-cabeca-deslizante-natal",
@@ -128,6 +132,7 @@ export const LOJA: ProdutoLoja[] = [
     fotos: 2,
     temas: [["mat", "1", 4]],
     shopee: "https://shopee.com.br/product/1933090137/58222545876/",
+    preco: "39,90",
   },
   {
     slug: "quebra-cabeca-deslizante-numeros-e-letras",
@@ -149,6 +154,7 @@ export const LOJA: ProdutoLoja[] = [
     fotos: 3,
     temas: [["mat", "1", 1], ["mat", "1", 2], ["por", "1", 2]],
     shopee: "https://shopee.com.br/product/1933090137/58272570483/",
+    preco: "34,90",
   },
   {
     slug: "kit-de-angulos",
