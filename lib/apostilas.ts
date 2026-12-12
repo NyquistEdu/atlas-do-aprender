@@ -236,6 +236,18 @@ export const APOSTILAS: Apostila[] = [
     amostras: ["A rima: sons que voltam", "Palavras que viram desenho", "Poemas que brincam com a forma", "Jogo: Memória das rimas"],
   },
   {
+    slug: "eu-acho-que-porque",
+    seo: { titulo: "Apostila Texto de Opinião 5º Ano – Argumentação, PDF Grátis", descricao: "Apostila grátis de texto de opinião para o 5º ano: fato e opinião, argumentos fortes e fracos, conectivos e contra-argumento. PDF para imprimir, com gabarito." },
+    titulo: "Eu Acho Que… Porque…",
+    subtitulo: "Texto de opinião e argumentação: defender o que pensa com boas razões e respeitar quem pensa diferente",
+    materia: "por", ano: "5", tema: 1, nomeTema: "Texto de opinião e argumentação",
+    paginas: 33, preco: "Grátis", checkout: "",
+    arquivo: "/apostilas-pdf/eu-acho-que-porque.pdf", nomeArquivo: "Eu-Acho-Que-Porque-Atlas-do-Aprender.pdf",
+    resumo: "Dizer “eu acho” é fácil; convencer alguém exige razões. A criança aprende a separar fato de opinião, a sustentar a opinião com argumentos (exemplos, dados, consequências, comparações) e a reconhecer os argumentos fracos, como “porque sim” e “todo mundo faz”. Usa conectivos para ligar as ideias, responde ao outro lado com respeito, desconfia de propagandas que exageram e termina escrevendo um texto de opinião completo e uma carta de leitor.",
+    dentro: ["7 partes com explicação e exercícios: fato e opinião, tese e argumento, argumentos fortes e fracos, conectivos, contra-argumento, partes do texto e debate", "Texto de opinião comentado parágrafo por parágrafo e carta de leitor", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura Celular no jantar?, cartas de temas e conectivos e o jogo Defenda se puder!", "Mão na massa, certificado e gabarito"],
+    amostras: ["A opinião precisa de razões", "Argumentos fortes e fracos", "As partes do texto de opinião", "Jogo: Defenda se puder!"],
+  },
+  {
     slug: "tres-jeitos-de-dizer-metade",
     seo: { titulo: "Apostila Frações, Decimais e Porcentagem 5º Ano – Grátis", descricao: "Apostila grátis de frações, números decimais e porcentagem para o 5º ano: décimos, centésimos, 10%, 25%, 50% e descontos. PDF para imprimir, com gabarito." },
     titulo: "Três Jeitos de Dizer Metade",
@@ -849,6 +861,24 @@ const TODOS_GRATUITOS: Gratuito[] = [
     materia: "por", ano: "3", tema: 1, apostila: "detetive-da-ortografia",
   },
   {
+    slug: "treino-eu-acho-que-porque",
+    seo: { titulo: "Atividades de Texto de Opinião 5º Ano – 30 Folhas Grátis", descricao: "30 folhas para treinar argumentação no 5º ano: fato e opinião, conectivos, carta de leitor, propaganda e texto de opinião. PDF grátis com gabarito." },
+    titulo: "Treino Diário · Eu Acho Que… Porque…",
+    subtitulo: "30 folhas de opinião e argumentação, uma por dia",
+    paginas: 35,
+    arquivo: "/treinos/treino-eu-acho-que-porque.pdf",
+    nomeArquivo: "Treino-Diario-Eu-Acho-Que-Porque-Atlas-do-Aprender.pdf",
+    resumo: "Folhas curtas para fazer um pouco por dia, com tempo-meta e correção junto. Começa reconhecendo (fato ou opinião, pistas de opinião, tese e argumento, argumentos fortes e fracos, conectivos); passa a ler e analisar textos de opinião, cartas de leitor, dois lados de um mesmo tema e propagandas; e termina escrevendo, da frase ao texto completo: razão, exemplo, resposta ao outro lado, introdução, conclusão, carta de leitor e revisão.",
+    dentro: ["30 folhas em 3 níveis, de 3 a 15 minutos cada", "Reconhecer: fato ou opinião, pistas de opinião, tese e argumento, argumentos fortes e fracos e conectivos", "Ler e analisar: texto de opinião, carta de leitor, os dois lados, propaganda e contra-argumento", "Escrever: razão, exemplo, de fraco a forte, responder ao outro lado, carta de leitor e meu texto", "Registro de progresso, certificado e gabarito"],
+    amostras: ["Forte ou fraco?", "Lendo um texto de opinião", "O que a propaganda quer?", "Minha carta de leitor"],
+    publico: "5º ano",
+    comoUsar: [
+      "Uma folha por dia, de 3 a 15 minutos, de preferência no mesmo horário. Nas folhas de escrever, leiam a resposta em voz alta: ouvir ajuda a perceber se a ideia ficou clara. O adulto corrige junto com o gabarito.",
+      "Nas respostas pessoais, não existe opinião certa ou errada: veja se há razão, exemplo e respeito ao outro lado. Passe para a próxima folha quando ela fizer com no máximo 1 erro.",
+    ],
+    materia: "por", ano: "5", tema: 1, apostila: "eu-acho-que-porque",
+  },
+  {
     slug: "treino-tres-jeitos-de-dizer-metade",
     seo: { titulo: "Atividades de Porcentagem e Decimais 5º Ano – 30 Folhas", descricao: "30 folhas para treinar frações, decimais e porcentagem no 5º ano: décimos, centésimos, 10%, 25% e 50%, descontos e gráficos. PDF grátis com gabarito." },
     titulo: "Treino Diário · Três Jeitos de Dizer Metade",
@@ -1271,6 +1301,7 @@ export const feriasNaHome = () => Date.now() < new Date(`${FERIAS_NA_HOME_ATE}T2
  * que mostra os 4 mais recentes. Ao publicar um material novo, acrescente uma linha aqui. A data não aparece no site.
  */
 export const NOVOS: Record<string, string> = {
+  "eu-acho-que-porque": "2026-12-12",
   "tres-jeitos-de-dizer-metade": "2026-12-12",
   "contas-grandes-sem-medo": "2026-12-12",
   "detetive-da-ortografia": "2026-12-12",

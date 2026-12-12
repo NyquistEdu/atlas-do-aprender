@@ -28,6 +28,11 @@ export const PROGRAMA: Record<string, Programa> = {
     { titulo: "Nível B · Escrever palavras (folhas 11 a 20)", itens: ["Nomes de figuras com R/RR, S/SS e M/N", "No diminutivo", "Corrija as palavras", "Cada palavra na sua casa", "Complete as frases e palavra puxa palavra", "Ditado de palavras"] },
     { titulo: "Nível C · Frases e textos (folhas 21 a 30)", itens: ["Complete o texto", "Caça aos erros no bilhete", "Uma frase para cada par", "Ditado de frases", "Lista do mercado e explique a regra", "Detetive de placas, adivinhas e meu texto revisado"] },
   ] },
+  "treino-eu-acho-que-porque": { blocos: [
+    { titulo: "Nível A · Reconhecer (folhas 1 a 10)", itens: ["Fato ou opinião? e pistas de opinião", "Tese ou argumento? Opinião e razão", "Forte ou fraco?", "Que tipo de argumento? Qual é o problema?", "Conectivo certo e para que serve o conectivo"] },
+    { titulo: "Nível B · Ler e analisar (folhas 11 a 20)", itens: ["Lendo um texto de opinião e qual é a tese", "As partes do texto e parágrafos em ordem", "Lendo uma carta de leitor", "Os dois lados", "O que a propaganda quer?", "Tem contra-argumento? e discordar com respeito"] },
+    { titulo: "Nível C · Escrever (folhas 21 a 30)", itens: ["Eu acho que… porque… e dê um exemplo", "De fraco a forte e pontes entre as ideias", "Responda ao outro lado", "Começo e fim", "Minha carta de leitor e preparando o debate", "Revise o texto e desafio final: meu texto"] },
+  ] },
   "treino-tres-jeitos-de-dizer-metade": { blocos: [
     { titulo: "Nível A · Frações e decimais (folhas 1 a 10)", itens: ["Que fração está pintada?", "Fração de quantidade e fração é divisão", "Décimos e centésimos", "Com algarismos e em reais", "Maior, menor ou igual", "Em ordem e na reta"] },
     { titulo: "Nível B · Os três jeitos (folhas 11 a 20)", itens: ["De fração para decimal e de decimal para fração", "Porcentagem na grade e pinte a porcentagem", "Fração e porcentagem", "Os três jeitos", "10% é dividir por 10, 50% e 25%", "Monte com blocos: 75%, 20% e 5%"] },
@@ -158,6 +163,10 @@ export const PROGRAMA: Record<string, Programa> = {
   "tabuada-sem-decoreba": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · Grupos iguais: da soma de parcelas iguais à multiplicação", "Parte 2 · Linhas e colunas (a ordem não muda o resultado)", "Parte 3 · O sinal ×, dobro, triplo, vezes 1 e vezes 0", "Parte 4 · Tabuadas do 2, do 5 e do 10 pelos padrões", "Parte 5 · Tabuadas do 3 e do 4: o dobro e mais um, o dobro do dobro", "Parte 6 · Estratégias: quebrar em partes, conta vizinha e trocar a ordem", "Parte 7 · Multiplicação no dia a dia"] },
     { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A horta em fileiras", "Malha, cartas da tabuada, tabela da multiplicação e jogo Captura de retângulos", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "eu-acho-que-porque": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Fato ou opinião e as pistas de opinião", "Parte 2 · A opinião precisa de razões: tese e argumento", "Parte 3 · Argumentos fortes (exemplo, dado, consequência, comparação, experiência) e fracos", "Parte 4 · Conectivos: palavras que ligam ideias", "Parte 5 · Respeitar o outro lado: contra-argumento e discordar com respeito", "Parte 6 · As partes do texto de opinião e a carta de leitor", "Parte 7 · Debate e propaganda"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: Celular no jantar?", "Cartas de temas e de conectivos e jogo Defenda se puder!", "Mão na massa, certificado e gabarito"] },
   ] },
   "tres-jeitos-de-dizer-metade": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · Frações: parte do inteiro, de uma quantidade e como divisão", "Parte 2 · Décimos e centésimos, o quadro com vírgula e o dinheiro", "Parte 3 · Comparar e ordenar decimais, e a reta numérica", "Parte 4 · De fração para decimal", "Parte 5 · O que é porcentagem: de cada 100", "Parte 6 · Calcular 10%, 25%, 50% e 75% de cabeça", "Parte 7 · Descontos e gráficos de setores"] },
