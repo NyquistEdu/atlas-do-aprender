@@ -48,7 +48,8 @@ export default function ProdutoPagina({ params }: P) {
 
   return (
     <div className="wrap">
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
+      {/* O Google só aceita Product com preço (offers); sem preço preenchido, fica só a trilha de navegação. */}
+      {p.preco && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
         "@context": "https://schema.org",
         "@type": "Product",
         name: p.nome,
@@ -58,7 +59,7 @@ export default function ProdutoPagina({ params }: P) {
         category: "Jogos educativos",
         audience: { "@type": "PeopleAudience", ...(idadeMin ? { suggestedMinAge: idadeMin } : {}) },
         ...(p.preco ? { offers: { "@type": "Offer", price: p.preco.replace(/[^0-9,]/g, "").replace(",", "."), priceCurrency: "BRL", availability: "https://schema.org/InStock", url: url(`/loja/${p.slug}`) } } : {}),
-      })} />
+      })} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
