@@ -14,6 +14,7 @@ export default function Apostilas() {
       <p className="eyebrow-i">Para imprimir em casa</p>
       <h1 className="hero-t">Apostilas do Atlas</h1>
       <p className="lead">O material para resolver cada lacuna, 15 minutos por dia. Os treinos diários são grátis, e cada apostila aprofunda uma fase da trilha: explicação para a família, exercícios de entendimento, cinco revisões diárias em que a ajuda vai diminuindo, jogos para recortar, atividades mão na massa e gabarito.</p>
+      <p className="meta" style={{ margin: "0 0 12px" }}>Férias chegando? <a href="/apostilas-de-ferias">Veja as apostilas de férias, do 2º ao 6º ano</a>: revisão do ano e preparação para o próximo.</p>
       <Vitrine />
       <PedirApostila />
       <div className="feedback">

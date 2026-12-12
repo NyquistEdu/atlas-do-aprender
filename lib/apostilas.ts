@@ -284,6 +284,12 @@ export type Kit = {
   seo?: { titulo: string; descricao: string; altCapa: string };
   /** Apostilas de férias: o ano revisado, o ano seguinte e os conteúdos de cada matéria (página de vendas própria). */
   ferias?: { revisa: string; prepara: string; por: string[]; mat: string[] };
+  /**
+   * Vídeo de demonstração real do material (só aparece quando preenchido).
+   * src: arquivo em /public (ex.: "/apostilas/ferias-2-ano/demo.mp4") ou link do YouTube (youtube.com/watch?v=… ou youtu.be/…).
+   * poster: imagem de capa do vídeo; publicado: data em AAAA-MM-DD (vai para o schema.org).
+   */
+  video?: { src: string; poster: string; titulo: string; descricao: string; publicado: string };
 };
 
 export const KITS: Kit[] = [

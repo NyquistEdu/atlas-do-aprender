@@ -12,6 +12,8 @@ export default function PaginaFerias({ k }: { k: Kit & { ferias: NonNullable<Kit
   const { revisa, prepara, por, mat } = k.ferias;
   const comprar = <Comprar slug={k.slug} titulo={k.titulo} checkout={k.checkout} preco={k.preco} grande />;
   const outros = KITS.filter((x) => x.ferias && x.slug !== k.slug && x.checkout);
+  const video = k.video;
+  const yt = video?.src.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/)?.[1];
   // Artigo do Guia dos Pais sobre esta passagem (do 1º ao 4º ano); a passagem para o 6º usa o artigo geral.
   const guia = Number(prepara) <= 5 ? `/duvidas/o-que-revisar-nas-ferias-antes-do-${prepara}-ano` : "/duvidas/preparar-para-o-proximo-ano";
   const email = CONTATO.email || "o e-mail do rodapé";
@@ -32,6 +34,7 @@ export default function PaginaFerias({ k }: { k: Kit & { ferias: NonNullable<Kit
           image: url(`/apostilas/${k.slug}/capa.webp`), brand: { "@type": "Brand", name: "Atlas do Aprender" },
           ...(k.checkout ? { offers: { "@type": "Offer", price: k.preco.replace(/[^0-9,]/g, "").replace(",", "."), priceCurrency: "BRL", availability: "https://schema.org/InStock", url: url(`/apostilas/${k.slug}`), seller: { "@id": url("/") + "/#org" } } } : {}),
         },
+        ...(video ? [{ "@context": "https://schema.org", "@type": "VideoObject", name: video.titulo, description: video.descricao, thumbnailUrl: url(video.poster), uploadDate: video.publicado, ...(yt ? { embedUrl: `https://www.youtube.com/embed/${yt}` } : { contentUrl: url(video.src) }) }] : []),
         { "@context": "https://schema.org", "@type": "FAQPage", url: url(`/apostilas/${k.slug}`), mainEntity: faq.map(([q, r]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: r } })) },
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Início", item: url("/") },
@@ -95,6 +98,18 @@ export default function PaginaFerias({ k }: { k: Kit & { ferias: NonNullable<Kit
         <p className="meta" style={{ marginBottom: 0 }}>{k.comoUsar[0]}</p>
       </section>
 
+      {video && (
+        <section className="card fv-video">
+          <h2 style={{ marginTop: 0 }}>Veja a apostila por dentro</h2>
+          {yt ? (
+            <div className="fv-video-quadro"><iframe src={`https://www.youtube-nocookie.com/embed/${yt}`} title={video.titulo} loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen /></div>
+          ) : (
+            <video className="fv-video-quadro" src={video.src} poster={video.poster} controls playsInline preload="metadata" />
+          )}
+          <p className="meta" style={{ marginBottom: 0 }}>{video.descricao}</p>
+        </section>
+      )}
+
       <h2 className="ini-h">Veja algumas páginas</h2>
       <div className="amostras">
         {k.amostras.map((leg, i) => (
@@ -133,6 +148,7 @@ export default function PaginaFerias({ k }: { k: Kit & { ferias: NonNullable<Kit
       {outros.length > 0 && (
         <section>
           <h2 className="ini-h">Seu filho está em outro ano?</h2>
+          <p className="meta" style={{ marginTop: 0 }}><Link href="/apostilas-de-ferias">Ver a coleção completa de apostilas de férias →</Link></p>
           <div className="fv-outros">
             {outros.map((o) => (
               <Link key={o.slug} className="ag-prod" href={`/apostilas/${o.slug}`}>

@@ -84,7 +84,7 @@ export default function Vitrine() {
           <article className="produto" key={k.slug} style={{ ["--sc" as string]: "var(--por)" }}>
             <Link href={`/apostilas/${k.slug}`} className="produto-capa" aria-label={`Ver detalhes de ${k.titulo}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/apostilas/${k.slug}/capa.webp`} alt={`Capa do kit ${k.titulo}`} width={566} height={800} loading="lazy" />
+              <img src={`/apostilas/${k.slug}/capa.webp`} alt={k.seo?.altCapa || `Capa do kit ${k.titulo}`} width={566} height={800} loading="lazy" />
             </Link>
             <div className="produto-info">
               <div className="tags"><span className="tag por">{k.selo}</span><span className="tag">Kit temático</span><span className="tag">{k.publico}</span></div>
