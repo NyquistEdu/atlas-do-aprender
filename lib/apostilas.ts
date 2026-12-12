@@ -25,6 +25,8 @@ export type Apostila = {
   viva?: string; // Laboratório interativo deste tema (/vivas/...)
   arquivo?: string; // apostila liberada de graça: caminho do PDF em /public (o botão vira "Baixar grátis")
   nomeArquivo?: string;
+  /** Título (até ~60 caracteres, com o que os pais buscam) e descrição (até ~155) para o Google. Se faltar, o site monta um padrão. */
+  seo?: { titulo: string; descricao: string };
 };
 
 export const APOSTILAS: Apostila[] = [
@@ -196,6 +198,7 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "detetive-da-ortografia",
+    seo: { titulo: "Apostila de Ortografia 3º Ano: R/RR, S/SS e M/N – Grátis", descricao: "Apostila grátis de ortografia para o 3º ano: quando usar R ou RR, S ou SS e M antes de P e B, com exercícios, jogo, ditado e gabarito. PDF para imprimir." },
     titulo: "Detetive da Ortografia",
     subtitulo: "R ou RR, S ou SS, M ou N: as pistas que mostram a letra certa",
     materia: "por", ano: "3", tema: 1, nomeTema: "Ortografia: R/RR, S/SS, M antes de P e B",
@@ -230,6 +233,7 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "cem-dez-e-um",
+    seo: { titulo: "Apostila Unidade, Dezena e Centena 2º Ano – PDF Grátis", descricao: "Apostila grátis para imprimir sobre unidades, dezenas e centenas: valor posicional, material dourado e comparar números até 999. 2º ano, com gabarito." },
     titulo: "Cem, Dez e Um",
     subtitulo: "Unidades, dezenas, centenas e o valor de cada algarismo, até 999",
     materia: "mat", ano: "2", tema: 1, nomeTema: "Sistema de numeração decimal",
@@ -241,6 +245,7 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "tabuada-sem-decoreba",
+    seo: { titulo: "Apostila de Tabuada e Multiplicação 3º Ano – PDF Grátis", descricao: "Apostila grátis de multiplicação para o 3º ano: grupos iguais, linhas e colunas e tabuadas do 2, 3, 4, 5 e 10, com jogos e gabarito. PDF para imprimir." },
     titulo: "Tabuada sem Decoreba",
     subtitulo: "Multiplicar é juntar grupos iguais: entender primeiro, para depois saber de cor",
     materia: "mat", ano: "3", tema: 1, nomeTema: "Multiplicação e tabuada",
@@ -608,6 +613,8 @@ export type Gratuito = {
   apostila?: string;
   oferta?: string; // kit pago indicado na página deste material (slug em KITS)
   foraDoAr?: boolean; // guardado aqui, mas não aparece no site (ex.: material de uma data que já passou)
+  /** Título e descrição para o Google (opcional). */
+  seo?: { titulo: string; descricao: string };
 };
 
 const TODOS_GRATUITOS: Gratuito[] = [
@@ -732,6 +739,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-cem-dez-e-um",
+    seo: { titulo: "Atividades de Valor Posicional 2º Ano – 30 Folhas Grátis", descricao: "30 folhas para imprimir: dezenas, centenas, decompor e comparar números até 999. Treino diário do 2º ano em PDF grátis, com gabarito." },
     titulo: "Treino Diário · Cem, Dez e Um",
     subtitulo: "30 folhas de dezenas, centenas e valor posicional, uma por dia",
     paginas: 35,
@@ -749,6 +757,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-tabuada-sem-decoreba",
+    seo: { titulo: "Atividades de Tabuada 3º Ano para Imprimir – 30 Folhas", descricao: "30 folhas de tabuada e multiplicação para treinar poucos minutos por dia: tabuadas do 2, 3, 4, 5 e 10, problemas e charadas. PDF grátis com gabarito." },
     titulo: "Treino Diário · Tabuada sem Decoreba",
     subtitulo: "30 folhas de multiplicação e tabuada, uma por dia",
     paginas: 35,
@@ -766,6 +775,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-detetive-da-ortografia",
+    seo: { titulo: "Exercícios de Ortografia 3º Ano – 30 Folhas R/RR, S/SS, M/N", descricao: "30 folhas de exercícios de ortografia para imprimir: R ou RR, S ou SS, M ou N, ditados, frases e textos para revisar. 3º ano, PDF grátis com gabarito." },
     titulo: "Treino Diário · Detetive da Ortografia",
     subtitulo: "30 folhas de R/RR, S/SS e M/N, uma por dia",
     paginas: 35,

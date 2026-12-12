@@ -26,9 +26,11 @@ export function generateMetadata({ params }: P): Metadata {
   const tk = TREINOS_DO_KIT.find((x) => x.slug === params.slug);
   if (tk) return { title: `${tk.titulo} · vem no kit da apostila`, description: `${tk.subtitulo}. ${tk.paginas} páginas, junto com a apostila ${kitDoTreino(tk)?.titulo}.`, alternates: { canonical: `/apostilas/${tk.slug}` }, openGraph: { images: [`/apostilas/${tk.slug}/capa.webp`] } };
   const g = GRATUITOS.find((x) => x.slug === params.slug);
+  if (g?.seo) return { title: { absolute: g.seo.titulo }, description: g.seo.descricao, alternates: { canonical: `/apostilas/${g.slug}` }, openGraph: { title: g.seo.titulo, description: g.seo.descricao, images: [{ url: `/apostilas/${g.slug}/capa.webp`, alt: `Capa do ${g.titulo}` }] } };
   if (g) return { title: `${g.titulo} · PDF gratuito`, description: `${g.subtitulo}. ${g.paginas} páginas, gratuito.`, alternates: { canonical: `/apostilas/${g.slug}` }, openGraph: { images: [`/apostilas/${g.slug}/capa.webp`] } };
   const a = APOSTILAS.find((x) => x.slug === params.slug);
   if (!a) return {};
+  if (a.seo) return { title: { absolute: a.seo.titulo }, description: a.seo.descricao, alternates: { canonical: `/apostilas/${a.slug}` }, openGraph: { title: a.seo.titulo, description: a.seo.descricao, images: [{ url: `/apostilas/${a.slug}/capa.webp`, alt: `Capa da apostila ${a.titulo}` }] } };
   return {
     title: `${a.titulo} · apostila para imprimir`,
     description: `${a.subtitulo}. ${MATERIAS[a.materia]}, ${anoNome(a.ano)}. ${a.paginas} páginas com explicação, exercícios, jogos e gabarito.`,
@@ -47,6 +49,12 @@ function PaginaGratuito({ g }: { g: Gratuito }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
         "@context": "https://schema.org", "@type": "Book", name: g.titulo, description: g.resumo, author: { "@type": "Person", name: "Stephanie Kamarry" },
         image: url(`/apostilas/${g.slug}/capa.webp`), numberOfPages: g.paginas, inLanguage: "pt-BR", isAccessibleForFree: !kit, bookFormat: "https://schema.org/EBook",
+      })} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
+        "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Apostilas", item: url("/apostilas") },
+          { "@type": "ListItem", position: 2, name: g.titulo, item: url(`/apostilas/${g.slug}`) },
+        ],
       })} />
       <p className="meta"><Link href="/apostilas">Apostilas</Link> › {g.titulo}</p>
       <div className="produto-topo" style={{ ["--sc" as string]: "var(--cie)" }}>
@@ -229,12 +237,20 @@ export default function Apostila({ params }: P) {
   const trilha = `/trilhas/${SLUG[a.materia]}/${anoSlug(a.ano)}#tema-${a.tema}`;
   const botao = a.arquivo ? <BaixarComLogin href={a.arquivo} nome={a.nomeArquivo} titulo={a.titulo} /> : <Comprar slug={a.slug} titulo={a.titulo} checkout={a.checkout} preco={a.preco} grande />;
   const produto = (
+    <>
     <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
       "@context": "https://schema.org", "@type": "Product", name: `Apostila ${a.titulo}`, description: a.resumo,
       image: url(`/apostilas/${a.slug}/capa.webp`), brand: { "@type": "Brand", name: "Atlas do Aprender" },
       category: `${MATERIAS[a.materia]} · ${anoNome(a.ano)}`, audience: { "@type": "PeopleAudience", suggestedMinAge: 6, suggestedMaxAge: 11 },
       ...(a.arquivo ? { offers: { "@type": "Offer", price: "0", priceCurrency: "BRL", availability: "https://schema.org/InStock", url: url(`/apostilas/${a.slug}`) } } : a.checkout ? { offers: { "@type": "Offer", price: a.preco.replace(/[^0-9,]/g, "").replace(",", "."), priceCurrency: "BRL", availability: "https://schema.org/InStock", url: url(`/apostilas/${a.slug}`) } } : {}),
     })} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
+      "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Apostilas", item: url("/apostilas") },
+        { "@type": "ListItem", position: 2, name: a.titulo, item: url(`/apostilas/${a.slug}`) },
+      ],
+    })} />
+    </>
   );
   if (a.slug === "ler-bonito" && !a.arquivo && a.checkout) {
     return (
