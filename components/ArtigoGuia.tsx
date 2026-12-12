@@ -123,6 +123,17 @@ export default function ArtigoGuia({ a, depoisDaExplicacao, migalha }: { a: Arti
         </section>
       )}
 
+      {autoria === AUTORA && (
+        <aside className="ag-quem" aria-label="Quem escreveu">
+          <span className="ag-quem-sigla" aria-hidden="true">SK</span>
+          <div>
+            <p className="ag-quem-kick">Quem escreveu</p>
+            <p style={{ margin: 0 }}><Link href={AUTORA_URL} rel="author"><b>{AUTORA}</b></Link> é professora do Instituto Federal de Sergipe (IFS) e pesquisadora, doutora em sistemas de múltiplos robôs, e mãe de três. Criou o Atlas do Aprender ao organizar a formação dos próprios filhos. Os artigos seguem a BNCC e se apoiam nas pesquisas citadas nas referências.</p>
+            <p className="meta" style={{ margin: "6px 0 0" }}><Link href={AUTORA_URL}>Conheça a autora e como os artigos são feitos →</Link></p>
+          </div>
+        </aside>
+      )}
+
       {rel.length > 0 && (<>
         <h2 className="ini-h">Leia também</h2>
         <div className="sup-outras">{rel.map(([h, t]) => <Link key={h} href={h} data-rec={rec}>{t}</Link>)}</div>
