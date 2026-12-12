@@ -59,6 +59,7 @@ const artigo: Artigo = {
   ],
   teste: { href: "/consciencia-fonologica", botao: "Fazer o teste de consciência fonológica", texto: "O teste gratuito mostra como a criança percebe rimas, sílabas e sons, a base para ler. Se ela já lê palavras sozinha, o teste de fluência leitora mostra o próximo passo." },
   recomendados: ["/consciencia-fonologica", "/fluencia", "/diagnostico", "brincar-com-as-palavras", "separar-e-comparar", "viva:contar-ate-cem", "mao:caca-as-letras-na-rua", "mao:mercadinho-em-casa", "ferias-1-ano", "primeiras-leituras", "contar-ate-cem", "juntar-e-tirar"],
+  destaque: "ferias-1-ano",
   ajuda: "Se, ao fim do 1º ano, a criança ainda não percebe rimas e sílabas, não reconhece a maioria das letras ou foge de qualquer atividade com letras, converse com a professora. Se a dificuldade continuar depois de alguns meses de prática, vale procurar uma avaliação com fonoaudiólogo ou psicopedagogo. Os testes do Atlas são educativos e não substituem um diagnóstico.",
   faq: [
     ["Meu filho terminou o 1º ano sem ler. Ele vai acompanhar o 2º?", "Muitas crianças terminam o 1º ano ainda no começo da leitura, e a BNCC prevê a alfabetização consolidada até o fim do 2º ano. Nas férias, foque nos sons das letras e na leitura de sílabas simples, um pouco todo dia, e conte para a escola em que ponto ele está."],

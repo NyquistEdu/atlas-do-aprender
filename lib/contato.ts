@@ -7,5 +7,5 @@
 export const CONTATO = {
   email: "stephaniekamarryas@gmail.com",
   whatsapp: "",
-  instagram: "stephaniekamarry",
+  instagram: "atlasaprender",
 };

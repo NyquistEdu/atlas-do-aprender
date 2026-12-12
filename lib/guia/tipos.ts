@@ -48,6 +48,8 @@ export type Artigo = {
   teste?: { href: string; botao: string; texto: string };
   /** Materiais recomendados: slug do catálogo, "viva:slug", "mao:slug" ou caminho de ferramenta (ex.: "/fluencia"). Separados sozinhos em ferramentas, gratuitos e pagos. */
   recomendados?: string[];
+  /** Apostila em destaque no meio do artigo (slug de um kit pago), sem tirar os recursos gratuitos. */
+  destaque?: string;
   /** Quando procurar ajuda profissional. */
   ajuda?: string;
   faq?: [string, string][];
@@ -62,15 +64,18 @@ export type Artigo = {
 
 export const AUTORA = "Stephanie Kamarry";
 export const AUTORA_DESC = "professora, pesquisadora e mãe de três";
+/** Currículo Lattes da autora (conferido em 12/12/2026). */
+export const LATTES = "https://busca-cv-lattes.cnpq.br/curriculo/7143571029793493";
 /** Página de autoria (credenciais e método editorial). */
 export const AUTORA_URL = "/sobre-a-autora";
 /** Dados da autora para schema.org: só o que ela mesma informou e já aparece em /sobre-a-autora. */
 export const autoraJsonLd = () => ({
   "@type": "Person", "@id": "https://www.atlasdoaprender.com.br/sobre-a-autora#autora", name: AUTORA,
   url: "https://www.atlasdoaprender.com.br/sobre-a-autora", description: AUTORA_DESC,
-  jobTitle: "Professora e pesquisadora", worksFor: { "@type": "EducationalOrganization", name: "Instituto Federal de Sergipe (IFS)" },
+  jobTitle: "Professora e pesquisadora", worksFor: { "@type": "EducationalOrganization", name: "Instituto Federal de Sergipe (IFS), Campus Lagarto" },
+  alumniOf: [{ "@type": "CollegeOrUniversity", name: "Universidade Federal de Campina Grande (UFCG)" }, { "@type": "CollegeOrUniversity", name: "Universidade Federal de Sergipe (UFS)" }],
   knowsAbout: ["Alfabetização", "Matemática nos anos iniciais", "BNCC", "Robótica"],
-  sameAs: ["https://www.instagram.com/stephaniekamarry"],
+  sameAs: [LATTES, "https://www.instagram.com/stephaniekamarry"],
 });
 
 /** Referências já conferidas, para reaproveitar entre artigos. */

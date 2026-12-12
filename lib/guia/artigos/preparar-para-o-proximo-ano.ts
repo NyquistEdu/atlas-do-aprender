@@ -38,6 +38,7 @@ const artigo: Artigo = {
     "Fale sobre o que vai mudar e ouça o que ela sente, sem minimizar.",
   ],
   recomendados: ["/fluencia", "ferias-1-ano", "ferias-2-ano", "ferias-3-ano", "ferias-4-ano", "ferias-5-ano"],
+  destaque: "/apostilas-de-ferias",
   faq: [
     ["Devo adiantar o conteúdo do próximo ano?", "Em geral, não. É mais útil firmar o que ela já viu. Se a criança pedir para conhecer algo novo, siga a curiosidade dela, sem cobrança."],
     ["Como lidar com a ansiedade da mudança de ano ou de escola?", "Conte o que vai mudar, ouça o que ela sente, lembre de outras mudanças que deram certo e, se possível, visitem a escola antes. Uma rotina previsível nos primeiros dias também ajuda."],

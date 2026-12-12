@@ -62,6 +62,7 @@ const artigo: Artigo = {
   ],
   teste: { href: "/diagnostico", botao: "Fazer o diagnóstico gratuito", texto: "Em poucos minutos, o diagnóstico mostra em que fase a criança está em Português, Matemática e Ciências, inclusive com temas de anos anteriores, para você revisar só o que ainda não está firme." },
   recomendados: ["/diagnostico", "/fluencia", "textos-do-dia-a-dia", "treino-textos-do-dia-a-dia", "viva:textos-do-dia-a-dia", "viva:pedaco-por-pedaco", "mao:pizza-de-papel-das-fracoes", "mao:mercadinho-em-casa", "ferias-4-ano", "ontem-hoje-e-amanha", "leitor-fluente"],
+  destaque: "ferias-4-ano",
   ajuda: "Se, ao fim do 4º ano, a criança ainda lê com muita dificuldade, não entende textos curtos ou não consegue fazer contas simples sem contar nos dedos, converse com a escola. Se a dificuldade continuar mesmo com prática regular, vale procurar uma avaliação com psicopedagogo ou outro profissional indicado. Os testes do Atlas são educativos e não substituem um diagnóstico.",
   faq: [
     ["Meu filho lê bem, mas não entende o que leu. O que revisar?", "Compreensão se treina conversando sobre o texto: antes de ler (sobre o que será?), durante (o que aconteceu até aqui?) e depois (por que terminou assim?). O guia “lê, mas não entende” traz estratégias simples para casa."],
