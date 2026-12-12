@@ -236,6 +236,18 @@ export const APOSTILAS: Apostila[] = [
     amostras: ["A rima: sons que voltam", "Palavras que viram desenho", "Poemas que brincam com a forma", "Jogo: Memória das rimas"],
   },
   {
+    slug: "contas-grandes-sem-medo",
+    seo: { titulo: "Apostila Multiplicação e Divisão 4º Ano – PDF Grátis", descricao: "Apostila grátis de multiplicação e divisão para o 4º ano: separar em partes, conta armada, proporção e divisão na chave. PDF para imprimir, com gabarito." },
+    titulo: "Contas Grandes sem Medo",
+    subtitulo: "Multiplicação e divisão com números maiores: separar em partes, estimar e armar a conta",
+    materia: "mat", ano: "4", tema: 1, nomeTema: "Multiplicação e divisão com números maiores",
+    paginas: 33, preco: "Grátis", checkout: "",
+    arquivo: "/apostilas-pdf/contas-grandes-sem-medo.pdf", nomeArquivo: "Contas-Grandes-sem-Medo-Atlas-do-Aprender.pdf",
+    resumo: "A criança já sabe a tabuada; agora aprende a usá-la com números maiores. Multiplica e divide por 10 e 100, separa os números em partes (23 × 4 = 20 × 4 + 3 × 4), entende de onde vem o “vai um” da conta armada e usa o método da grade. Resolve problemas de proporção com tabela, divide por partes, por estimativa e na chave, e aprende a estimar antes e conferir depois.",
+    dentro: ["7 partes com explicação e exercícios: vezes 10 e 100, multiplicar em partes, conta armada, proporção, dividir em partes e por estimativa, divisão na chave e problemas", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura As compras do mês", "Malha quadriculada, tabela da multiplicação e o jogo Alvo certeiro", "Mão na massa, certificado e gabarito"],
+    amostras: ["Multiplicar separando em partes", "A conta armada da multiplicação", "A conta armada da divisão", "Jogo: Alvo certeiro"],
+  },
+  {
     slug: "textos-do-dia-a-dia",
     seo: { titulo: "Apostila Notícia, Carta e Receita – Português 4º Ano Grátis", descricao: "Apostila grátis de gêneros textuais do 4º ano: notícia, carta e receita, para que serve e como se organiza cada um, com exercícios e gabarito. PDF." },
     titulo: "Textos do Dia a Dia",
@@ -825,6 +837,24 @@ const TODOS_GRATUITOS: Gratuito[] = [
     materia: "por", ano: "3", tema: 1, apostila: "detetive-da-ortografia",
   },
   {
+    slug: "treino-contas-grandes-sem-medo",
+    seo: { titulo: "Atividades de Multiplicação e Divisão 4º Ano – 30 Folhas", descricao: "30 folhas para treinar contas grandes no 4º ano: vezes 10 e 100, conta armada, divisão na chave, proporção e problemas. PDF grátis com gabarito." },
+    titulo: "Treino Diário · Contas Grandes sem Medo",
+    subtitulo: "30 folhas de multiplicação e divisão com números maiores, uma por dia",
+    paginas: 35,
+    arquivo: "/treinos/treino-contas-grandes-sem-medo.pdf",
+    nomeArquivo: "Treino-Diario-Contas-Grandes-sem-Medo-Atlas-do-Aprender.pdf",
+    resumo: "Folhas curtas para fazer um pouco por dia, com tempo-meta e correção até acertar tudo. Começa no cálculo mental (vezes e dividido por 10 e 100, dezenas exatas, separar em partes, dobro e metade, proporção); passa pelas contas armadas de multiplicar, pelo método da grade e pela divisão por estimativa e na chave; e termina com problemas de proporção, encarte do mercado, estimativa, o que fazer com o resto, dois passos e charadas.",
+    dentro: ["30 folhas em 3 níveis, de 3 a 10 minutos cada", "Cálculo mental: vezes e dividido por 10 e 100, dezenas exatas, separar em partes, dobro, metade e proporção", "Contas armadas: multiplicação, método da grade, divisão por estimativa e na chave, conferir e número escondido", "Problemas: proporção, encarte, estimar, o resto, dois passos, qual conta resolve e charadas", "Registro de progresso, certificado e gabarito"],
+    amostras: ["Separar em partes", "Multiplicação armada", "Divisão na chave", "O encarte do mercado"],
+    publico: "4º ano",
+    comoUsar: [
+      "Uma folha por dia, de 3 a 10 minutos, de preferência no mesmo horário. Antes de cada conta grande, a criança faz uma estimativa (“dá mais ou menos quanto?”); depois confere se o resultado ficou perto. O adulto corrige junto com o gabarito.",
+      "Passe para a próxima folha quando ela fizer dentro do tempo-meta e com no máximo 1 erro. Se a conta armada der errado, refaça separando em partes e compare os dois caminhos.",
+    ],
+    materia: "mat", ano: "4", tema: 1, apostila: "contas-grandes-sem-medo",
+  },
+  {
     slug: "treino-versos-de-bolso",
     seo: { titulo: "Atividades de Poesia 3º Ano – 30 Folhas Grátis", descricao: "30 folhas de poesia para o 3º ano: rima, ritmo, imagem, acrósticos e quadrinhas, até escrever um poema. PDF grátis para imprimir, com gabarito." },
     titulo: "Treino Diário · Versos de Bolso",
@@ -1211,6 +1241,7 @@ export const feriasNaHome = () => Date.now() < new Date(`${FERIAS_NA_HOME_ATE}T2
  * que mostra os 4 mais recentes. Ao publicar um material novo, acrescente uma linha aqui. A data não aparece no site.
  */
 export const NOVOS: Record<string, string> = {
+  "contas-grandes-sem-medo": "2026-12-12",
   "detetive-da-ortografia": "2026-12-12",
   "tabuada-sem-decoreba": "2026-12-12",
   "cem-dez-e-um": "2026-12-12",

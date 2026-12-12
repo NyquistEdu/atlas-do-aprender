@@ -28,6 +28,11 @@ export const PROGRAMA: Record<string, Programa> = {
     { titulo: "Nível B · Escrever palavras (folhas 11 a 20)", itens: ["Nomes de figuras com R/RR, S/SS e M/N", "No diminutivo", "Corrija as palavras", "Cada palavra na sua casa", "Complete as frases e palavra puxa palavra", "Ditado de palavras"] },
     { titulo: "Nível C · Frases e textos (folhas 21 a 30)", itens: ["Complete o texto", "Caça aos erros no bilhete", "Uma frase para cada par", "Ditado de frases", "Lista do mercado e explique a regra", "Detetive de placas, adivinhas e meu texto revisado"] },
   ] },
+  "treino-contas-grandes-sem-medo": { blocos: [
+    { titulo: "Nível A · Cálculo mental (folhas 1 a 10)", itens: ["Vezes 10, 100 e 1000", "Dezenas e centenas exatas", "Dividido por 10, 100 e 1000", "Separar em partes", "Dobro e metade, atalhos do 4 e do 8", "Tabelas de proporção e dividir em partes"] },
+    { titulo: "Nível B · Contas armadas (folhas 11 a 20)", itens: ["Multiplicação armada com 2 e 3 algarismos", "O método da grade", "Divisão por estimativa", "Divisão na chave, sem e com resto", "Confira com a multiplicação", "O número escondido e tudo misturado"] },
+    { titulo: "Nível C · Problemas (folhas 21 a 30)", itens: ["Problemas de proporção", "O encarte do mercado", "Estimar antes", "E o resto, o que vira?", "Problemas de dois passos e qual conta resolve", "Certo ou errado, crie problemas, charadas e desafio final"] },
+  ] },
   "treino-versos-de-bolso": { blocos: [
     { titulo: "Nível A · Reconhecer (folhas 1 a 10)", itens: ["Poema ou prosa? Versos e estrofes", "Rima ou não rima? Ache o par e feche a rima", "Esquema de rimas (AABB, ABAB, ABCB)", "Caça-onomatopeia e qual som se repete", "Comparação, metáfora ou coisa que ganha vida"] },
     { titulo: "Nível B · Ler e analisar (folhas 11 a 20)", itens: ["Lendo um poema e bater o ritmo", "Refrão e o que o poeta quis dizer", "Versos em ordem e que palavra se esconde (acróstico)", "Lendo classificados poéticos", "O mapa da leitura: pausas e voz para declamar", "Que formato é?"] },
@@ -148,6 +153,10 @@ export const PROGRAMA: Record<string, Programa> = {
   "tabuada-sem-decoreba": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · Grupos iguais: da soma de parcelas iguais à multiplicação", "Parte 2 · Linhas e colunas (a ordem não muda o resultado)", "Parte 3 · O sinal ×, dobro, triplo, vezes 1 e vezes 0", "Parte 4 · Tabuadas do 2, do 5 e do 10 pelos padrões", "Parte 5 · Tabuadas do 3 e do 4: o dobro e mais um, o dobro do dobro", "Parte 6 · Estratégias: quebrar em partes, conta vizinha e trocar a ordem", "Parte 7 · Multiplicação no dia a dia"] },
     { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A horta em fileiras", "Malha, cartas da tabuada, tabela da multiplicação e jogo Captura de retângulos", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "contas-grandes-sem-medo": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Multiplicar por 10, por 100 e por dezenas exatas", "Parte 2 · Multiplicar separando em partes e o método da grade", "Parte 3 · A conta armada da multiplicação e o “vai um”", "Parte 4 · Proporção com tabela", "Parte 5 · Dividir separando em partes e por estimativa", "Parte 6 · A conta armada da divisão (chave) e o resto", "Parte 7 · Estimar e resolver problemas"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: As compras do mês", "Malha quadriculada, tabela da multiplicação e jogo Alvo certeiro", "Mão na massa, certificado e gabarito"] },
   ] },
   "divide-ai": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · Repartir em partes iguais", "Parte 2 · Agrupar: quantos grupos cabem?", "Parte 3 · O sinal da divisão: uma conta, duas histórias", "Parte 4 · Divisão e multiplicação são parceiras (família de contas, reta numérica e tabuada)", "Parte 5 · Divisão com resto e o que fazer com o que sobra", "Parte 6 · Dividir números maiores separando dezenas e unidades", "Parte 7 · Divisão no dia a dia"] },
