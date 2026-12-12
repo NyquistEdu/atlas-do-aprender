@@ -3,6 +3,7 @@
 import { track } from "@vercel/analytics";
 import { contar } from "@/lib/contagem";
 import { CAMPOS_UTM, origemComercial } from "@/lib/atribuicao";
+import { medirCheckoutOpenAI } from "@/lib/pixelOpenAI";
 
 type Gtag = (...a: unknown[]) => void;
 
@@ -31,6 +32,7 @@ export default function Comprar({ slug, titulo, checkout, preco, grande = false 
     try { track("comprar_apostila", { apostila: slug }); } catch {}
     try { (window as unknown as { gtag?: Gtag }).gtag?.("event", "begin_checkout", { items: [{ item_id: slug, item_name: titulo }] }); } catch {}
     const valor = Number((preco.match(/[\d.,]+/)?.[0] || "0").replace(/\./g, "").replace(",", "."));
+    medirCheckoutOpenAI(slug, valor);
     try { (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq?.("track", "InitiateCheckout", { content_ids: [slug], content_type: "product", value: valor, currency: "BRL" }); } catch {}
   };
   return (
