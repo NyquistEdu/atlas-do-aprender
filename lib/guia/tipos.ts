@@ -79,7 +79,7 @@ export const autoraJsonLd = () => ({
   url: "https://www.atlasdoaprender.com.br/sobre-a-autora", description: AUTORA_DESC, image: "https://www.atlasdoaprender.com.br" + AUTORA_FOTO,
   jobTitle: "Professora e pesquisadora", worksFor: { "@type": "EducationalOrganization", name: "Instituto Federal de Sergipe (IFS), Campus Lagarto" },
   alumniOf: [{ "@type": "CollegeOrUniversity", name: "Universidade Federal de Campina Grande (UFCG)" }, { "@type": "CollegeOrUniversity", name: "Universidade Federal de Sergipe (UFS)" }],
-  knowsAbout: ["Alfabetização", "Matemática nos anos iniciais", "BNCC", "Robótica"],
+  knowsAbout: ["Educação", "Alfabetização", "Matemática nos anos iniciais", "BNCC", "Robótica"],
   sameAs: [LATTES, "https://www.instagram.com/stephaniekamarry"],
 });
 

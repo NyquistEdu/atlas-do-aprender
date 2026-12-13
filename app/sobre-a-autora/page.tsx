@@ -31,9 +31,10 @@ export default function SobreAAutora() {
       </div>
 
       <h3 className="ini-h">Quem sou</h3>
-      <p>Sou professora do Instituto Federal de Sergipe (IFS), Campus Lagarto, e pesquisadora na área de robótica. Sou técnica em Eletrotécnica pelo IFS, graduada em Engenharia Eletrônica e mestre em Engenharia Elétrica pela Universidade Federal de Sergipe (UFS), e doutora em Engenharia Elétrica pela Universidade Federal de Campina Grande (UFCG), com tese sobre sistemas com múltiplos robôs. No IFS, coordeno o LABIC, Laboratório de Inovação e Criatividade, que criei em 2017.</p>
+      <p>Sou professora do Instituto Federal de Sergipe (IFS), Campus Lagarto, e pesquisadora da área de educação há 15 anos, além de pesquisar robótica. Sou técnica em Eletrotécnica pelo IFS, graduada em Engenharia Eletrônica e mestre em Engenharia Elétrica pela Universidade Federal de Sergipe (UFS), e doutora em Engenharia Elétrica pela Universidade Federal de Campina Grande (UFCG), com tese sobre sistemas com múltiplos robôs. No IFS, coordeno o LABIC, Laboratório de Inovação e Criatividade, que criei em 2017.</p>
+      <p>Fui fundadora e presidente do Instituto Irradiar, uma ONG de educação para crianças em situação de vulnerabilidade social.</p>
       <p>Também sou mãe de três. O Atlas nasceu quando precisei organizar a formação dos meus filhos em casa: dividir o caminho em partes pequenas, testar, medir e ajustar, do jeito que faço na pesquisa. Virou um sistema, da alfabetização ao 5º ano, e eu abri para outras famílias.</p>
-      <p>Minha formação acadêmica é na engenharia. Por isso, o que publico aqui se apoia na Base Nacional Comum Curricular e em pesquisas da área de educação e de psicologia da aprendizagem, sempre citadas no fim de cada artigo.</p>
+      <p>Minha formação acadêmica é na engenharia. O que publico aqui se apoia na Base Nacional Comum Curricular e em pesquisas da área de educação e de psicologia da aprendizagem, sempre citadas no fim de cada artigo.</p>
       <p className="meta">Formação e trajetória completas no <a href={LATTES} target="_blank" rel="noopener noreferrer me">Currículo Lattes</a>.</p>
 
       <h3 className="ini-h">Como os artigos do Guia dos Pais são feitos</h3>

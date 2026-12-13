@@ -193,7 +193,7 @@ export default function ArtigoGuia({ a, depoisDaExplicacao, depoisDosExemplos, a
           <Image className="ag-quem-foto" src={AUTORA_FOTO} alt={`Foto de ${AUTORA}`} width={56} height={56} />
           <div>
             <p className="ag-quem-kick">Quem escreveu</p>
-            <p style={{ margin: 0 }}><Link href={AUTORA_URL} rel="author"><b>{AUTORA}</b></Link> é professora do Instituto Federal de Sergipe (IFS), Campus Lagarto, doutora em Engenharia Elétrica pela UFCG, com pesquisa em robótica, e mãe de três. Criou o Atlas do Aprender ao organizar a formação dos próprios filhos. Os artigos seguem a BNCC e se apoiam nas pesquisas citadas nas referências.</p>
+            <p style={{ margin: 0 }}><Link href={AUTORA_URL} rel="author"><b>{AUTORA}</b></Link> é professora do Instituto Federal de Sergipe (IFS), Campus Lagarto, doutora em Engenharia Elétrica pela UFCG, pesquisadora da área de educação há 15 anos, fundadora do Instituto Irradiar (ONG de educação para crianças em situação de vulnerabilidade social) e mãe de três. Criou o Atlas do Aprender ao organizar a formação dos próprios filhos. Os artigos seguem a BNCC e se apoiam nas pesquisas citadas nas referências.</p>
             <p className="meta" style={{ margin: "6px 0 0" }}><Link href={AUTORA_URL}>Conheça a autora e como os artigos são feitos →</Link></p>
           </div>
         </aside>
