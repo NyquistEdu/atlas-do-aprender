@@ -514,9 +514,6 @@
 .viva-sobre-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px}
 .viva-sobre-bncc{list-style:none;padding-left:0!important}
 .viva-sobre-bncc b{display:inline-block;background:#1d2433;color:#fff;border-radius:6px;padding:0 6px;font-size:.8rem;margin-right:4px}
-.viva-sobre-faq details{border-top:1px solid var(--linha,#e3d9c3);padding:8px 0}
-.viva-sobre-faq summary{cursor:pointer;font-weight:700}
-.viva-sobre-faq p{margin:6px 0 0}
 .viva-sobre-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;font-weight:700}
 /* Ouvir as Letras */
 .ol-modelo span{color:#c9cfdd;transition:color .2s}

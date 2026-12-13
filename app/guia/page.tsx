@@ -1,3 +1,4 @@
+import PerguntasFrequentes from "@/components/PerguntasFrequentes";
 import Link from "next/link";
 import type { Metadata } from "next";
 import BaixarComLogin from "@/components/BaixarComLogin";
@@ -196,24 +197,16 @@ export default function Guia() {
 
       <section id="faq" className="guia-s">
         <h2>11. Perguntas frequentes</h2>
-        <dl className="guia-faq">
-          <dt>Preciso pagar alguma coisa?</dt>
-          <dd>Não. As trilhas, o diagnóstico, o diário, os treinos diários e o planejamento são gratuitos. As apostilas e os kits são pagos e opcionais.</dd>
-          <dt>Preciso comprar todos os livros e jogos?</dt>
-          <dd>Não. Escolha alguns por tema, use a biblioteca, troque com outras famílias e faça versões caseiras de jogos como memória, bingo e dominó.</dd>
-          <dt>O link de acesso não chegou no meu e-mail.</dt>
-          <dd>Espere alguns minutos e olhe o spam e a aba Promoções. Se não aparecer, peça outro link na tela Entrar, conferindo se o e-mail está certo.</dd>
-          <dt>Troquei de celular. Perdi o diário?</dt>
-          <dd>Não. Os registros ficam na sua conta. No celular novo, toque em Entrar e use o mesmo e-mail.</dd>
-          <dt>Minha criança está no 3º ano, mas não lê bem. Por onde começo?</dt>
-          <dd>Pelo diagnóstico: ele volta aos anos anteriores e mostra o tema certo. Os anos são referência; o importante é partir do que ela já sabe.</dd>
-          <dt>As marcações valem para todas as crianças?</dt>
-          <dd>Não. Valem para a criança escolhida no topo da página. Troque o nome para marcar o progresso de outra.</dd>
-          <dt>Posso usar com minha turma na escola?</dt>
-          <dd>Pode. As trilhas, os treinos, os jogos e os experimentos servem para sala de aula. O diário foi pensado para poucas crianças.</dd>
-          <dt>Encontrei uma indicação errada ou fora do ar.</dt>
-          <dd>Me avise pelo e-mail ou pelo Instagram que aparecem no rodapé do site.</dd>
-        </dl>
+        <PerguntasFrequentes perguntas={[
+          ["Preciso pagar alguma coisa?", "Não. As trilhas, o diagnóstico, o diário, os treinos diários e o planejamento são gratuitos. As apostilas e os kits são pagos e opcionais."],
+          ["Preciso comprar todos os livros e jogos?", "Não. Escolha alguns por tema, use a biblioteca, troque com outras famílias e faça versões caseiras de jogos como memória, bingo e dominó."],
+          ["O link de acesso não chegou no meu e-mail.", "Espere alguns minutos e olhe o spam e a aba Promoções. Se não aparecer, peça outro link na tela Entrar, conferindo se o e-mail está certo."],
+          ["Troquei de celular. Perdi o diário?", "Não. Os registros ficam na sua conta. No celular novo, toque em Entrar e use o mesmo e-mail."],
+          ["Minha criança está no 3º ano, mas não lê bem. Por onde começo?", "Pelo diagnóstico: ele volta aos anos anteriores e mostra o tema certo. Os anos são referência; o importante é partir do que ela já sabe."],
+          ["As marcações valem para todas as crianças?", "Não. Valem para a criança escolhida no topo da página. Troque o nome para marcar o progresso de outra."],
+          ["Posso usar com minha turma na escola?", "Pode. As trilhas, os treinos, os jogos e os experimentos servem para sala de aula. O diário foi pensado para poucas crianças."],
+          ["Encontrei uma indicação errada ou fora do ar.", "Me avise pelo e-mail ou pelo Instagram que aparecem no rodapé do site."],
+        ]} />
         <p className="guia-nota"><b>Resumo em uma frase.</b> Faça o diagnóstico, siga o tema indicado, pratique um pouco por dia e escreva no diário o que a criança descobriu. Repita na semana seguinte.</p>
       </section>
     </div>

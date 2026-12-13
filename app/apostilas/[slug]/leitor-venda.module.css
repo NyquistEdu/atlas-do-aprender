@@ -171,13 +171,6 @@
 .extras { max-width: 840px; margin: clamp(48px, 7vw, 92px) auto 0; display: grid; gap: 18px; }
 .faq { max-width: 840px; margin-inline: auto; }
 .faq h2 { margin-bottom: 20px; }
-.faq details { border-top: 1px solid var(--border); }
-.faq details:last-child { border-bottom: 1px solid var(--border); }
-.faq summary { list-style: none; display: flex; align-items: baseline; justify-content: space-between; gap: 15px; cursor: pointer; padding: 15px 2px; font-weight: 700; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { flex: 0 0 1em; content: "+"; color: var(--detail); font-size: 1.22em; text-align: center; }
-.faq details[open] summary::after { content: "−"; }
-.faq details p { color: var(--soft); padding: 0 22px 17px 2px; overflow-wrap: anywhere; }
 .tail { display: grid; gap: 18px; margin: 24px auto 0; max-width: 840px; font-size: .9rem; color: var(--soft); }
 
 @media (max-width: 780px) {

@@ -1,3 +1,4 @@
+import PerguntasFrequentes from "@/components/PerguntasFrequentes";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { KITS } from "@/lib/apostilas";
@@ -183,9 +184,7 @@ export default function DuendeTico() {
         {/* FAQ */}
         <section className="card">
           <h3>Perguntas frequentes</h3>
-          <div className="tico-faq">
-            {FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
-          </div>
+          <PerguntasFrequentes perguntas={FAQ} />
         </section>
 
         <section className="tico-fim">

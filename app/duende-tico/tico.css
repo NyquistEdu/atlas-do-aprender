@@ -60,10 +60,6 @@
 .tico-preco li::before{content:"✓ ";color:var(--tv);font-weight:800}
 .tico-preco .row{justify-content:center}
 
-.tico-faq{display:grid;gap:6px}
-.tico-faq details{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--paper)}
-.tico-faq summary{cursor:pointer;font-weight:700}
-.tico-faq p{margin:8px 0 2px}
 
 .tico-fim{text-align:center;display:grid;gap:14px;padding:10px 0}
 .tico-fim h2{font-size:clamp(1.4rem,3.6vw,1.9rem)}

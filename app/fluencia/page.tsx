@@ -1,3 +1,4 @@
+import PerguntasFrequentes from "@/components/PerguntasFrequentes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Fluencia from "./Fluencia";
@@ -33,7 +34,7 @@ export default function Page() {
 
       <h3 className="ini-h">Perguntas frequentes</h3>
       <section className="card">
-        <dl>{FAQ.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+        <PerguntasFrequentes perguntas={FAQ} />
       </section>
       <p className="meta">A criança ainda não lê? Comece pelo <Link href="/consciencia-fonologica">Teste de consciência fonológica</Link>: rimas, sílabas e sons, só com a voz. Quer ver também Matemática e Ciências? Faça o <Link href="/diagnostico">Diagnóstico gratuito</Link>. Para treinar depois do teste, veja os guias <Link href="/habilidades/le-devagar">“meu filho lê muito devagar”</Link> e <Link href="/habilidades/le-mas-nao-entende">“lê, mas não entende”</Link> no <Link href="/guia-dos-pais">Guia dos Pais</Link>.</p>
     </div>

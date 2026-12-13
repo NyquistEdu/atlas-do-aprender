@@ -1,3 +1,4 @@
+import PerguntasFrequentes from "@/components/PerguntasFrequentes";
 import Link from "next/link";
 import { KITS, type Kit } from "@/lib/apostilas";
 import { CONTATO } from "@/lib/contato";
@@ -138,11 +139,9 @@ export default function PaginaFerias({ k }: { k: Kit & { ferias: NonNullable<Kit
 
       <section className="card">
         <h2 style={{ marginTop: 0 }}>Perguntas frequentes</h2>
-        <dl>
-          {faq.map(([q, r]) => (
-            <div key={q}><dt>{q}</dt><dd>{q.startsWith("Sou professora") && CONTATO.email ? <>A licença comum é só para uso familiar. Para turmas, escreva para <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a> e combinamos uma licença.</> : r}</dd></div>
-          ))}
-        </dl>
+        <PerguntasFrequentes perguntas={faq.map(([q, r]) => [q,
+          q.startsWith("Sou professora") && CONTATO.email ? <>A licença comum é só para uso familiar. Para turmas, escreva para <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a> e combinamos uma licença.</> : r,
+        ])} />
       </section>
 
       {outros.length > 0 && (

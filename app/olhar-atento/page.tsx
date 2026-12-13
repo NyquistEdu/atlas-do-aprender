@@ -1,3 +1,4 @@
+import PerguntasFrequentes from "@/components/PerguntasFrequentes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import OlharAtento from "./OlharAtento";
@@ -32,7 +33,7 @@ export default function Page() {
 
       <h3 className="ini-h no-print">Perguntas frequentes</h3>
       <section className="card no-print">
-        <dl>{FAQ.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+        <PerguntasFrequentes perguntas={FAQ} />
       </section>
       <p className="meta no-print">Para encontrar as lacunas de conteúdo em Português, Matemática e Ciências, faça o <Link href="/diagnostico">Diagnóstico</Link>. Para ver a leitura de perto, o <Link href="/fluencia">Teste de fluência</Link>.</p>
     </div>
