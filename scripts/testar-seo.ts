@@ -13,6 +13,8 @@ import { REF } from "../lib/guia/tipos";
 import { ARTIGOS_ANGULOS, KIT_ANGULOS, LAB_ANGULOS, PECAS_ANGULOS, tipoDeAngulo } from "../lib/angulos";
 import { produtoPorSlug } from "../lib/loja";
 import sitemap from "../app/sitemap";
+import { ARTIGOS_FRACOES, ARQUIVO_FRACOES, JOGO_FRACOES, LAB_FRACOES, PDF_FRACOES } from "../lib/fracoes";
+import { comparar, encaixar, fatias, ocupacao, setorVolta, somar, VOLTA, type Peca } from "../lib/matematica-fracoes";
 import { cartaoDe } from "../lib/linhas";
 import { APOSTILAS, KITS, TODOS_MATERIAIS } from "../lib/apostilas";
 
@@ -147,6 +149,58 @@ teste("ângulos: cluster no guia e no sitemap, preço e destino do catálogo", (
   const produto = produtoPorSlug("kit-de-angulos");
   assert.equal(produto?.preco, "59,90");
   assert.equal(produto?.shopee, "https://shopee.com.br/product/1933090137/58274897604/");
+});
+
+teste("frações: comparam e somam com aritmética inteira", () => {
+  assert.equal(comparar([1,2],[2,4]),0);
+  assert.equal(comparar([1,2],[3,6]),0);
+  assert.equal(comparar([1,3],[2,6]),0);
+  assert.equal(comparar([2,3],[4,6]),0);
+  assert.equal(comparar([1,2],[1,3]),1);
+  assert.equal(comparar([1,3],[1,5]),1);
+  assert.equal(comparar([3,4],[5,6]),-1);
+  assert.equal(comparar([5,4],[1,1]),1);
+  assert.equal(comparar(somar([1,3],[4,6]),[1,1]),0);
+  assert.equal(comparar(somar([1,2],[1,4]),[3,4]),0);
+  assert.equal(comparar(somar([5,4],[3,4]),[2,1]),0);
+});
+
+teste("frações: composição exata, permutações e recusa de sobreposição", () => {
+  const solucoes:Peca[][]=[[2,2],[4,4,4,4],[6,6,6,6,6,6],[2,4,4],[3,6,6,6,6],[2,6,6,6],[6,3,3,6]];
+  for (const pecas of solucoes) {
+    let atual:Peca[]=[];
+    for(const peca of pecas) {
+      const proximo=encaixar(atual,peca);
+      assert.ok(proximo);
+      atual=proximo;
+    }
+    assert.equal(ocupacao(atual),VOLTA);
+    assert.equal(encaixar(atual,6),null);
+  }
+  assert.equal(encaixar([2,3],4),null);
+  assert.deepEqual(encaixar([2,4],4),[2,4,4]);
+});
+
+teste("frações: representação gráfica de zero, inteiro e além da unidade", () => {
+  assert.deepEqual(fatias([0,3]),[[false,false,false]]);
+  assert.deepEqual(fatias([4,4]),[[true,true,true,true]]);
+  assert.deepEqual(fatias([5,4]),[[true,true,true,true],[true,false,false,false]]);
+  assert.equal(fatias([7,6]).flat().filter(Boolean).length,7);
+  assert.match(setorVolta(0,1,4),/^M 100 100 L 100 17 A 83 83 0 0 1 183 100 Z$/);
+});
+
+teste("frações: seis artigos e recursos disponíveis no sitemap", () => {
+  const urls=sitemap().map(({url})=>new URL(url).pathname);
+  for(const [slug] of ARTIGOS_FRACOES) {
+    const artigo=ARTIGOS.find((a)=>a.slug===slug);
+    assert.ok(artigo);
+    assert.equal(artigo.relacionados?.length,5);
+    assert.equal(urls.filter((u)=>u===artigo.caminho).length,1);
+  }
+  for(const p of [JOGO_FRACOES,LAB_FRACOES,PDF_FRACOES]) assert.ok(urls.includes(p),p);
+  assert.equal(TODOS_MATERIAIS.find(g=>"/apostilas/"+g.slug===PDF_FRACOES)?.arquivo,ARQUIVO_FRACOES);
+  assert.equal(produtoPorSlug("jogo-de-fracoes")?.preco,"71,90");
+  assert.equal(APOSTILAS.find(a=>a.slug==="pedaco-por-pedaco")?.preco,"R$ 9,90");
 });
 
 console.log(falhas ? `\n${falhas} teste(s) falharam.` : "\nTodos os testes passaram.");
