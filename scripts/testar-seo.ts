@@ -10,6 +10,9 @@ import { strict as assert } from "node:assert";
 import { canalDe, vendaAprovada } from "../lib/canais";
 import { ARTIGOS, tituloDe } from "../lib/guia";
 import { REF } from "../lib/guia/tipos";
+import { ARTIGOS_ANGULOS, KIT_ANGULOS, LAB_ANGULOS, PECAS_ANGULOS, tipoDeAngulo } from "../lib/angulos";
+import { produtoPorSlug } from "../lib/loja";
+import sitemap from "../app/sitemap";
 import { cartaoDe } from "../lib/linhas";
 import { APOSTILAS, KITS, TODOS_MATERIAIS } from "../lib/apostilas";
 
@@ -122,6 +125,28 @@ teste("férias: artigos de preparação destacam a apostila certa e a coleção 
   }
   assert.equal(ARTIGOS.find((x) => x.slug === "preparar-para-o-proximo-ano")!.destaque, "/apostilas-de-ferias");
   for (const k of KITS.filter((x) => x.ferias)) assert.ok(!k.video || (k.video.src && k.video.poster && /^\d{4}-\d{2}-\d{2}$/.test(k.video.publicado)), `${k.slug}: vídeo incompleto`);
+});
+
+teste("ângulos: limites de classificação e pares da volta completa", () => {
+  const medidas = [0, 1, 89, 90, 91, 179, 180, 181, 359, 360];
+  assert.deepEqual(medidas.map((n) => tipoDeAngulo(n).nome), ["nulo", "agudo", "agudo", "reto", "obtuso", "obtuso", "raso", "reflexo", "reflexo", "completo"]);
+  for (const { graus } of PECAS_ANGULOS) {
+    assert.ok(PECAS_ANGULOS.some((p) => p.graus === 360 - graus));
+  }
+});
+
+teste("ângulos: cluster no guia e no sitemap, preço e destino do catálogo", () => {
+  const urls = sitemap().map(({ url }) => new URL(url).pathname);
+  for (const { slug } of ARTIGOS_ANGULOS) {
+    const artigo = ARTIGOS.find((a) => a.slug === slug);
+    assert.ok(artigo);
+    assert.equal(artigo.relacionados?.length, ARTIGOS_ANGULOS.length - 1);
+    assert.equal(urls.filter((url) => url === artigo.caminho).length, 1);
+  }
+  assert.ok(urls.includes(KIT_ANGULOS) && urls.includes(LAB_ANGULOS));
+  const produto = produtoPorSlug("kit-de-angulos");
+  assert.equal(produto?.preco, "59,90");
+  assert.equal(produto?.shopee, "https://shopee.com.br/product/1933090137/58274897604/");
 });
 
 console.log(falhas ? `\n${falhas} teste(s) falharam.` : "\nTodos os testes passaram.");
