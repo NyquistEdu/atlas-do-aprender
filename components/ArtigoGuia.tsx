@@ -89,10 +89,11 @@ function Bloco({ s, children }: { s: Secao; children?: ReactNode }) {
  * ajuda, perguntas frequentes, referências, autoria e conteúdos relacionados.
  * Os pontos de extensão permitem blocos próprios da página, como temas do ano e exemplos visuais.
  */
-export default function ArtigoGuia({ a, depoisDaExplicacao, depoisDosExemplos, migalha }: {
+export default function ArtigoGuia({ a, depoisDaExplicacao, depoisDosExemplos, antesDoFaq, migalha }: {
   a: Artigo;
   depoisDaExplicacao?: ReactNode;
   depoisDosExemplos?: ReactNode;
+  antesDoFaq?: ReactNode;
   migalha?: [string, string];
 }) {
   const tema = TEMAS_GUIA.find((t) => t.id === a.tema)!;
@@ -172,6 +173,8 @@ export default function ArtigoGuia({ a, depoisDaExplicacao, depoisDosExemplos, m
           <p style={{ margin: 0 }}>{a.ajuda} Os testes e materiais do Atlas são educativos: mostram onde treinar em casa e não substituem uma avaliação profissional.</p>
         </section>
       )}
+
+      {antesDoFaq}
 
       {a.faq && a.faq.length > 0 && (<>
         <h2 className="ini-h">Perguntas frequentes</h2>

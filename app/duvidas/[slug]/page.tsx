@@ -6,6 +6,7 @@ import { DUVIDAS, duvida } from "@/lib/duvidas";
 import { MATERIAS, SLUG, TRILHAS, anoSlug, type Materia } from "@/lib/data";
 import { apostilaDoTema } from "@/lib/apostilas";
 import ExemploFluencia from "./ExemploFluencia";
+import { CaminhosLeitura, EscolaEApostila } from "./LeituraTerceiroAno";
 
 type P = { params: { slug: string } };
 export const generateStaticParams = () => DUVIDAS.map((d) => ({ slug: d.slug }));
@@ -46,9 +47,11 @@ function TemasDoAno({ ano }: { ano: string }) {
 export default function Pagina({ params }: P) {
   const d = duvida(params.slug);
   if (!d) notFound();
+  const terceiroAno = d.slug === "crianca-no-3-ano-nao-sabe-ler";
   return <ArtigoGuia
     a={d}
     depoisDaExplicacao={d.ano ? <TemasDoAno ano={d.ano} /> : undefined}
-    depoisDosExemplos={d.slug === "quantas-palavras-por-minuto" ? <ExemploFluencia /> : undefined}
+    depoisDosExemplos={terceiroAno ? <CaminhosLeitura /> : d.slug === "quantas-palavras-por-minuto" ? <ExemploFluencia /> : undefined}
+    antesDoFaq={terceiroAno ? <EscolaEApostila /> : undefined}
   />;
 }
