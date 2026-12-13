@@ -108,6 +108,8 @@ export default function Privacidade() {
         pessoas compraram e quantas voltaram a comprar, sem saber quem são.
       </p>
 
+      <p>Nos guias e no Laboratório de Ângulos, contamos de forma agrupada as visitas, o uso do simulador, os downloads iniciados e os cliques na recomendação do kit e no link para a Shopee. O QR Code do PDF identifica que a visita veio do material impresso. Essas contagens não guardam os ângulos escolhidos nem as respostas dos exercícios. O clique para a Shopee é registrado como saída para a loja.</p>
+
       <h3 className="ini-h">Cadastro e diário</h3>
       <p>
         Para marcar temas, livros e usar o diário, você entra com seu e-mail. Guardamos o e-mail, os nomes que você der

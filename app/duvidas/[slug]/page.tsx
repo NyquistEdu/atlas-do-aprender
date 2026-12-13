@@ -6,6 +6,8 @@ import { DUVIDAS, duvida } from "@/lib/duvidas";
 import { MATERIAS, SLUG, TRILHAS, anoSlug, type Materia } from "@/lib/data";
 import { apostilaDoTema } from "@/lib/apostilas";
 import ExemploFluencia from "./ExemploFluencia";
+import { ARTIGOS_ANGULOS } from "@/lib/angulos";
+import { FigurasArtigoAngulos, RecursosArtigoAngulos } from "@/components/angulos/RecursosAngulos";
 import { CaminhosLeitura, EscolaEApostila } from "./LeituraTerceiroAno";
 
 type P = { params: { slug: string } };
@@ -47,6 +49,8 @@ function TemasDoAno({ ano }: { ano: string }) {
 export default function Pagina({ params }: P) {
   const d = duvida(params.slug);
   if (!d) notFound();
+  const angulos = ARTIGOS_ANGULOS.findIndex(({ slug }) => slug === d.slug);
+  if (angulos >= 0) return <ArtigoGuia a={d} depoisDaExplicacao={<FigurasArtigoAngulos indice={angulos} />} antesDoFaq={<RecursosArtigoAngulos indice={angulos} />} />;
   const terceiroAno = d.slug === "crianca-no-3-ano-nao-sabe-ler";
   return <ArtigoGuia
     a={d}
