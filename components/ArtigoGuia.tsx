@@ -115,7 +115,7 @@ export default function ArtigoGuia({ a, depoisDaExplicacao, depoisDosExemplos, a
           author: autoria === AUTORA ? autoraJsonLd() : { "@type": "Person", name: autoria }, dateModified: a.atualizado, ...(a.publicado ? { datePublished: a.publicado } : {}),
           publisher: { "@type": "Organization", "@id": url("/") + "/#org", name: "Atlas do Aprender", url: url("/"), logo: { "@type": "ImageObject", url: url("/logo.png") } },
           mainEntityOfPage: url(a.caminho), image: url(a.ilustracao?.src ?? "/og-v2.png"),
-          ...(a.referencias?.length ? { citation: a.referencias.map((r) => ({ "@type": "CreativeWork", name: r.titulo, author: r.autor, datePublished: r.ano, url: r.url })) } : {}),
+          ...(a.referencias?.length ? { citation: a.referencias.map((r) => ({ "@type": "CreativeWork", name: r.titulo, author: r.autor, ...(/^\d{4}$/.test(r.ano) ? { datePublished: r.ano } : {}), url: r.url })) } : {}),
         },
         ...(a.faq?.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", url: url(a.caminho), mainEntity: a.faq.map(([q, r]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: r } })) }] : []),
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [

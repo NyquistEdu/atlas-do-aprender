@@ -6,6 +6,8 @@
  * vazio simplesmente não aparece. Para publicar um artigo novo, veja lib/guia/LEIA-ME.md.
  */
 
+import { BNCC_ANGULOS, REFERENCIA_ANGULOS } from "@/lib/angulos";
+
 export type TemaGuia = "alfabetizacao" | "fluencia" | "trocas" | "matematica" | "anos" | "rotina" | "ferias";
 
 export const TEMAS_GUIA: { id: TemaGuia; nome: string; emoji: string; desc: string }[] = [
@@ -85,6 +87,8 @@ export const autoraJsonLd = () => ({
 
 /** Referências já conferidas, para reaproveitar entre artigos. */
 export const REF = {
+  bnccAngulos: BNCC_ANGULOS,
+  geometriaOpenLearn: REFERENCIA_ANGULOS,
   bncc: { autor: "Brasil. Ministério da Educação", ano: "2018", titulo: "Base Nacional Comum Curricular", fonte: "Brasília: MEC", url: "https://basenacionalcomum.mec.gov.br/" },
   pna: { autor: "Brasil. Ministério da Educação, Secretaria de Alfabetização", ano: "2019", titulo: "PNA: Política Nacional de Alfabetização", fonte: "Brasília: MEC/SEALF", url: "https://siteal.iiep.unesco.org/sites/default/files/sit_accion_files/10078.pdf" },
   nrp: { autor: "National Reading Panel", ano: "2000", titulo: "Teaching Children to Read: An Evidence-Based Assessment of the Scientific Research Literature on Reading and Its Implications for Reading Instruction", fonte: "NICHD, NIH Pub. No. 00-4769", url: "https://www.nichd.nih.gov/publications/pubs/nrp/pages/smallbook.aspx" },

@@ -18,7 +18,14 @@ import sensoNumerico from "./senso-numerico";
 import tabuada from "./como-ensinar-a-tabuada";
 import dificuldadeMatematica from "./dificuldade-em-matematica";
 
+import ensinarAngulos from "./como-ensinar-angulos-para-criancas";
+import atividadesAngulos from "./atividades-sobre-angulos-4-ano";
+import planoAngulos from "./plano-de-aula-angulos-4-ano";
+import materiaisAngulos from "./ensinar-angulos-com-materiais-manipulaveis";
+import tiposAngulos from "./tipos-de-angulos";
+
 export const NOVOS: Artigo[] = [
+  ensinarAngulos, atividadesAngulos, planoAngulos, materiaisAngulos, tiposAngulos,
   ferias, proximoAno, revisar2, revisar3, revisar4, revisar5,
   alfabetizarEmCasa, estaAlfabetizado, palavrasPorMinuto, bED,
   adicaoSubtracao, sensoNumerico, tabuada, dificuldadeMatematica,
