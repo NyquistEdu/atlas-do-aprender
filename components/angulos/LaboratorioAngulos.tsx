@@ -42,6 +42,7 @@ export default function LaboratorioAngulos() {
     if (e.button !== 0 || arrasto.current) return;
     const anterior = posicao(e);
     if (anterior === null) return;
+    e.preventDefault();
     const pegouHaste = (e.target as SVGElement).dataset.haste === "movel";
     const valor = pegouHaste ? graus : anterior;
     arrasto.current = { id: e.pointerId, anterior, valor };

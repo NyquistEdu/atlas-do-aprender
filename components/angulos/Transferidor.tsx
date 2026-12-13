@@ -28,7 +28,7 @@ export default function Transferidor({ graus, circular, rotulo, onPointerDown, o
 
   return (
     <svg viewBox={`${inicio} ${inicio} ${lado} ${lado}`} role="img" aria-label={rotulo}
-      style={onPointerDown ? { touchAction: "none", cursor: "grab" } : undefined}
+      style={onPointerDown ? { touchAction: "none", userSelect: "none", cursor: "grab" } : undefined}
       onPointerDown={onPointerDown} onPointerMove={onPointerMove}
       onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd} onLostPointerCapture={onPointerEnd}>
       <circle cx="160" cy="160" r={circular ? 154 : 109} fill="#fffdf8" stroke="#b9cbd9" strokeWidth="1.5" />
