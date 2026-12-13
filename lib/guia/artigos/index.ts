@@ -24,7 +24,15 @@ import planoAngulos from "./plano-de-aula-angulos-4-ano";
 import materiaisAngulos from "./ensinar-angulos-com-materiais-manipulaveis";
 import tiposAngulos from "./tipos-de-angulos";
 
+import ensinarFracoes from "./como-ensinar-fracoes";
+import fracoes3 from "./atividades-fracoes-3-ano";
+import fracoes4 from "./atividades-fracoes-4-ano";
+import fracoes5 from "./atividades-fracoes-5-ano";
+import equivalentes from "./como-ensinar-fracoes-equivalentes";
+import planoFracoes from "./plano-de-aula-fracoes";
+
 export const NOVOS: Artigo[] = [
+  ensinarFracoes, fracoes3, fracoes4, fracoes5, equivalentes, planoFracoes,
   ensinarAngulos, atividadesAngulos, planoAngulos, materiaisAngulos, tiposAngulos,
   ferias, proximoAno, revisar2, revisar3, revisar4, revisar5,
   alfabetizarEmCasa, estaAlfabetizado, palavrasPorMinuto, bED,

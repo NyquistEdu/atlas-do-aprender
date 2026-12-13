@@ -11,6 +11,8 @@ import Programa from "@/components/Programa";
 import PaginaFerias from "@/components/PaginaFerias";
 import { GuiaFamilia, ProximoPasso, Sequencia } from "@/components/Sequencia";
 import BaixarComLogin from "@/components/BaixarComLogin";
+import { RecomendarFracoes } from "@/components/fracoes/RecursosFracoes";
+import { APOSTILA_FRACOES, PDF_FRACOES } from "@/lib/fracoes";
 import { url, jsonLd } from "@/lib/seo";
 import { emBreve } from "@/lib/emBreve";
 
@@ -42,10 +44,11 @@ export function generateMetadata({ params }: P): Metadata {
 }
 
 function PaginaGratuito({ g }: { g: Gratuito }) {
+  const cadernoFracoes = "/apostilas/" + g.slug === PDF_FRACOES;
   const kit = kitDoTreino(g);
   const baixar = kit
     ? <Link className="btn" href={`/apostilas/${kit.slug}`}>Vem no kit · {kit.preco}</Link>
-    : <BaixarComLogin href={g.arquivo} nome={g.nomeArquivo} titulo={g.titulo} />;
+    : <BaixarComLogin href={g.arquivo} nome={g.nomeArquivo} titulo={g.titulo} exigirConta={cadernoFracoes} />;
   return (
     <div className="wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
@@ -107,6 +110,7 @@ function PaginaGratuito({ g }: { g: Gratuito }) {
         ) : null;
       })()}
       {g.materia && g.ano && g.tema ? <Sequencia materia={g.materia} ano={g.ano} tema={g.tema} /> : null}
+      {cadernoFracoes && <RecomendarFracoes origem="pdf-fracoes" texto="Use o caderno para registrar as descobertas depois de dobrar papéis ou montar círculos com as peças do jogo." omitir={PDF_FRACOES} />}
       <GuiaFamilia slug={g.slug} />
       <Programa slug={g.slug} materia={g.materia} ano={g.ano} tema={g.tema} nomeTema={APOSTILAS.find((a) => a.slug === g.apostila)?.nomeTema} />
       <h3 className="ini-h">Veja algumas páginas</h3>
@@ -283,6 +287,7 @@ export default function Apostila({ params }: P) {
         </div>
       </div>
       <Sequencia materia={a.materia} ano={a.ano} tema={a.tema} />
+      {"/apostilas/" + a.slug === APOSTILA_FRACOES && <RecomendarFracoes origem="apostila-pedaco-por-pedaco" texto="Antes de resolver a página da metade ou do quarto, monte essas aberturas no tabuleiro e peça à criança que desenhe o que fez." omitir={APOSTILA_FRACOES} />}
       <GuiaFamilia slug={a.slug} />
       <section className="card">
         <h3>O que tem dentro</h3>

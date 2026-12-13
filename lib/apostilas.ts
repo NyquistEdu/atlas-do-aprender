@@ -681,6 +681,20 @@ export type Gratuito = {
 
 const TODOS_GRATUITOS: Gratuito[] = [
   {
+    slug: "atividades-de-fracoes",
+    seo: { titulo: "20 Atividades de Frações do 3º ao 5º Ano | PDF Grátis", descricao: "Caderno de frações com 20 atividades para o 3º, 4º e 5º ano. Identifique, desenhe, compare, encontre equivalências e resolva problemas, com gabarito." },
+    titulo: "20 Atividades de Frações para o 3º, 4º e 5º Ano",
+    subtitulo: "Da primeira partilha à reta numérica, com gabarito comentado",
+    paginas: 10,
+    arquivo: "/apostilas-pdf/20-atividades-de-fracoes.pdf",
+    nomeArquivo: "20-Atividades-de-Fracoes-Atlas-do-Aprender.pdf",
+    resumo: "Um caderno ilustrado para praticar em casa ou na sala. As atividades são identificadas por ano e passam da repartição justa à comparação e à equivalência, incluindo frações maiores que um inteiro.",
+    dentro: ["4 atividades de identificação", "4 atividades de representação", "4 comparações", "4 atividades de equivalência", "4 problemas contextualizados", "Orientações para usar materiais manipuláveis e gabarito comentado"],
+    amostras: ["Identifique as frações", "Represente em desenhos", "Encontre equivalências", "Gabarito comentado"],
+    publico: "3º ao 5º ano",
+    comoUsar: ["Comece pelas atividades do ano da criança. Separe tiras de papel ou tampinhas e peça que ela mostre a partilha antes de responder.", "O download é gratuito. Entre com seu e-mail para salvar o caderno. Confira as estratégias da criança com o gabarito depois."],
+  },
+  {
     slug: "treino-t-ou-d",
     seo: { titulo: "Atividades Troca de T e D – 30 Folhas Grátis para Imprimir", descricao: "30 folhas para a criança parar de trocar o T pelo D: o truque da mão na garganta, pares de palavras, ditados e frases. PDF grátis com gabarito." },
     titulo: "Treino Diário · T ou D?",

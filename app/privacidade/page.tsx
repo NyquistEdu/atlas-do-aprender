@@ -110,6 +110,8 @@ export default function Privacidade() {
 
       <p>Nos guias e no Laboratório de Ângulos, contamos de forma agrupada as visitas, o uso do simulador, os downloads iniciados e os cliques na recomendação do kit e no link para a Shopee. O QR Code do PDF identifica que a visita veio do material impresso. Essas contagens não guardam os ângulos escolhidos nem as respostas dos exercícios. O clique para a Shopee é registrado como saída para a loja.</p>
 
+      <p>No Laboratório de Frações, contamos os modos iniciados e os desafios concluídos em totais agrupados. Também contamos as visitas aos guias e aos materiais, os downloads iniciados e os cliques nos links do jogo e da apostila. O QR Code do PDF identifica a origem da visita e o clique para o Mercado Livre é registrado como saída para a loja. As contagens não guardam as respostas dos exercícios.</p>
+
       <h3 className="ini-h">Cadastro e diário</h3>
       <p>
         Para marcar temas, livros e usar o diário, você entra com seu e-mail. Guardamos o e-mail, os nomes que você der

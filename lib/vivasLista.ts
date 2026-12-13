@@ -1,5 +1,6 @@
 /** Laboratórios publicados (página /vivas e painel). slug vazio = em breve. */
 export const VIVAS = [
+  { slug: "fracoes", titulo: "Laboratório de Frações", tema: "Matemática · 3º, 4º e 5º ano", desc: "Monte, compare e encontre frações equivalentes na reta numérica", e: "🍕", livre: true },
   { slug: "angulos", titulo: "Laboratório de Ângulos", tema: "Matemática · 4º e 5º ano", desc: "Meça aberturas, classifique ângulos e complete 360°", e: "📐", livre: true },
   { slug: "divide-ai", titulo: "Divide Aí!", tema: "Matemática · 3º ano · Fase 2", desc: "Repartir, agrupar e o que sobra", e: "🍪", livre: true },
   { slug: "brincar-com-as-palavras", titulo: "Brincar com as Palavras", tema: "Português · Alfabetização · Fase 1", desc: "Rimas e sílabas", e: "🚂", livre: true },

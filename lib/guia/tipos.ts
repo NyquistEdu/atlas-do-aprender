@@ -7,6 +7,7 @@
  */
 
 import { BNCC_ANGULOS, REFERENCIA_ANGULOS } from "@/lib/angulos";
+import { BNCC_FRACOES } from "@/lib/fracoes";
 
 export type TemaGuia = "alfabetizacao" | "fluencia" | "trocas" | "matematica" | "anos" | "rotina" | "ferias";
 
@@ -88,6 +89,7 @@ export const autoraJsonLd = () => ({
 /** Referências já conferidas, para reaproveitar entre artigos. */
 export const REF = {
   bnccAngulos: BNCC_ANGULOS,
+  bnccFracoes: BNCC_FRACOES,
   geometriaOpenLearn: REFERENCIA_ANGULOS,
   bncc: { autor: "Brasil. Ministério da Educação", ano: "2018", titulo: "Base Nacional Comum Curricular", fonte: "Brasília: MEC", url: "https://basenacionalcomum.mec.gov.br/" },
   pna: { autor: "Brasil. Ministério da Educação, Secretaria de Alfabetização", ano: "2019", titulo: "PNA: Política Nacional de Alfabetização", fonte: "Brasília: MEC/SEALF", url: "https://siteal.iiep.unesco.org/sites/default/files/sit_accion_files/10078.pdf" },
