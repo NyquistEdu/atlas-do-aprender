@@ -387,7 +387,7 @@
   "idade": "6 a 10 anos",
   "tm": "30 minutos",
   "nivel": 1,
-  "adulto": "Por perto",
+  "adulto": "Faz os furos",
   "sujeira": "Pouca",
   "ideia": "Equilíbrio e comparação de massas",
   "mat": [
@@ -401,18 +401,21 @@
   "comprar": "",
   "palpite": "Uma borracha pesa mais ou menos do que 10 clipes?",
   "st": [
-   "Faça dois furinhos opostos na borda de cada copinho e amarre dois barbantes, formando uma alça.",
-   "Pendure um copinho em cada ponta do cabide.",
-   "Pendure o cabide numa maçaneta ou num gancho. Se ficar torto vazio, prenda fita no lado mais leve até equilibrar.",
-   "Coloque um objeto num copinho e vá colocando clipes no outro até o cabide ficar reto.",
-   "Anote: a borracha pesa ___ clipes. Repita com os outros objetos e ordene do mais leve ao mais pesado."
+   "Peça ao adulto para fazer dois furos opostos perto da borda de cada copinho. Amarre um barbante em cada furo e junte as pontas livres para formar duas alças iguais.",
+   "Pendure um copinho em cada ponta do cabide, à mesma distância do meio. Apoie o gancho do cabide num gancho firme e deixe os copinhos livres, sem encostar em nada.",
+   "Confira se o cabide fica reto com os copinhos vazios. Se um lado subir, confira as alças e ajuste com pedacinhos de fita no lado mais leve até equilibrar.",
+   "Coloque a borracha em um copinho. No outro, adicione clipes iguais, um por vez. Espere o cabide parar a cada tentativa.",
+   "Anote quantos clipes deixaram o cabide reto ou quase reto. Se a inclinação trocar de lado, anote entre quais contagens isso aconteceu. Repita com outros objetos e ordene do mais leve ao mais pesado."
   ],
   "ad": [],
-  "como": "Quando os dois lados têm a mesma massa, a balança fica em equilíbrio, reta. O lado mais pesado desce. Usar clipes como unidade de medida é o mesmo que fazemos com gramas, só que com uma unidade inventada.",
+  "como": "Com os copinhos à mesma distância do meio e a balança vazia já equilibrada, o lado mais pesado desce. Quando o cabide fica reto, as massas dos dois lados são parecidas. Os clipes iguais funcionam como uma unidade de medida inventada para comparar os objetos.",
   "turbine": "Pese a mesma coisa com tampinhas em vez de clipes. O número mudou? Por que é importante combinar uma unidade de medida que todo mundo usa?",
-  "seg": "Clipes e tampinhas são pequenos: longe de crianças menores de 3 anos. Pendure o cabide em lugar firme, na altura da criança.",
-  "dica": "Espere o cabide parar de balançar antes de anotar. Balança apressada mente!",
-  "foto": "cabide pendurado numa maçaneta com dois copinhos de plástico, uma borracha num e vários clipes no outro, equilibrados",
+  "seg": "Um adulto faz os furos e escolhe um gancho firme. Use só objetos leves. Mantenha clipes e tampinhas longe de crianças menores de 3 anos.",
+  "dica": "Compare com clipes do mesmo tamanho e espere o cabide parar de balançar antes de anotar.",
+  "foto": "cabide pendurado num gancho firme com dois copinhos de plástico para comparar uma borracha e clipes",
+  "fotoAlt": "Balança caseira com um cabide turquesa e dois copinhos transparentes suspensos por barbantes, um com uma borracha e o outro com clipes",
+  "guiaPdf": "/mao-na-massa/balanca-de-cabide.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
   "temas": [
    "mat3-3",
    "mat1-2"
