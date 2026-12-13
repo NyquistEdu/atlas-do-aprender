@@ -8,9 +8,9 @@ import { PIXEL_OPENAI_ATIVO } from "@/lib/pixelOpenAI";
 import { PreferenciasOpenAI } from "./OpenAIAdsPixel";
 
 export default function Footer() {
-  const { email, whatsapp, instagram } = CONTATO;
+  const { email, whatsapp, instagram, youtube } = CONTATO;
   const assunto = encodeURIComponent("Sugestão para o Atlas do Aprender");
-  const temContato = !!(email || whatsapp || instagram);
+  const temContato = !!(email || whatsapp || instagram || youtube);
   return (
     <footer className="credit">
       <div className="wrap largo" style={{ display: "grid", gap: 16 }}>
@@ -28,6 +28,9 @@ export default function Footer() {
               )}
               {instagram && (
                 <a className="btn small ghost" href={`https://instagram.com/${instagram}`} target="_blank" rel="noopener noreferrer">Instagram @{instagram}</a>
+              )}
+              {youtube && (
+                <a className="btn small ghost" href={youtube} target="_blank" rel="noopener noreferrer">YouTube</a>
               )}
             </div>
           </div>
