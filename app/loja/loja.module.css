@@ -1,0 +1,274 @@
+.loja {
+  row-gap: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.abertura {
+  padding: clamp(.25rem, 2.5vw, 1.4rem) 0 .3rem;
+}
+
+.abertura h1,
+.secao h2 {
+  margin: 0 0 .55rem;
+}
+
+.abertura p {
+  margin: 0;
+}
+
+.secao {
+  min-width: 0;
+}
+
+.secao h2 {
+  font-family: var(--f-disp);
+  font-size: clamp(1.45rem, 3.4vw, 2rem);
+  line-height: 1.2;
+}
+
+.destaques,
+.grade {
+  display: grid;
+  gap: clamp(.65rem, 2vw, 1.15rem);
+}
+
+.destaques {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: .85rem;
+}
+
+.destaque {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(.85rem, 2vw, 1.25rem);
+  padding: clamp(.9rem, 2.25vw, 1.25rem);
+  background: var(--fundo-destaque);
+  color: #1d2433;
+  border: 1.5px solid #1d2433;
+  border-radius: 1.2rem;
+  box-shadow: 3px 4px 0 #efb33d;
+}
+
+.fracoes { --fundo-destaque: #f9e4b9; }
+
+.angulos {
+  --fundo-destaque: #dceded;
+  box-shadow: 3px 4px 0 #76a9aa;
+}
+
+.media {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-width: 0;
+  aspect-ratio: 1;
+  background: var(--paper);
+}
+
+.destaque .media {
+  border-radius: .75rem;
+}
+
+.media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.destaqueTexto h3,
+.ficha h3 {
+  margin: 0;
+  font-family: var(--f-disp);
+  font-size: 1.25rem;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.destaqueTexto p {
+  margin: .45rem 0;
+  line-height: 1.4;
+}
+
+.destaque .verJogo {
+  margin: .15rem 0 .45rem;
+  background: #1d2433;
+  color: #fff8ec;
+  border-color: #1d2433;
+}
+
+.linkLab {
+  display: block;
+  color: #1d2433;
+  font-size: .88rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .55rem .85rem;
+  margin: .8rem 0 1rem;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.filtros button {
+  min-height: 44px;
+  padding: .35rem .8rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--ink);
+  border-radius: 2rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filtros button[aria-pressed="true"] {
+  background: #f8ce79;
+  color: #1d2433;
+}
+
+.loja :is(a, button):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.destaque a:focus-visible {
+  outline-color: #1d2433;
+}
+
+.contagem,
+.nota {
+  color: var(--soft);
+  font-size: .9rem;
+  margin: 0;
+}
+
+.grade {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.item {
+  display: grid;
+  min-width: 0;
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  scroll-margin-top: 8.5rem;
+}
+
+.cartao .media {
+  aspect-ratio: 1.25;
+  padding: .6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.icone {
+  font-size: clamp(3rem, 9vw, 5.25rem);
+}
+
+.ficha {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: .35rem;
+  padding: clamp(.65rem, 2vw, 1rem);
+}
+
+.idade,
+.descricao {
+  margin: 0;
+  line-height: 1.35;
+  font-size: .92rem;
+}
+
+.idade {
+  color: var(--soft);
+}
+
+.idade:first-letter {
+  text-transform: uppercase;
+}
+
+.rodapeFicha {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .35rem;
+  margin-top: auto;
+  padding-top: .35rem;
+}
+
+.preco {
+  font-size: 1.2rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.verJogo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+}
+
+@media (max-width: 940px) {
+  .grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 670px) {
+  .destaques {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .destaque {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr);
+  }
+
+  .destaque .verJogo {
+    padding-inline: .55rem;
+  }
+
+  .ficha h3 {
+    font-size: 1.03rem;
+  }
+
+  .verJogo {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 350px) {
+  .destaque {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: .65rem;
+  }
+
+  .destaqueTexto h3 {
+    font-size: 1.05rem;
+  }
+
+  .destaqueTexto p:not(.preco) {
+    font-size: .9rem;
+  }
+}
