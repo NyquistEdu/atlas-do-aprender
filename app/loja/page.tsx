@@ -1,81 +1,94 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { LOJA } from "@/lib/loja";
-import { MATERIAS, SLUG, anoSlug, TRILHAS } from "@/lib/data";
-import { anoNome } from "@/lib/apostilas";
-import BotaoLoja from "@/components/BotaoLoja";
-import { CONTATO } from "@/lib/contato";
+import { LOJA, produtoPorSlug, type ProdutoLoja } from "@/lib/loja";
+import { LAB_ANGULOS } from "@/lib/angulos";
+import { LAB_FRACOES } from "@/lib/fracoes";
+import CatalogoLoja, { type Assunto } from "./CatalogoLoja";
+import styles from "./loja.module.css";
 
 export const metadata: Metadata = {
-  title: "Jogos educativos para comprar: frações, contas e corpo humano",
-  description: "Jogos educativos criados pelo Atlas do Aprender para usar junto com as trilhas: frações, dominó matemático, spinner de contas e esqueleto 3D. Compra segura pelo Mercado Livre.",
+  title: "Loja de jogos educativos do Atlas do Aprender",
+  description: "Encontre jogos educativos de matemática, letras e corpo humano. Compare preços e conheça os kits de frações e de ângulos em 3D.",
   alternates: { canonical: "/loja" },
 };
 
-/** Botão de compra (com o preço, quando informado): logo abaixo das fotos e de novo no fim do cartão. */
-function comprar(p: (typeof LOJA)[number]) {
-  return (
-    <div className="loja-comprar" style={{ marginTop: 0 }}>
-      {p.preco && <p className="loja-preco">R$ {p.preco}</p>}
-      <div className="row">
-        {p.mercadoLivre && <BotaoLoja slug={p.slug} loja="mercadolivre" href={p.mercadoLivre} rotulo="Ver no Mercado Livre" />}
-        {p.shopee && <BotaoLoja slug={p.slug} loja="shopee" href={p.shopee} rotulo="Ver na Shopee" ghost={!!p.mercadoLivre} />}
+const VITRINE: Record<string, { nome: string; descricao: string }> = {
+  "jogo-de-fracoes": { nome: "Jogo de Frações em 3D", descricao: "Monte inteiros e compare frações com seis círculos de encaixe." },
+  "kit-de-angulos": { nome: "Kit de Ângulos de 0° a 360°", descricao: "Encaixe peças para comparar aberturas e completar uma volta inteira." },
+  "domino-matematico": { nome: "Dominó Matemático", descricao: "Some ou subtraia para encontrar a peça que encaixa." },
+  giragenio: { nome: "GiraGênio da Tabuada", descricao: "Gire as engrenagens e resolva contas de multiplicar e dividir." },
+  "esqueleto-3d": { nome: "Esqueleto Humano em 3D", descricao: "Monte o esqueleto e descubra como os ossos se encaixam." },
+  "quebra-cabeca-deslizante-natal": { nome: "Quebra-Cabeças de Natal", descricao: "Deslize as peças para montar o Papai Noel e o elfo." },
+  "quebra-cabeca-deslizante-numeros-e-letras": { nome: "Quebra-Cabeça de Números e Letras", descricao: "Coloque letras de um lado e números do outro em ordem." },
+};
+
+const DESTAQUES = [
+  { slug: "jogo-de-fracoes", lab: LAB_FRACOES, textoLab: "Testar frações no laboratório", classe: styles.fracoes },
+  { slug: "kit-de-angulos", lab: LAB_ANGULOS, textoLab: "Testar ângulos no laboratório", classe: styles.angulos },
+];
+
+function assuntos(produto: ProdutoLoja): Assunto[] {
+  const areas = new Set([produto.area, ...produto.temas.map(([materia]) => materia)]);
+  return [areas.has("mat") && "matematica", areas.has("por") && "letras", areas.has("cie") && "corpo"]
+    .filter((assunto): assunto is Assunto => Boolean(assunto));
+}
+
+function ImagemJogo({ produto, destaque = false }: { produto: ProdutoLoja; destaque?: boolean }) {
+  return <div className={styles.media}>
+    {produto.fotos ? <Image src={`/loja/${produto.slug}.webp`} width={800} height={800}
+      alt={produto.nome}
+      sizes={destaque ? "(max-width: 670px) 94vw, (max-width: 1100px) 24vw, 220px" : "(max-width: 670px) 46vw, (max-width: 940px) 46vw, 360px"} />
+      : <span className={styles.icone} aria-hidden="true">{produto.emoji}</span>}
+  </div>;
+}
+
+function FichaCurta({ produto }: { produto: ProdutoLoja }) {
+  const { nome, descricao } = VITRINE[produto.slug] ?? { nome: produto.nome, descricao: produto.trabalha[0] };
+  return <article id={produto.slug} className={styles.cartao}>
+    <ImagemJogo produto={produto} />
+    <div className={styles.ficha}>
+      <h3>{nome}</h3>
+      <p className={styles.idade}>{produto.idade}</p>
+      <p className={styles.descricao}>{descricao}</p>
+      <div className={styles.rodapeFicha}>
+        {produto.preco && <strong className={styles.preco}>R$ {produto.preco}</strong>}
+        <Link className={`btn small ${styles.verJogo}`} href={`/loja/${produto.slug}`} aria-label={`Ver jogo: ${nome}`}>Ver jogo</Link>
       </div>
     </div>
-  );
+  </article>;
 }
 
 export default function Loja() {
-  return (
-    <div className="wrap largo">
-      <p className="eyebrow-i">Para pegar com a mão</p>
-      <h1 className="hero-t">Jogos do Atlas</h1>
-      <p className="lead">Jogos que criamos para usar junto com as trilhas do Atlas: frações que se encaixam, contas que viram partida e um esqueleto para montar. Cada um diz o que trabalha, em que tema entra e como aproveitar.</p>
-      <p className="meta">A compra é feita no Mercado Livre ou na Shopee, com pagamento protegido, frete e troca pela própria plataforma.</p>
+  const itens = LOJA.map((produto) => ({ slug: produto.slug, assuntos: assuntos(produto), cartao: <FichaCurta produto={produto} /> }));
+  return <div className={`wrap largo ${styles.loja}`}>
+    <header className={styles.abertura}>
+      <h1 className="hero-t">Loja do Atlas</h1>
+      <p className="lead">Jogos educativos para explorar matemática, letras e o corpo humano em casa ou na sala de aula.</p>
+    </header>
 
-      <div className="vitrine loja">
-        {LOJA.map((p) => (
-          <article className="produto" id={p.slug} key={p.slug} style={{ ["--sc" as string]: `var(--${p.area})` }}>
-            <div className="produto-capa">
-              {p.fotos ? (
-                <div className="loja-fotos" tabIndex={p.fotos > 1 ? 0 : undefined} aria-label={p.fotos > 1 ? `${p.fotos} fotos, role para o lado` : undefined}>
-                  {Array.from({ length: p.fotos }, (_, i) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img key={i} src={`/loja/${p.slug}${i ? `-${i + 1}` : ""}.webp`} alt={i ? `${p.nome}, foto ${i + 1}` : p.nome} width={800} height={800} loading="lazy" />
-                  ))}
-                </div>
-              ) : (
-                <div className="loja-capa" aria-hidden="true">{p.emoji}</div>
-              )}
+    <section aria-labelledby="loja-destaques" className={styles.secao}>
+      <h2 id="loja-destaques">Em destaque</h2>
+      <div className={styles.destaques}>
+        {DESTAQUES.map(({ slug, lab, textoLab, classe }) => {
+          const produto = produtoPorSlug(slug);
+          if (!produto) return null;
+          const { nome, descricao } = VITRINE[slug];
+          return <article key={slug} className={`${styles.destaque} ${classe}`}>
+            <ImagemJogo produto={produto} destaque />
+            <div className={styles.destaqueTexto}>
+              <h3>{nome}</h3>
+              <p>{descricao}</p>
+              {produto.preco && <p className={styles.preco}>R$ {produto.preco}</p>}
+              <Link className={`btn small ${styles.verJogo}`} href={`/loja/${slug}`} aria-label={`Conhecer ${nome}`}>Conhecer o jogo</Link>
+              <Link className={styles.linkLab} href={lab}>{textoLab} grátis <span aria-hidden="true">↗</span></Link>
             </div>
-            {(p.fotos || 0) > 1 && <p className="meta loja-dica">Arraste a foto para o lado: são {p.fotos} fotos →</p>}
-            <div className="produto-info loja-comprar-topo">{comprar(p)}</div>
-            <div className="produto-info">
-              <span className="meta">{MATERIAS[p.area]} · {p.idade}</span>
-              <h3><Link href={`/loja/${p.slug}`}>{p.nome}</Link></h3>
-              <p style={{ margin: 0 }}>{p.resumo}</p>
-              <ul className="dentro">{p.trabalha.map((t) => <li key={t}>{t}</li>)}</ul>
-              <p className="meta" style={{ margin: 0 }}><b>Como aproveitar:</b> {p.comoUsar}</p>
-              <p className="meta" style={{ margin: 0 }}>
-                <b>Entra nos temas:</b>{" "}
-                {p.temas.map(([m, a, t], i) => (
-                  <span key={`${m}${a}${t}`}>
-                    {i > 0 && " · "}
-                    <Link href={`/trilhas/${SLUG[m]}/${anoSlug(a)}#tema-${t}`}>{TRILHAS[m][a]?.[t - 1]?.t} ({anoNome(a)})</Link>
-                  </span>
-                ))}
-              </p>
-              {comprar(p)}
-            </div>
-          </article>
-        ))}
+          </article>;
+        })}
       </div>
+    </section>
 
-      <div className="feedback">
-        <p className="feedback-t">Jogo não substitui conversa</p>
-        <p>O jogo funciona melhor com um adulto por perto nas primeiras partidas: perguntando, deixando a criança explicar como pensou e voltando ao assunto da trilha. Depois, ela joga sozinha ou com os irmãos.</p>
-        <p className="note">Tem um jogo que faria falta na sua casa? <a href={`mailto:${CONTATO.email}`}>Escreva para a gente</a>.</p>
-      </div>
-    </div>
-  );
+    <CatalogoLoja itens={itens} />
+    <p className={styles.nota}>A compra é feita pelo Mercado Livre ou pela Shopee. Pagamento, frete e trocas são tratados pela plataforma do anúncio.</p>
+  </div>;
 }
