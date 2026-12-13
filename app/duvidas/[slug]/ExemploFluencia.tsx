@@ -30,6 +30,7 @@ export default function ExemploFluencia() {
         <p className={styles.resultado}><strong>54</strong><span>palavras corretas por minuto</span></p>
       </div>
       <p className={styles.precisao}><b>Precisão de 93%</b> · 54 palavras corretas entre as 58 lidas.</p>
+      <p className={styles.precisao}><b>E 54 é bom?</b> Num 2º ano, ainda fica abaixo da referência de 65 palavras por minuto: é sinal para seguir treinando com a leitura repetida, um pouco por dia.</p>
       <p className={styles.lembrete}><b>Compare a criança com ela mesma ao longo do tempo.</b> Depois da leitura, converse sobre o que ela entendeu da história.</p>
     </figure>
   );

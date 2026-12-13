@@ -34,12 +34,14 @@
 }
 
 .erro {
-  padding: 0 2px;
+  padding: 0 3px;
   border-radius: 3px;
-  background: var(--por-bg);
+  background: color-mix(in srgb, var(--por) 22%, transparent);
   color: var(--ink);
-  text-decoration: underline dotted var(--por);
+  text-decoration: underline 2px var(--por);
   text-underline-offset: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .fim {
