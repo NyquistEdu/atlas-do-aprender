@@ -12,6 +12,7 @@ import { AmazonLivro } from "@/components/Amazon";
 import { APOSTILAS, apostilaDoTema, kitDoTreino, treinoDoTemaComKit } from "@/lib/apostilas";
 import { fichaDoItem, fichasDoTema } from "@/lib/maoNaMassaTemas";
 import { jogosDoTema } from "@/lib/loja";
+import { LinksFracoes } from "@/components/fracoes/RecursosFracoes";
 import { chefaoDoTema } from "@/lib/chefoes";
 import ChefaoTema from "@/components/ChefaoTema";
 import { url, jsonLd } from "@/lib/seo";
@@ -97,11 +98,12 @@ export default function Trilha({ params }: P) {
                   </Link>
                 )}
                 {jgs.map((j) => (
-                  <Link className="jogo-tema" key={j.slug} href={`/loja/${j.slug}`}>
+                  <Link className="jogo-tema" key={j.slug} href={`/loja/${j.slug}`} data-rec={j.slug === "jogo-de-fracoes" ? `trilha-matematica-${y}` : undefined}>
                     <i aria-hidden="true">{j.emoji}</i>
                     <div><b>Jogo para este tema: {j.nome}</b><span>Feito pelo Atlas, à venda no Mercado Livre · ver como usar</span></div>
                   </Link>
                 ))}
+                {jgs.some((j) => j.slug === "jogo-de-fracoes") && <LinksFracoes origem={`trilha-matematica-${y}`} />}
                 {th.l?.length ? (
                   <details className="books books-fechado">
                     <summary>

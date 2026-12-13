@@ -33,11 +33,11 @@ export const LOJA: ProdutoLoja[] = [
   {
     slug: "jogo-de-fracoes",
     seo: {
-      titulo: "Jogo de frações 3D para 3º ao 5º ano",
+      titulo: "Jogo Educativo de Frações em 3D | 3º ao 5º Ano",
       descricao: "Tabuleiro de encaixe com o inteiro, metades, terços, quartos, quintos e sextos para a criança ver, pegar e comparar frações. Para o 3º ao 5º ano, com guia de uso ligado às trilhas de Matemática.",
     },
     bncc: [
-      { codigo: "EF03MA09", texto: "Associar a divisão por 2, 3, 4, 5, 6… às ideias de metade, terça, quarta, quinta e sexta parte." },
+      { codigo: "EF03MA09", texto: "Relacionar divisões exatas por 2, 3, 4, 5 e 10 a metade, terça, quarta, quinta e décima parte." },
       { codigo: "EF04MA09", texto: "Reconhecer as frações unitárias mais usuais (1/2, 1/3, 1/4, 1/5, 1/10 e 1/100) como unidades de medida menores que a unidade." },
       { codigo: "EF05MA04", texto: "Identificar frações equivalentes." },
     ],

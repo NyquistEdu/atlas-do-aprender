@@ -6,6 +6,7 @@ import { MATERIAS, SLUG, anoSlug, TRILHAS } from "@/lib/data";
 import { anoNome } from "@/lib/apostilas";
 import BotaoLoja from "@/components/BotaoLoja";
 import KitAngulos from "./KitAngulos";
+import JogoFracoes from "./JogoFracoes";
 import { url, jsonLd } from "@/lib/seo";
 
 type P = { params: { slug: string } };
@@ -32,6 +33,8 @@ export default function ProdutoPagina({ params }: P) {
   if (!p) notFound();
 
   const kitAngulos = p.slug === "kit-de-angulos";
+  const jogoFracoes = p.slug === "jogo-de-fracoes";
+  const destinoOferta = kitAngulos ? p.shopee : jogoFracoes ? p.mercadoLivre : undefined;
   const idadeMin = Number(p.idade.match(/\d+/)?.[0]) || undefined;
   const imagens = p.fotos ? Array.from({ length: p.fotos }, (_, i) => url(foto(p.slug, i))) : [];
   const plataformas = [p.mercadoLivre && "no Mercado Livre", p.shopee && "na Shopee"].filter(Boolean).join(" ou ");
@@ -40,7 +43,7 @@ export default function ProdutoPagina({ params }: P) {
     <div className="loja-comprar">
       {p.preco && <p className="loja-preco">R$ {p.preco}</p>}
       <div className="row">
-        {p.mercadoLivre && <BotaoLoja slug={p.slug} loja="mercadolivre" href={p.mercadoLivre} rotulo="Ver no Mercado Livre" />}
+        {p.mercadoLivre && <BotaoLoja slug={p.slug} loja="mercadolivre" href={p.mercadoLivre} rotulo={jogoFracoes ? "Comprar no Mercado Livre" : "Ver no Mercado Livre"} />}
         {p.shopee && <BotaoLoja slug={p.slug} loja="shopee" href={p.shopee} rotulo={kitAngulos ? "Comprar na Shopee" : "Ver na Shopee"} ghost={!!p.mercadoLivre} />}
       </div>
       <p className="note">A compra é feita {plataformas}, com pagamento, frete e troca pela própria plataforma.</p>
@@ -60,7 +63,7 @@ export default function ProdutoPagina({ params }: P) {
         brand: { "@type": "Brand", name: "Atlas do Aprender" },
         category: "Jogos educativos",
         audience: kitAngulos ? { "@type": "EducationalAudience", educationalRole: "student", audienceType: "4º e 5º ano" } : { "@type": "PeopleAudience", ...(idadeMin ? { suggestedMinAge: idadeMin } : {}) },
-        ...(p.preco ? { offers: { "@type": "Offer", price: p.preco.replace(/[^0-9,]/g, "").replace(",", "."), priceCurrency: "BRL", ...(kitAngulos ? {} : { availability: "https://schema.org/InStock" }), url: kitAngulos && p.shopee ? p.shopee : url(`/loja/${p.slug}`) } } : {}),
+        ...(p.preco ? { offers: { "@type": "Offer", price: p.preco.replace(/[^0-9,]/g, "").replace(",", "."), priceCurrency: "BRL", ...(destinoOferta ? {} : { availability: "https://schema.org/InStock" }), url: destinoOferta || url(`/loja/${p.slug}`) } } : {}),
       })} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
         "@context": "https://schema.org",
@@ -71,7 +74,7 @@ export default function ProdutoPagina({ params }: P) {
         ],
       })} />
 
-      {kitAngulos ? <KitAngulos produto={p} comprar={comprar} /> : <>
+      {kitAngulos ? <KitAngulos produto={p} comprar={comprar} /> : jogoFracoes ? <JogoFracoes produto={p} comprar={comprar} /> : <>
       <p className="meta"><Link href="/loja">Loja</Link> › {p.nome}</p>
 
       <div className="produto-topo" style={{ ["--sc" as string]: `var(--${p.area})` }}>
