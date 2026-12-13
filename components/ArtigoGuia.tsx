@@ -1,4 +1,5 @@
 import PerguntasFrequentes from "@/components/PerguntasFrequentes";
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { GradeMateriais, type Cartao } from "@/components/Linhas";
@@ -7,6 +8,7 @@ import { APOSTILAS, KITS } from "@/lib/apostilas";
 import { AUTORA, AUTORA_DESC, AUTORA_URL, autoraJsonLd, TEMAS_GUIA, dataBR, type Artigo, type Secao } from "@/lib/guia/tipos";
 import { tituloDe } from "@/lib/guia";
 import { jsonLd, url } from "@/lib/seo";
+import styles from "./artigo-guia.module.css";
 
 /** Material pago indicado dentro de um cartão (capa, nome, preço e link), lido do catálogo. */
 function ProdutoDoCartao({ slug }: { slug: string }) {
@@ -68,7 +70,7 @@ function Destaque({ slug, artigo }: { slug: string; artigo: string }) {
   );
 }
 
-function Bloco({ s }: { s: Secao }) {
+function Bloco({ s, children }: { s: Secao; children?: ReactNode }) {
   return (
     <section className="ag-sec">
       <h2 className="ini-h">{s.kick && <span className="ini-kick">{s.kick}</span>}<span className="marca">{s.h}</span></h2>
@@ -76,6 +78,7 @@ function Bloco({ s }: { s: Secao }) {
       {s.lista && <ul>{s.lista.map((t) => <li key={t}>{t}</li>)}</ul>}
       {s.numerada && <ol className="sup-casa">{s.numerada.map((t) => <li key={t}>{t}</li>)}</ol>}
       {s.cards && <div className="sup-causas">{s.cards.map(([t, d, prod]) => <article key={t} className="card"><h3 style={{ marginTop: 0 }}>{t}</h3><p style={{ margin: 0 }}>{d}</p>{prod && <ProdutoDoCartao slug={prod} />}</article>)}</div>}
+      {children}
     </section>
   );
 }
@@ -84,9 +87,14 @@ function Bloco({ s }: { s: Secao }) {
  * Página de artigo do Guia dos Pais. A ordem é sempre a mesma: resposta curta, explicação,
  * exemplos, teste, atividades em casa, materiais (ferramentas, gratuitos, pagos), quando procurar
  * ajuda, perguntas frequentes, referências, autoria e conteúdos relacionados.
- * `depoisDaExplicacao` permite um bloco próprio da página (ex.: os temas do ano).
+ * Os pontos de extensão permitem blocos próprios da página, como temas do ano e exemplos visuais.
  */
-export default function ArtigoGuia({ a, depoisDaExplicacao, migalha }: { a: Artigo; depoisDaExplicacao?: ReactNode; migalha?: [string, string] }) {
+export default function ArtigoGuia({ a, depoisDaExplicacao, depoisDosExemplos, migalha }: {
+  a: Artigo;
+  depoisDaExplicacao?: ReactNode;
+  depoisDosExemplos?: ReactNode;
+  migalha?: [string, string];
+}) {
   const tema = TEMAS_GUIA.find((t) => t.id === a.tema)!;
   const itens = (a.recomendados || []).map(cartaoDe).filter((c): c is Cartao => !!c).filter((c) => c.href !== a.teste?.href && c.href !== (a.destaque ? `/apostilas/${a.destaque}` : ""));
   const ehFerramenta = (c: Cartao) => c.etiqueta === "Teste grátis" || c.etiqueta === "Jogo interativo";
@@ -105,7 +113,7 @@ export default function ArtigoGuia({ a, depoisDaExplicacao, migalha }: { a: Arti
           "@context": "https://schema.org", "@type": "Article", headline: a.titulo || a.pergunta, description: a.descricao, inLanguage: "pt-BR",
           author: autoria === AUTORA ? autoraJsonLd() : { "@type": "Person", name: autoria }, dateModified: a.atualizado, ...(a.publicado ? { datePublished: a.publicado } : {}),
           publisher: { "@type": "Organization", "@id": url("/") + "/#org", name: "Atlas do Aprender", url: url("/"), logo: { "@type": "ImageObject", url: url("/logo.png") } },
-          mainEntityOfPage: url(a.caminho), image: url("/og-v2.png"),
+          mainEntityOfPage: url(a.caminho), image: url(a.ilustracao?.src ?? "/og-v2.png"),
           ...(a.referencias?.length ? { citation: a.referencias.map((r) => ({ "@type": "CreativeWork", name: r.titulo, author: r.autor, datePublished: r.ano, url: r.url })) } : {}),
         },
         ...(a.faq?.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", url: url(a.caminho), mainEntity: a.faq.map(([q, r]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: r } })) }] : []),
@@ -127,9 +135,15 @@ export default function ArtigoGuia({ a, depoisDaExplicacao, migalha }: { a: Arti
         <p style={{ margin: 0 }}>{a.resposta}</p>
       </section>
 
+      {a.ilustracao && (
+        <figure className={styles.ilustracao}>
+          <Image {...a.ilustracao} sizes="(max-width: 920px) 100vw, 888px" priority />
+        </figure>
+      )}
+
       {a.explicacao.map((s) => <Bloco key={s.h} s={s} />)}
       {depoisDaExplicacao}
-      {a.exemplos && <Bloco s={{ kick: "na prática", ...a.exemplos }} />}
+      {a.exemplos && <Bloco s={{ kick: "na prática", ...a.exemplos }}>{depoisDosExemplos}</Bloco>}
       {a.destaque && <Destaque slug={a.destaque} artigo={a.slug} />}
 
       {a.teste && (

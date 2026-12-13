@@ -38,6 +38,8 @@ export type Artigo = {
   emoji?: string;
   /** Resposta objetiva, em 2 ou 3 frases, logo abaixo do título. */
   resposta: string;
+  /** Ilustração editorial após a resposta curta, usada também na imagem de compartilhamento. */
+  ilustracao?: { src: string; alt: string; width: number; height: number };
   /** Explicação pedagógica. */
   explicacao: Secao[];
   /** Exemplos práticos. */
