@@ -9,6 +9,12 @@ const artigo: Artigo = {
   titulo: "Quantas palavras por minuto uma criança deve ler? Referências e como medir em casa",
   descricao: "Quantas palavras por minuto esperar na leitura de uma criança, o que é leitor fluente nas avaliações do 2º ano, referências para os anos seguintes e como medir em casa em 1 minuto, com exemplo de cálculo.",
   resposta: "Como referência, nas avaliações de fluência aplicadas em redes públicas brasileiras até o 2º ano, é considerado leitor fluente quem lê mais de 65 palavras em 1 minuto num texto, com mais de 90% de acerto. Mais importante do que bater um número é ver a criança avançar em relação a ela mesma, lendo com precisão e entendendo o que leu.",
+  ilustracao: {
+    src: "/guia/quantas-palavras-por-minuto.webp",
+    alt: "Uma criança lê um livro em voz alta enquanto uma adulta acompanha o texto. Há um cronômetro sobre a mesa.",
+    width: 1280,
+    height: 720,
+  },
   explicacao: [
     { kick: "entender", h: "O que é medir palavras por minuto", p: [
       "A criança lê em voz alta, por 1 minuto, um texto que ainda não conhece. Você conta quantas palavras ela leu e desconta as que errou: o resultado são as palavras corretas por minuto. Junto com a precisão (a porcentagem de palavras lidas certo), esse número mostra se a leitura já está automática.",
@@ -28,10 +34,10 @@ const artigo: Artigo = {
     "Escolha um texto curto que a criança nunca leu, adequado ao ano dela.",
     "Peça para ela ler em voz alta e cronometre 1 minuto. Marque com um traço a última palavra lida.",
     "Conte como erro a palavra trocada, pulada ou que você precisou dizer. Autocorreção não conta como erro.",
-    "Subtraia os erros do total lido. Exemplo: leu 58 palavras e errou 4, então são 54 palavras corretas por minuto, com 93% de precisão (54 ÷ 58).",
+    "Subtraia os erros do total lido para descobrir quantas palavras corretas a criança leu em um minuto.",
     "Depois, faça duas ou três perguntas sobre o texto. Anote o resultado e repita a cada duas ou três semanas, sempre com um texto novo.",
   ] },
-  teste: { href: "/fluencia", botao: "Fazer o teste de fluência leitora", texto: "O teste do Atlas faz a medição por você: três leituras de 1 minuto (palavras, palavras inventadas e um texto), o cálculo das palavras corretas por minuto, a precisão, cinco perguntas de compreensão e o perfil de leitor, com histórico para acompanhar a evolução." },
+  teste: { href: "/fluencia", botao: "Fazer o teste gratuito de fluência", texto: "O teste do Atlas faz a medição por você: três leituras de 1 minuto (palavras, palavras inventadas e um texto), o cálculo das palavras corretas por minuto, a precisão, cinco perguntas de compreensão e o perfil de leitor, com histórico para acompanhar a evolução." },
   emCasa: [
     "Leitura repetida: o mesmo texto curto lido três vezes seguidas. Na terceira, quase sempre sai mais rápido e com mais expressão.",
     "Leitura em eco: você lê uma frase com entonação e a criança repete, olhando o texto.",
@@ -47,7 +53,7 @@ const artigo: Artigo = {
     ["Meu filho lê bem as palavras, mas muito devagar. O que fazer?", "A leitura repetida é a estratégia mais indicada: textos curtos, lidos várias vezes, 15 minutos por dia. O guia “meu filho lê muito devagar” explica o passo a passo."],
   ],
   referencias: [REF.perfisFluencia, REF.hasbrouck, REF.nrp, REF.pna],
-  atualizado: "2026-11-30",
+  atualizado: "2026-12-12",
   publicado: "2026-11-30",
   relacionados: ["/habilidades/le-devagar", "/habilidades/le-mas-nao-entende", "/duvidas/como-saber-se-meu-filho-esta-alfabetizado", "/fluencia"],
 };

@@ -5,6 +5,7 @@ import ArtigoGuia from "@/components/ArtigoGuia";
 import { DUVIDAS, duvida } from "@/lib/duvidas";
 import { MATERIAS, SLUG, TRILHAS, anoSlug, type Materia } from "@/lib/data";
 import { apostilaDoTema } from "@/lib/apostilas";
+import ExemploFluencia from "./ExemploFluencia";
 
 type P = { params: { slug: string } };
 export const generateStaticParams = () => DUVIDAS.map((d) => ({ slug: d.slug }));
@@ -13,7 +14,13 @@ export function generateMetadata({ params }: P): Metadata {
   const d = duvida(params.slug);
   if (!d) return {};
   const t = d.titulo || d.pergunta;
-  return { title: t, description: d.descricao, alternates: { canonical: d.caminho }, openGraph: { title: t, description: d.descricao, type: "article" } };
+  return {
+    title: t, description: d.descricao, alternates: { canonical: d.caminho },
+    openGraph: {
+      title: t, description: d.descricao, type: "article",
+      ...(d.ilustracao && { images: [{ url: d.ilustracao.src, alt: d.ilustracao.alt, width: d.ilustracao.width, height: d.ilustracao.height }] }),
+    },
+  };
 }
 
 /** Os temas do ano, com link para a trilha e a apostila de cada um. */
@@ -39,5 +46,9 @@ function TemasDoAno({ ano }: { ano: string }) {
 export default function Pagina({ params }: P) {
   const d = duvida(params.slug);
   if (!d) notFound();
-  return <ArtigoGuia a={d} depoisDaExplicacao={d.ano ? <TemasDoAno ano={d.ano} /> : undefined} />;
+  return <ArtigoGuia
+    a={d}
+    depoisDaExplicacao={d.ano ? <TemasDoAno ano={d.ano} /> : undefined}
+    depoisDosExemplos={d.slug === "quantas-palavras-por-minuto" ? <ExemploFluencia /> : undefined}
+  />;
 }

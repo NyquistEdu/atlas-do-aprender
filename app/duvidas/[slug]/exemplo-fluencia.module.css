@@ -1,0 +1,108 @@
+.exemplo {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  margin: 10px 0 0;
+  padding: clamp(15px, 3vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.exemplo h3 {
+  margin: 0 0 6px;
+  font-family: var(--f-disp);
+  font-size: clamp(1.22rem, 3vw, 1.6rem);
+  line-height: 1.2;
+}
+
+.exemplo p {
+  margin: 0;
+}
+
+.exemplo figcaption p,
+.precisao {
+  color: var(--soft);
+}
+
+.trecho {
+  padding: 13px 15px;
+  background: var(--paper);
+  border-radius: 12px;
+  line-height: 1.85;
+}
+
+.erro {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--por-bg);
+  color: var(--ink);
+  text-decoration: underline dotted var(--por);
+  text-underline-offset: 3px;
+}
+
+.fim {
+  padding-inline-end: 4px;
+  border-inline-end: 3px solid var(--cie);
+  font-weight: 700;
+}
+
+.restante {
+  color: var(--soft);
+}
+
+.conta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, .8fr) auto minmax(0, 1.35fr);
+  align-items: stretch;
+  gap: clamp(4px, 2vw, 14px);
+  text-align: center;
+}
+
+.conta p {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  padding: 9px 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.conta p > strong {
+  font-size: clamp(1.35rem, 5vw, 2rem);
+  line-height: 1.1;
+}
+
+.conta p > span {
+  font-size: clamp(.79rem, 2vw, 1rem);
+}
+
+.sinal {
+  align-self: start;
+  padding-top: 9px;
+  color: var(--soft);
+  font-weight: 700;
+}
+
+.conta .resultado {
+  background: var(--cie-bg);
+}
+
+.lembrete {
+  padding-left: 12px;
+  border-left: 3px solid var(--cie);
+  line-height: 1.45;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
