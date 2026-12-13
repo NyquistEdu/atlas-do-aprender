@@ -272,10 +272,10 @@ def gerar_capa():
     d.rounded_rectangle((71, 81, 537, 549), radius=31, fill=AMARELO)
     d.rounded_rectangle((63, 73, 529, 541), radius=31, fill=TINTA)
     d.rectangle((103, 138, 131, 146), fill=AMARELO)
-    d.text((103, 171), "ATLAS DO APRENDER", font=ImageFont.load_default(25), fill=OURO)
-    d.text((99, 241), "Ângulos", font=ImageFont.load_default(83), fill=BRANCO)
-    d.text((105, 362), "Da abertura à volta inteira", font=ImageFont.load_default(31), fill=BRANCO)
-    d.text((105, 442), "MATEMÁTICA · 4º E 5º ANO", font=ImageFont.load_default(22), fill=OURO)
+    d.text((103, 171), "ATLAS DO APRENDER", font=ImageFont.truetype(str(FONTS / 'Vera.ttf'), 25), fill=OURO)
+    d.text((99, 241), "Ângulos", font=ImageFont.truetype(str(FONTS / 'VeraBd.ttf'), 83), fill=BRANCO)
+    d.text((105, 362), "Da abertura à volta inteira", font=ImageFont.truetype(str(FONTS / 'Vera.ttf'), 31), fill=BRANCO)
+    d.text((105, 442), "MATEMÁTICA · 4º E 5º ANO", font=ImageFont.truetype(str(FONTS / 'Vera.ttf'), 22), fill=OURO)
     cx, cy = 848, 315
     circ = (cx - 234, cy - 234, cx + 234, cy + 234)
     d.ellipse(circ, fill=BRANCO, outline=TINTA, width=4)
@@ -287,7 +287,7 @@ def gerar_capa():
     d.line((cx, cy, cx + 190, cy), fill=TINTA, width=8)
     d.line((cx, cy, cx - 93, cy - 161), fill=AZUL, width=8)
     d.ellipse((cx - 7, cy - 7, cx + 7, cy + 7), fill=TINTA)
-    d.text((cx + 24, cy - 69), "120°", font=ImageFont.load_default(34), fill=TINTA)
+    d.text((cx + 24, cy - 69), "120°", font=ImageFont.truetype(str(FONTS / 'Vera.ttf'), 34), fill=TINTA)
     im.save(CAPA, optimize=True)
 
 
