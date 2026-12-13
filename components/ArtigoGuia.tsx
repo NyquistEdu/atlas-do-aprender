@@ -1,3 +1,4 @@
+import PerguntasFrequentes from "@/components/PerguntasFrequentes";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { GradeMateriais, type Cartao } from "@/components/Linhas";
@@ -160,7 +161,7 @@ export default function ArtigoGuia({ a, depoisDaExplicacao, migalha }: { a: Arti
 
       {a.faq && a.faq.length > 0 && (<>
         <h2 className="ini-h">Perguntas frequentes</h2>
-        <section className="card"><dl>{a.faq.map(([q, r]) => <div key={q}><dt>{q}</dt><dd>{r}</dd></div>)}</dl></section>
+        <section className="card"><PerguntasFrequentes perguntas={a.faq} /></section>
       </>)}
 
       {a.referencias && a.referencias.length > 0 && (

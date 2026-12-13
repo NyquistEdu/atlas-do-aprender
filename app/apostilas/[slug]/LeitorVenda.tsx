@@ -1,3 +1,4 @@
+import PerguntasFrequentes from "@/components/PerguntasFrequentes";
 import Link from "next/link";
 import { type ReactNode } from "react";
 import { treinoIncluso, type Kit } from "@/lib/apostilas";
@@ -191,29 +192,13 @@ export default function LeitorVenda({ kit, children }: { kit: ProdutoVenda; chil
 
       <section className={styles.faq} aria-labelledby="leitor-faq">
         <h2 id="leitor-faq">Perguntas frequentes</h2>
-        {apostilaAvulsa ? (
-          <details>
-            <summary>Preciso de algum material especial?</summary>
-            <p>Para começar, separe o PDF impresso e um lápis. Para a leitura de um minuto, use o cronômetro do celular.</p>
-          </details>
-        ) : (
-          <details>
-            <summary>Preciso começar no dia 1º do mês?</summary>
-            <p>Não. Comece quando quiser e faça uma atividade por dia, seguindo a ordem da apostila.</p>
-          </details>
-        )}
-        <details>
-          <summary>{apostilaAvulsa ? "Como recebo a apostila?" : "Como recebo o kit?"}</summary>
-          <p>Depois que o pagamento é confirmado, a plataforma envia o link do PDF para o seu e-mail. No Pix, costuma ser em poucos minutos.</p>
-        </details>
-        <details>
-          <summary>Posso imprimir mais de uma vez?</summary>
-          <p>Pode. A licença permite imprimir quantas cópias precisar para as crianças da sua casa, {apostilaAvulsa ? "inclusive para refazer os exercícios." : "inclusive para repetir no ano que vem."}</p>
-        </details>
-        <details>
-          <summary>Sou professora. Posso usar com a turma?</summary>
-          <p>A licença comum é só para uso familiar. Para turmas, escreva para {CONTATO.email ? <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a> : "o e-mail do rodapé"} e combinamos uma licença.</p>
-        </details>
+        <PerguntasFrequentes perguntas={[
+          apostilaAvulsa ? ["Preciso de algum material especial?", "Para começar, separe o PDF impresso e um lápis. Para a leitura de um minuto, use o cronômetro do celular."]
+            : ["Preciso começar no dia 1º do mês?", "Não. Comece quando quiser e faça uma atividade por dia, seguindo a ordem da apostila."],
+          [apostilaAvulsa ? "Como recebo a apostila?" : "Como recebo o kit?", "Depois que o pagamento é confirmado, a plataforma envia o link do PDF para o seu e-mail. No Pix, costuma ser em poucos minutos."],
+          ["Posso imprimir mais de uma vez?", <>Pode. A licença permite imprimir quantas cópias precisar para as crianças da sua casa, {apostilaAvulsa ? "inclusive para refazer os exercícios." : "inclusive para repetir no ano que vem."}</>],
+          ["Sou professora. Posso usar com a turma?", <>A licença comum é só para uso familiar. Para turmas, escreva para {CONTATO.email ? <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a> : "o e-mail do rodapé"} e combinamos uma licença.</>],
+        ]} />
       </section>
       <div className={styles.tail}>
         <GuiaFamilia slug={kit.slug} />

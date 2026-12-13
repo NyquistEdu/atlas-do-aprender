@@ -1,3 +1,4 @@
+import PerguntasFrequentes from "@/components/PerguntasFrequentes";
 import Link from "next/link";
 import { url, jsonLd } from "@/lib/seo";
 import { seoDe } from "@/lib/vivasSeo";
@@ -44,9 +45,7 @@ export default function SobreFase({ slug }: { slug: string }) {
         </div>
       </div>
       <h3>Perguntas frequentes</h3>
-      <div className="viva-sobre-faq">
-        {s.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
-      </div>
+      <PerguntasFrequentes perguntas={s.faq} />
       <p className="viva-sobre-links">
         <Link href={`/apostilas/${s.apostila}`}>📘 Apostila do tema para imprimir</Link>
         <Link href={s.trilha}>🗺️ Ver o tema na trilha</Link>

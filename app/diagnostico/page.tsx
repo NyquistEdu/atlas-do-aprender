@@ -1,3 +1,4 @@
+import PerguntasFrequentes from "@/components/PerguntasFrequentes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Diagnostico from "./Diagnostico";
@@ -32,7 +33,7 @@ export default function Page() {
 
       <h3 className="ini-h">Perguntas frequentes</h3>
       <section className="card">
-        <dl>{FAQ.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+        <PerguntasFrequentes perguntas={FAQ} />
       </section>
       <p className="meta">Quer ver de perto a leitura? Faça o <Link href="/fluencia">Teste de fluência leitora</Link>: 10 minutos, com palavras por minuto, precisão e compreensão.</p>
       <p className="meta">Percebe sinais de dificuldade na leitura, na escrita, na atenção ou no comportamento? Use o <Link href="/olhar-atento">Olhar Atento</Link>: fichas e jogos com resultado na hora e orientação sobre quando procurar um profissional.</p>

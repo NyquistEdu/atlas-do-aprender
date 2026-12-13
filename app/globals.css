@@ -440,9 +440,6 @@ h2.ini-h{font-size:1.45rem;margin:18px 0 4px}
 .guia-t th{text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);padding:6px 8px;border-bottom:2px solid var(--line)}
 .guia-t td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 .guia-t td:first-child{font-weight:700;width:28%}
-.guia-faq{margin:0;display:grid;gap:4px}
-.guia-faq dt{font-weight:700;margin-top:8px}
-.guia-faq dd{margin:0;color:var(--soft)}
 @media print{
   header.top,footer,.no-print,.cookies,[class*="cookie"]{display:none!important}
   body{background:#fff}
@@ -451,7 +448,7 @@ h2.ini-h{font-size:1.45rem;margin:18px 0 4px}
   .guia-s h2{margin-top:18px}
   .guia-s{break-inside:auto}
   .guia-s h2{break-after:avoid}
-  .guia-t tr,.guia-nota,.guia-faq dt,.guia-faq dd{break-inside:avoid}
+  .guia-t tr,.guia-nota{break-inside:avoid}
   .guia-toc{border:1px solid #ddd}
 }
 /* Conteúdo programático */

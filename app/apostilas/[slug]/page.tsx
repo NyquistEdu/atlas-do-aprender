@@ -1,3 +1,4 @@
+import PerguntasFrequentes from "@/components/PerguntasFrequentes";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -179,18 +180,14 @@ function PaginaKit({ k }: { k: Kit }) {
       </div>
       <section className="card">
         <h3>Perguntas frequentes</h3>
-        <dl>
-          <dt>Como recebo o kit?</dt>
-          <dd>Depois que o pagamento é confirmado, a plataforma envia o link do PDF para o seu e-mail. No Pix, costuma ser em poucos minutos.</dd>
-          <dt>Posso imprimir mais de uma vez?</dt>
-          <dd>Pode. A licença permite imprimir quantas cópias precisar para as crianças da sua casa, inclusive para repetir no ano que vem.</dd>
-          <dt>{faqFluencia ? "Preciso começar no dia 1º do mês?" : "Comecei depois do dia 1º. E agora?"}</dt>
-          <dd>{faqFluencia
+        <PerguntasFrequentes perguntas={[
+          ["Como recebo o kit?", "Depois que o pagamento é confirmado, a plataforma envia o link do PDF para o seu e-mail. No Pix, costuma ser em poucos minutos."],
+          ["Posso imprimir mais de uma vez?", "Pode. A licença permite imprimir quantas cópias precisar para as crianças da sua casa, inclusive para repetir no ano que vem."],
+          [faqFluencia ? "Preciso começar no dia 1º do mês?" : "Comecei depois do dia 1º. E agora?", faqFluencia
             ? "Não. Comece quando quiser e faça uma atividade por dia, seguindo a ordem da apostila."
-            : "Sem problema: faça dois ou três cartões por dia até alcançar a data. O importante é todas as letras chegarem ao painel até o dia 24."}</dd>
-          <dt>Sou professora. Posso usar com a turma?</dt>
-          <dd>A licença comum é só para uso familiar. Para turmas, escreva para {CONTATO.email ? <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a> : "o e-mail do rodapé"} e combinamos uma licença.</dd>
-        </dl>
+            : "Sem problema: faça dois ou três cartões por dia até alcançar a data. O importante é todas as letras chegarem ao painel até o dia 24."],
+          ["Sou professora. Posso usar com a turma?", <>A licença comum é só para uso familiar. Para turmas, escreva para {CONTATO.email ? <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a> : "o e-mail do rodapé"} e combinamos uma licença.</>],
+        ]} />
       </section>
       <div className="row">
         {comprar}
@@ -309,16 +306,12 @@ export default function Apostila({ params }: P) {
       <ProximoPasso materia={a.materia} ano={a.ano} tema={a.tema} slug={a.slug} />
       <section className="card">
         <h3>Perguntas frequentes</h3>
-        <dl>
-          <dt>Como recebo a apostila?</dt>
-          <dd>{a.arquivo ? "Toque em “Baixar grátis” e entre com sua conta gratuita (só o e-mail). O download começa sozinho e o PDF fica salvo no seu celular ou computador." : "Depois que o pagamento é confirmado, a plataforma envia o link do PDF para o seu e-mail. No Pix, costuma ser em poucos minutos."}</dd>
-          <dt>Posso imprimir mais de uma vez?</dt>
-          <dd>Pode. A licença permite imprimir quantas cópias precisar para as crianças da sua casa, inclusive para refazer os exercícios.</dd>
-          <dt>Preciso de algum material especial?</dt>
-          <dd>Não. As atividades usam coisas comuns de casa: lápis de cor, tesoura, tampinhas, palitos, feijões.</dd>
-          <dt>Sou professora. Posso usar com a turma?</dt>
-          <dd>A licença comum é só para uso familiar. Para turmas, escreva para {CONTATO.email ? <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a> : "o e-mail do rodapé"} e combinamos uma licença.</dd>
-        </dl>
+        <PerguntasFrequentes perguntas={[
+          ["Como recebo a apostila?", a.arquivo ? "Toque em “Baixar grátis” e entre com sua conta gratuita (só o e-mail). O download começa sozinho e o PDF fica salvo no seu celular ou computador." : "Depois que o pagamento é confirmado, a plataforma envia o link do PDF para o seu e-mail. No Pix, costuma ser em poucos minutos."],
+          ["Posso imprimir mais de uma vez?", "Pode. A licença permite imprimir quantas cópias precisar para as crianças da sua casa, inclusive para refazer os exercícios."],
+          ["Preciso de algum material especial?", "Não. As atividades usam coisas comuns de casa: lápis de cor, tesoura, tampinhas, palitos, feijões."],
+          ["Sou professora. Posso usar com a turma?", <>A licença comum é só para uso familiar. Para turmas, escreva para {CONTATO.email ? <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a> : "o e-mail do rodapé"} e combinamos uma licença.</>],
+        ]} />
       </section>
       <div className="row">
         {botao}

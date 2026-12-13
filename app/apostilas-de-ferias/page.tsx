@@ -1,3 +1,4 @@
+import PerguntasFrequentes from "@/components/PerguntasFrequentes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { KITS, type Kit } from "@/lib/apostilas";
@@ -103,7 +104,7 @@ export default function ApostilasDeFerias() {
 
       <section className="card">
         <h2 style={{ marginTop: 0 }}>Perguntas frequentes</h2>
-        <dl>{faq.map(([q, r]) => <div key={q}><dt>{q}</dt><dd>{r}</dd></div>)}</dl>
+        <PerguntasFrequentes perguntas={faq} />
       </section>
     </div>
   );

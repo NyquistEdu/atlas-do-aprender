@@ -1,3 +1,4 @@
+import PerguntasFrequentes from "@/components/PerguntasFrequentes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Teste from "./Teste";
@@ -32,7 +33,7 @@ export default function Page() {
 
       <h3 className="ini-h">Perguntas frequentes</h3>
       <section className="card">
-        <dl>{FAQ.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+        <PerguntasFrequentes perguntas={FAQ} />
       </section>
       <p className="meta">A criança já lê algumas palavras? Faça também o <Link href="/fluencia">Teste de fluência leitora</Link>. Para Matemática e Ciências, o <Link href="/diagnostico">Diagnóstico gratuito</Link>.</p>
     </div>
