@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { GradeMateriais, type Cartao } from "@/components/Linhas";
 import { cartaoDe } from "@/lib/linhas";
 import { APOSTILAS, KITS } from "@/lib/apostilas";
-import { AUTORA, AUTORA_DESC, AUTORA_URL, autoraJsonLd, TEMAS_GUIA, dataBR, type Artigo, type Secao } from "@/lib/guia/tipos";
+import { AUTORA, AUTORA_DESC, AUTORA_FOTO, AUTORA_URL, autoraJsonLd, TEMAS_GUIA, dataBR, type Artigo, type Secao } from "@/lib/guia/tipos";
 import { tituloDe } from "@/lib/guia";
 import { jsonLd, url } from "@/lib/seo";
 import styles from "./artigo-guia.module.css";
@@ -190,7 +190,7 @@ export default function ArtigoGuia({ a, depoisDaExplicacao, depoisDosExemplos, a
 
       {autoria === AUTORA && (
         <aside className="ag-quem" aria-label="Quem escreveu">
-          <span className="ag-quem-sigla" aria-hidden="true">SK</span>
+          <Image className="ag-quem-foto" src={AUTORA_FOTO} alt={`Foto de ${AUTORA}`} width={56} height={56} />
           <div>
             <p className="ag-quem-kick">Quem escreveu</p>
             <p style={{ margin: 0 }}><Link href={AUTORA_URL} rel="author"><b>{AUTORA}</b></Link> é professora do Instituto Federal de Sergipe (IFS), Campus Lagarto, doutora em Engenharia Elétrica pela UFCG, com pesquisa em robótica, e mãe de três. Criou o Atlas do Aprender ao organizar a formação dos próprios filhos. Os artigos seguem a BNCC e se apoiam nas pesquisas citadas nas referências.</p>

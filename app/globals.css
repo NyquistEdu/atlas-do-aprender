@@ -1454,6 +1454,7 @@ nav.tabs .mais-lista a[aria-current="page"]{background:var(--sun);color:#1d2433}
 
 /* Guia dos Pais: quadro "Quem escreveu" no fim dos artigos */
 .ag-quem{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start;margin:28px 0 8px;padding:16px;border:1.5px solid var(--ink);border-radius:14px;background:var(--card)}
+.ag-quem-foto{width:56px;height:56px;border-radius:50%;object-fit:cover;display:block;border:1.5px solid var(--ink)}
 .ag-quem-sigla{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--card);font-weight:800;font-size:1.05rem;letter-spacing:.02em}
 .ag-quem-kick{margin:0 0 4px;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
 
@@ -1473,3 +1474,9 @@ div.fv-video-quadro{position:relative}
 .af-capas img{width:100%;height:auto;border-radius:8px;border:1.5px solid var(--ink);display:block;box-shadow:0 3px 0 var(--ink)}
 @media(min-width:900px){.af-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center}.af-capas{grid-template-columns:repeat(3,minmax(0,1fr))}.af-capas img:nth-child(n+4){transform:translateX(50%)}}
 .ap-ferias{display:grid;gap:12px;margin:4px 0 22px;scroll-margin-top:90px}
+
+/* Página Sobre a autora: foto ao lado do nome */
+.autora-topo{display:grid;grid-template-columns:140px minmax(0,1fr);gap:22px;align-items:center;margin:8px 0 6px}
+.autora-topo h1{margin-top:0}
+.autora-foto{width:140px;height:140px;border-radius:50%;object-fit:cover;display:block;border:2px solid var(--ink)}
+@media(max-width:560px){.autora-topo{grid-template-columns:96px minmax(0,1fr);gap:14px}.autora-foto{width:96px;height:96px}}

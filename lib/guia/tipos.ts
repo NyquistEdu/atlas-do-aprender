@@ -71,9 +71,12 @@ export const LATTES = "https://busca-cv-lattes.cnpq.br/curriculo/714357102979349
 /** Página de autoria (credenciais e método editorial). */
 export const AUTORA_URL = "/sobre-a-autora";
 /** Dados da autora para schema.org: só o que ela mesma informou e já aparece em /sobre-a-autora. */
+/** Foto da autora, usada no quadro "Quem escreveu" e na página Sobre a autora. */
+export const AUTORA_FOTO = "/autora/stephanie-kamarry.webp";
+
 export const autoraJsonLd = () => ({
   "@type": "Person", "@id": "https://www.atlasdoaprender.com.br/sobre-a-autora#autora", name: AUTORA,
-  url: "https://www.atlasdoaprender.com.br/sobre-a-autora", description: AUTORA_DESC,
+  url: "https://www.atlasdoaprender.com.br/sobre-a-autora", description: AUTORA_DESC, image: "https://www.atlasdoaprender.com.br" + AUTORA_FOTO,
   jobTitle: "Professora e pesquisadora", worksFor: { "@type": "EducationalOrganization", name: "Instituto Federal de Sergipe (IFS), Campus Lagarto" },
   alumniOf: [{ "@type": "CollegeOrUniversity", name: "Universidade Federal de Campina Grande (UFCG)" }, { "@type": "CollegeOrUniversity", name: "Universidade Federal de Sergipe (UFS)" }],
   knowsAbout: ["Alfabetização", "Matemática nos anos iniciais", "BNCC", "Robótica"],
