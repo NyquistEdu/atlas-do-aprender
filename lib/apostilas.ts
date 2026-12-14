@@ -140,6 +140,18 @@ export const APOSTILAS: Apostila[] = [
     amostras: ["Conversões", "Comprimento", "Treino diário", "Jogo da memória"],
   },
   {
+    slug: "meu-corpo-meus-sentidos",
+    seo: { titulo: "Apostila Corpo Humano e Cinco Sentidos – Alfabetização Grátis", descricao: "Apostila grátis de ciências para a alfabetização: partes do corpo, os cinco sentidos, higiene e respeito às diferenças, com experiências e gabarito." },
+    titulo: "Meu Corpo, Meus Sentidos",
+    subtitulo: "As partes do corpo, os cinco sentidos, os cuidados com a higiene e o respeito às diferenças",
+    materia: "cie", ano: "1", tema: 1, nomeTema: "Corpo humano e os sentidos",
+    paginas: 33, preco: "Grátis", checkout: "",
+    arquivo: "/apostilas-pdf/meu-corpo-meus-sentidos.pdf", nomeArquivo: "Meu-Corpo-Meus-Sentidos-Atlas-do-Aprender.pdf",
+    resumo: "Feita para a criança que está aprendendo a ler: o adulto lê, e ela observa, aponta, circula, liga, pinta e desenha. Ela nomeia as partes do corpo e descobre para que cada uma serve, conhece os cinco sentidos (visão, audição, tato, olfato e paladar) com experiências simples, percebe que eles trabalham juntos, entende por que lavamos as mãos e escovamos os dentes e termina olhando para as diferenças entre as pessoas com respeito.",
+    dentro: ["7 partes com explicação e exercícios: partes do corpo, o que cada parte faz, visão e audição, tato, olfato e paladar, sentidos juntos, higiene e diferenças", "Experiências com o corpo: caixa misteriosa, caminho do som, nariz tapado e a tinta-micróbio", "Ideias que confundem, exercícios guiados e 5 treinos diários", "Leitura O piquenique, desenho do meu corpo e 16 cartas para o jogo Memória dos sentidos", "Mão na massa, certificado e gabarito"],
+    amostras: ["As partes do corpo", "Tato, olfato e paladar", "Cuidar do corpo", "Cartas da memória"],
+  },
+  {
     slug: "de-que-e-feito",
     seo: { titulo: "Apostila Materiais do Dia a Dia – Ciências 1º Ano Grátis", descricao: "Apostila grátis de ciências para o 1º ano: objetos de madeira, metal, plástico, vidro, tecido e papel, reciclagem e experimentos. PDF com gabarito." },
     titulo: "De Que É Feito?",
@@ -1315,6 +1327,7 @@ export const feriasNaHome = () => Date.now() < new Date(`${FERIAS_NA_HOME_ATE}T2
  * que mostra os 4 mais recentes. Ao publicar um material novo, acrescente uma linha aqui. A data não aparece no site.
  */
 export const NOVOS: Record<string, string> = {
+  "meu-corpo-meus-sentidos": "2026-12-14",
   "eu-acho-que-porque": "2026-12-12",
   "tres-jeitos-de-dizer-metade": "2026-12-12",
   "contas-grandes-sem-medo": "2026-12-12",
