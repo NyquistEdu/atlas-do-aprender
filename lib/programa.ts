@@ -164,6 +164,11 @@ export const PROGRAMA: Record<string, Programa> = {
     { titulo: "Partes da apostila", itens: ["Parte 1 · Grupos iguais: da soma de parcelas iguais à multiplicação", "Parte 2 · Linhas e colunas (a ordem não muda o resultado)", "Parte 3 · O sinal ×, dobro, triplo, vezes 1 e vezes 0", "Parte 4 · Tabuadas do 2, do 5 e do 10 pelos padrões", "Parte 5 · Tabuadas do 3 e do 4: o dobro e mais um, o dobro do dobro", "Parte 6 · Estratégias: quebrar em partes, conta vizinha e trocar a ordem", "Parte 7 · Multiplicação no dia a dia"] },
     { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A horta em fileiras", "Malha, cartas da tabuada, tabela da multiplicação e jogo Captura de retângulos", "Mão na massa, certificado e gabarito"] },
   ] },
+  "treino-meu-corpo-meus-sentidos": { blocos: [
+    { titulo: "Nível A · O corpo (folhas 1 a 10)", itens: ["É parte do corpo? e conte no seu corpo", "Cabeça, tronco ou membros?", "Quem faz o quê? e que parte eu uso?", "Primeira letra e complete o rosto", "Por dentro do corpo e corpo em movimento"] },
+    { titulo: "Nível B · Os sentidos (folhas 11 a 20)", itens: ["Os cinco sentidos e qual sentido?", "Detetive da visão e som alto ou baixo", "Como é ao tocar? e o nariz avisa", "Que gosto tem?", "Um dia na praia e adivinha!"] },
+    { titulo: "Nível C · Cuidar e respeitar (folhas 21 a 30)", itens: ["Para que serve? e hora de lavar as mãos", "Lavar as mãos, passo a passo", "Dentes fortes e hábitos saudáveis", "Tudo sobre mim e todo mundo merece respeito", "Parecidos e diferentes, charadas e desafio final"] },
+  ] },
   "meu-corpo-meus-sentidos": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · As partes do corpo: cabeça, tronco, braços e pernas", "Parte 2 · O que cada parte faz", "Parte 3 · Visão e audição", "Parte 4 · Tato, olfato e paladar", "Parte 5 · Os sentidos trabalham juntos", "Parte 6 · Cuidar do corpo: higiene e saúde", "Parte 7 · Todo mundo é diferente"] },
     { titulo: "Para praticar", itens: ["Ideias que confundem, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: O piquenique", "Desenho do meu corpo, cartas e jogo Memória dos sentidos", "Mão na massa, certificado e gabarito"] },
