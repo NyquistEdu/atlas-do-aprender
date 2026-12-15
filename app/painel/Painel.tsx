@@ -15,6 +15,7 @@ import { ADMIN_EMAIL } from "@/lib/admin";
 import { VIVAS } from "@/lib/vivasLista";
 import { FICHAS } from "@/lib/olharAtento";
 import { ehInterno, marcarInterno } from "@/lib/contagem";
+import { CENTRAL, novosPublicados } from "@/lib/laboratorios/catalogo";
 
 type Linha = { d: string; e: string; n: number };
 type Dados = {
@@ -426,7 +427,14 @@ export default function Painel() {
     const vivas = VIVAS.filter((x) => x.slug).map((x) => ({ slug: x.slug, nome: x.titulo, e: x.e, tema: x.tema, ac: pg.get(`/vivas/${x.slug}`) || 0, jog: jog.get(x.slug) || 0, tre: tre.get(x.slug) || 0, che: che.get(x.slug) || 0, hist: dados.historico?.chefao?.[x.titulo] || 0 }))
       .sort((a, b) => b.ac - a.ac || b.jog - a.jog);
     const fichas = [...detMap("olhar_ficha").entries()].map(([k, n]) => [FICHAS.find((f) => f.id === k)?.titulo || k, n] as [string, number]).sort((a, b) => b[1] - a[1]);
-    return { N, datas, atual, antes, tot, det, juntar, origens, apostilas, gratisVistos, paginas, vivas, fichas, pg };
+    const detalheLab = (evento: string, slug: string) => soma(dados.detalhes
+      .filter(({ e, k }) => e === evento && (k === slug || k.startsWith(slug + "/"))).map(({ n }) => n));
+    const laboratorios = novosPublicados.map(({ slug, nome, href }) => ({
+      slug, nome, href, acessos: detalheLab("lab_visualizacao", slug), interacoes: detalheLab("lab_inicio", slug),
+      desafios: detalheLab("lab_desafio_inicio", slug), acertos: detalheLab("lab_desafio_fim", slug),
+      compartilhamentos: detalheLab("lab_compartilhar", slug), produtos: detalheLab("lab_produto", slug),
+    })).sort((a, b) => b.acessos - a.acessos || b.interacoes - a.interacoes);
+    return { N, datas, atual, antes, tot, det, juntar, origens, apostilas, gratisVistos, paginas, vivas, fichas, pg, laboratorios, central: detalheLab("lab_visualizacao", "central") };
   }, [dados]);
 
   if (carregando) return <div className="wrap pn"><p className="status">Carregando…</p></div>;
@@ -585,7 +593,23 @@ export default function Painel() {
           </section>
 
           <section className="card">
-            <h3 style={{ margin: 0 }}>✨ Laboratórios</h3>
+            <h3 style={{ margin: 0 }}>Central de Laboratórios</h3>
+            <p><Link href={CENTRAL}>Aberturas da central</Link> <b>{fmt(calc.central)}</b></p>
+            {calc.laboratorios.some((lab) => lab.acessos || lab.interacoes || lab.desafios) ? <div className="pn-table-wrap">
+              <table className="pn-table">
+                <thead><tr><th>Simulador</th><th>Aberturas</th><th>Interações iniciais</th><th>Início por abertura</th><th>Desafios iniciados</th><th>Acertos por início</th><th>Compartilhamentos</th><th>Cliques em materiais</th></tr></thead>
+                <tbody>{calc.laboratorios.map((lab) => <tr key={lab.slug}>
+                  <td><Link href={lab.href}>{lab.nome}</Link></td><td>{fmt(lab.acessos)}</td><td>{fmt(lab.interacoes)}</td>
+                  <td>{pct(lab.interacoes, lab.acessos)}</td><td>{fmt(lab.desafios)}</td><td>{pct(lab.acertos, lab.desafios)}</td>
+                  <td>{fmt(lab.compartilhamentos)}</td><td>{fmt(lab.produtos)}</td>
+                </tr>)}</tbody>
+              </table>
+            </div> : <p className="meta">Ainda não há eventos dos simuladores no período.</p>}
+            <p className="meta">As taxas usam os totais de eventos do período. A origem das visitas aparece no painel de aquisição e os PDFs nos downloads iniciados.</p>
+          </section>
+
+          <section className="card">
+            <h3 style={{ margin: 0 }}>✨ Fases Vivas</h3>
             <div className="pn-table-wrap">
               <table className="pn-table">
                 <thead><tr><th>Fase</th><th>Acessos</th><th>Começaram a jogar</th><th>Chegaram ao treino</th><th>Venceram o chefão</th><th>Chefão desde o início*</th></tr></thead>

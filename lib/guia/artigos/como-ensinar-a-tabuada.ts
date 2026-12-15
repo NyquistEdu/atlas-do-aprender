@@ -49,6 +49,6 @@ const artigo: Artigo = {
   referencias: [REF.iesMat, REF.dunlosky, REF.bncc],
   atualizado: "2026-11-30",
   publicado: "2026-11-30",
-  relacionados: ["/duvidas/dificuldade-em-matematica", "/duvidas/como-ensinar-adicao-e-subtracao", "/duvidas/o-que-a-crianca-aprende-no-3-ano", "/duvidas/jogos-de-tabuleiro-para-aprender"],
+  relacionados: ["/laboratorios/multiplicacao", "/duvidas/dificuldade-em-matematica", "/duvidas/como-ensinar-adicao-e-subtracao", "/duvidas/o-que-a-crianca-aprende-no-3-ano", "/duvidas/jogos-de-tabuleiro-para-aprender"],
 };
 export default artigo;

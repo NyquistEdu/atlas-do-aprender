@@ -7,6 +7,7 @@ import { ANOS, EXPERIMENTOS, MATERIAS, SLUG, TRILHAS, anoSlug, type Materia } fr
 import { ARTIGOS } from "./guia";
 import { VIVAS } from "./vivasLista";
 import { LINHAS } from "./linhas";
+import { CENTRAL, novosPublicados, TITULO_CENTRAL } from "./laboratorios/catalogo";
 
 export type ItemBusca = { t: string; d: string; h: string; tipo: string; x: string };
 
@@ -61,6 +62,8 @@ export function indice(): ItemBusca[] {
   KITS.forEach((k) => add(k.titulo, `${k.subtitulo} · ${k.publico}`, k.slug === "duende-tico" ? "/duende-tico" : `/apostilas/${k.slug}`, `Kit · ${k.preco}`, `${k.selo} ${k.resumo}`));
   [...GRATUITOS, ...TREINOS_DO_KIT].forEach((g) => add(g.titulo, g.subtitulo, `/apostilas/${g.slug}`, GRATUITOS.includes(g) ? "Material grátis" : "Treino (vem no kit)", `${g.resumo} ${GRATUITOS.includes(g) ? "gratis" : ""}`));
   VIVAS.filter((v) => v.slug).forEach((v) => add(`Laboratório ${v.titulo}`, `${v.tema} · ${v.desc}`, `/vivas/${v.slug}`, "Laboratório grátis", "jogo interativo gratis"));
+  add(TITULO_CENTRAL, "Encontre simuladores por área, ano, assunto ou habilidade.", CENTRAL, "Laboratório grátis");
+  novosPublicados.forEach((lab) => add(lab.nome, lab.resumo, lab.href, "Laboratório grátis", lab.palavras.join(" ")));
   (Object.keys(TRILHAS) as Materia[]).forEach((m) => ANOS.forEach(([y]) => (TRILHAS[m][y] || []).forEach((t, i) => add(`${t.t}`, `Trilha de ${MATERIAS[m]} · ${anoNome(y)}, fase ${i + 1}. ${t.o}`, `/trilhas/${SLUG[m]}/${anoSlug(y)}#tema-${i + 1}`, "Fase da trilha"))));
   EXPERIMENTOS.forEach((e) => add(e.n, e.sub, `/mao-na-massa/${e.slug}`, "Mão na massa", "experimento ciencias"));
   return it;
