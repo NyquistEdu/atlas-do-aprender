@@ -648,7 +648,7 @@ export const KITS: Kit[] = [
     subtitulo: "O livro de Fernanda Witwytzky estudado cena por cena, com mapa para a prova com consulta e dois simulados",
     paginas: 25,
     preco: "R$ 14,90",
-    checkout: "https://pay.kiwify.com.br/JlpuyX8",
+    checkout: "", // https://pay.kiwify.com.br/JlpuyX8 (ligar depois de anexar o PDF na Kiwify)
     resumo: "Para a criança que vai fazer a Olimpíada de Literatura na categoria Candura, cuja obra é o livro É Para o Meu Bem, de Fernanda Witwytzky, com ilustrações de Melissa Garabeli. A prova permite consultar a obra, então ganha quem sabe onde está cada coisa: como o livro não tem páginas numeradas, o kit divide a história em 8 cenas e mostra as primeiras palavras de cada uma, para marcar com post-its. Traz também os personagens, os detalhes que costumam virar pergunta, vocabulário, leitura guiada, atividades e dois simulados de 25 questões com gabarito comentado. Feito para usar junto com o livro, que não está incluído. Material independente, sem vínculo com a organização, a autora ou a editora.",
     dentro: [
       "Guia para o adulto, plano de estudo de 7 dias e seis estratégias para a prova com consulta",
