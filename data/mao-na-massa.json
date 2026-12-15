@@ -2584,44 +2584,46 @@
  {
   "slug": "catavento",
   "n": "Catavento",
-  "sub": "Dobre um cata-vento de papel e descubra de onde vem o vento mais forte da casa.",
+  "sub": "Monte um catavento de papel e descubra como o ar faz as pás girarem.",
   "est": "lab",
   "a": "cie",
   "y": "5",
   "idade": "7 a 11 anos",
   "tm": "30 minutos",
   "nivel": 1,
-  "adulto": "Fixa o alfinete (passo 4)",
+  "adulto": "Fixa e confere o alfinete (passo 4)",
   "sujeira": "Pouca",
-  "ideia": "Vento é energia",
+  "ideia": "O ar em movimento faz as pás girarem",
   "mat": [
    "1 quadrado de papel firme de 15 × 15 cm",
-   "Régua e lápis",
-   "Tesoura",
-   "1 alfinete com cabeça ou percevejo",
-   "1 palito de churrasco sem ponta ou lápis com borracha",
-   "1 pedacinho de canudo"
+   "Régua, lápis e tesoura sem ponta",
+   "1 alfinete reto com cabeça, para o adulto usar",
+   "1 lápis com borracha firme na ponta",
+   "1 pedacinho de canudo de cerca de 5 mm"
   ],
   "comprar": "",
-  "palpite": "O cata-vento vai girar mais rápido com seu sopro, com o ventilador ou com o vento da janela?",
+  "palpite": "O catavento vai girar mais depressa com seu sopro ou com a brisa?",
   "st": [
-   "Desenhe as duas diagonais do quadrado com a régua.",
-   "Corte cada diagonal das pontas até 2 cm do centro.",
-   "Dobre uma ponta de cada triângulo até o centro, sem amassar, sempre pulando uma.",
-   "Atravesse o centro e as quatro pontas com o alfinete, passe pelo pedacinho de canudo e espete no palito ou na borracha do lápis.",
-   "Teste com sopro, ventilador e janela, e anote qual fez girar mais."
+   "Trace as duas diagonais do quadrado. A partir do centro, meça 2 cm em direção a cada canto e marque quatro pontos de parada.",
+   "Comece pelos quatro cantos e corte só até cada marca. O miolo fica inteiro. Veja os quatro trechos tracejados no molde.",
+   "Olhe o molde e leve só as quatro pontas marcadas em coral ao centro. Curve o papel sem vincar e segure as pontas juntas.",
+   "O adulto passa o alfinete com cabeça pelas quatro pontas e pelo miolo, depois pelo pedacinho de canudo. Prende a ponta dentro da borracha e confere se o papel gira livre.",
+   "Segure o lápis na vertical e sopre de frente para o catavento. Compare com a brisa ao ar livre em local seguro. Observe cada teste por 10 segundos."
   ],
   "ad": [
    4
   ],
-  "como": "O vento é ar em movimento, e ar em movimento tem força. As pás dobradas pegam o ar e são empurradas, fazendo a roda girar. Os geradores eólicos usam essa mesma ideia para fazer eletricidade.",
-  "turbine": "Faça um cata-vento de papel mais grosso e outro de papel mais fino. Qual gira mais fácil? E se as pás forem maiores?",
-  "seg": "O alfinete fura: só o adulto prende. Corte a ponta do palito de churrasco antes de brincar.",
-  "dica": "O canudinho entre o papel e o palito deixa a roda folgada. Roda apertada não gira!",
-  "foto": "cata-vento de papel colorido preso num palito girando em frente a uma janela aberta, criança soprando",
+  "como": "O vento é ar em movimento. Ao empurrar as pás curvadas, o ar faz a roda girar. Em uma turbina eólica, o giro aciona um gerador que produz eletricidade.",
+  "turbine": "Faça outro catavento do mesmo tamanho com um papel mais grosso. Compare os dois no mesmo lugar, com as pás viradas para a mesma direção.",
+  "seg": "Somente um adulto manuseia o alfinete. A ponta deve ficar toda dentro da borracha. Se o alfinete ficar solto, a ponta aparecer ou atravessar a borracha, refaça a fixação.",
+  "dica": "Se travar, peça ao adulto para conferir a folga. O canudo fica entre o papel e a borracha, e o papel precisa girar sem encostar no lápis.",
+  "foto": "catavento de quatro pás de papel colorido preso à borracha de um lápis",
   "temas": [
    "cie5-4"
-  ]
+  ],
+  "fotoAlt": "Catavento de quatro pás curvas de papel amarelo e coral preso à borracha de um lápis",
+  "guiaPdf": "/mao-na-massa/catavento.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado"
  },
  {
   "slug": "sistema-solar-em-escala",
