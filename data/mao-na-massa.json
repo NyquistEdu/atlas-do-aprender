@@ -5054,41 +5054,44 @@
  {
   "slug": "sarau-em-casa",
   "n": "Sarau em casa",
-  "sub": "Prepare uma noite de leitura de poesia com chá, plateia e apresentação de todos.",
+  "sub": "Transforme um cantinho da casa em palco para ler e ouvir poesia.",
   "est": "pal",
   "a": "por",
   "y": "3",
   "idade": "7 a 11 anos",
-  "tm": "1 hora",
+  "tm": "45 a 60 minutos",
   "nivel": 1,
-  "adulto": "Prepara o chá",
+  "adulto": "Ajuda no ensaio e organiza o espaço",
   "sujeira": "Pouca",
-  "ideia": "Ler em voz alta para alguém",
+  "ideia": "Leitura em voz alta, ritmo e escuta",
   "mat": [
-   "Livros de poesia",
-   "Um convite escrito pela criança",
-   "Chá ou suco e biscoitos",
-   "Almofadas para a plateia",
-   "Uma lanterna ou abajur (para o palco)"
+   "Um livro de poemas ou poemas escritos em casa",
+   "Papel e lápis para o convite",
+   "Almofadas ou cadeiras",
+   "Um abajur ou um canto bem iluminado",
+   "Lanche simples, se quiserem"
   ],
   "comprar": "",
-  "palpite": "Quantas vezes você vai precisar ler o poema para apresentar sem tropeçar?",
+  "palpite": "Onde uma pausa ou uma mudança de voz ajudaria a plateia a entender o poema?",
   "st": [
-   "Cada pessoa escolhe um poema curto para apresentar.",
-   "Ensaiem lendo em voz alta pelo menos 3 vezes.",
-   "A criança escreve os convites com dia, hora e lugar.",
-   "Arrumem as almofadas, o palco e o lanche.",
-   "No sarau, cada um apresenta seu poema e todos aplaudem."
+   "Cada pessoa escolhe um poema curto de um livro ou escrito por ela. Se a criança preferir, combine uma leitura em dupla ou escolha só uma estrofe.",
+   "Na primeira leitura, entendam o poema. Na segunda, testem pausas e ritmo. Na terceira, experimentem destacar uma palavra e leiam para alguém de confiança.",
+   "Escrevam o dia, a hora e o lugar do sarau. Usem o convite da última página ou façam o próprio. Convidem quem vai ouvir ou ler com vocês.",
+   "Separem almofadas para a plateia, um lugar iluminado para ler e os livros na ordem das apresentações. O lanche fica a critério da família.",
+   "Cada pessoa pode dizer o título e, se souber, o nome de quem escreveu o poema. Leiam no próprio ritmo e, no fim, contem que verso ou pausa chamou a atenção."
   ],
   "ad": [],
-  "como": "Sarau é um encontro para ler e ouvir poesia. Ensaiar para uma plateia dá motivo para reler, e reler deixa a leitura mais fluente e expressiva.",
-  "turbine": "Faça um sarau temático (só poemas de bichos, ou de um mesmo autor) e apresente um poema de cor.",
-  "seg": "Chá quente só servido pelo adulto, e já morno para as crianças.",
-  "dica": "Olhe para a plateia no fim de cada verso. Parece mágica, mas todo mundo presta mais atenção!",
-  "foto": "sala aconchegante com almofadas no chão, criança lendo poema em pé perto de abajur, família com xícaras de chá ouvindo",
+  "como": "O sarau dá um motivo para reler: queremos que alguém escute e entenda. Ao ensaiar o mesmo texto, a criança pode testar pausas, ajustar o ritmo e descobrir como a voz muda o sentido de um verso.",
+  "turbine": "Escolham um tema, como bichos ou chuva, e escrevam um verso novo para a próxima roda. Quem quiser pode ler em dupla.",
+  "seg": "Um adulto prepara e serve a bebida, já morna para as crianças. Deixem o caminho livre e os fios do abajur fora da passagem.",
+  "dica": "Se der branco, respire, ache o verso com o dedo e continue. Vale ler sentado, em dupla ou só ouvir.",
+  "foto": "criança lendo poesia enquanto a família escuta sentada perto de um abajur",
   "temas": [
    "por3-4"
-  ]
+  ],
+  "fotoAlt": "Criança com um livro aberto lendo para duas pessoas perto de um abajur, com outros livros e um convite sobre a mesa",
+  "guiaPdf": "/mao-na-massa/sarau-em-casa.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado"
  },
  {
   "slug": "caixa-misteriosa",
