@@ -36,10 +36,11 @@
 .destino{font-size:.82rem;color:var(--soft)}
 .mirim,.candura{padding:clamp(14px,3vw,22px);border-width:2px;align-content:start}
 .mirim{grid-template-columns:minmax(0,1fr) minmax(76px,29%);background:var(--por-bg);border-color:var(--por)}
-.mirim>div,.candura,.aviso,.acesso{display:grid;gap:10px;justify-items:start}
+.mirim>div,.candura>div,.aviso,.acesso{display:grid;gap:10px;justify-items:start}
 .compra{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px}
 .compra strong{white-space:nowrap}
-.mirim img{width:100%;height:auto;border:1px solid var(--line);border-radius:7px;box-shadow:3px 4px 0 #0002}
+.candura.comKit{grid-template-columns:minmax(0,1fr) minmax(76px,29%);gap:14px}
+.mirim img,.candura img{width:100%;height:auto;border:1px solid var(--line);border-radius:7px;box-shadow:3px 4px 0 #0002}
 .mirim h3,.candura h3{font-family:var(--f-disp);font-size:clamp(1.36rem,4vw,2rem);line-height:1.1;margin:0}
 .candura{background:var(--jog-bg);border-color:var(--jog)}
 .categoria{font-size:.8rem;font-weight:800;letter-spacing:.03em}

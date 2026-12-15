@@ -10,7 +10,8 @@ import styles from "./olimpiadas.module.css";
 
 export default function PreparoLiteratura() {
   const rapunzel = KITS.find((kit) => kit.slug === "rapunzel-olimpiada" && kit.checkout);
-  const candura = materialCandura19();
+  const kitCandura = KITS.find((kit) => kit.slug === "e-para-o-meu-bem-olimpiada" && kit.checkout);
+  const candura = kitCandura ? { slug: kitCandura.slug, preco: kitCandura.preco } : materialCandura19();
   return (
     <section id="preparo-literatura" className={styles.resultados} aria-labelledby="literatura-titulo">
       <header>
@@ -31,15 +32,23 @@ export default function PreparoLiteratura() {
           </div>
           {rapunzel && <Image src={`/apostilas/${rapunzel.slug}/capa.webp`} alt="Capa do kit de preparação de Rapunzel" width={800} height={1131} unoptimized />}
         </article>
-        <article id="candura" className={`card ${styles.candura}`}>
-          <p className={styles.categoria}>Candura 19 · até 9 anos</p>
-          <h3>É para o meu bem</h3>
-          <p>Livro de Fernanda Witwytzky.</p>
-          {candura
-            ? <Link className="btn" href={`/apostilas/${candura.slug}`}>Ver o material da Candura · {candura.preco}</Link>
-            : <p><span className={styles.breve}>Material do Atlas em breve</span></p>}
-          <AvisoCandura disponivel={!!candura} />
-          <a href="https://www.olimpiadadeliteratura.com.br/competicao/e-para-o-meu-bem">Site oficial da Candura</a>
+        <article id="candura" className={`card ${styles.candura}${kitCandura ? ` ${styles.comKit}` : ""}`}>
+          <div>
+            <p className={styles.categoria}>Candura 19 · até 9 anos</p>
+            <h3>É para o meu bem</h3>
+            {kitCandura
+              ? <p>Livro de Fernanda Witwytzky. Mapa das cenas, leitura guiada, atividades e dois simulados para praticar a consulta ao livro.</p>
+              : <p>Livro de Fernanda Witwytzky.</p>}
+            {candura
+              ? <div className={styles.compra}>
+                  {kitCandura && <strong>{candura.preco}</strong>}
+                  <Link className="btn" href={`/apostilas/${candura.slug}`}>{kitCandura ? "Ver o kit da Candura" : `Ver o material da Candura · ${candura.preco}`}</Link>
+                </div>
+              : <p><span className={styles.breve}>Material do Atlas em breve</span></p>}
+            <AvisoCandura disponivel={!!candura} />
+            <a href="https://www.olimpiadadeliteratura.com.br/competicao/e-para-o-meu-bem">Site oficial da Candura</a>
+          </div>
+          {kitCandura && <Image src={`/apostilas/${kitCandura.slug}/capa.webp`} alt="Capa do kit de preparação de É para o meu bem" width={800} height={1131} unoptimized />}
         </article>
       </div>
       <details className={`card ${styles.arquivo}`}>
