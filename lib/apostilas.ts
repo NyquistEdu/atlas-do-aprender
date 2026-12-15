@@ -642,6 +642,30 @@ export const KITS: Kit[] = [
     ],
   },
   {
+    slug: "e-para-o-meu-bem-olimpiada",
+    seo: { titulo: "É Para o Meu Bem: Kit para a Olimpíada de Literatura Candura", descricao: "Kit de preparação para a Olimpíada de Literatura, categoria Candura: o livro É Para o Meu Bem estudado cena por cena, mapa para a prova e dois simulados.", altCapa: "Capa do kit É Para o Meu Bem de preparação para a Olimpíada de Literatura" },
+    titulo: "É Para o Meu Bem · Kit de preparação para a Olimpíada de Literatura (Candura)",
+    subtitulo: "O livro de Fernanda Witwytzky estudado cena por cena, com mapa para a prova com consulta e dois simulados",
+    paginas: 25,
+    preco: "R$ 14,90",
+    checkout: "https://pay.kiwify.com.br/JlpuyX8",
+    resumo: "Para a criança que vai fazer a Olimpíada de Literatura na categoria Candura, cuja obra é o livro É Para o Meu Bem, de Fernanda Witwytzky, com ilustrações de Melissa Garabeli. A prova permite consultar a obra, então ganha quem sabe onde está cada coisa: como o livro não tem páginas numeradas, o kit divide a história em 8 cenas e mostra as primeiras palavras de cada uma, para marcar com post-its. Traz também os personagens, os detalhes que costumam virar pergunta, vocabulário, leitura guiada, atividades e dois simulados de 25 questões com gabarito comentado. Feito para usar junto com o livro, que não está incluído. Material independente, sem vínculo com a organização, a autora ou a editora.",
+    dentro: [
+      "Guia para o adulto, plano de estudo de 7 dias e seis estratégias para a prova com consulta",
+      "Mapa das 8 cenas com as primeiras palavras de cada trecho, personagens e os detalhes que valem pontos",
+      "Vocabulário, leitura guiada em 4 partes, linha do tempo, verdadeiro ou falso e quem disse",
+      "Não confunda: o livro e a parábola da ovelha perdida",
+      "2 simulados de 25 questões no formato da prova (múltipla escolha, verdadeiro ou falso e ligar; 1.000 pontos cada), gabarito comentado com a cena de cada resposta, lista do dia da prova e certificado",
+    ],
+    amostras: ["O mapa das 8 cenas", "Os detalhes que valem pontos", "Simulado", "Estratégias para a prova com consulta"],
+    publico: "Categoria Candura (8 a 10 anos)",
+    selo: "Olimpíada",
+    comoUsar: [
+      "Leiam o livro juntos e marquem o começo de cada cena com post-its, usando o mapa. Depois sigam o plano de 7 dias: leitura guiada, atividades e os dois simulados cronometrados, com o livro ao lado.",
+      "Corrija junto com a criança usando o gabarito comentado, que mostra em que cena está cada resposta. O livro não está incluído. Material independente, sem vínculo com a Olimpíada de Literatura.",
+    ],
+  },
+  {
     slug: "duende-tico",
     seo: { titulo: "Calendário do Advento para Imprimir: Missão do Duende Tico", descricao: "Calendário do Advento para crianças de 6 a 10 anos: um cartão por dia até o Natal e uma caça ao presente na noite de 24. PDF para imprimir.", altCapa: "Capa do calendário do Advento A Grande Missão do Duende Tico" },
     titulo: "A Grande Missão do Duende Tico",
@@ -1345,6 +1369,7 @@ export const feriasNaHome = () => Date.now() < new Date(`${FERIAS_NA_HOME_ATE}T2
  * que mostra os 4 mais recentes. Ao publicar um material novo, acrescente uma linha aqui. A data não aparece no site.
  */
 export const NOVOS: Record<string, string> = {
+  "e-para-o-meu-bem-olimpiada": "2026-12-15",
   "meu-corpo-meus-sentidos": "2026-12-14",
   "eu-acho-que-porque": "2026-12-12",
   "tres-jeitos-de-dizer-metade": "2026-12-12",

@@ -42,11 +42,11 @@ export const CAMPANHA = {
 };
 
 const TEMAS = [
-  { id: "historias", titulo: "Literatura e histórias", slugs: ["rapunzel-olimpiada", "bruxa-matilda", "versos-de-bolso", "treino-versos-de-bolso"] },
+  { id: "historias", titulo: "Literatura e histórias", slugs: ["rapunzel-olimpiada", "e-para-o-meu-bem-olimpiada", "bruxa-matilda", "versos-de-bolso", "treino-versos-de-bolso"] },
   { id: "natal", titulo: "Natal e Advento", slugs: ["duende-tico", "a-caminho-do-presepio"] },
   { id: "ciencias", titulo: "Ciências e descobertas", slugs: ["de-que-e-feito", "ouvir-o-mundo", "olhar-o-ceu", "treino-olhar-o-ceu"] },
   { id: "projetos", titulo: "Projetos educativos", slugs: ["caderno-de-conversa", "detetives-de-dados", "treino-detetives-de-dados"] },
-  { id: "olimpiadas", titulo: "Olimpíadas e desafios", slugs: ["rapunzel-olimpiada"] },
+  { id: "olimpiadas", titulo: "Olimpíadas e desafios", slugs: ["rapunzel-olimpiada", "e-para-o-meu-bem-olimpiada"] },
 ];
 
 const REFORCO = PREOCUPACOES.filter((p) => [
