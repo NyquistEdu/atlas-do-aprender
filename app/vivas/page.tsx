@@ -28,6 +28,7 @@ export default function Page() {
         <p className="viva-kick" style={{ color: "var(--por)" }}>● Laboratórios</p>
         <h1 className="hero-t">A fase da trilha que <span className="marca-amarela">ganhou vida</span>.</h1>
         <p className="lead">Cada tema da trilha vira 7 telas para mexer, jogar e resolver. A criança prevê pela conta antes de ver a cena confirmar. No celular, no computador ou na TV, sem instalar nada. A capa e a oficina são abertas; do treino em diante, basta entrar na conta grátis do Atlas.</p>
+        <p><Link className="btn ghost small" href="/laboratorios">Conhecer a Central de Laboratórios</Link></p>
       </div>
       <Lista />
       <section className="card">

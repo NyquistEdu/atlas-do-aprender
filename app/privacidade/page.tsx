@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CONTATO } from "@/lib/contato";
 import { PEDIR_CONSENTIMENTO } from "@/lib/consentimento";
 import { PIXEL_OPENAI_ATIVO } from "@/lib/pixelOpenAI";
+import { NOTA_MEDICAO } from "@/lib/laboratorios/catalogo";
 
 export const metadata: Metadata = {
   title: PEDIR_CONSENTIMENTO ? "Privacidade" : "Privacidade do Pixel da OpenAI",
@@ -73,6 +74,7 @@ export default function Privacidade() {
         totais: não há cookie, endereço IP, e-mail nem qualquer identificação de quem fez a ação. Para lembrar a origem
         quando você volta pelo link do e-mail, o navegador guarda esse rótulo de origem por até 30 dias.
       </p>
+      <p>{NOTA_MEDICAO}</p>
 
       <h3 className="ini-h">Estatísticas de visita (Google Analytics)</h3>
       <p>

@@ -16,6 +16,8 @@ import bED from "./meu-filho-confunde-b-e-d";
 import adicaoSubtracao from "./como-ensinar-adicao-e-subtracao";
 import sensoNumerico from "./senso-numerico";
 import tabuada from "./como-ensinar-a-tabuada";
+import horas from "./como-ensinar-as-horas";
+import dinheiroTroco from "./como-ensinar-dinheiro-e-troco";
 import dificuldadeMatematica from "./dificuldade-em-matematica";
 
 import ensinarAngulos from "./como-ensinar-angulos-para-criancas";
@@ -32,6 +34,7 @@ import equivalentes from "./como-ensinar-fracoes-equivalentes";
 import planoFracoes from "./plano-de-aula-fracoes";
 
 export const NOVOS: Artigo[] = [
+  horas, dinheiroTroco,
   ensinarFracoes, fracoes3, fracoes4, fracoes5, equivalentes, planoFracoes,
   ensinarAngulos, atividadesAngulos, planoAngulos, materiaisAngulos, tiposAngulos,
   ferias, proximoAno, revisar2, revisar3, revisar4, revisar5,

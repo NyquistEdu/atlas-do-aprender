@@ -7,6 +7,7 @@ import { ATIVIDADES } from "../maoNaMassa";
 import { cartaoDe } from "../linhas";
 import { MATERIAS, SLUG, type Materia } from "../data";
 import type { Artigo, TemaGuia } from "./tipos";
+import { LABORATORIOS } from "../laboratorios/catalogo";
 
 const TEMA_DO_GUIA: Record<string, TemaGuia> = { "troca-de-letras": "trocas", "le-devagar": "fluencia", "le-mas-nao-entende": "fluencia" };
 const TESTE: Record<string, [string, string]> = {
@@ -49,6 +50,8 @@ export function tituloDe(h: string): string | undefined {
   const a = ARTIGOS.find((x) => x.caminho === h);
   if (a) return a.pergunta;
   if (FIXOS[h]) return FIXOS[h];
+  const lab = LABORATORIOS.find((x) => x.href === h);
+  if (lab) return lab.nome;
   const t = h.match(/^\/trilhas\/([^/]+)\/(\d)-ano$/);
   if (t) { const m = (Object.keys(SLUG) as Materia[]).find((k) => SLUG[k] === t[1]); return m ? `Trilha de ${MATERIAS[m]} · ${t[2]}º ano` : undefined; }
   const mm = h.match(/^\/mao-na-massa\/(.+)$/);

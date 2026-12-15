@@ -4,8 +4,9 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/kit-observacao", destination: "/olhar-atento", permanent: true },
-      { source: "/laboratorios", destination: "/vivas", permanent: false },
-      { source: "/laboratorios/:slug", destination: "/vivas/:slug", permanent: false },
+      // /laboratorios é a Central. Os endereços antigos /laboratorios/<fase> continuam indo para as Fases Vivas;
+      // os simuladores novos da Central ficam fora desta regra.
+      { source: "/laboratorios/:slug((?!(?:multiplicacao|relogio-interativo|mercadinho-virtual)$)[^/.]+)", destination: "/vivas/:slug", permanent: false },
       { source: "/habilidades/3-ano-nao-sabe-ler", destination: "/duvidas/crianca-no-3-ano-nao-sabe-ler", permanent: true },
       { source: "/superacao/3-ano-nao-sabe-ler", destination: "/duvidas/crianca-no-3-ano-nao-sabe-ler", permanent: true },
       { source: "/superacao", destination: "/habilidades", permanent: true },

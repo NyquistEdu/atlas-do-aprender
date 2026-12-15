@@ -92,6 +92,7 @@ export const REF = {
   bnccFracoes: BNCC_FRACOES,
   geometriaOpenLearn: REFERENCIA_ANGULOS,
   bncc: { autor: "Brasil. Ministério da Educação", ano: "2018", titulo: "Base Nacional Comum Curricular", fonte: "Brasília: MEC", url: "https://basenacionalcomum.mec.gov.br/" },
+  dinheiroBrasileiro: { autor: "Banco Central do Brasil", ano: "s.d.", titulo: "Cédulas e moedas", url: "https://www.bcb.gov.br/cedulasemoedas" },
   pna: { autor: "Brasil. Ministério da Educação, Secretaria de Alfabetização", ano: "2019", titulo: "PNA: Política Nacional de Alfabetização", fonte: "Brasília: MEC/SEALF", url: "https://siteal.iiep.unesco.org/sites/default/files/sit_accion_files/10078.pdf" },
   nrp: { autor: "National Reading Panel", ano: "2000", titulo: "Teaching Children to Read: An Evidence-Based Assessment of the Scientific Research Literature on Reading and Its Implications for Reading Instruction", fonte: "NICHD, NIH Pub. No. 00-4769", url: "https://www.nichd.nih.gov/publications/pubs/nrp/pages/smallbook.aspx" },
   cooper: { autor: "Cooper, H.; Nye, B.; Charlton, K.; Lindsay, J.; Greathouse, S.", ano: "1996", titulo: "The effects of summer vacation on achievement test scores: A narrative and meta-analytic review", fonte: "Review of Educational Research, 66(3), 227–268", url: "https://doi.org/10.3102/00346543066003227" },

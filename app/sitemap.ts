@@ -10,6 +10,7 @@ import { LOJA } from "@/lib/loja";
 import { VIVAS } from "@/lib/vivasLista";
 import { PEDIR_CONSENTIMENTO } from "@/lib/consentimento";
 import { ARTIGOS } from "@/lib/guia";
+import { CENTRAL, novosPublicados } from "@/lib/laboratorios/catalogo";
 
 /**
  * lastModified só onde há uma data real de alteração (artigos do Guia dos Pais, campo "atualizado").
@@ -30,6 +31,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const trilhas = (Object.keys(SLUG) as Materia[]).flatMap((s) => ANOS.map(([y]) => `/trilhas/${SLUG[s]}/${anoSlug(y)}`));
   return [
     ...fixo.map(([p, priority, changeFrequency]) => ({ url: url(p), ...quando(p), changeFrequency, priority })),
+    { url: url(CENTRAL), changeFrequency: "weekly", priority: 0.9 },
+    ...novosPublicados.map((lab) => ({
+      url: url(lab.href), changeFrequency: "monthly" as const, priority: 0.85,
+      ...(lab.atualizado ? { lastModified: new Date(lab.atualizado + "T12:00:00-03:00") } : {}),
+    })),
     ...trilhas.map((p) => ({ url: url(p), changeFrequency: "monthly" as const, priority: 0.9 })),
     ...[...KITS, ...GRATUITOS, ...TREINOS_DO_KIT, ...APOSTILAS].map((a) => ({ url: url(`/apostilas/${a.slug}`), changeFrequency: "monthly" as const, priority: 0.8 })),
     ...LOJA.map((p) => ({ url: url(`/loja/${p.slug}`), changeFrequency: "monthly" as const, priority: 0.8 })),
