@@ -1,0 +1,139 @@
+import { gerarBingo, modalidades, type Bingo, type Jogo } from "./bingo";
+import { entradasEscrita, exemplos, familias, fontes, gerarCaligrafia, inicial, modosEscrita, pautas, type Caligrafia } from "./caligrafia";
+import type { IdGerador } from "./catalogo";
+import { figuras, gerarFracoes, temasFracoes, type ConfigFracoes } from "./fracoes";
+import { conteudos, estilos, gerarMatematica, tipos, type Matematica } from "./matematica";
+import type { Documento } from "./nucleo";
+import { bancos, gerarPalavras, type ConfigPalavras } from "./palavras";
+
+export type Valor = string | number | boolean;
+export type Valores = Record<string, Valor>;
+type Opcao = [Valor, string];
+export type Campo = { id: string; nome: string; tipo: "select" | "number" | "text" | "textarea" | "checkbox" | "color"; opcoes?: Opcao[]; min?: number; max?: number; limite?: number; ajuda?: string; privado?: boolean };
+export type Resultado = { doc: Documento; jogo?: Jogo };
+type Perfil = { padrao: Valores; campos: (v: Valores) => Campo[]; criar: (v: Valores, seed: string) => Resultado; ajustar?: (v: Valores, campo: string) => void };
+const escolha = (id: string, nome: string, opcoes: Opcao[]): Campo => ({ id, nome, tipo: "select", opcoes });
+const medidas = (id: string, nome: string, min: number, max: number): Campo => ({ id, nome, tipo: "number", min, max });
+const caixa = (id: string, nome: string): Campo => ({ id, nome, tipo: "checkbox" });
+const linha = (id: string, nome: string, limite: number, ajuda?: string): Campo => ({ id, nome, tipo: "text", privado: true, limite, ajuda });
+const lista = (itens: Record<string, string>): Opcao[] => Object.entries(itens);
+const numeros = (itens: number[], sufixo = ""): Opcao[] => itens.map((n) => [n, n + sufixo]);
+const anos = (primeiro = 1) => escolha("ano", "Ano escolar", numeros([1, 2, 3, 4, 5].slice(primeiro - 1), "º ano"));
+const dificuldade = escolha("nivel", "Dificuldade", [["facil", "Fácil"], ["medio", "Média"], ["dificil", "Difícil"]]);
+const formato = escolha("formato", "Formato da página", [["a4", "A4"], ["carta", "Carta"]]);
+const impressao = [formato, caixa("economico", "Modo econômico em preto e cinza")];
+const gabarito = caixa("gabarito", "Incluir gabarito em páginas separadas");
+const comentar = caixa("comentar", "Incluir resolução comentada");
+const nome = caixa("campoNome", "Mostrar campo para nome");
+const data = caixa("data", "Mostrar campo para data");
+const papel = { titulo: "", nome: "", campoNome: true, data: true, formato: "a4", paisagem: false, economico: false };
+
+const direcoes = [
+  ["direita", "Da esquerda para a direita →"], ["baixo", "De cima para baixo ↓"],
+  ["diagonal", "Diagonal para baixo ↘"], ["diagonal2", "Diagonal para baixo ↙"], ["esquerda", "Da direita para a esquerda ←"],
+  ["cima", "De baixo para cima ↑"], ["diagonal3", "Diagonal para cima ↗"], ["diagonal4", "Diagonal para cima ↖"],
+] as const;
+
+export const perfis: Record<IdGerador, Perfil> = {
+  matematica: {
+    padrao: { ...papel, ano: 2, nivel: "facil", quantidade: 12, conteudo: "adicao", tipo: "horizontal", desafio: false, gabarito: true, comentar: true },
+    campos: (v) => {
+      const c = v as unknown as Matematica;
+      return [anos(), caixa("desafio", "Mostrar conteúdos de anos mais avançados"), escolha("conteudo", "Conteúdo", Object.entries(conteudos).filter(([, [, ano]]) => ano <= c.ano || c.desafio).map(([id, [nome]]) => [id, nome])),
+        dificuldade, escolha("tipo", "Tipo de questão", estilos(c.conteudo, c.ano).map((t) => [t, tipos[t]])), medidas("quantidade", "Questões", 1, 40),
+        linha("titulo", "Título personalizado", 70), linha("nome", "Nome opcional", 32, "O nome fica no seu navegador e no PDF que você baixar."),
+        nome, data, gabarito, ...(c.gabarito ? [comentar] : []), ...impressao];
+    },
+    ajustar: (v) => {
+      const c = v as unknown as Matematica;
+      if (c.ano < conteudos[c.conteudo][1] && !c.desafio) v.conteudo = "adicao";
+      const opcoes = estilos(v.conteudo as Matematica["conteudo"], c.ano);
+      if (!opcoes.includes(c.tipo)) v.tipo = opcoes[0];
+    },
+    criar: (v, seed) => ({ doc: gerarMatematica(v as unknown as Matematica, seed) }),
+  },
+  fracoes: {
+    padrao: { ...papel, ano: 4, nivel: "facil", quantidade: 10, tema: "identificar", figura: "circulo", desafio: false, gabarito: true, comentar: true },
+    campos: (v) => [anos(3), ...(Number(v.ano) === 5 ? [caixa("desafio", "Incluir desafio com operações")] : []),
+      escolha("tema", "Conteúdo", Object.entries(temasFracoes).filter(([id, [, ano]]) => ano <= Number(v.ano) && (id !== "operacoes" || v.desafio)).map(([id, [nome]]) => [id, nome])),
+      escolha("figura", "Representação nos exercícios ilustrados", lista(figuras)), dificuldade, medidas("quantidade", "Questões", 1, 36),
+      nome, data, gabarito, ...(v.gabarito ? [comentar] : []), ...impressao],
+    ajustar: (v) => {
+      if (Number(v.ano) < temasFracoes[v.tema as ConfigFracoes["tema"]][1] || (v.tema === "operacoes" && !v.desafio)) v.tema = Number(v.ano) === 3 ? "inteiro" : "identificar";
+    },
+    criar: (v, seed) => ({ doc: gerarFracoes(v as unknown as ConfigFracoes, seed) }),
+  },
+  caligrafia: {
+    padrao: { ...papel, entrada: "exemplos", texto: "", exemplo: 7, letra: "A", familia: "B", fonte: "cursivaNatural", modo: "misto", pauta: "tracejada", tamanho: 12, linhas: 7, repeticoes: 1, espaco: 2, cor: "#315a75", instrucoes: true },
+    campos: (v) => [escolha("entrada", "O que praticar", lista(entradasEscrita)),
+      ...(v.entrada === "texto" ? [{ ...linha("texto", "Texto para a atividade", 240, "Use uma linha por frase ou palavra. O texto fica no seu navegador."), tipo: "textarea" as const }] : []),
+      ...(v.entrada === "exemplos" ? [escolha("exemplo", "Exemplo", [[-1, "Sortear um exemplo a cada versão"], ...exemplos.map((t, i): Opcao => [i, t])])] : []),
+      ...(v.entrada === "inicial" ? [escolha("letra", "Letra inicial", Object.keys(inicial).map((l) => [l, l]))] : []),
+      ...(v.entrada === "silabas" ? [escolha("familia", "Família silábica", lista(familias))] : []),
+      escolha("fonte", "Tipo de letra", lista(fontes)), escolha("modo", "Modalidade", lista(modosEscrita)), escolha("pauta", "Pauta", lista(pautas)),
+      medidas("tamanho", "Altura da letra em milímetros", 8, 24), medidas("linhas", "Quantidade mínima de linhas", 1, 40), medidas("repeticoes", "Repetições do texto", 1, 5),
+      medidas("espaco", "Espaçamento entre letras não ligadas", 1, 4), { id: "cor", nome: "Cor da letra", tipo: "color" }, nome, data, caixa("instrucoes", "Mostrar instruções na folha"),
+      escolha("paisagem", "Orientação", [[false, "Retrato"], [true, "Paisagem"]]), ...impressao],
+    criar: (v, seed) => ({ doc: gerarCaligrafia(v as unknown as Caligrafia, seed) }),
+  },
+  palavras: {
+    padrao: { ...papel, tema: "Animais", palavras: "", quantidade: 7, dimensao: 12, nivel: "facil", minuscula: false, acentos: true, listar: true, pistas: false, gabarito: true, manualDirecoes: false, ...Object.fromEntries(direcoes.map(([id]) => [id, id === "direita" || id === "baixo"])) },
+    campos: (v) => [escolha("tema", "Tema", [["manual", "Minhas palavras"], ...Object.keys(bancos).map((t): Opcao => [t, t])]),
+      ...(v.tema === "manual" ? [{ ...linha("palavras", "Palavras personalizadas", 1200, "Separe com vírgulas ou linhas. Use palavra | pista para escrever sua própria pista."), tipo: "textarea" as const }] : [medidas("quantidade", "Quantidade de palavras", 1, 8)]),
+      linha("titulo", "Título personalizado", 70), dificuldade, medidas("dimensao", "Letras por linha e coluna", 6, 24),
+      caixa("manualDirecoes", "Escolher direções manualmente"), ...(v.manualDirecoes ? direcoes.map(([id, nome]) => caixa(id, nome)) : []),
+      caixa("minuscula", "Usar letras minúsculas"), caixa("acentos", "Manter acentos e cedilha"), caixa("listar", "Exibir a lista de palavras"), caixa("pistas", "Incluir uma folha de pistas"), gabarito, ...impressao],
+    ajustar: (v, campo) => {
+      if (campo === "nivel") v.dimensao = v.nivel === "facil" ? 12 : v.nivel === "medio" ? 15 : 18;
+    },
+    criar: (v, seed) => {
+      const selecionadas = v.manualDirecoes ? direcoes.filter(([id]) => v[id]).map(([id]) => id) : [];
+      if (v.manualDirecoes && !selecionadas.length) throw new Error("Marque pelo menos uma direção para o caça-palavras.");
+      return { doc: gerarPalavras({ ...v, direcoes: selecionadas } as unknown as ConfigPalavras, seed) };
+    },
+  },
+  bingo: {
+    padrao: { ...papel, campoNome: false, data: false, operacao: "adicao", ano: 3, nivel: "facil", min: 1, max: 40, tabela: 6, quantidade: 10, grade: 3, livre: false, porFolha: 2 },
+    campos: (v) => [anos(), escolha("operacao", "Operação", lista(modalidades)), dificuldade,
+      ...(v.operacao === "tabuada" ? [medidas("tabela", "Tabuada do número", 2, 12)] : []),
+      medidas("min", "Menor resultado", 0, 200), medidas("max", "Maior resultado", 1, 200), medidas("quantidade", "Quantidade de cartelas", 1, 60),
+      escolha("grade", "Formato da cartela", [3, 4, 5].map((n) => [n, n + " × " + n])),
+      ...(v.grade !== 4 ? [caixa("livre", "Usar o centro como casa livre")] : []),
+      escolha("porFolha", "Cartelas por folha", numeros([1, 2, 4])), ...impressao],
+    ajustar: (v, campo) => {
+      if (campo === "operacao" && v.operacao === "tabuada") { v.max = 144; v.grade = 3; }
+    },
+    criar: (v, seed) => gerarBingo(v as unknown as Bingo, seed),
+  },
+};
+
+export function valoresPublicos(id: IdGerador, v: Valores) {
+  const permitidos = { ...v };
+  delete permitidos.titulo;
+  delete permitidos.nome;
+  delete permitidos.texto;
+  delete permitidos.palavras;
+  if ((id === "palavras" && v.tema === "manual") || (id === "caligrafia" && v.entrada === "texto")) return null;
+  return permitidos;
+}
+
+export function validarConfiguracao(id: IdGerador, entrada: unknown, publico = false) {
+  const perfil = perfis[id];
+  const valores = { ...perfil.padrao };
+  if (!entrada || typeof entrada !== "object") return valores;
+  for (const [k, v] of Object.entries(entrada)) {
+    if (!Object.prototype.hasOwnProperty.call(valores, k) || typeof v !== typeof valores[k]) continue;
+    valores[k] = typeof v === "string" ? v.slice(0, 1200) : v;
+  }
+  if (publico) {
+    const limpos = valoresPublicos(id, valores);
+    if (!limpos) return { ...perfil.padrao };
+    Object.assign(valores, { titulo: "", nome: "", texto: "", palavras: "" });
+  }
+  for (const campo of perfil.campos(valores)) {
+    if (campo.opcoes && !campo.opcoes.some(([op]) => op === valores[campo.id])) valores[campo.id] = perfil.padrao[campo.id];
+    if (campo.tipo === "number" && (!Number.isSafeInteger(valores[campo.id]) || Number(valores[campo.id]) < campo.min! || Number(valores[campo.id]) > campo.max!)) valores[campo.id] = perfil.padrao[campo.id];
+  }
+  perfil.ajustar?.(valores, "");
+  return valores;
+}
