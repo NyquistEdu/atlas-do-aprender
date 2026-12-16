@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CONTATO } from "@/lib/contato";
 import { PEDIR_CONSENTIMENTO } from "@/lib/consentimento";
 import { PIXEL_OPENAI_ATIVO } from "@/lib/pixelOpenAI";
+import { PRIVACIDADE_GERADORES } from "@/lib/geradores/catalogo";
 import { NOTA_MEDICAO } from "@/lib/laboratorios/catalogo";
 
 export const metadata: Metadata = {
@@ -59,7 +60,7 @@ export default function Privacidade() {
       </section>}
 
       <h3 className="ini-h">O que é aberto, sem cadastro</h3>
-      <p>Trilhas, livros, jogos, experimentos e o guia podem ser consultados sem criar conta e sem informar nenhum dado. Para <b>baixar apostilas, treinos e chefões em PDF</b>, é preciso uma conta gratuita, que pede só o e-mail.</p>
+      <p>Trilhas, livros, jogos, experimentos e o guia podem ser consultados sem criar conta e sem informar nenhum dado. Para <b>baixar apostilas, treinos, chefões ou PDFs dos geradores</b>, é preciso uma conta gratuita, que pede só o e-mail. A mesma conta libera a impressão nos geradores.</p>
 
       <h3 className="ini-h">Contagem básica de visitas (Vercel Analytics)</h3>
       <p>
@@ -75,6 +76,7 @@ export default function Privacidade() {
         quando você volta pelo link do e-mail, o navegador guarda esse rótulo de origem por até 30 dias.
       </p>
       <p>{NOTA_MEDICAO}</p>
+      <p>{PRIVACIDADE_GERADORES} A aba pode manter as opções da atividade temporariamente enquanto você confirma o acesso. Quando uma compra é confirmada pela Kiwify, o nome da ferramenta que indicou a apostila pode acompanhar a origem comercial.</p>
 
       <h3 className="ini-h">Estatísticas de visita (Google Analytics)</h3>
       <p>

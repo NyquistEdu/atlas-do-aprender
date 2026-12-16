@@ -33,7 +33,14 @@ import fracoes5 from "./atividades-fracoes-5-ano";
 import equivalentes from "./como-ensinar-fracoes-equivalentes";
 import planoFracoes from "./plano-de-aula-fracoes";
 
+import gerador1 from "./como-criar-atividades-de-matematica";
+import gerador2 from "./como-ensinar-letra-cursiva";
+import gerador3 from "./como-criar-caca-palavras-educativos";
+import gerador4 from "./como-fazer-bingo-matematico";
+import gerador5 from "./como-criar-atividades-de-fracoes-ilustradas";
+
 export const NOVOS: Artigo[] = [
+  gerador1, gerador2, gerador3, gerador4, gerador5,
   horas, dinheiroTroco,
   ensinarFracoes, fracoes3, fracoes4, fracoes5, equivalentes, planoFracoes,
   ensinarAngulos, atividadesAngulos, planoAngulos, materiaisAngulos, tiposAngulos,

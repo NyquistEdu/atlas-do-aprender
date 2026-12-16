@@ -20,6 +20,7 @@ const ABAS: [string, string][] = [
   ["/trilhas/portugues/1-ano", "Trilhas"],
   ["/comunidade", "Comunidade"],
   ["/laboratorios", "Laboratórios"],
+  ["/geradores", "Geradores"],
   ["/vivas", "Fases Vivas"],
   ["/fluencia", "Teste de fluência"],
   ["/consciencia-fonologica", "Consciência fonológica"],

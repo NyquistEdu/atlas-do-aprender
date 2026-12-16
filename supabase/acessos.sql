@@ -15,6 +15,8 @@ as $$
                      'viva_jogou','viva_treino','viva_chefao','busca','recomendacao',
                      'lab_visualizacao','lab_categoria','lab_inicio','lab_modalidade','lab_desafio_inicio',
                      'lab_desafio_fim','lab_professor','lab_compartilhar','lab_produto',
+                     'ger_visualizacao','ger_sessao','ger_configuracao','ger_gerou','ger_nova','ger_pdf','ger_impressao',
+                     'ger_compartilhar','ger_gabarito','ger_conteudo','ger_ano','ger_laboratorio','ger_viva','ger_apostila','ger_produto','ger_trilha',
                      'flu_resumo','flu_form','flu_pedido','flu_marketing','flu_enviado','flu_completo','flu_produto',
                      'flu_preench','flu_tentativa','flu_erro','flu_captura')
   on conflict (dia, evento, detalhe, origem) do update set total = public.contagens.total + 1;

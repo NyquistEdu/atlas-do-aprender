@@ -12,7 +12,9 @@
     "testar-seo": "npx -y tsx scripts/testar-seo.ts",
     "testar-laboratorios": "tsx --test scripts/testar-laboratorios.ts",
     "testar-laboratorios-navegador": "node scripts/testar-laboratorios-navegador.mjs",
-    "gerar-pdfs-laboratorios": "tsx scripts/gerar-pdfs-laboratorios.ts"
+    "gerar-pdfs-laboratorios": "tsx scripts/gerar-pdfs-laboratorios.ts",
+    "testar-geradores": "tsx --test scripts/testar-geradores.ts",
+    "testar-geradores-navegador": "node scripts/testar-geradores-navegador.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.45.4",

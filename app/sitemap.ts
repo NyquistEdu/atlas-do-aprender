@@ -10,6 +10,8 @@ import { LOJA } from "@/lib/loja";
 import { VIVAS } from "@/lib/vivasLista";
 import { PEDIR_CONSENTIMENTO } from "@/lib/consentimento";
 import { ARTIGOS } from "@/lib/guia";
+import { caminhoGerador, geradores } from "@/lib/geradores/catalogo";
+import { CENTRAL_GERADORES } from "@/lib/geradores/nucleo";
 import { CENTRAL, novosPublicados } from "@/lib/laboratorios/catalogo";
 
 /**
@@ -31,6 +33,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const trilhas = (Object.keys(SLUG) as Materia[]).flatMap((s) => ANOS.map(([y]) => `/trilhas/${SLUG[s]}/${anoSlug(y)}`));
   return [
     ...fixo.map(([p, priority, changeFrequency]) => ({ url: url(p), ...quando(p), changeFrequency, priority })),
+    { url: url(CENTRAL_GERADORES), changeFrequency: "weekly", priority: 0.9 },
+    ...geradores.map((g) => ({ url: url(caminhoGerador(g.slug)), changeFrequency: "monthly" as const, priority: 0.85 })),
     { url: url(CENTRAL), changeFrequency: "weekly", priority: 0.9 },
     ...novosPublicados.map((lab) => ({
       url: url(lab.href), changeFrequency: "monthly" as const, priority: 0.85,

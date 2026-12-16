@@ -41,7 +41,7 @@ export default function PaginaCentral() {
     <Central labs={LABORATORIOS} />
     <section className={s.trailBanner}>
       <div><h2>Continue pela trilha</h2><p>Encontre as Fases Vivas, os desafios e os materiais de cada ano escolar.</p></div>
-      <div className={s.actions}><Link className={s.secondary} href="/vivas">Ver Fases Vivas</Link><Link className={s.secondary} href="/trilhas">Ver trilhas</Link></div>
+      <div className={s.actions}><Link className={s.secondary} href="/vivas">Ver Fases Vivas</Link><Link className={s.secondary} href="/trilhas">Ver trilhas</Link><Link className={s.secondary} href="/geradores">Gerar atividades para imprimir</Link></div>
     </section>
     <details className={s.integrated}><summary>Contagem anônima de uso dos laboratórios</summary><p>{NOTA_MEDICAO}</p></details>
   </div>;
