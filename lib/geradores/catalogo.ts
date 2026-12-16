@@ -3,6 +3,7 @@ import { CENTRAL_GERADORES } from "./nucleo";
 export const TITULO_GERADORES = "Geradores de Atividades Educativas Gratuitas para Imprimir";
 export const DESCRICAO_GERADORES = "Crie atividades personalizadas de Matemática, caligrafia, frações e jogos educativos em poucos segundos.";
 export const BNCC_GERADORES = "https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf";
+export const AVISO_CONTA_GERADORES = "Para baixar ou imprimir o PDF, entre com seu e-mail. A conta é gratuita, igual à das apostilas.";
 export const PRIVACIDADE_GERADORES = "Nos geradores, somamos ações como geração, download, impressão e cliques em materiais. Os totais podem incluir a opção de conteúdo, o ano escolar e a origem da visita. Nomes, palavras, frases, respostas e PDFs são processados no navegador e ficam fora dessa contagem.";
 
 export const geradores = [
@@ -54,8 +55,8 @@ export const arteGerador = (id: IdGerador) => CENTRAL_GERADORES + "/" + id + ".w
 
 export function perguntas(g: Gerador): [string, string][] {
   return [
-    ["Como baixar e imprimir a atividade?", "Escolha as opções, clique em Gerar atividade e confira as páginas. Use Baixar PDF para guardar o arquivo ou Imprimir para enviar o material à impressora."],
-    ["Preciso criar uma conta?", "A geração, a prévia, o download e a impressão são gratuitos e funcionam sem cadastro."],
+    ["Como baixar e imprimir a atividade?", "Escolha as opções, clique em Gerar atividade e confira as páginas. Entre com seu e-mail, depois use Baixar PDF para guardar o arquivo ou Imprimir para enviar o material à impressora."],
+    ["Preciso criar uma conta?", "Você pode gerar e visualizar à vontade, sem conta. " + AVISO_CONTA_GERADORES],
     ["Para quais anos a atividade é indicada?", "Público recomendado: " + g.publico + " do Ensino Fundamental. " + g.aplicacao],
     ["Como criar uma segunda versão?", g.id === "caligrafia" ? "Altere o texto, as pautas ou o modo de escrita e gere novamente. Palavras de um banco podem ser diferentes em outra versão." : "Use Gerar outra versão. A ferramenta sorteia uma nova seed com as mesmas opções da atividade."],
   ];

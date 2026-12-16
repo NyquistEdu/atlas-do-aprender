@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { VisitaGerador } from "@/components/geradores/Medicao";
 import s from "@/components/geradores/geradores.module.css";
-import { arteGerador, caminhoGerador, DESCRICAO_GERADORES, geradores, TITULO_GERADORES } from "@/lib/geradores/catalogo";
+import { arteGerador, AVISO_CONTA_GERADORES, caminhoGerador, DESCRICAO_GERADORES, geradores, TITULO_GERADORES } from "@/lib/geradores/catalogo";
 import { CENTRAL_GERADORES } from "@/lib/geradores/nucleo";
 import { jsonLd, url } from "@/lib/seo";
 
@@ -43,7 +43,7 @@ export default function CentralGeradores() {
       </aside>
     </div>
     <section className={s.editorial}><div><h2>Como funciona?</h2><p>Abra um gerador e escolha as opções para a sua turma ou para estudar em casa. Navegue pela prévia para conferir a atividade e o gabarito. Baixe o PDF e imprima quantas cópias precisar.</p></div>
-      <div><h2>O download exige cadastro?</h2><p>Os geradores funcionam gratuitamente, sem cadastro. O navegador cria o material na hora. Você pode preparar outra versão com o mesmo nível ou escolher um conteúdo novo.</p></div>
+      <div><h2>O download exige cadastro?</h2><p>{AVISO_CONTA_GERADORES} Você pode gerar e visualizar a atividade sem cadastro.</p></div>
     </section>
   </div>;
 }

@@ -6,7 +6,7 @@ A Central está em `/geradores` e cada ferramenta tem rota pública própria. A 
 
 A seed reproduz os sorteios com as mesmas opções e a mesma versão de algoritmo. O fragmento compartilhável tem versão, seed e opções públicas. O fragmento fica no navegador. Nomes, títulos digitados, texto livre da caligrafia e palavras manuais ficam fora do link. Os dois modos de entrada livre compartilham a página da ferramenta. A seed pode ser informada à parte com as mesmas opções, inclusive no bingo.
 
-A geração roda em Web Worker e retorna o documento com objetos serializáveis. A prévia desenha uma página SVG por vez. A exportação usa os mesmos comandos em unidades físicas com jsPDF. Os dados personalizados ficam na memória da aba, dentro do PDF baixado e no spool de impressão quando uma pessoa imprime. As rotas dos guias e ferramentas entram no sitemap. As versões dos materiais ficam fora do servidor.
+A geração roda em Web Worker e retorna o documento com objetos serializáveis. A prévia desenha uma página SVG por vez. A exportação usa os mesmos comandos em unidades físicas com jsPDF. Qualquer pessoa pode gerar e visualizar uma atividade. Para baixar ou imprimir, use a conta gratuita e o mesmo formulário de acesso por e-mail das apostilas. O pedido guarda a seed e as opções na aba por até 30 minutos para retomar a atividade após o login. Em outra aba, o pedido continua na aba original. Os dados personalizados também ficam no PDF baixado e no spool de impressão quando uma pessoa imprime. As rotas dos guias e ferramentas entram no sitemap. As versões dos materiais ficam fora do servidor.
 
 ## Papel e fontes
 
@@ -28,7 +28,7 @@ Ao aprovar o lançamento, aplique `supabase/acessos.sql` no Supabase depois de `
 
 - Execute `npm run testar-geradores` para os testes matemáticos, combinatórios, tipográficos, de compartilhamento e PDF.
 - Execute `npm run build` para verificar a produção. `npm run start` serve o build.
-- Execute `npm run testar-geradores-navegador` com o servidor ativo. Configure `GERADORES_URL` para uma porta diferente de 3000 e `GERADORES_EVIDENCIAS` para a pasta de saída de PDFs e capturas. O script pode usar o Chrome instalado ou o Chromium do Playwright.
+- Execute `npm run testar-geradores-navegador` com o servidor ativo. Configure `GERADORES_URL` para uma porta diferente de 3000 e `GERADORES_EVIDENCIAS` para a pasta de saída de PDFs e capturas. O script pode usar o Chrome instalado ou o Chromium do Playwright. Para testar a confirmação e a retomada do download com respostas simuladas, inicie o site com `NEXT_PUBLIC_SUPABASE_URL=https://atlas-geradores-test.invalid` e `NEXT_PUBLIC_SUPABASE_ANON_KEY=chave-de-teste`, e rode o script com `GERADORES_TESTE_ACESSO=1`.
 - Renderize os PDFs de evidência com `pdftoppm -png -r 96 arquivo.pdf prefixo` para conferir a paginação e a legibilidade.
 
 ## Ilustrações

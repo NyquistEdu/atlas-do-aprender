@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import ModalAcesso from "@/components/ModalAcesso";
+import { useAtlas } from "@/components/Providers";
 import { medirGerador } from "@/lib/geradores/analytics";
 import { perfis, validarConfiguracao, valoresPublicos, type Campo, type Resultado, type Valor, type Valores } from "@/lib/geradores/configuracoes";
-import type { IdGerador } from "@/lib/geradores/catalogo";
+import { AVISO_CONTA_GERADORES, type IdGerador } from "@/lib/geradores/catalogo";
 import { novaSeed, VERSAO } from "@/lib/geradores/nucleo";
 import { Folha } from "./Folha";
 import Sorteador from "./Sorteador";
@@ -13,6 +15,25 @@ import s from "./geradores.module.css";
 type Atividade = Resultado & { seed: string; valores: Valores };
 const exemploSeed = "atlas-exemplo";
 const RE_SEED = /^[A-Za-z0-9-]{1,44}$/;
+type AcaoPdf = "baixar" | "imprimir";
+type PedidoPdf = { acao: AcaoPdf; seed: string; valores: Valores; versao: number; quando: number };
+const prazoDoPedido = 30 * 60 * 1000;
+const chavePedido = (id: IdGerador) => "atlas-gerador-pdf/" + id;
+
+function retirarPedido(id: IdGerador) {
+  try { sessionStorage.removeItem(chavePedido(id)); } catch { /* A atividade da aba continua disponível. */ }
+}
+function lerPedido(id: IdGerador): PedidoPdf | null {
+  try {
+    const valor = sessionStorage.getItem(chavePedido(id));
+    if (!valor) return null;
+    const pedido = JSON.parse(valor) as PedidoPdf;
+    if (pedido && pedido.versao === VERSAO && RE_SEED.test(pedido.seed) && Date.now() - pedido.quando < prazoDoPedido &&
+      (pedido.acao === "baixar" || pedido.acao === "imprimir")) return pedido;
+  } catch { /* O pedido pode estar indisponível em um navegador restrito. */ }
+  retirarPedido(id);
+  return null;
+}
 
 function Controle({ campo, valor, trocar }: { campo: Campo; valor: Valor; trocar: (valor: Valor) => void }) {
   const id = "cfg-" + campo.id;
@@ -66,6 +87,7 @@ function linksPalavras(tema: Valor) {
 
 export default function Editor({ id }: { id: IdGerador }) {
   const perfil = perfis[id];
+  const { configurado, carregando, user } = useAtlas();
   const [valores, setValores] = useState(() => inicial(id));
   const [atividade, setAtividade] = useState<Atividade | null>(null);
   const [pagina, setPagina] = useState(0);
@@ -73,6 +95,9 @@ export default function Editor({ id }: { id: IdGerador }) {
   const [status, setStatus] = useState("");
   const [ocupado, setOcupado] = useState(true);
   const [exportando, setExportando] = useState(false);
+  const [acesso, setAcesso] = useState<AcaoPdf | null>(null);
+  const pedidoNaAba = useRef<PedidoPdf | null>(null);
+  const exportacaoAtual = useRef(false);
   const [seedDigitada, setSeedDigitada] = useState("");
   const tocado = useRef(false);
   const download = useRef<HTMLIFrameElement>(null);
@@ -137,21 +162,61 @@ export default function Editor({ id }: { id: IdGerador }) {
     } catch (e) { setErro(e instanceof Error ? e.message : "Não foi possível gerar a atividade."); }
     finally { setOcupado(false); }
   }
-  async function exportar(imprimir: boolean) {
-    if (!atividade || exportando) return;
+  const exportar = useCallback(async (acao: AcaoPdf, atual: Atividade | null, pedido?: PedidoPdf) => {
+    if (!user || exportacaoAtual.current) return;
+    exportacaoAtual.current = true;
     setExportando(true); setErro("");
     try {
-      if (!imprimir) {
+      if (pedido) {
+        const config = validarConfiguracao(id, pedido.valores);
+        const resultado = await calcular(id, config, pedido.seed);
+        atual = { ...resultado, seed: pedido.seed, valores: config };
+        setAtividade(atual); setValores(config); setPagina(0);
+        if (acao === "imprimir") {
+          setStatus("Seu acesso foi confirmado. Clique em Imprimir para abrir a caixa de impressão.");
+          return;
+        }
+      }
+      if (!atual) return;
+      if (acao === "baixar") {
         const pdf = await import("@/lib/geradores/pdf");
-        await pdf.baixarPdf(atividade.doc);
+        await pdf.baixarPdf(atual.doc);
         medirGerador("pdf", id);
+        if (pedido) setStatus("Seu PDF está pronto. O download foi iniciado.");
       } else if (download.current) {
         const { imprimirEm } = await import("./Impressao");
-        await imprimirEm(download.current, atividade.doc);
+        await imprimirEm(download.current, atual.doc);
         medirGerador("impressao", id);
       }
     } catch { setErro("Não foi possível preparar o PDF. Tente novamente."); }
-    finally { setExportando(false); }
+    finally { exportacaoAtual.current = false; setExportando(false); }
+  }, [id, user]);
+
+  useEffect(() => {
+    if (ocupado) return;
+    const pedido = pedidoNaAba.current ?? lerPedido(id);
+    if (!user || !pedido) return;
+    pedidoNaAba.current = null;
+    retirarPedido(id);
+    setAcesso(null);
+    if (Date.now() - pedido.quando < prazoDoPedido) void exportar(pedido.acao, null, pedido);
+  }, [exportar, id, ocupado, user]);
+
+  function solicitarPdf(acao: AcaoPdf) {
+    if (!atividade || carregando || ocupado || exportando) return;
+    if (user) { void exportar(acao, atividade); return; }
+    if (configurado) {
+      const pedido = { acao, seed: atividade.seed, valores: atividade.valores, versao: VERSAO, quando: Date.now() };
+      pedidoNaAba.current = pedido;
+      try { sessionStorage.setItem(chavePedido(id), JSON.stringify(pedido)); } catch { /* A aba aberta pode retomar pela memória. */ }
+    }
+    setAcesso(acao);
+  }
+
+  function fecharAcesso() {
+    pedidoNaAba.current = null;
+    retirarPedido(id);
+    setAcesso(null);
   }
   async function compartilhar() {
     if (!atividade) return;
@@ -205,11 +270,12 @@ export default function Editor({ id }: { id: IdGerador }) {
             <button type="button" aria-label="Próxima página" disabled={pagina >= atividade.doc.paginas.length - 1} onClick={() => setPagina(pagina + 1)}>→</button>
           </div>
           <div className={s.acoes}>
-            <button className={s.principal} type="button" disabled={ocupado || exportando} onClick={() => { void exportar(false); }}>Baixar PDF</button>
-            <button type="button" disabled={ocupado || exportando} onClick={() => { void exportar(true); }}>Imprimir</button>
+            <button className={s.principal} type="button" disabled={carregando || ocupado || exportando} aria-haspopup={!user ? "dialog" : undefined} onClick={() => solicitarPdf("baixar")}>Baixar PDF</button>
+            <button type="button" disabled={carregando || ocupado || exportando} aria-haspopup={!user ? "dialog" : undefined} onClick={() => solicitarPdf("imprimir")}>Imprimir</button>
             <button type="button" disabled={ocupado} onClick={() => { setLinkManual(""); void compartilhar(); }}>Compartilhar</button>
             <button type="button" disabled={ocupado} onClick={() => { void gerar(true); }}>Gerar outra versão</button>
           </div>
+          {!user && <p className={s.status}>{AVISO_CONTA_GERADORES}</p>}
           <p className={s.seed}>Código da prévia <code>{atividade.seed}</code></p>
         </>}
         <p role="status" className={s.status}>{status}</p>
@@ -217,6 +283,16 @@ export default function Editor({ id }: { id: IdGerador }) {
         <iframe ref={download} className={s.impressao} aria-hidden="true" title="Documento de impressão" tabIndex={-1} />
       </section>
     </div>
+    {acesso && <ModalAcesso
+      titulo={acesso === "baixar" ? "Baixe seu PDF grátis" : "Imprima sua atividade grátis"}
+      texto={acesso === "baixar"
+        ? "Informe seu e-mail e abra o link de acesso. Mantenha esta aba aberta para baixar esta versão da atividade."
+        : "Informe seu e-mail e abra o link de acesso. Volte a esta aba e clique em Imprimir."}
+      volta={atividade?.doc.href ?? "/geradores"}
+      origem="baixar-gerador"
+      botao="Enviar link de acesso"
+      fechar={fecharAcesso}
+    />}
     {atividade?.jogo && <Sorteador key={atividade.seed + JSON.stringify(atividade.valores)} jogo={atividade.jogo} seed={atividade.seed} />}
     {recomenda && <div className={s.recomendacoes}><h2>Continue com este conteúdo</h2><ul>{recomenda.map(([tipo, href, titulo]) => <li key={href}><Recurso id={id} tipo={tipo} href={href}>{titulo}</Recurso></li>)}</ul></div>}
   </>;
