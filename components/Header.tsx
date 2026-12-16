@@ -6,35 +6,38 @@ import { useEffect, useRef, useState } from "react";
 import { useAtlas } from "./Providers";
 import { ADMIN_EMAIL } from "@/lib/admin";
 
-// O caminho do Atlas fica sempre à vista (Início, Diagnóstico, Trilhas, Apostilas e Comunidade);
-// o resto vai para o botão "Mais" no computador.
-const ABAS: [string, string][] = [
-  ["/", "Início"],
-  ["/essencial", "Essencial"],
-  ["/habilidades", "Habilidades"],
-  ["/especial", "Especial"],
-  ["/apostilas", "Apostilas"],
-  ["/diagnostico", "Diagnóstico"],
-  ["/guia-dos-pais", "Guia dos Pais"],
-  ["/busca", "Buscar"],
-  ["/trilhas/portugues/1-ano", "Trilhas"],
-  ["/comunidade", "Comunidade"],
-  ["/laboratorios", "Laboratórios"],
-  ["/geradores", "Geradores"],
-  ["/vivas", "Fases Vivas"],
-  ["/fluencia", "Teste de fluência"],
-  ["/consciencia-fonologica", "Consciência fonológica"],
-  ["/olhar-atento", "Olhar Atento"],
-  ["/livros", "Livros"],
-  ["/jogos", "Jogos"],
-  ["/mao-na-massa", "Mão na massa"],
-  ["/duvidas", "Pergunte à professora"],
-  ["/planejamento", "Planejamento grátis"],
-  ["/diario", "Diário"],
-  ["/loja", "Loja"],
-  ["/olimpiadas", "Olimpíadas"],
-  ["/tematicas", "Temáticas"],
+// Menu agrupado pelo que a família quer fazer. O logo leva ao início, a lupa abre a busca
+// e a Conta reúne Meu plano e Diário. Essencial, Habilidades e Especial seguem no ar, fora do menu.
+type Grupo = { nome: string; itens: [string, string][] };
+const GRUPOS: Grupo[] = [
+  { nome: "Aprender", itens: [
+    ["/trilhas/portugues/1-ano", "Trilhas por ano"],
+    ["/diagnostico", "Diagnóstico"],
+    ["/fluencia", "Teste de fluência"],
+    ["/consciencia-fonologica", "Consciência fonológica"],
+    ["/olhar-atento", "Olhar Atento"],
+    ["/planejamento", "Planejamento grátis"],
+  ] },
+  { nome: "Praticar", itens: [
+    ["/geradores", "Geradores"],
+    ["/laboratorios", "Laboratórios"],
+    ["/vivas", "Fases Vivas"],
+    ["/mao-na-massa", "Mão na massa"],
+  ] },
+  { nome: "Materiais", itens: [
+    ["/apostilas", "Apostilas"],
+    ["/livros", "Livros"],
+    ["/jogos", "Jogos"],
+    ["/tematicas", "Temáticas"],
+    ["/olimpiadas", "Olimpíadas"],
+  ] },
+  { nome: "Para famílias", itens: [
+    ["/guia-dos-pais", "Guia dos Pais"],
+    ["/duvidas", "Pergunte à professora"],
+    ["/comunidade", "Comunidade"],
+  ] },
 ];
+const PAGINAS: [string, string][] = [["/", "Início"], ...GRUPOS.flatMap((g) => g.itens), ["/loja", "Loja"], ["/busca", "Buscar"], ["/meu-plano", "Meu plano"], ["/diario", "Diário"], ["/essencial", "Essencial"], ["/habilidades", "Habilidades"], ["/especial", "Especial"]];
 
 function Tema() {
   const [escuro, setEscuro] = useState(false);
@@ -59,28 +62,42 @@ export default function Header() {
   const path = usePathname() || "/";
   const { configurado, user, criancas, crianca, setCrianca } = useAtlas();
   const [aberto, setAberto] = useState(false);
-  const [mais, setMais] = useState(false);
-  const maisRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { setAberto(false); setMais(false); }, [path]);
+  const [grupo, setGrupo] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+  useEffect(() => { setAberto(false); setGrupo(null); }, [path]);
   useEffect(() => {
-    if (!mais) return;
-    const fora = (e: MouseEvent) => { if (maisRef.current && !maisRef.current.contains(e.target as Node)) setMais(false); };
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setMais(false); };
+    if (!grupo) return;
+    const fora = (e: MouseEvent) => { if (navRef.current && !navRef.current.contains(e.target as Node)) setGrupo(null); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setGrupo(null); };
     document.addEventListener("mousedown", fora);
     document.addEventListener("keydown", esc);
     return () => { document.removeEventListener("mousedown", fora); document.removeEventListener("keydown", esc); };
-  }, [mais]);
-  const abas = user ? [ABAS[0], ["/meu-plano", "Meu plano"] as [string, string], ...ABAS.slice(1)] : ABAS;
+  }, [grupo]);
   const ativa = (href: string) => {
     if (href === "/") return path === "/";
     if (href === "/comunidade" && (path.startsWith("/mural") || path.startsWith("/desafio"))) return true;
     const base = "/" + href.split("/")[1];
     return path === href || path.startsWith(base + "/") || path === base;
   };
-  const atual = abas.find(([h]) => ativa(h))?.[1];
-  const nPrincipais = user ? 6 : 5;
-  const extras = abas.slice(nPrincipais);
-  const extraAtual = extras.find(([h]) => ativa(h))?.[1];
+  const atual = PAGINAS.find(([h]) => ativa(h))?.[1];
+  const admin = user?.email?.toLowerCase() === ADMIN_EMAIL;
+  const conta: [string, string][] = user ? [["/meu-plano", "Meu plano"], ["/diario", "Diário"], ...(admin ? [["/painel", "Painel"] as [string, string]] : [])] : [];
+  const lista = (nome: string, itens: [string, string][]) => {
+    const ativo = itens.some(([h]) => ativa(h));
+    const id = "grp-" + nome.toLowerCase().replace(/[^a-z]+/g, "-");
+    return (
+      <div className="grp" key={nome}>
+        <button type="button" className={`grp-bt${ativo ? " ativo" : ""}`} aria-expanded={grupo === nome} aria-controls={id} onClick={() => setGrupo(grupo === nome ? null : nome)}>
+          {nome} <span aria-hidden="true">▾</span>
+        </button>
+        {grupo === nome && (
+          <div className="grp-lista" id={id}>
+            {itens.map(([href, n]) => <Link key={href} href={href} aria-current={ativa(href) ? "page" : undefined}>{n}</Link>)}
+          </div>
+        )}
+      </div>
+    );
+  };
   return (
     <header className="top">
       <div className="wrap largo">
@@ -95,7 +112,9 @@ export default function Header() {
                 ))}
               </div>
             )}
-            {user?.email?.toLowerCase() === ADMIN_EMAIL && <Link className="btn small ghost so-pc" href="/painel">Painel</Link>}
+            <Link className="lupa" href="/busca" aria-label="Buscar no Atlas" aria-current={ativa("/busca") ? "page" : undefined}>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2.4" /><path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
+            </Link>
             {configurado && !user && <Link className="btn small so-pc" href={`/entrar?volta=${encodeURIComponent(path)}&origem=header`}>Entrar</Link>}
             <Tema />
             <button type="button" className="menu-bt" aria-expanded={aberto} aria-controls="secoes" onClick={() => setAberto(!aberto)}>
@@ -112,24 +131,12 @@ export default function Header() {
           </div>
         )}
         {atual && !aberto && <p className="menu-atual">Você está em: <b>{atual}</b></p>}
-        <nav id="secoes" className={`tabs${aberto ? " aberto" : ""}`} aria-label="Seções">
-          {abas.map(([href, nome], i) => (
-            <Link key={href} href={href} className={i >= nPrincipais ? "extra" : undefined} aria-current={ativa(href) ? "page" : undefined}>{nome}</Link>
-          ))}
-          <div className="mais" ref={maisRef}>
-            <button type="button" className={`mais-bt${extraAtual ? " ativo" : ""}`} aria-expanded={mais} aria-haspopup="true" onClick={() => setMais(!mais)}>
-              {extraAtual ?? "Mais"} <span aria-hidden="true">▾</span>
-            </button>
-            {mais && (
-              <div className="mais-lista">
-                {extras.map(([href, nome]) => (
-                  <Link key={href} href={href} aria-current={ativa(href) ? "page" : undefined}>{nome}</Link>
-                ))}
-              </div>
-            )}
-          </div>
+        <nav id="secoes" ref={navRef} className={`tabs agrupado${aberto ? " aberto" : ""}`} aria-label="Seções">
+          {GRUPOS.map((g) => lista(g.nome, g.itens))}
+          <Link className="aba-loja" href="/loja" aria-current={ativa("/loja") ? "page" : undefined}>Loja</Link>
+          <Link className="so-cel" href="/busca" aria-current={ativa("/busca") ? "page" : undefined}>Buscar</Link>
+          {user && <div className="aba-conta">{lista("Conta", conta)}</div>}
           {configurado && !user && <Link className="so-cel menu-extra" href={`/entrar?volta=${encodeURIComponent(path)}&origem=menu`}>Entrar na conta</Link>}
-          {user?.email?.toLowerCase() === ADMIN_EMAIL && <Link className="so-cel menu-extra" href="/painel">Painel</Link>}
         </nav>
       </div>
     </header>
