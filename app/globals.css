@@ -1480,3 +1480,32 @@ div.fv-video-quadro{position:relative}
 .autora-topo h1{margin-top:0}
 .autora-foto{width:140px;height:140px;border-radius:50%;object-fit:cover;display:block;border:2px solid var(--ink)}
 @media(max-width:560px){.autora-topo{grid-template-columns:96px minmax(0,1fr);gap:14px}.autora-foto{width:96px;height:96px}}
+
+/* ===== Menu agrupado (Aprender, Praticar, Materiais, Para famílias, Loja, Conta) ===== */
+.lupa{display:inline-grid;place-items:center;width:36px;height:36px;border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none}
+.lupa:hover,.lupa[aria-current="page"]{background:var(--sun);color:#1d2433}
+nav.tabs.agrupado{gap:4px}
+.grp{position:relative}
+.grp-bt{background:none;border:0;border-bottom:4px solid transparent;font:inherit;font-weight:700;color:var(--soft);padding:8px 12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.grp-bt:hover,.grp-bt[aria-expanded="true"]{color:var(--ink)}
+.grp-bt.ativo{color:var(--ink);border-bottom-color:var(--sun)}
+.grp-bt span{font-size:.8em;transition:transform .15s}
+.grp-bt[aria-expanded="true"] span{transform:rotate(180deg)}
+.grp-lista{position:absolute;left:0;top:calc(100% + 6px);z-index:20;background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--sun);padding:8px;display:grid;min-width:230px}
+nav.tabs .grp-lista a{text-decoration:none;color:var(--ink);font-weight:700;padding:9px 12px;border-radius:9px;border:0;white-space:nowrap}
+nav.tabs .grp-lista a:hover{background:var(--jog-bg)}
+nav.tabs .grp-lista a[aria-current="page"]{background:var(--sun);color:#1d2433}
+.aba-conta{margin-left:auto}
+.aba-conta .grp-lista{left:auto;right:0}
+@media (max-width:760px){
+  nav.tabs.agrupado.aberto{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+  nav.tabs.agrupado .grp{width:100%}
+  .lupa{display:none!important}
+  nav.tabs.agrupado.aberto a.so-cel{display:block;border:1.5px solid var(--ink);border-radius:12px;padding:12px 14px;font-size:1rem}
+  nav.tabs.agrupado .grp,nav.tabs.agrupado .aba-conta{margin:0}
+  nav.tabs.agrupado .grp-bt{width:100%;justify-content:space-between;border:1.5px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);padding:12px 14px;font-size:1rem;box-shadow:2px 2px 0 rgba(29,36,51,.12)}
+  nav.tabs.agrupado .grp-bt.ativo{background:color-mix(in srgb,var(--sun) 35%,var(--card))}
+  nav.tabs.agrupado .grp-lista{position:static;box-shadow:none;border:0;padding:6px 0 2px 8px;grid-template-columns:1fr 1fr;gap:6px;min-width:0}
+  nav.tabs.agrupado.aberto .grp-lista a{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;white-space:normal;box-shadow:none;background:var(--card)}
+  nav.tabs.agrupado.aberto a.aba-loja{border:1.5px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);padding:12px 14px;font-size:1rem}
+}
