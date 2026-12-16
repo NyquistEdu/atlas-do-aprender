@@ -1,5 +1,6 @@
 "use client";
 
+import { idGerador, PARAM_GERADOR } from "@/lib/geradores/atribuicao";
 import { track } from "@vercel/analytics";
 import { contar } from "@/lib/contagem";
 import { CAMPOS_UTM, origemComercial } from "@/lib/atribuicao";
@@ -12,6 +13,8 @@ function comOrigem(checkout: string, slug: string) {
   try {
     const u = new URL(checkout);
     const origem = origemComercial();
+    const gerador = idGerador(new URLSearchParams(window.location.search).get(PARAM_GERADOR));
+    if (gerador && !u.searchParams.has("src")) u.searchParams.set("src", "atlas-gerador-" + gerador);
     for (const campo of CAMPOS_UTM) {
       const valor = origem[campo];
       if (valor && !u.searchParams.has(campo)) u.searchParams.set(campo, valor);

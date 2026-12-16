@@ -15,6 +15,7 @@ import { ADMIN_EMAIL } from "@/lib/admin";
 import { VIVAS } from "@/lib/vivasLista";
 import { FICHAS } from "@/lib/olharAtento";
 import { ehInterno, marcarInterno } from "@/lib/contagem";
+import GeradoresPainel from "./GeradoresPainel";
 import { CENTRAL, novosPublicados } from "@/lib/laboratorios/catalogo";
 
 type Linha = { d: string; e: string; n: number };
@@ -591,6 +592,8 @@ export default function Painel() {
               <p className="meta" style={{ margin: 0 }}>As respostas ficam só no navegador da família; aqui chega apenas a contagem.</p>
             </div>
           </section>
+
+          <GeradoresPainel detalhes={dados.detalhes} origens={dados.origens} vendas={vendas} />
 
           <section className="card">
             <h3 style={{ margin: 0 }}>Central de Laboratórios</h3>

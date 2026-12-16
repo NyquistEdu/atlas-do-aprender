@@ -34,7 +34,7 @@ export function rotuloAtribuicao(origem: Origem, sessao = false): string {
 
 export function nomeAtribuicao(rotulo: string): string {
   if (!rotulo.startsWith("v2|") && !rotulo.startsWith("c1|")) return rotulo;
-  const nomes: Record<string, string> = { s: "Fonte", m: "Meio", c: "Campanha", t: "Conteúdo" };
+  const nomes: Record<string, string> = { s: "Fonte", m: "Meio", c: "Campanha", t: "Conteúdo", g: "Gerador" };
   return rotulo.slice(3).split("|").map((parte) => `${nomes[parte[0]] || "UTM"} ${parte.slice(2)}`).join(" / ");
 }
 

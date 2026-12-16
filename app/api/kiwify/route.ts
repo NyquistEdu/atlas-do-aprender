@@ -7,6 +7,7 @@
 import { NextResponse } from "next/server";
 import { createHmac, timingSafeEqual } from "crypto";
 import { lerUtms, rotuloAtribuicao } from "@/lib/atribuicao";
+import { origemGerador } from "@/lib/geradores/atribuicao";
 import { admin } from "@/lib/emails/servidor";
 
 export const dynamic = "force-dynamic";
@@ -36,7 +37,7 @@ export async function POST(req: Request) {
   const tr = d.TrackingParameters || {};
   const rotulo = rotuloAtribuicao(lerUtms((campo) => tr[campo]));
   const src = lerUtms((campo) => campo === "utm_source" ? tr.src : null).utm_source;
-  const origem = rotulo || (src ? `src ${src}` : null);
+  const origem = origemGerador(rotulo, src);
   const diaFortaleza = (valor: unknown) => {
     if (typeof valor !== "string" || !/^\d{4}-\d{2}-\d{2}/.test(valor)) return null;
     const quando = valor.replace(" ", "T");
