@@ -8,6 +8,7 @@ import { cartaoDe } from "../linhas";
 import { MATERIAS, SLUG, type Materia } from "../data";
 import type { Artigo, TemaGuia } from "./tipos";
 import { LABORATORIOS } from "../laboratorios/catalogo";
+import { geradores, caminhoGerador } from "../geradores/catalogo";
 
 const TEMA_DO_GUIA: Record<string, TemaGuia> = { "troca-de-letras": "trocas", "le-devagar": "fluencia", "le-mas-nao-entende": "fluencia" };
 const TESTE: Record<string, [string, string]> = {
@@ -43,6 +44,7 @@ const FIXOS: Record<string, string> = {
   "/fluencia": "Teste de fluência leitora", "/consciencia-fonologica": "Teste de consciência fonológica", "/diagnostico": "Diagnóstico gratuito",
   "/mao-na-massa": "Experimentos e atividades mão na massa", "/jogos": "Jogos para aprender", "/livros": "Livros para ler com a criança",
   "/olimpiadas": "Olimpíadas para crianças", "/guia": "Como usar o Atlas", "/guia-dos-pais": "Guia dos Pais", "/apostilas": "Apostilas",
+  "/tematicas": "Atividades temáticas", "/geradores": "Geradores de atividades", "/laboratorios": "Central de Laboratórios",
 };
 
 /** Título de qualquer página do Atlas citada em "Leia também". */
@@ -52,6 +54,8 @@ export function tituloDe(h: string): string | undefined {
   if (FIXOS[h]) return FIXOS[h];
   const lab = LABORATORIOS.find((x) => x.href === h);
   if (lab) return lab.nome;
+  const ger = geradores.find((g) => caminhoGerador(g.slug) === h);
+  if (ger) return `Gerador de ${ger.nome}`;
   const t = h.match(/^\/trilhas\/([^/]+)\/(\d)-ano$/);
   if (t) { const m = (Object.keys(SLUG) as Materia[]).find((k) => SLUG[k] === t[1]); return m ? `Trilha de ${MATERIAS[m]} · ${t[2]}º ano` : undefined; }
   const mm = h.match(/^\/mao-na-massa\/(.+)$/);
