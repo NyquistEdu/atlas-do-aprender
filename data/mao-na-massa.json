@@ -595,43 +595,47 @@
  {
   "slug": "hovercraft-de-cd",
   "n": "Hovercraft de CD",
-  "sub": "Construa um veículo que desliza sobre um colchão de ar.",
+  "sub": "Monte um veículo de CD e balão que desliza sobre uma fina camada de ar.",
   "est": "inv",
   "a": "cie",
   "y": "3",
   "idade": "7 a 11 anos",
   "tm": "30 minutos",
   "nivel": 2,
-  "adulto": "Cola a tampa no CD (passo 1)",
+  "adulto": "Cola a tampa e enche o balão",
   "sujeira": "Pouca",
-  "ideia": "Menos atrito com ar",
+  "ideia": "Colchão de ar e atrito",
   "mat": [
-   "1 CD velho",
-   "1 tampa de garrafa de água esportiva (aquela de puxar e empurrar)",
-   "Cola quente ou massinha bem apertada",
-   "1 balão de festa",
-   "Uma mesa lisa ou piso liso"
+   "CD velho inteiro, sem rachaduras",
+   "Tampa esportiva de puxar e empurrar",
+   "Cola quente para o adulto usar",
+   "Balão de festa e bombinha",
+   "Mesa lisa, fita adesiva e régua"
   ],
   "comprar": "",
-  "palpite": "Com o balão cheio e a tampa aberta, o CD vai deslizar mais longe ou mais perto do que sem ar?",
+  "palpite": "Com um toque parecido, em qual teste o CD vai mais longe: com a tampa aberta ou fechada?",
   "st": [
-   "Cole a tampa de garrafa bem no centro do CD, cobrindo o furo, sem deixar frestas.",
-   "Com a tampa fechada, encha o balão e encaixe a boca dele na tampa.",
-   "Coloque o CD na mesa lisa e dê um empurrãozinho com a tampa fechada. Veja até onde vai.",
-   "Agora abra a tampa e deixe o ar sair por baixo.",
-   "Dê o mesmo empurrãozinho e compare a distância."
+   "O adulto aplica cola quente ao redor da base da tampa e a pressiona sobre o furo do CD. Vede a borda e deixe a passagem central livre. Espere a cola esfriar.",
+   "Com a tampa fechada, o adulto enche o balão com a bombinha. Segura a boca apertada e encaixa no bico da tampa, com o balão sem nó.",
+   "Marque a largada com fita na mesa. Alinhe a frente do CD com a marca e dê um toque leve na borda. Meça da largada até a frente do disco quando ele parar.",
+   "Volte à largada. Puxe o bico da tampa para abrir e, logo em seguida, dê um toque parecido na borda. Meça novamente quando o CD parar.",
+   "Anote as medidas e compare com seu palpite. Repita os dois testes no mesmo ponto da mesa e com o balão de tamanho parecido."
   ],
   "ad": [
-   1
+   1,
+   2
   ],
-  "como": "O ar do balão sai pelo furo do CD e forma uma camada fininha de ar entre o CD e a mesa. O CD fica quase flutuando e esfrega muito menos na mesa. Menos atrito quer dizer deslizar mais longe. Os hovercrafts de verdade andam até sobre a água assim.",
-  "turbine": "Teste em superfícies diferentes: mesa, piso, tapete, papel. Onde o hovercraft desliza melhor? Use balões de tamanhos diferentes e cronometre quanto tempo ele flutua.",
-  "seg": "Cola quente queima: só o adulto usa. Balão murcho ou estourado é risco de sufocação para menores de 8 anos.",
-  "dica": "Superfície bem lisa é tudo. Numa mesa de vidro, o hovercraft parece mágica!",
-  "foto": "CD com balão cheio encaixado numa tampa de garrafa esportiva deslizando sobre uma mesa lisa",
+  "como": "O ar do balão sai pelo bico da tampa e pelo furo do CD. Ele se espalha por baixo e forma uma camada fina que separa parte do disco da mesa. Com menos contato, há menos atrito e o CD tende a deslizar mais longe com um toque parecido.",
+  "turbine": "Repita o teste com a tampa aberta sobre uma mesa lisa e sobre uma toalha esticada. Use o mesmo CD e encha o balão até um tamanho parecido.",
+  "seg": "O adulto usa a cola quente, enche o balão e supervisiona a brincadeira. Mantenha balões vazios longe das crianças e recolha imediatamente os pedaços de um balão estourado.",
+  "dica": "Se o CD mal deslizar, verifique se a mesa está lisa, se a tampa abriu e se a cola vedou a base sem bloquear o furo.",
+  "foto": "balão laranja encaixado numa tampa esportiva azul colada no centro de um CD sobre uma mesa lisa",
   "temas": [
    "cie3-3"
-  ]
+  ],
+  "fotoAlt": "Balão laranja preso ao bico de uma tampa azul no centro de um CD sobre a mesa",
+  "guiaPdf": "/mao-na-massa/hovercraft-de-cd.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado"
  },
  {
   "slug": "barco-de-elastico",
