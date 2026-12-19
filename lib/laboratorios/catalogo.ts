@@ -206,7 +206,7 @@ const INTEGRADOS: FichaLaboratorio[] = [
 
 const ASSUNTOS_VIVAS: Record<string, string> = {
   "brincar-com-as-palavras": "Rimas e sílabas", "ouvir-as-letras": "Letras e sons", "contar-ate-cem": "Contagem e valor posicional",
-  "separar-e-comparar": "Comparação e classificação", "juntar-e-tirar": "Adição e subtração", "divide-ai": "Multiplicação e divisão",
+  "separar-e-comparar": "Comparação e classificação", "juntar-e-tirar": "Adição e subtração", "formas-e-padroes": "Formas e padrões", "divide-ai": "Multiplicação e divisão",
   "pedaco-por-pedaco": "Frações", "detetives-de-dados": "Tabelas e gráficos", "medir-o-mundo": "Comprimento, massa e capacidade",
   "olhar-o-ceu": "Astronomia", "nomear-e-descrever": "Substantivos e adjetivos", "textos-do-dia-a-dia": "Gêneros textuais",
 };

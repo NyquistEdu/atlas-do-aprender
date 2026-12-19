@@ -78,6 +78,20 @@ export const VIVAS_SEO: VivaSeo[] = [
     ],
   },
   {
+    slug: "formas-e-padroes", nome: "Formas e Padrões", materia: "Matemática", ano: "Alfabetização (1º ano)", idade: [5, 7],
+    titulo: "Jogo de formas geométricas online grátis · círculo, quadrado, triângulo, retângulo e sequências para o 1º ano",
+    descricao: "Jogo grátis de formas geométricas e padrões para o 1º ano: desenhe triângulos e quadrados na malha de pontos, veja as formas em 3D, conte lados e pontas, diferencie quadrado e retângulo e continue o colar de contas. Com voz. BNCC EF01MA10 e EF01MA14.",
+    apostila: "formas-e-padroes", trilha: "/trilhas/matematica/1-ano#tema-4",
+    intro: "Reconhecer uma forma é perceber os lados e as pontas, e não a posição em que ela está. Neste Laboratório a criança desenha triângulos, quadrados e retângulos tocando nos pontos de uma malha e vê a forma que fez aparecer numa mesa 3D. Descobre que o quadrado de ponta continua quadrado e que o triângulo de ponta-cabeça continua triângulo. Depois monta colares de contas seguindo padrões cada vez mais difíceis e procura formas no relógio, no sanduíche, na porta e na calçada.",
+    aprende: ["Reconhecer e nomear círculo, quadrado, triângulo e retângulo", "Contar lados e pontas", "Perceber que girar não muda a forma (quadrado de ponta continua quadrado)", "Diferenciar quadrado (4 lados iguais) de retângulo (2 compridos e 2 curtos)", "Achar a parte que se repete num padrão", "Continuar sequências de cores e formas (AB, AAB, ABB, ABC)", "Encontrar formas em objetos do dia a dia"],
+    bncc: [["EF01MA10", "Descrever, após o reconhecimento e a explicitação de um padrão (ou regularidade), os elementos ausentes em sequências recursivas de números naturais, objetos ou figuras."], ["EF01MA14", "Identificar e nomear figuras planas (círculo, quadrado, retângulo e triângulo) em desenhos apresentados em diferentes disposições ou em contornos de faces de sólidos geométricos."]],
+    faq: [
+      ["Como ensinar formas geométricas para criança?", "Comece pelo concreto: recorte formas de papel, deixe a criança pegar, girar e passar o dedo nos lados. Conte juntos os lados e as pontas. Depois saiam à caça de formas pela casa: o prato é círculo, a porta é retângulo, o azulejo pode ser quadrado."],
+      ["Por que a criança diz que o quadrado de ponta é um losango?", "Porque ela ainda liga o nome à posição em que costuma ver a figura. Gire uma forma de papel na frente dela e conte os lados de novo: se os 4 lados continuam iguais, continua quadrado. Ver a mesma forma em várias posições ajuda muito."],
+      ["O que é um padrão (sequência) em matemática?", "É uma sequência em que uma parte se repete sempre na mesma ordem, como vermelho, azul, vermelho, azul. Para continuar, a criança precisa achar a parte que se repete. Colares de contas, palmas e passos de dança são ótimos para treinar em casa."],
+    ],
+  },
+  {
     slug: "divide-ai", nome: "Divide Aí!", materia: "Matemática", ano: "3º ano", idade: [8, 9],
     titulo: "Jogo de divisão online grátis para o 3º ano · repartir e agrupar",
     descricao: "Jogo grátis de divisão para o 3º ano: reparta biscoitos nos pratos em 3D, encha as vans do passeio, descubra o resto e enfrente o chefão. Modo sozinho e modo família. BNCC EF03MA08.",

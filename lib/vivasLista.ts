@@ -14,4 +14,5 @@ export const VIVAS = [
   { slug: "contar-ate-cem", titulo: "Contar até Cem", tema: "Matemática · Alfabetização · Fase 1", desc: "Contagem e números até 100", e: "🔢", livre: true },
   { slug: "separar-e-comparar", titulo: "Separar e Comparar", tema: "Matemática · Alfabetização · Fase 2", desc: "Classificar, comparar e ordenar", e: "🧺", livre: true },
   { slug: "juntar-e-tirar", titulo: "Juntar e Tirar", tema: "Matemática · Alfabetização · Fase 3", desc: "Adição e subtração até 10", e: "➕", livre: true },
+  { slug: "formas-e-padroes", titulo: "Formas e Padrões", tema: "Matemática · Alfabetização · Fase 4", desc: "Formas geométricas e sequências", e: "🔷", livre: true },
 ];
