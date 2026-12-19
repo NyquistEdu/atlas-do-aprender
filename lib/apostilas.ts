@@ -296,6 +296,18 @@ export const APOSTILAS: Apostila[] = [
     amostras: ["Frações equivalentes com tiras", "Qual fração é maior?", "Ordenar e fração de quantidade", "Jogo: Dominó das frações"],
   },
   {
+    slug: "centavos-e-virgulas",
+    seo: { titulo: "Apostila Números Decimais e Dinheiro 4º Ano – PDF Grátis", descricao: "Apostila grátis de números decimais e dinheiro para o 4º ano: décimos, centésimos, reais e centavos, comparar, somar, subtrair e troco. PDF com gabarito." },
+    titulo: "Centavos e Vírgulas",
+    subtitulo: "Números decimais e dinheiro: décimos, centésimos, preços, troco e medidas",
+    materia: "mat", ano: "4", tema: 3, nomeTema: "Números decimais e dinheiro",
+    paginas: 33, preco: "Grátis", checkout: "",
+    arquivo: "/apostilas-pdf/centavos-e-virgulas.pdf", nomeArquivo: "Centavos-e-Virgulas-Atlas-do-Aprender.pdf",
+    resumo: "R$ 3,05 e R$ 3,50 parecem quase iguais, mas um zero muda tudo. Partindo do dinheiro (1 real tem 100 centavos), a criança descobre os décimos e os centésimos, usa o quadro de valores com vírgula, lê e escreve números decimais e preços, compara e ordena, soma e subtrai com vírgula embaixo de vírgula, calcula o troco e reconhece os decimais nas medidas, como 1,5 m e 0,5 L.",
+    dentro: ["7 partes com explicação e exercícios: reais e centavos, décimos, centésimos e o quadro com vírgula, ler e escrever, comparar, somar e subtrair com troco, e medidas e compras", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura A lista da feira", "Dinheirinho e etiquetas de preço para recortar e o jogo Feira do troco", "Mão na massa, certificado e gabarito"],
+    amostras: ["Centésimos e o quadro com vírgula", "Somar, subtrair e dar o troco", "Treino diário", "Jogo: Feira do troco"],
+  },
+  {
     slug: "textos-do-dia-a-dia",
     seo: { titulo: "Apostila Notícia, Carta e Receita – Português 4º Ano Grátis", descricao: "Apostila grátis de gêneros textuais do 4º ano: notícia, carta e receita, para que serve e como se organiza cada um, com exercícios e gabarito. PDF." },
     titulo: "Textos do Dia a Dia",
@@ -1013,6 +1025,24 @@ const TODOS_GRATUITOS: Gratuito[] = [
     materia: "mat", ano: "4", tema: 2, apostila: "metade-e-dois-quartos",
   },
   {
+    slug: "treino-centavos-e-virgulas",
+    seo: { titulo: "Atividades de Números Decimais 4º Ano – 30 Folhas", descricao: "30 folhas para treinar números decimais e dinheiro no 4º ano: décimos, centésimos, comparar, somar, subtrair e troco. PDF grátis com gabarito." },
+    titulo: "Treino Diário · Centavos e Vírgulas",
+    subtitulo: "30 folhas de números decimais e dinheiro, uma por dia",
+    paginas: 35,
+    arquivo: "/treinos/treino-centavos-e-virgulas.pdf",
+    nomeArquivo: "Treino-Diario-Centavos-e-Virgulas-Atlas-do-Aprender.pdf",
+    resumo: "Folhas curtas para fazer um pouco por dia, com tempo-meta e correção até acertar tudo. Começa contando dinheiro e lendo decimais (tiras, grades de 100, reta numérica e quadro de valores); passa pelas contas de comparar, ordenar, somar e subtrair com vírgula, troco, medidas e estimativa; e termina com problemas de mercado, lanchonete, cofrinho, medidas, certo ou errado e charadas.",
+    dentro: ["30 folhas em 3 níveis, de 3 a 10 minutos cada", "Ler e ver: quanto dinheiro, escrever em reais, décimos na tira, centésimos na grade, reta numérica e quadro de valores", "Contas: comparar e ordenar, somar com e sem troca, subtrair, troco, medidas e estimativa", "Problemas: mercado, lanchonete, o troco está certo?, cofrinho, medidas, certo ou errado e charadas", "Registro de progresso, certificado e gabarito"],
+    amostras: ["Centésimos na grade", "Somar com troca", "Troco contando para cima", "No mercado"],
+    publico: "4º ano",
+    comoUsar: [
+      "Uma folha por dia, de 3 a 10 minutos, de preferência no mesmo horário. Deixe o dinheirinho da apostila ou moedas de verdade por perto no começo: contar e trocar moedas ajuda a entender décimos e centésimos. O adulto corrige junto com o gabarito.",
+      "Passe para a próxima folha quando ela fizer dentro do tempo-meta e com no máximo 1 erro. Se errar uma comparação ou uma conta, peça para ler os números em reais e centavos e conferir se as vírgulas estão uma embaixo da outra.",
+    ],
+    materia: "mat", ano: "4", tema: 3, apostila: "centavos-e-virgulas",
+  },
+  {
     slug: "treino-versos-de-bolso",
     seo: { titulo: "Atividades de Poesia 3º Ano – 30 Folhas Grátis", descricao: "30 folhas de poesia para o 3º ano: rima, ritmo, imagem, acrósticos e quadrinhas, até escrever um poema. PDF grátis para imprimir, com gabarito." },
     titulo: "Treino Diário · Versos de Bolso",
@@ -1400,6 +1430,7 @@ export const feriasNaHome = () => Date.now() < new Date(`${FERIAS_NA_HOME_ATE}T2
  */
 export const NOVOS: Record<string, string> = {
   "e-para-o-meu-bem-olimpiada": "2026-12-15",
+  "centavos-e-virgulas": "2026-12-19",
   "metade-e-dois-quartos": "2026-12-19",
   "meu-corpo-meus-sentidos": "2026-12-14",
   "eu-acho-que-porque": "2026-12-12",
