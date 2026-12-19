@@ -53,6 +53,16 @@ export const PROGRAMA: Record<string, Programa> = {
     { titulo: "Nível B · Contas (folhas 11 a 20)", itens: ["Maior, menor ou igual? Comparar preços", "Em ordem", "Somar sem trocar e com troca", "Subtrair e troco contando para cima", "Decimais nas medidas", "Estimar e conferir e revisão"] },
     { titulo: "Nível C · Problemas (folhas 21 a 30)", itens: ["No mercado", "Na lanchonete", "O troco está certo? Quem tem mais?", "Medidas no dia a dia", "O cofrinho", "Certo ou errado, crie problemas, charadas e desafio final"] },
   ] },
+  "treino-sabia-sabia-sabia": { blocos: [
+    { titulo: "Nível A · Reconhecer (folhas 1 a 10)", itens: ["Separe e circule a tônica", "Chame a palavra", "Oxítona, paroxítona ou proparoxítona?", "Aberto ou fechado? Til ou cedilha?", "Avó ou avô? E ou é? O acento muda o sentido", "Monossílabos fortes ou fracos e revisão"] },
+    { titulo: "Nível B · Regras (folhas 11 a 20)", itens: ["Proparoxítonas", "Oxítonas e monossílabos fortes", "Paroxítonas", "Terminadas em L e R; em I, IS e ÃO", "Qual é a regra? Ponha o acento que falta", "Certo ou errado? e revisão"] },
+    { titulo: "Nível C · Usar (folhas 21 a 30)", itens: ["Sabia, sábia, sabiá", "E ou é? Esta ou está?", "Revise o bilhete e a notícia", "Ditado e caça-acentos", "Frases com acento e escreva um bilhete", "Charadas e desafio final"] },
+  ] },
+  "treino-ler-nas-entrelinhas": { blocos: [
+    { titulo: "Nível A · Ler e localizar (folhas 1 a 10)", itens: ["As partes do livro e lendo um sumário", "Quem, onde, quando", "A ordem dos fatos", "Uma frase por capítulo", "Achar a informação e conhecer o personagem", "Verdadeiro ou falso? O que o título promete? Revisão"] },
+    { titulo: "Nível B · Deduzir (folhas 11 a 20)", itens: ["Onde estão? Quando é?", "Como se sente? Por que fez isso?", "O que aconteceu antes?", "Palavras e expressões pelo contexto", "Escrito ou deduzido?", "Pista falsa e revisão"] },
+    { titulo: "Nível C · Prever, opinar e criar (folhas 21 a 30)", itens: ["O que vem depois? Prever e conferir", "Outro final", "A ideia principal", "Opinião com porquê e ficha de leitura", "Escreva com pistas e bilhete-enigma", "Charadas de detetive e desafio final"] },
+  ] },
   "treino-versos-de-bolso": { blocos: [
     { titulo: "Nível A · Reconhecer (folhas 1 a 10)", itens: ["Poema ou prosa? Versos e estrofes", "Rima ou não rima? Ache o par e feche a rima", "Esquema de rimas (AABB, ABAB, ABCB)", "Caça-onomatopeia e qual som se repete", "Comparação, metáfora ou coisa que ganha vida"] },
     { titulo: "Nível B · Ler e analisar (folhas 11 a 20)", itens: ["Lendo um poema e bater o ritmo", "Refrão e o que o poeta quis dizer", "Versos em ordem e que palavra se esconde (acróstico)", "Lendo classificados poéticos", "O mapa da leitura: pausas e voz para declamar", "Que formato é?"] },
@@ -198,6 +208,14 @@ export const PROGRAMA: Record<string, Programa> = {
   "centavos-e-virgulas": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · Reais e centavos", "Parte 2 · Décimos: o inteiro em 10 partes", "Parte 3 · Centésimos e o quadro com vírgula", "Parte 4 · Ler e escrever números com vírgula e preços", "Parte 5 · Comparar e ordenar", "Parte 6 · Somar, subtrair e dar o troco", "Parte 7 · Decimais nas medidas e nas compras"] },
     { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A lista da feira", "Dinheirinho e etiquetas de preço para recortar, jogo Feira do troco", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "sabia-sabia-sabia": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · A sílaba forte (tônica)", "Parte 2 · Oxítona, paroxítona e proparoxítona", "Parte 3 · Os sinais: agudo, circunflexo, til e cedilha", "Parte 4 · Regras 1: proparoxítonas, monossílabos e oxítonas", "Parte 5 · Regras 2: as paroxítonas", "Parte 6 · O acento muda o sentido (sabia, sábia, sabiá)", "Parte 7 · Revisar o próprio texto"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: O sabiá que sabia", "Cartelas e fichas do Bingo da sílaba forte", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "ler-nas-entrelinhas": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · O livro por dentro: capa, quarta capa, sumário e capítulos", "Parte 2 · Um capítulo por dia e o diário de leitura", "Parte 3 · Ler nas entrelinhas: pista + o que eu sei = inferência", "Parte 4 · Por que ele fez isso? Sentimentos e intenções", "Parte 5 · Palavras pelo contexto", "Parte 6 · Prever o próximo capítulo e as pistas falsas", "Parte 7 · A ideia principal e a minha opinião"] },
+    { titulo: "Para praticar", itens: ["A novela O Bilhete na Lancheira, em 5 capítulos", "Erros comuns, exercícios guiados e 5 treinos diários", "Capítulo extra: O bilhete de Bruno", "Diário de leitura, marcadores de página e jogo Detetive das pistas", "Mão na massa, certificado e gabarito"] },
   ] },
   "contas-grandes-sem-medo": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · Multiplicar por 10, por 100 e por dezenas exatas", "Parte 2 · Multiplicar separando em partes e o método da grade", "Parte 3 · A conta armada da multiplicação e o “vai um”", "Parte 4 · Proporção com tabela", "Parte 5 · Dividir separando em partes e por estimativa", "Parte 6 · A conta armada da divisão (chave) e o resto", "Parte 7 · Estimar e resolver problemas"] },
