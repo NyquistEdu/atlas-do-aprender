@@ -283,6 +283,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança já sabe a tabuada; agora aprende a usá-la com números maiores. Multiplica e divide por 10 e 100, separa os números em partes (23 × 4 = 20 × 4 + 3 × 4), entende de onde vem o “vai um” da conta armada e usa o método da grade. Resolve problemas de proporção com tabela, divide por partes, por estimativa e na chave, e aprende a estimar antes e conferir depois.",
     dentro: ["7 partes com explicação e exercícios: vezes 10 e 100, multiplicar em partes, conta armada, proporção, dividir em partes e por estimativa, divisão na chave e problemas", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura As compras do mês", "Malha quadriculada, tabela da multiplicação e o jogo Alvo certeiro", "Mão na massa, certificado e gabarito"],
     amostras: ["Multiplicar separando em partes", "A conta armada da multiplicação", "A conta armada da divisão", "Jogo: Alvo certeiro"],
+    viva: "/vivas/contas-grandes",
   },
   {
     slug: "metade-e-dois-quartos",
@@ -295,6 +296,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "1/2, 2/4 e 4/8 têm números diferentes, mas são o mesmo pedaço. A criança relembra o que é fração e por que as partes precisam ser iguais, conhece as frações unitárias e coloca frações na reta numérica. Depois descobre com tiras que existem frações equivalentes, aprende a achá-las multiplicando ou dividindo em cima e embaixo, a simplificar, a comparar e ordenar frações e a calcular a fração de uma quantidade, como 2/3 de 12.",
     dentro: ["7 partes com explicação e exercícios: frações unitárias, reta numérica, equivalentes com tiras, achar e simplificar, comparar, ordenar e fração de quantidade, e dia a dia", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura A barra de chocolate", "Muro de frações para recortar e o jogo Dominó das frações", "Mão na massa, certificado e gabarito"],
     amostras: ["Frações equivalentes com tiras", "Qual fração é maior?", "Ordenar e fração de quantidade", "Jogo: Dominó das frações"],
+    viva: "/vivas/metade-e-dois-quartos",
   },
   {
     slug: "centavos-e-virgulas",
@@ -307,6 +309,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "R$ 3,05 e R$ 3,50 parecem quase iguais, mas um zero muda tudo. Partindo do dinheiro (1 real tem 100 centavos), a criança descobre os décimos e os centésimos, usa o quadro de valores com vírgula, lê e escreve números decimais e preços, compara e ordena, soma e subtrai com vírgula embaixo de vírgula, calcula o troco e reconhece os decimais nas medidas, como 1,5 m e 0,5 L.",
     dentro: ["7 partes com explicação e exercícios: reais e centavos, décimos, centésimos e o quadro com vírgula, ler e escrever, comparar, somar e subtrair com troco, e medidas e compras", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura A lista da feira", "Dinheirinho e etiquetas de preço para recortar e o jogo Feira do troco", "Mão na massa, certificado e gabarito"],
     amostras: ["Centésimos e o quadro com vírgula", "Somar, subtrair e dar o troco", "Treino diário", "Jogo: Feira do troco"],
+    viva: "/vivas/centavos-e-virgulas",
   },
   {
     slug: "sabia-sabia-sabia",

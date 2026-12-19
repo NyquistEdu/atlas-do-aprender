@@ -14,5 +14,10 @@ export const VIVAS = [
   { slug: "contar-ate-cem", titulo: "Contar até Cem", tema: "Matemática · Alfabetização · Fase 1", desc: "Contagem e números até 100", e: "🔢", livre: true },
   { slug: "separar-e-comparar", titulo: "Separar e Comparar", tema: "Matemática · Alfabetização · Fase 2", desc: "Classificar, comparar e ordenar", e: "🧺", livre: true },
   { slug: "juntar-e-tirar", titulo: "Juntar e Tirar", tema: "Matemática · Alfabetização · Fase 3", desc: "Adição e subtração até 10", e: "➕", livre: true },
+  { slug: "contas-grandes", titulo: "Contas Grandes", tema: "Matemática · 4º ano · Fase 1", desc: "Multiplicação e divisão com números maiores", e: "✖️", livre: true },
+  { slug: "metade-e-dois-quartos", titulo: "Metade é Dois Quartos", tema: "Matemática · 4º ano · Fase 2", desc: "Frações equivalentes e comparação", e: "🍫", livre: true },
+  { slug: "centavos-e-virgulas", titulo: "Centavos e Vírgulas", tema: "Matemática · 4º ano · Fase 3", desc: "Números decimais e dinheiro", e: "🪙", livre: true },
+  { slug: "cercas-e-quadradinhos", titulo: "Cercas e Quadradinhos", tema: "Matemática · 4º ano · Fase 4", desc: "Área, perímetro e malha", e: "🌱", livre: true },
+  { slug: "cantos-espelhos-e-caminhos", titulo: "Cantos, Espelhos e Caminhos", tema: "Matemática · 4º ano · Fase 5", desc: "Ângulos, simetria e localização", e: "🧭", livre: true },
   { slug: "formas-e-padroes", titulo: "Formas e Padrões", tema: "Matemática · Alfabetização · Fase 4", desc: "Formas geométricas e sequências", e: "🔷", livre: true },
 ];

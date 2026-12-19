@@ -14,7 +14,7 @@ export default function SobreFase({ slug }: { slug: string }) {
         "@graph": [
           {
             "@type": "LearningResource", "@id": `${pagina}#recurso`, name: `${s.nome} · Laboratório`, headline: s.titulo, description: s.descricao, url: pagina,
-            image: url(`/apostilas/${s.apostila}/capa.webp`), inLanguage: "pt-BR", isAccessibleForFree: true,
+            ...(s.apostila ? { image: url(`/apostilas/${s.apostila}/capa.webp`) } : {}), inLanguage: "pt-BR", isAccessibleForFree: true,
             learningResourceType: ["jogo educativo", "atividade interativa"], interactivityType: "active", educationalLevel: `Ensino Fundamental · ${s.ano}`,
             about: s.materia, teaches: s.aprende, typicalAgeRange: `${s.idade[0]}-${s.idade[1]}`,
             audience: { "@type": "EducationalAudience", educationalRole: ["student", "parent", "teacher"] },
@@ -47,7 +47,7 @@ export default function SobreFase({ slug }: { slug: string }) {
       <h3>Perguntas frequentes</h3>
       <PerguntasFrequentes perguntas={s.faq} />
       <p className="viva-sobre-links">
-        <Link href={`/apostilas/${s.apostila}`}>📘 Apostila do tema para imprimir</Link>
+        {s.apostila && <Link href={`/apostilas/${s.apostila}`}>📘 Apostila do tema para imprimir</Link>}
         <Link href={s.trilha}>🗺️ Ver o tema na trilha</Link>
         <Link href="/vivas">✨ Todos os Laboratórios</Link>
       </p>
