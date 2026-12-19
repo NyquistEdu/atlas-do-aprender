@@ -51,7 +51,7 @@ export default function CantosViva() {
           {t === 5 && <NoMundo />}
           {t === 6 && <Desafio chefe="o Polvo Labirinto" emoji="🦑" sub="Ele embaralha os mapas! Use ângulos, espelhos e direções para escapar." questoes={QUESTOES} ouvir />}
           {t === 7 && <Resumo titulo="Cantos, Espelhos e Caminhos" itens={ITENS} pegadinhas={PEGADINHAS} habs={HABS} totalMissoes={9}
-            links={[["/vivas/angulos", "📐 Laboratório de Ângulos"], ["/trilhas/matematica/4-ano#tema-5", "🗺️ A fase 5 na trilha de Matemática do 4º ano"], ["/vivas", "✨ Outros Laboratórios"]]} />}
+            links={[["/apostilas/cantos-espelhos-e-caminhos", "📘 Apostila Cantos, Espelhos e Caminhos"], ["/vivas/angulos", "📐 Laboratório de Ângulos"], ["/trilhas/matematica/4-ano#tema-5", "🗺️ A fase 5 na trilha de Matemática do 4º ano"], ["/vivas", "✨ Outros Laboratórios"]]} />}
         </>
       )}
     </Shell>

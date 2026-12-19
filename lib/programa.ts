@@ -53,6 +53,16 @@ export const PROGRAMA: Record<string, Programa> = {
     { titulo: "Nível B · Contas (folhas 11 a 20)", itens: ["Maior, menor ou igual? Comparar preços", "Em ordem", "Somar sem trocar e com troca", "Subtrair e troco contando para cima", "Decimais nas medidas", "Estimar e conferir e revisão"] },
     { titulo: "Nível C · Problemas (folhas 21 a 30)", itens: ["No mercado", "Na lanchonete", "O troco está certo? Quem tem mais?", "Medidas no dia a dia", "O cofrinho", "Certo ou errado, crie problemas, charadas e desafio final"] },
   ] },
+  "treino-cercas-e-quadradinhos": { blocos: [
+    { titulo: "Nível A · Contar e ver (folhas 1 a 10)", itens: ["Quantos quadradinhos? Quantos ladinhos?", "Área e perímetro e figuras grandes", "Fileiras e colunas", "Qual cobre mais? Meios quadradinhos", "Cobre ou contorna?", "Desenhe na malha e revisão"] },
+    { titulo: "Nível B · Calcular (folhas 11 a 20)", itens: ["Área e perímetro do retângulo", "O lado que falta", "Mesma área e mesmo perímetro", "Dividir em retângulos", "Qual unidade? Área com meios", "Complete a tabela e revisão"] },
+    { titulo: "Nível C · Problemas (folhas 21 a 30)", itens: ["O piso novo", "Rodapé e cerca", "A horta e a planta da casa", "Certo ou errado? Quem tem razão?", "Desafios de desenho e charadas", "Crie problemas e desafio final"] },
+  ] },
+  "treino-cantos-espelhos-e-caminhos": { blocos: [
+    { titulo: "Nível A · Ver e reconhecer (folhas 1 a 10)", itens: ["Reto, menor ou maior? Cantos retos nas figuras", "Para onde a seta aponta? Giros e ângulos retos", "É eixo de simetria? Letras no espelho", "Complete a simetria", "Onde está? Marque na malha", "Revisão"] },
+    { titulo: "Nível B · Construir e seguir (folhas 11 a 20)", itens: ["Eixo deitado e simetria com espaços", "Siga e escreva o caminho", "Comandos de robô e a direita do robô", "Paralelas ou perpendiculares?", "Ângulos no relógio e quantas casas?", "Revisão"] },
+    { titulo: "Nível C · Problemas (folhas 21 a 30)", itens: ["O mapa do parque", "O croqui do bairro", "Caça ao tesouro", "Certo ou errado? Quem tem razão?", "Invente, charadas e batalha na malha", "Crie instruções e desafio final"] },
+  ] },
   "treino-sabia-sabia-sabia": { blocos: [
     { titulo: "Nível A · Reconhecer (folhas 1 a 10)", itens: ["Separe e circule a tônica", "Chame a palavra", "Oxítona, paroxítona ou proparoxítona?", "Aberto ou fechado? Til ou cedilha?", "Avó ou avô? E ou é? O acento muda o sentido", "Monossílabos fortes ou fracos e revisão"] },
     { titulo: "Nível B · Regras (folhas 11 a 20)", itens: ["Proparoxítonas", "Oxítonas e monossílabos fortes", "Paroxítonas", "Terminadas em L e R; em I, IS e ÃO", "Qual é a regra? Ponha o acento que falta", "Certo ou errado? e revisão"] },
@@ -208,6 +218,14 @@ export const PROGRAMA: Record<string, Programa> = {
   "centavos-e-virgulas": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · Reais e centavos", "Parte 2 · Décimos: o inteiro em 10 partes", "Parte 3 · Centésimos e o quadro com vírgula", "Parte 4 · Ler e escrever números com vírgula e preços", "Parte 5 · Comparar e ordenar", "Parte 6 · Somar, subtrair e dar o troco", "Parte 7 · Decimais nas medidas e nas compras"] },
     { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A lista da feira", "Dinheirinho e etiquetas de preço para recortar, jogo Feira do troco", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "cercas-e-quadradinhos": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Área: contar quadradinhos", "Parte 2 · Perímetro: medir o contorno", "Parte 3 · Retângulos: largura × altura", "Parte 4 · Mesma área, perímetros diferentes", "Parte 5 · Meios quadradinhos e estimativas", "Parte 6 · Unidades: cm, m, cm² e m²", "Parte 7 · Planta baixa e horta"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A horta da escola", "Malha de 1 cm e peças para recortar, jogo Território", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "cantos-espelhos-e-caminhos": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Ângulos: cantos retos, menores e maiores", "Parte 2 · Giros: ¼ de volta, meia-volta, volta inteira", "Parte 3 · Simetria: o eixo do espelho", "Parte 4 · Completar figuras simétricas na malha", "Parte 5 · Localização: letra e número", "Parte 6 · Caminhos: direita, esquerda e giros", "Parte 7 · Ruas paralelas, perpendiculares e cruzamentos"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: O mapa do avô", "Malhas para espelhar e mapear, tabuleiros do jogo Caça na Malha", "Mão na massa, certificado e gabarito"] },
   ] },
   "sabia-sabia-sabia": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · A sílaba forte (tônica)", "Parte 2 · Oxítona, paroxítona e proparoxítona", "Parte 3 · Os sinais: agudo, circunflexo, til e cedilha", "Parte 4 · Regras 1: proparoxítonas, monossílabos e oxítonas", "Parte 5 · Regras 2: as paroxítonas", "Parte 6 · O acento muda o sentido (sabia, sábia, sabiá)", "Parte 7 · Revisar o próprio texto"] },

@@ -51,7 +51,7 @@ export default function CercasViva() {
           {t === 5 && <NoMundo />}
           {t === 6 && <Desafio chefe="a Lagarta Comilona" emoji="🐛" sub="Ela come os canteiros! Calcule área e perímetro para salvar o jardim." questoes={QUESTOES} ouvir />}
           {t === 7 && <Resumo titulo="Cercas e Quadradinhos" itens={ITENS} pegadinhas={PEGADINHAS} habs={HABS} totalMissoes={9}
-            links={[["/trilhas/matematica/4-ano#tema-4", "🗺️ A fase 4 na trilha de Matemática do 4º ano"], ["/vivas", "✨ Outros Laboratórios"]]} />}
+            links={[["/apostilas/cercas-e-quadradinhos", "📘 Apostila Cercas e Quadradinhos"], ["/trilhas/matematica/4-ano#tema-4", "🗺️ A fase 4 na trilha de Matemática do 4º ano"], ["/vivas", "✨ Outros Laboratórios"]]} />}
         </>
       )}
     </Shell>
