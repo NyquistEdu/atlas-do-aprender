@@ -284,6 +284,18 @@ export const APOSTILAS: Apostila[] = [
     amostras: ["Multiplicar separando em partes", "A conta armada da multiplicação", "A conta armada da divisão", "Jogo: Alvo certeiro"],
   },
   {
+    slug: "metade-e-dois-quartos",
+    seo: { titulo: "Apostila Frações Equivalentes 4º Ano – PDF Grátis", descricao: "Apostila grátis de frações equivalentes e comparação para o 4º ano: frações na reta, simplificar, comparar, ordenar e fração de quantidade. PDF com gabarito." },
+    titulo: "Metade é Dois Quartos",
+    subtitulo: "Frações equivalentes e comparação: pedaços com nomes diferentes que valem o mesmo",
+    materia: "mat", ano: "4", tema: 2, nomeTema: "Frações equivalentes e comparação",
+    paginas: 33, preco: "Grátis", checkout: "",
+    arquivo: "/apostilas-pdf/metade-e-dois-quartos.pdf", nomeArquivo: "Metade-e-Dois-Quartos-Atlas-do-Aprender.pdf",
+    resumo: "1/2, 2/4 e 4/8 têm números diferentes, mas são o mesmo pedaço. A criança relembra o que é fração e por que as partes precisam ser iguais, conhece as frações unitárias e coloca frações na reta numérica. Depois descobre com tiras que existem frações equivalentes, aprende a achá-las multiplicando ou dividindo em cima e embaixo, a simplificar, a comparar e ordenar frações e a calcular a fração de uma quantidade, como 2/3 de 12.",
+    dentro: ["7 partes com explicação e exercícios: frações unitárias, reta numérica, equivalentes com tiras, achar e simplificar, comparar, ordenar e fração de quantidade, e dia a dia", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura A barra de chocolate", "Muro de frações para recortar e o jogo Dominó das frações", "Mão na massa, certificado e gabarito"],
+    amostras: ["Frações equivalentes com tiras", "Qual fração é maior?", "Ordenar e fração de quantidade", "Jogo: Dominó das frações"],
+  },
+  {
     slug: "textos-do-dia-a-dia",
     seo: { titulo: "Apostila Notícia, Carta e Receita – Português 4º Ano Grátis", descricao: "Apostila grátis de gêneros textuais do 4º ano: notícia, carta e receita, para que serve e como se organiza cada um, com exercícios e gabarito. PDF." },
     titulo: "Textos do Dia a Dia",
@@ -983,6 +995,24 @@ const TODOS_GRATUITOS: Gratuito[] = [
     materia: "mat", ano: "4", tema: 1, apostila: "contas-grandes-sem-medo",
   },
   {
+    slug: "treino-metade-e-dois-quartos",
+    seo: { titulo: "Atividades de Frações Equivalentes 4º Ano – 30 Folhas", descricao: "30 folhas para treinar frações no 4º ano: reta numérica, frações equivalentes, simplificar, comparar, ordenar e fração de quantidade. PDF grátis com gabarito." },
+    titulo: "Treino Diário · Metade é Dois Quartos",
+    subtitulo: "30 folhas de frações equivalentes, comparação e fração de quantidade, uma por dia",
+    paginas: 35,
+    arquivo: "/treinos/treino-metade-e-dois-quartos.pdf",
+    nomeArquivo: "Treino-Diario-Metade-e-Dois-Quartos-Atlas-do-Aprender.pdf",
+    resumo: "Folhas curtas para fazer um pouco por dia, com tempo-meta e correção até acertar tudo. Começa vendo e lendo frações (figuras, reta numérica, tiras e muro de frações); passa pelas contas de equivalência, simplificação, comparação, ordem e fração de quantidade; e termina com problemas de cozinha, relógio, pizzaria, quem fez mais, certo ou errado e charadas.",
+    dentro: ["30 folhas em 3 níveis, de 3 a 10 minutos cada", "Ler e ver: fração pintada, escrever frações, reta numérica, tiras iguais e muro de frações", "Contas: multiplicar em cima e embaixo, simplificar, famílias de frações, comparar, ordenar e fração de quantidade", "Problemas: cozinha, relógio, pizzaria, quem fez mais, barra de chocolate, certo ou errado e charadas", "Registro de progresso, certificado e gabarito"],
+    amostras: ["Tiras iguais", "Simplificar", "Comparar com denominadores diferentes", "No relógio"],
+    publico: "4º ano",
+    comoUsar: [
+      "Uma folha por dia, de 3 a 10 minutos, de preferência no mesmo horário. Deixe o muro de frações da apostila por perto no começo: comparar é pôr uma faixa ao lado da outra. O adulto corrige junto com o gabarito.",
+      "Passe para a próxima folha quando ela fizer dentro do tempo-meta e com no máximo 1 erro. Se errar uma equivalência, peça um desenho: as tiras mostram se os dois pedaços têm o mesmo tamanho.",
+    ],
+    materia: "mat", ano: "4", tema: 2, apostila: "metade-e-dois-quartos",
+  },
+  {
     slug: "treino-versos-de-bolso",
     seo: { titulo: "Atividades de Poesia 3º Ano – 30 Folhas Grátis", descricao: "30 folhas de poesia para o 3º ano: rima, ritmo, imagem, acrósticos e quadrinhas, até escrever um poema. PDF grátis para imprimir, com gabarito." },
     titulo: "Treino Diário · Versos de Bolso",
@@ -1370,6 +1400,7 @@ export const feriasNaHome = () => Date.now() < new Date(`${FERIAS_NA_HOME_ATE}T2
  */
 export const NOVOS: Record<string, string> = {
   "e-para-o-meu-bem-olimpiada": "2026-12-15",
+  "metade-e-dois-quartos": "2026-12-19",
   "meu-corpo-meus-sentidos": "2026-12-14",
   "eu-acho-que-porque": "2026-12-12",
   "tres-jeitos-de-dizer-metade": "2026-12-12",

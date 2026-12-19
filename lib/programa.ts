@@ -43,6 +43,11 @@ export const PROGRAMA: Record<string, Programa> = {
     { titulo: "Nível B · Contas armadas (folhas 11 a 20)", itens: ["Multiplicação armada com 2 e 3 algarismos", "O método da grade", "Divisão por estimativa", "Divisão na chave, sem e com resto", "Confira com a multiplicação", "O número escondido e tudo misturado"] },
     { titulo: "Nível C · Problemas (folhas 21 a 30)", itens: ["Problemas de proporção", "O encarte do mercado", "Estimar antes", "E o resto, o que vira?", "Problemas de dois passos e qual conta resolve", "Certo ou errado, crie problemas, charadas e desafio final"] },
   ] },
+  "treino-metade-e-dois-quartos": { blocos: [
+    { titulo: "Nível A · Ler e ver (folhas 1 a 10)", itens: ["Que fração está pintada?", "Escrever e pintar frações", "Frações na reta e complete a reta", "Tiras iguais", "É a metade? Iguais ou diferentes?", "Muro de frações e revisão"] },
+    { titulo: "Nível B · Contas (folhas 11 a 20)", itens: ["Multiplicar em cima e embaixo", "Complete a equivalente", "Simplificar e famílias de frações", "Comparar com o mesmo denominador e o mesmo numerador", "Comparar com denominadores diferentes e em ordem", "Fração de quantidade e revisão"] },
+    { titulo: "Nível C · Problemas (folhas 21 a 30)", itens: ["Na cozinha", "No relógio", "Na pizzaria e quem fez mais?", "Repartindo quantidades", "A barra de chocolate", "Certo ou errado, crie problemas, charadas e desafio final"] },
+  ] },
   "treino-versos-de-bolso": { blocos: [
     { titulo: "Nível A · Reconhecer (folhas 1 a 10)", itens: ["Poema ou prosa? Versos e estrofes", "Rima ou não rima? Ache o par e feche a rima", "Esquema de rimas (AABB, ABAB, ABCB)", "Caça-onomatopeia e qual som se repete", "Comparação, metáfora ou coisa que ganha vida"] },
     { titulo: "Nível B · Ler e analisar (folhas 11 a 20)", itens: ["Lendo um poema e bater o ritmo", "Refrão e o que o poeta quis dizer", "Versos em ordem e que palavra se esconde (acróstico)", "Lendo classificados poéticos", "O mapa da leitura: pausas e voz para declamar", "Que formato é?"] },
@@ -180,6 +185,10 @@ export const PROGRAMA: Record<string, Programa> = {
   "tres-jeitos-de-dizer-metade": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · Frações: parte do inteiro, de uma quantidade e como divisão", "Parte 2 · Décimos e centésimos, o quadro com vírgula e o dinheiro", "Parte 3 · Comparar e ordenar decimais, e a reta numérica", "Parte 4 · De fração para decimal", "Parte 5 · O que é porcentagem: de cada 100", "Parte 6 · Calcular 10%, 25%, 50% e 75% de cabeça", "Parte 7 · Descontos e gráficos de setores"] },
     { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: O sábado das promoções", "Grades de 100, cartas para recortar e jogo Trinca dos iguais", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "metade-e-dois-quartos": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Partes iguais e frações unitárias", "Parte 2 · Frações na reta numérica", "Parte 3 · Frações equivalentes com tiras", "Parte 4 · Achar equivalentes e simplificar", "Parte 5 · Comparar frações", "Parte 6 · Ordenar e fração de uma quantidade", "Parte 7 · Frações no dia a dia"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A barra de chocolate", "Muro de frações e peças para recortar, jogo Dominó das frações", "Mão na massa, certificado e gabarito"] },
   ] },
   "contas-grandes-sem-medo": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · Multiplicar por 10, por 100 e por dezenas exatas", "Parte 2 · Multiplicar separando em partes e o método da grade", "Parte 3 · A conta armada da multiplicação e o “vai um”", "Parte 4 · Proporção com tabela", "Parte 5 · Dividir separando em partes e por estimativa", "Parte 6 · A conta armada da divisão (chave) e o resto", "Parte 7 · Estimar e resolver problemas"] },
