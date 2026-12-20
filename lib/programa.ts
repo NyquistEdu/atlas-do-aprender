@@ -194,10 +194,33 @@ export const PROGRAMA: Record<string, Programa> = {
     { titulo: "Partes da apostila", itens: ["Parte 1 · Grupos iguais: da soma de parcelas iguais à multiplicação", "Parte 2 · Linhas e colunas (a ordem não muda o resultado)", "Parte 3 · O sinal ×, dobro, triplo, vezes 1 e vezes 0", "Parte 4 · Tabuadas do 2, do 5 e do 10 pelos padrões", "Parte 5 · Tabuadas do 3 e do 4: o dobro e mais um, o dobro do dobro", "Parte 6 · Estratégias: quebrar em partes, conta vizinha e trocar a ordem", "Parte 7 · Multiplicação no dia a dia"] },
     { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A horta em fileiras", "Malha, cartas da tabuada, tabela da multiplicação e jogo Captura de retângulos", "Mão na massa, certificado e gabarito"] },
   ] },
+  "treino-maos-limpas-dentes-fortes": { blocos: [
+    { titulo: "Nível A · Reconhecer (folhas 1 a 10)", itens: ["A mão pegou micróbios? Hora de lavar as mãos?", "Ligue ao que serve e posso emprestar?", "É de higiene? Sobre os micróbios", "Comida do dia a dia", "Pinte o que cuida e espirro e tosse", "Revisão"] },
+    { titulo: "Nível B · Entender (folhas 11 a 20)", itens: ["Lavar as mãos, passo a passo, e esfregue tudo", "Bom para os dentes? Como escovar", "No banho e prato colorido", "Hora de dormir e corpo em movimento", "Água, sim!", "Revisão"] },
+    { titulo: "Nível C · Cuidar todo dia (folhas 21 a 30)", itens: ["A minha manhã e a minha noite", "Fez bem ou fez mal? Verdade ou mentira?", "Adivinha: quem sou eu? O que fazer?", "O cartaz da pia", "A minha semana saudável e visita ao médico e ao dentista", "Desafio final"] },
+  ] },
+  "treino-de-que-e-feito": { blocos: [
+    { titulo: "Nível A · Reconhecer (folhas 1 a 10)", itens: ["De que é feito? Ligue ao material", "Objeto ou material? Natural ou fabricado?", "Duro ou mole? Liso ou áspero?", "Qual pesa mais? Dá para ver através?", "Pinte pelo material", "Revisão"] },
+    { titulo: "Nível B · Prever e testar (folhas 11 a 20)", itens: ["Flutua ou afunda? Eu acho… eu testei!", "O ímã puxa? Chupa a água?", "Quebra, dobra ou estica?", "O material certo e por que é assim?", "Lixeira certa e os três porquinhos", "Revisão"] },
+    { titulo: "Nível C · Investigar (folhas 21 a 30)", itens: ["Caça aos materiais", "Um mesmo objeto, vários materiais e adivinhas", "Verdade ou mentira? O barquinho de massinha", "A casa nova do porquinho e a caixa misteriosa", "Eu inventei! Cada lixo no seu lugar", "Desafio final"] },
+  ] },
+  "treino-de-dia-e-de-noite": { blocos: [
+    { titulo: "Nível A · Observar (folhas 1 a 10)", itens: ["De dia ou de noite? Ligue ao céu", "Bichos do dia e da noite", "O Sol, a Lua e as estrelas", "Pinte o que é do céu", "O caminho do Sol e as caras da Lua", "Revisão"] },
+    { titulo: "Nível B · Entender (folhas 11 a 20)", itens: ["A Terra gira e dia e noite na bola", "Sombras e a sombra no chão", "Que fase é?", "Manhã, tarde ou noite? Os dias da semana", "Ontem, hoje e amanhã e dois céus", "Revisão"] },
+    { titulo: "Nível C · Usar no dia a dia (folhas 21 a 30)", itens: ["O meu dia e o meu calendário", "Adivinha e verdade ou mentira?", "O que fazer?", "Caça à Lua de dia e a minha constelação", "A coruja e o galo e teatro de sombras", "Desafio final"] },
+  ] },
   "treino-meu-corpo-meus-sentidos": { blocos: [
     { titulo: "Nível A · O corpo (folhas 1 a 10)", itens: ["É parte do corpo? e conte no seu corpo", "Cabeça, tronco ou membros?", "Quem faz o quê? e que parte eu uso?", "Primeira letra e complete o rosto", "Por dentro do corpo e corpo em movimento"] },
     { titulo: "Nível B · Os sentidos (folhas 11 a 20)", itens: ["Os cinco sentidos e qual sentido?", "Detetive da visão e som alto ou baixo", "Como é ao tocar? e o nariz avisa", "Que gosto tem?", "Um dia na praia e adivinha!"] },
     { titulo: "Nível C · Cuidar e respeitar (folhas 21 a 30)", itens: ["Para que serve? e hora de lavar as mãos", "Lavar as mãos, passo a passo", "Dentes fortes e hábitos saudáveis", "Tudo sobre mim e todo mundo merece respeito", "Parecidos e diferentes, charadas e desafio final"] },
+  ] },
+  "maos-limpas-dentes-fortes": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Para o adulto · O que a criança aprende e a observação inicial", "Parte 1 · Os micróbios: pequenos demais para ver", "Parte 2 · Lavar as mãos: quando e como", "Parte 3 · Dentes fortes: escovar e cuidar", "Parte 4 · Banho, cabelo e unhas", "Parte 5 · Comer bem e beber água", "Parte 6 · Dormir e brincar", "Parte 7 · Cuidar de todo mundo: espirro, vacina e médico"] },
+    { titulo: "Para praticar", itens: ["Ideias que confundem e exercícios guiados", "Treino diário de 5 dias", "Leitura: A Nina e o sabão", "Cartas da memória dos hábitos e tabelas da semana", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "de-dia-e-de-noite": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Para o adulto · O que a criança aprende e a observação inicial", "Parte 1 · Dia e noite: o que muda", "Parte 2 · O Sol: a estrela mais perto da gente", "Parte 3 · Por que existe a noite? A Terra gira", "Parte 4 · As sombras: compridas e curtas", "Parte 5 · A Lua: ela muda de forma", "Parte 6 · As estrelas: o céu da noite", "Parte 7 · O tempo passa: manhã, tarde, noite e a semana"] },
+    { titulo: "Para praticar", itens: ["Ideias que confundem e exercícios guiados", "Treino diário de 5 dias", "Leitura: A coruja e o galo", "Cartas Dia ou Noite e diário da Lua", "Mão na massa, certificado e gabarito"] },
   ] },
   "meu-corpo-meus-sentidos": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · As partes do corpo: cabeça, tronco, braços e pernas", "Parte 2 · O que cada parte faz", "Parte 3 · Visão e audição", "Parte 4 · Tato, olfato e paladar", "Parte 5 · Os sentidos trabalham juntos", "Parte 6 · Cuidar do corpo: higiene e saúde", "Parte 7 · Todo mundo é diferente"] },
