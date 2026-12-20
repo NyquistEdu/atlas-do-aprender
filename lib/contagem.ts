@@ -92,15 +92,59 @@ export function marcarUso(tipo: string) {
   } catch {}
 }
 
+/**
+ * Filtro de robôs disfarçados de navegador. Em dez/2026 apareceram ~1.700 sessões num dia que
+ * entravam direto em /entrar, /diario ou /mural (páginas fora do robots.txt), sem referência e
+ * sem navegar. Quando a sessão começa numa dessas páginas sem vir de outra página do site, os
+ * eventos ficam guardados e só são enviados depois de um sinal de pessoa: tocar, clicar, rolar,
+ * digitar ou entrar na conta. Se ninguém interagir, nada é contado. As demais páginas contam como antes.
+ */
+const PAGINAS_SUSPEITAS = ["/entrar", "/diario", "/mural"];
+const CHAVE_HUMANO = "atlas-humano";
+const SINAIS = ["pointerdown", "keydown", "touchstart", "wheel", "scroll"] as const;
+let estado: "" | "humano" | "esperando" = "";
+const fila: [string, string, string][] = [];
+
+function liberar() {
+  if (estado === "humano") return;
+  estado = "humano";
+  try { sessionStorage.setItem(CHAVE_HUMANO, "1"); } catch {}
+  SINAIS.forEach((t) => window.removeEventListener(t, liberar, true));
+  fila.splice(0).forEach(([n, d, o]) => enviar(n, d, o));
+}
+
+function decidir() {
+  if (estado) return;
+  let jaHumano = false;
+  try { jaHumano = sessionStorage.getItem(CHAVE_HUMANO) === "1"; } catch {}
+  const p = (location.pathname.replace(/\/+$/, "") || "/").toLowerCase();
+  let doSite = false;
+  try { doSite = !!document.referrer && new URL(document.referrer).host === location.host; } catch {}
+  if (jaHumano || doSite || !PAGINAS_SUSPEITAS.some((x) => p === x || p.startsWith(x + "/"))) {
+    estado = "humano";
+    try { sessionStorage.setItem(CHAVE_HUMANO, "1"); } catch {}
+    return;
+  }
+  estado = "esperando";
+  SINAIS.forEach((t) => window.addEventListener(t, liberar, { capture: true, passive: true }));
+}
+
+function enviar(nome: string, detalhe: string, orig: string) {
+  if (!supabase) return;
+  if (USO[nome]) marcarUso(USO[nome]);
+  try {
+    void supabase.rpc("contar", { p_evento: nome, p_detalhe: detalhe, p_origem: orig }).then(() => {}, () => {});
+  } catch {}
+}
+
 /** Soma +1 no total do dia. Nunca lança erro e nunca atrasa a página. */
 export function contar(evento: string, detalhe = "") {
   if (typeof window === "undefined" || !supabase) return;
   if (ehInterno() || ehRobo()) return;
   const nome = MAPA[evento] || evento;
-  if (USO[nome]) marcarUso(USO[nome]);
-  try {
-    void supabase
-      .rpc("contar", { p_evento: nome, p_detalhe: limpar(detalhe, 80), p_origem: nome === "cadastro" ? origemDoCadastro() : origem() })
-      .then(() => {}, () => {});
-  } catch {}
+  const linha: [string, string, string] = [nome, limpar(detalhe, 80), nome === "cadastro" ? origemDoCadastro() : origem()];
+  decidir();
+  if (estado === "esperando" && nome !== "entrou" && nome !== "pediu_link") { fila.push(linha); return; }
+  if (estado === "esperando") { fila.push(linha); liberar(); return; }
+  enviar(...linha);
 }
