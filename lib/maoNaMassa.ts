@@ -21,6 +21,8 @@ export type Atividade = {
   fotoAlt?: string;
   /** Título para o Google, quando a busca usa outras palavras (ex.: "caixa de leite"). */
   seo?: string;
+  /** Descrição para o Google (até 160 caracteres), com as palavras que as pessoas buscam. */
+  seoDesc?: string;
 };
 
 export const ATIVIDADES = raw as Atividade[];

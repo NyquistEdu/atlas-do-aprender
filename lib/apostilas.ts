@@ -57,7 +57,7 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "escrever-o-nome",
-    seo: { titulo: "Apostila para Escrever o Nome – Alfabetização em PDF", descricao: "Atividades para a criança escrever o próprio nome sem copiar, conhecer as letras dele e escrever as primeiras palavras, listas e bilhetes. Apostila em PDF." },
+    seo: { titulo: "Atividade para Escrever o Próprio Nome – Alfabetização", descricao: "Atividades para a criança aprender a escrever o próprio nome sem copiar, conhecer as letras dele e escrever as primeiras palavras, listas e bilhetes. PDF." },
     titulo: "Escrever o Nome",
     subtitulo: "O próprio nome, as letras que ele tem e as primeiras palavras",
     materia: "por", ano: "1", tema: 3, nomeTema: "Escrita do nome e primeiras palavras",

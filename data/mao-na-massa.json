@@ -375,7 +375,9 @@
   "guiaPdfRotulo": "Baixar o guia ilustrado",
   "temas": [
    "cie1-3"
-  ]
+  ],
+  "seo": "Ponte de papel: quantas moedas uma folha aguenta?",
+  "seoDesc": "Desafio da ponte de papel: teste folha lisa, sanfona e tubo entre duas pilhas de livros e conte quantas moedas cada formato aguenta. Passo a passo e tabela."
  },
  {
   "slug": "balanca-de-cabide",
@@ -942,7 +944,9 @@
   ],
   "fotoAlt": "Cotonete encostando no centro de um prato branco com leite e redemoinhos de corante azul, rosa e amarelo",
   "guiaPdf": "/mao-na-massa/leite-magico.pdf",
-  "guiaPdfRotulo": "Baixar o guia ilustrado"
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seo": "Leite mágico com corante e detergente: como fazer",
+  "seoDesc": "Experimento do leite mágico: pingue corante no leite, encoste um cotonete com detergente e veja as cores se mexerem. Passo a passo e a explicação para crianças."
  },
  {
   "slug": "flutua-ou-afunda",
@@ -1502,7 +1506,9 @@
   "temas": [
    "cie2-3",
    "por2-3"
-  ]
+  ],
+  "seo": "Teatro de sombras com lençol e lanterna: como fazer",
+  "seoDesc": "Como fazer teatro de sombras em casa com lençol ou parede, lanterna e bonecos de cartolina no palito. Passo a passo e por que a sombra muda de tamanho."
  },
  {
   "slug": "visita-ao-zoologico-com-ficha",
@@ -1588,7 +1594,9 @@
   ],
   "fotoAlt": "Vulcão de argila com espuma vermelha saindo da garrafa aberta e escorrendo para a bandeja",
   "guiaPdf": "/mao-na-massa/vulcao-de-bicarbonato.pdf",
-  "guiaPdfRotulo": "Baixar o guia ilustrado"
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seo": "Vulcão de bicarbonato e vinagre: como fazer e explicação",
+  "seoDesc": "Como fazer o vulcão de bicarbonato e vinagre com massinha e garrafa: materiais de casa, passo a passo com segurança e a explicação da reação química para crianças."
  },
  {
   "slug": "ovo-que-flutua",
@@ -2170,7 +2178,9 @@
   "foto": "garrafa pet com líquido bege espumante e balão colorido meio cheio preso no gargalo, sobre balcão de cozinha",
   "temas": [
    "cie4-2"
-  ]
+  ],
+  "seo": "Balão que enche com fermento e açúcar: experimento",
+  "seoDesc": "Experimento do balão que enche sozinho com fermento biológico, açúcar e água morna numa garrafa PET. Passo a passo e a explicação: a levedura solta gás."
  },
  {
   "slug": "composteira-em-garrafa",
@@ -2412,7 +2422,9 @@
   "foto": "saco plástico transparente colado em janela ensolarada com sol e nuvem desenhados, água azul no fundo e gotas no alto",
   "temas": [
    "cie5-2"
-  ]
+  ],
+  "seo": "Ciclo da água no saco plástico: experimento na janela",
+  "seoDesc": "Experimento do ciclo da água no saquinho com zíper colado na janela: evaporação, condensação e chuva em miniatura. Passo a passo com materiais simples."
  },
  {
   "slug": "filtro-de-agua",
@@ -2583,7 +2595,9 @@
   ],
   "fotoAlt": "LED vermelho aceso ligado a duas pilhas AA por fios vermelho e preto e um resistor",
   "guiaPdf": "/mao-na-massa/circuito-com-pilha-e-led.pdf",
-  "guiaPdfRotulo": "Baixar o guia ilustrado"
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seo": "Circuito com pilha e LED: experimento simples para crianças",
+  "seoDesc": "Monte um circuito com pilha, LED e resistor e teste quais materiais conduzem eletricidade. Experimento de ciências com lista de materiais e passo a passo seguro."
  },
  {
   "slug": "catavento",
@@ -2977,7 +2991,9 @@
   "foto": "cubo, pirâmide e prisma feitos de palitos e bolinhas de massinha coloridas sobre uma mesa, tabela de contagem ao lado",
   "temas": [
    "mat2-5"
-  ]
+  ],
+  "seo": "Sólidos geométricos com palitos e massinha: passo a passo",
+  "seoDesc": "Monte cubo, pirâmide e prisma com palitos e massinha e conte vértices e arestas. Atividade de geometria para crianças de 6 a 10 anos, com tabela para preencher."
  },
  {
   "slug": "banco-da-familia",
@@ -3414,7 +3430,9 @@
   "temas": [
    "mat3-2",
    "mat3-5"
-  ]
+  ],
+  "seo": "Como dividir uma pizza em partes iguais: atividade de frações",
+  "seoDesc": "Atividade para a criança planejar os cortes e dividir pizza, torta ou pão em partes iguais para a família, treinando divisão e frações no dia a dia."
  },
  {
   "slug": "figurinhas-em-pacotes",
@@ -4477,7 +4495,9 @@
   "temas": [
    "por1-4",
    "por3-4"
-  ]
+  ],
+  "seo": "Varal de poesias: como fazer em casa ou na escola",
+  "seoDesc": "Como montar um varal de poesias com barbante e prendedores: escolher poemas, copiar, ilustrar e fazer uma exposição com leitura em voz alta. Passo a passo."
  },
  {
   "slug": "livrinho-dobrado-de-cantiga",
@@ -4940,7 +4960,9 @@
   "foto": "folha com história em quadrinhos de 4 quadros desenhada por criança, balões com falas e sinais de pontuação, lápis de cor ao lado",
   "temas": [
    "por3-2"
-  ]
+  ],
+  "seo": "História em quadrinhos de 4 quadros: passo a passo",
+  "seoDesc": "Como criar uma história em quadrinhos de 4 quadros com começo, problema, virada e final, usando a pontuação dos balões para mostrar emoção. Passo a passo."
  },
  {
   "slug": "leitura-dramatica",
@@ -5177,7 +5199,9 @@
   "temas": [
    "por3-5",
    "cie2-2"
-  ]
+  ],
+  "seo": "Adjetivos para flores: cartaz de cor, cheiro e textura",
+  "seoDesc": "Atividade de adjetivos com flores de verdade: observar, cheirar e tocar, escrever palavras de cor, cheiro, tamanho e textura e montar um cartaz ilustrado."
  },
  {
   "slug": "jornal-da-familia",
@@ -5331,7 +5355,9 @@
   "temas": [
    "por4-2",
    "por4-1"
-  ]
+  ],
+  "seo": "Cápsula do tempo: atividade com carta e perguntas",
+  "seoDesc": "Como fazer uma cápsula do tempo com crianças: carta para o eu do futuro, perguntas para responder daqui a um ano, lista de favoritos e objetos de hoje."
  },
  {
   "slug": "batida-da-silaba-forte",
