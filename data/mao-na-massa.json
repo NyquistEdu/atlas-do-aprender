@@ -3539,41 +3539,44 @@
  {
   "slug": "flores-por-cor-no-grafico",
   "n": "Flores por cor no gráfico",
-  "sub": "Conte as flores do jardim ou da praça por cor e mostre o resultado num gráfico.",
+  "sub": "Observe as flores, conte por cor e transforme a contagem em um gráfico de colunas.",
   "est": "num",
   "a": "mat",
   "y": "3",
   "idade": "7 a 10 anos",
   "tm": "40 minutos",
   "nivel": 1,
-  "adulto": "Acompanha o passeio",
+  "adulto": "Acompanha a observação fora de casa",
   "sujeira": "Pouca",
-  "ideia": "Coletar e organizar dados",
+  "ideia": "Coletar, organizar e comparar dados",
   "mat": [
-   "Prancheta e lápis",
-   "Tabela com as cores",
-   "Papel quadriculado",
-   "Lápis de cor"
+   "Prancheta ou papelão para apoiar a folha",
+   "Lápis e lápis de cor",
+   "Tabela e gráfico da última página ou papel quadriculado",
+   "Um canteiro, alguns vasos ou fotos de flores"
   ],
   "comprar": "",
-  "palpite": "Qual cor de flor você acha que tem mais no jardim ou na praça?",
+  "palpite": "Qual cor você acha que vai aparecer mais no trecho escolhido?",
   "st": [
-   "Faça uma tabela com as cores: branca, amarela, vermelha, rosa, roxa, outra.",
-   "No jardim ou na praça, conte as flores de cada cor e faça um risquinho para cada uma.",
-   "Agrupe os risquinhos de 5 em 5 para contar mais fácil.",
-   "Passe os totais para o papel quadriculado e pinte as barras com a cor da flor.",
-   "Escreva duas conclusões: qual teve mais, qual teve menos."
+   "Escolha um canteiro pequeno, alguns vasos ou um grupo de flores numa foto. Combine onde começa e termina a observação e faça um palpite.",
+   "Siga sempre na mesma direção. Faça um risco na linha da cor que mais aparece em cada flor. Use a linha “Outra” se a cor não estiver na lista.",
+   "Junte quatro riscos verticais e faça o quinto atravessado. Conte os grupos de cinco e os riscos soltos. Escreva zero para as cores que não apareceram.",
+   "Comece no zero. Em cada coluna, pinte de baixo para cima um quadrinho por flor daquela cor. Para as flores brancas, use listras ou um contorno.",
+   "Qual cor apareceu mais? E qual teve o menor total? Se duas cores tiverem a mesma quantidade, anote o empate. Veja se a contagem confirmou o seu palpite."
   ],
   "ad": [],
-  "como": "Contar, anotar, organizar e mostrar num gráfico é o caminho de qualquer pesquisa com dados. O gráfico de barras deixa fácil comparar: a barra mais alta é a cor que mais apareceu.",
-  "turbine": "Faça a mesma contagem em outro lugar ou outra estação do ano. O resultado muda?",
-  "seg": "Olhe sem arrancar. Atenção a abelhas: observe de longe. Não mexa em pedras com a mão.",
-  "dica": "Risquinho de 5 em 5 é um feixinho com um traço atravessado. Conta rapidinho!",
-  "foto": "criança agachada contando flores amarelas num jardim com prancheta, folha com risquinhos de contagem agrupados de cinco em cinco",
+  "como": "O gráfico de colunas representa as contagens da tabela. Todas as colunas começam no zero e usam a mesma escala. Assim, a altura de cada coluna ajuda a comparar quantidades.",
+  "turbine": "Repita a contagem em outro dia no mesmo trecho e faça um segundo gráfico. Que cores mudaram de quantidade?",
+  "seg": "Observe as flores sem arrancar. Se houver insetos por perto, mantenha distância. Um adulto acompanha a observação fora de casa.",
+  "dica": "Se passar de 12 flores de uma cor, escolha um trecho menor e recomece, ou use um gráfico com mais quadrinhos.",
+  "foto": "mão com lápis marcando a contagem de flores de cores diferentes em vasos",
   "temas": [
    "mat3-4",
    "cie2-2"
-  ]
+  ],
+  "fotoAlt": "Mão segurando um lápis diante de uma folha com marcas de contagem e vasos com flores amarelas, roxas, rosas e brancas",
+  "guiaPdf": "/mao-na-massa/flores-por-cor-no-grafico.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado"
  },
  {
   "slug": "fracoes-do-lanche",
