@@ -236,7 +236,7 @@ export function Resumo() {
           <div className="viva-card">
             <h3 className="viva-h3">Para continuar</h3>
             <ul className="viva-links">
-              <li><Link href="/apostilas/divide-ai">📘 Apostila Divide Aí! em PDF (grátis)</Link></li>
+              <li><Link href="/apostilas/divide-ai">📘 Apostila Divide Aí! em PDF, com o treino diário</Link></li>
               <li><Link href="/trilhas/matematica/3-ano#tema-2">🗺️ A fase 2 na trilha de Matemática do 3º ano</Link></li>
               <li><Link href="/vivas">✨ Outros Laboratórios</Link></li>
             </ul>
