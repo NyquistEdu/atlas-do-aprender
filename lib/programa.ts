@@ -33,6 +33,21 @@ export const PROGRAMA: Record<string, Programa> = {
     { titulo: "Nível B · Ler e analisar (folhas 11 a 20)", itens: ["Lendo um texto de opinião e qual é a tese", "As partes do texto e parágrafos em ordem", "Lendo uma carta de leitor", "Os dois lados", "O que a propaganda quer?", "Tem contra-argumento? e discordar com respeito"] },
     { titulo: "Nível C · Escrever (folhas 21 a 30)", itens: ["Eu acho que… porque… e dê um exemplo", "De fraco a forte e pontes entre as ideias", "Responda ao outro lado", "Começo e fim", "Minha carta de leitor e preparando o debate", "Revise o texto e desafio final: meu texto"] },
   ] },
+  "treino-texto-passado-a-limpo": { blocos: [
+    { titulo: "Nível A · Concordância (folhas 1 a 10)", itens: ["Qual verbo combina? e quem fez?", "Do singular para o plural e conserte o verbo", "Grupos no plural e do masculino para o feminino", "A palavra que destoa e casos que enganam", "Monte a frase e certo ou errado?"] },
+    { titulo: "Nível B · Frases claras (folhas 11 a 20)", itens: ["Troque a repetição e outro jeito de dizer", "Quem é “ele”?", "Que sinal falta? e coloque as vírgulas", "Adeus, “e aí” e pontue o diálogo", "Onde começa o parágrafo?", "Palavras que confundem e caça ao erro de palavra"] },
+    { titulo: "Nível C · Revisar textos (folhas 21 a 30)", itens: ["Bilhete para a vizinha e notícia da escola", "O passeio de bicicleta e a receita da avó", "O dia do susto e o revisor em dupla", "Diálogo para revisar e do rascunho ao final", "Meu texto, minha revisão e desafio final"] },
+  ] },
+  "treino-cronica-de-todo-dia": { blocos: [
+    { titulo: "Nível A · Reconhecer (folhas 1 a 10)", itens: ["Crônica, notícia ou conto?", "Quem conta? e troque o narrador", "Qual é o tom?", "Daria uma crônica?", "Quem é quem no Sítio? e os cronistas", "Qual é o truque de humor?, verdadeiro ou falso e agora é com você"] },
+    { titulo: "Nível B · Ler com atenção (folhas 11 a 20)", itens: ["Minicrônicas: O controle remoto, A árvore da praça, Primeiro dia e A avó digital", "Entendendo a ironia e fábrica de exageros", "A crítica escondida", "Visitando Lobato e Emília e eu", "A crônica inteira"] },
+    { titulo: "Nível C · Escrever (folhas 21 a 30)", itens: ["Títulos curiosos e bons começos", "Um final para pensar e troca de tom", "De notícia a crônica e o olhar do cronista", "Crônica com crítica e crônica lírica", "Planejar e escrever e desafio final"] },
+  ] },
+  "treino-do-tema-a-plateia": { blocos: [
+    { titulo: "Nível A · Perguntar e escolher fontes (folhas 1 a 10)", itens: ["Fechando o funil", "Pergunta boa ou ruim? e melhorando perguntas", "Minhas perguntas", "Confio ou desconfio? e sinais de alerta", "Comparando fontes e anotando a fonte", "Verdadeiro ou falso e onde eu procuro?"] },
+    { titulo: "Nível B · Ler e resumir (folhas 11 a 20)", itens: ["Palavras-chave", "Textos: O tatu-bola, As abelhas sem ferrão e O arco-íris", "Encurtando frases e cópia ou resumo?", "Usando aspas e ficha de leitura", "Resumo com livro fechado e a ideia principal"] },
+    { titulo: "Nível C · Organizar e apresentar (folhas 21 a 30)", itens: ["Aberturas que chamam atenção e conclusões", "Ordene o roteiro e meu roteiro", "Rascunho do cartaz e fichas de apoio", "Fala de 1 minuto e perguntas da plateia", "Avaliando a apresentação e desafio final"] },
+  ] },
   "treino-mais-ou-menos-mil": { blocos: [
     { titulo: "Nível A · Ler e escrever (folhas 1 a 10)", itens: ["Cubos, placas e barras", "O ponto dos milhares", "Por extenso e com algarismos", "No quadro de ordens", "Sequências, milhares e vizinhos", "Revisão"] },
     { titulo: "Nível B · Valor, comparar e arredondar (folhas 11 a 20)", itens: ["Quanto vale o algarismo?", "Decompor e compor", "Maior, menor e em ordem", "Na reta", "Arredondar", "Revisão"] },
@@ -249,6 +264,18 @@ export const PROGRAMA: Record<string, Programa> = {
   "eu-acho-que-porque": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · Fato ou opinião e as pistas de opinião", "Parte 2 · A opinião precisa de razões: tese e argumento", "Parte 3 · Argumentos fortes (exemplo, dado, consequência, comparação, experiência) e fracos", "Parte 4 · Conectivos: palavras que ligam ideias", "Parte 5 · Respeitar o outro lado: contra-argumento e discordar com respeito", "Parte 6 · As partes do texto de opinião e a carta de leitor", "Parte 7 · Debate e propaganda"] },
     { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: Celular no jantar?", "Cartas de temas e de conectivos e jogo Defenda se puder!", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "texto-passado-a-limpo": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Todo texto tem rascunho: por que revisar", "Parte 2 · Concordância verbal: o verbo combina com quem faz", "Parte 3 · Concordância nominal: palavras que andam juntas", "Parte 4 · Sem repetir: pronomes e sinônimos", "Parte 5 · Pontuação e parágrafos", "Parte 6 · Palavras que confundem: mas e mais, mal e mau, por que e porque, há e a", "Parte 7 · Revisar em etapas com a lista de checagem"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: O jornal da turma", "Lista de checagem e cartas para recortar, jogo Detetive do texto", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "cronica-de-todo-dia": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · O que é crônica", "Parte 2 · Quem conta e como conta: narrador e tom", "Parte 3 · Rir e pensar: humor e crítica", "Parte 4 · Cronistas brasileiros", "Parte 5 · Monteiro Lobato e o Sítio do Picapau Amarelo", "Parte 6 · Emília e as personagens de hoje", "Parte 7 · Como nasce uma crônica"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: O guarda-chuva esquecido", "Cartas do cronista para recortar, jogo Roda do cronista", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "do-tema-a-plateia": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Do tema à pergunta", "Parte 2 · Fontes confiáveis", "Parte 3 · Palavras-chave e fichas de leitura", "Parte 4 · Resumir sem copiar", "Parte 5 · O roteiro e o cartaz", "Parte 6 · Falar em público", "Parte 7 · Ouvir, perguntar e avaliar"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Texto do mandacaru e leitura: A apresentação da Bia", "Fichas de leitura e cartas para recortar, jogo Especialista em 1 minuto", "Mão na massa, certificado e gabarito"] },
   ] },
   "mais-ou-menos-mil": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · Os milhares e o ponto", "Parte 2 · Até as centenas de milhar: ordens e classes", "Parte 3 · Valor do algarismo, decompor e compor", "Parte 4 · Comparar, ordenar e a reta numérica", "Parte 5 · Arredondar para a dezena, a centena e o milhar", "Parte 6 · Estimar o resultado das contas", "Parte 7 · Números grandes no dia a dia"] },
