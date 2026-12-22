@@ -33,6 +33,26 @@ export const PROGRAMA: Record<string, Programa> = {
     { titulo: "Nível B · Ler e analisar (folhas 11 a 20)", itens: ["Lendo um texto de opinião e qual é a tese", "As partes do texto e parágrafos em ordem", "Lendo uma carta de leitor", "Os dois lados", "O que a propaganda quer?", "Tem contra-argumento? e discordar com respeito"] },
     { titulo: "Nível C · Escrever (folhas 21 a 30)", itens: ["Eu acho que… porque… e dê um exemplo", "De fraco a forte e pontes entre as ideias", "Responda ao outro lado", "Começo e fim", "Minha carta de leitor e preparando o debate", "Revise o texto e desafio final: meu texto"] },
   ] },
+  "treino-mais-ou-menos-mil": { blocos: [
+    { titulo: "Nível A · Ler e escrever (folhas 1 a 10)", itens: ["Cubos, placas e barras", "O ponto dos milhares", "Por extenso e com algarismos", "No quadro de ordens", "Sequências, milhares e vizinhos", "Revisão"] },
+    { titulo: "Nível B · Valor, comparar e arredondar (folhas 11 a 20)", itens: ["Quanto vale o algarismo?", "Decompor e compor", "Maior, menor e em ordem", "Na reta", "Arredondar", "Revisão"] },
+    { titulo: "Nível C · Estimar e resolver (folhas 21 a 30)", itens: ["Estimar contas", "Detetive das contas", "O dinheiro dá?", "Tabela e exato ou aproximado", "Charadas e certo ou errado", "Crie problemas e desafio final"] },
+  ] },
+  "treino-quanto-cabe": { blocos: [
+    { titulo: "Nível A · Volume com cubinhos (folhas 1 a 10)", itens: ["Quantos cubinhos?", "Pilhas e escondidos", "Vista de cima", "Camadas", "Volume da caixa e cm³", "A medida que falta e revisão"] },
+    { titulo: "Nível B · Litro e mililitro (folhas 11 a 20)", itens: ["Litro ou mililitro?", "O copo medidor", "Converter", "Comparar e ordenar", "Frações do litro e quantos copos", "cm³ e mL e revisão"] },
+    { titulo: "Nível C · Problemas (folhas 21 a 30)", itens: ["Garrafas e copos", "Na cozinha", "Aquários", "No mercado", "Certo ou errado e quem tem razão", "Charadas, desafios e desafio final"] },
+  ] },
+  "treino-qual-a-chance": { blocos: [
+    { titulo: "Nível A · Pode acontecer? (folhas 1 a 10)", itens: ["Certo, possível ou impossível?", "Sair azul?", "Na escala", "Qual cor é mais provável?", "Roletas e pinte o pote", "Pequenos problemas e revisão"] },
+    { titulo: "Nível B · Resultados e frações (folhas 11 a 20)", itens: ["Todos os resultados", "Tabela de combinações", "É justo?", "Chance no dado e no pote", "Simplifique e compare", "Monte o pote e revisão"] },
+    { titulo: "Nível C · Problemas (folhas 21 a 30)", itens: ["Sorteios", "Experimentos com moeda e dado", "Previsão do tempo", "Somas de dois dados", "Pedra, papel e tesoura e certo ou errado", "Charadas e desafio final"] },
+  ] },
+  "treino-pistas-no-mapa": { blocos: [
+    { titulo: "Nível A · Malhas e pontos (folhas 1 a 10)", itens: ["Onde está? Pinte as casas", "Leia os pontos", "Marque os pontos", "Anda e sobe", "Ligue os pontos", "O vértice que falta e revisão"] },
+    { titulo: "Nível B · Caminhos e ampliações (folhas 11 a 20)", itens: ["Saindo da origem", "De um ponto a outro", "Descreva o caminho e labirinto", "Giros", "Dobro, triplo e metade", "Ampliar, reduzir e revisão"] },
+    { titulo: "Nível C · Lógica (folhas 21 a 30)", itens: ["Quem é quem?", "Filas e comparações", "Descubra a regra", "Padrões de palitos", "Teste com organização e de trás para a frente", "Charadas e desafio final"] },
+  ] },
   "treino-tres-jeitos-de-dizer-metade": { blocos: [
     { titulo: "Nível A · Frações e decimais (folhas 1 a 10)", itens: ["Que fração está pintada?", "Fração de quantidade e fração é divisão", "Décimos e centésimos", "Com algarismos e em reais", "Maior, menor ou igual", "Em ordem e na reta"] },
     { titulo: "Nível B · Os três jeitos (folhas 11 a 20)", itens: ["De fração para decimal e de decimal para fração", "Porcentagem na grade e pinte a porcentagem", "Fração e porcentagem", "Os três jeitos", "10% é dividir por 10, 50% e 25%", "Monte com blocos: 75%, 20% e 5%"] },
@@ -229,6 +249,22 @@ export const PROGRAMA: Record<string, Programa> = {
   "eu-acho-que-porque": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · Fato ou opinião e as pistas de opinião", "Parte 2 · A opinião precisa de razões: tese e argumento", "Parte 3 · Argumentos fortes (exemplo, dado, consequência, comparação, experiência) e fracos", "Parte 4 · Conectivos: palavras que ligam ideias", "Parte 5 · Respeitar o outro lado: contra-argumento e discordar com respeito", "Parte 6 · As partes do texto de opinião e a carta de leitor", "Parte 7 · Debate e propaganda"] },
     { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: Celular no jantar?", "Cartas de temas e de conectivos e jogo Defenda se puder!", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "mais-ou-menos-mil": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Os milhares e o ponto", "Parte 2 · Até as centenas de milhar: ordens e classes", "Parte 3 · Valor do algarismo, decompor e compor", "Parte 4 · Comparar, ordenar e a reta numérica", "Parte 5 · Arredondar para a dezena, a centena e o milhar", "Parte 6 · Estimar o resultado das contas", "Parte 7 · Números grandes no dia a dia"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A rifa da escola", "Quadro de ordens e fichas para recortar, jogo O maior ganha", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "quanto-cabe": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · O que é volume", "Parte 2 · Contar cubinhos, até os escondidos", "Parte 3 · Caixas: camada por camada e cm³", "Parte 4 · Capacidade: litro e mililitro", "Parte 5 · Converter e comparar capacidades", "Parte 6 · Volume e capacidade juntos: 1 cm³ = 1 mL", "Parte 7 · Garrafas, receitas e aquários"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: O aquário do Téo", "Molde do cubo para recortar, jogo Corrida das garrafas", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "qual-a-chance": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Certo, possível ou impossível", "Parte 2 · Mais provável e menos provável", "Parte 3 · Todos os resultados possíveis", "Parte 4 · Mesma chance ou não? Jogo justo", "Parte 5 · A chance como fração", "Parte 6 · Previsão e experimento", "Parte 7 · Sorteios, jogos e previsão do tempo"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: O sorteio da excursão", "Roletas para recortar, jogo Corrida dos cavalos", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "pistas-no-mapa": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Localizar em malhas com letras e números", "Parte 2 · O plano cartesiano: eixos, origem e pares", "Parte 3 · Marcar pontos e desenhar figuras", "Parte 4 · Caminhos e giros no plano", "Parte 5 · Ampliar e reduzir na malha", "Parte 6 · Lógica: quem é quem?", "Parte 7 · Padrões e raciocínio passo a passo"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: O mapa do sótão", "Malhas para desenhar, jogo Caça ao tesouro", "Mão na massa, certificado e gabarito"] },
   ] },
   "tres-jeitos-de-dizer-metade": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · Frações: parte do inteiro, de uma quantidade e como divisão", "Parte 2 · Décimos e centésimos, o quadro com vírgula e o dinheiro", "Parte 3 · Comparar e ordenar decimais, e a reta numérica", "Parte 4 · De fração para decimal", "Parte 5 · O que é porcentagem: de cada 100", "Parte 6 · Calcular 10%, 25%, 50% e 75% de cabeça", "Parte 7 · Descontos e gráficos de setores"] },
