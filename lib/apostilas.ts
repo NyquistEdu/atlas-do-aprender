@@ -262,12 +262,11 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "versos-de-bolso",
-    seo: { titulo: "Apostila de Poesia 3º Ano: Rima, Ritmo e Poemas – Grátis", descricao: "Apostila grátis de poesia para o 3º ano: verso, estrofe, rima, ritmo e imagem, acróstico e quadrinha, com poemas inéditos e gabarito. PDF para imprimir." },
+    seo: { titulo: "Apostila de Poesia 3º Ano: Rima, Ritmo e Poemas – PDF", descricao: "Apostila de poesia para o 3º ano com treino diário: verso, estrofe, rima, ritmo e imagem, acróstico e quadrinha, com poemas inéditos e gabarito." },
     titulo: "Versos de Bolso",
     subtitulo: "Ler e criar poemas, percebendo rima, ritmo e imagem",
     materia: "por", ano: "3", tema: 4, nomeTema: "Poesia e jogo com as palavras",
-    paginas: 32, preco: "Grátis", checkout: "",
-    arquivo: "/apostilas-pdf/versos-de-bolso.pdf", nomeArquivo: "Versos-de-Bolso-Atlas-do-Aprender.pdf",
+    paginas: 32, preco: "R$ 9,90", checkout: "https://pay.kiwify.com.br/XEIxh9m",
     resumo: "Poesia é para ler em voz alta, muitas vezes, juntos. A criança descobre o que é verso e estrofe, aprende a ouvir a rima (de ouvido, não de olho), a sentir o ritmo batendo palmas, a brincar com aliterações e onomatopeias e a perceber as imagens: comparação, metáfora e coisas que ganham vida. Depois conhece quadrinha, acróstico, poema visual e classificado poético, declama e escreve os próprios poemas. Todos os poemas foram escritos para a apostila.",
     dentro: ["7 partes com explicação, poemas e exercícios: o poema, rima, ritmo, sons que brincam, imagem, formas de poema e declamar", "Erros comuns, exercícios guiados e 5 treinos diários com leitura em voz alta", "Leitura A caixa de palavras do Téo e Oficina do poeta (escrever e revisar um poema)", "Jogo Memória das rimas para recortar, Rimas em roda e Poema de dado", "Mão na massa (varal de poesia, sarau, poema no bolso), certificado e gabarito"],
     amostras: ["A rima: sons que voltam", "Palavras que viram desenho", "Poemas que brincam com a forma", "Jogo: Memória das rimas"],
@@ -1247,7 +1246,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-versos-de-bolso",
-    seo: { titulo: "Atividades de Poesia 3º Ano – 30 Folhas Grátis", descricao: "30 folhas de poesia para o 3º ano: rima, ritmo, imagem, acrósticos e quadrinhas, até escrever um poema. PDF grátis para imprimir, com gabarito." },
+    seo: { titulo: "Atividades de Poesia 3º Ano para Imprimir – 30 Folhas", descricao: "30 folhas de poesia para o 3º ano: rima, ritmo, imagem, acrósticos e quadrinhas, até escrever um poema. Treino diário que vem com a apostila Versos de Bolso." },
     titulo: "Treino Diário · Versos de Bolso",
     subtitulo: "30 folhas de rima, ritmo, imagem e poemas, uma por dia",
     paginas: 35,

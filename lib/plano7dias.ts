@@ -43,7 +43,7 @@ export const PLANOS: Record<PerfilPlano, Plano7> = {
     intro: "A criança já lê com fluência. Agora o ganho está em ler com expressão (ritmo e entonação), entender cada vez mais e variar os tipos de texto. São 15 minutos por dia, sem pressa por velocidade.",
     material: { slug: "versos-de-bolso", nome: "Versos de Bolso" },
     dias: [
-      { t: "Poema para a plateia", minutos: 15, passos: ["Escolha um poema curto (de um livro de casa ou do Versos de Bolso, grátis no Atlas).", "1ª leitura: para conhecer. 2ª: ensaiar a voz. 3ª: ler “para a plateia” (a família).", "Grave no celular e ouçam juntos."] },
+      { t: "Poema para a plateia", minutos: 15, passos: ["Escolha um poema curto (de um livro de casa ou da apostila Versos de Bolso, do Atlas).", "1ª leitura: para conhecer. 2ª: ensaiar a voz. 3ª: ler “para a plateia” (a família).", "Grave no celular e ouçam juntos."] },
       { t: "A pontuação manda na voz", minutos: 10, passos: ["Escreva a mesma frase três vezes: “Vai chover.” / “Vai chover?” / “Vai chover!”.", "Ela lê cada uma mostrando a diferença na voz.", "Inventem outras frases e troquem a pontuação."] },
       { t: "Três perguntas depois de ler", minutos: 15, passos: ["Ela lê um conto ou capítulo curto.", "Faça três perguntas: uma com a resposta no texto, uma que pede para pensar (“por que ele fez isso?”) e uma de opinião, sempre com um porquê.", "Depois, ela faz uma pergunta para você."] },
       { t: "Teatro de leitores", minutos: 15, passos: ["Escolha um gibi ou um texto com diálogo.", "Cada um lê as falas de um personagem, com a voz do personagem.", "Troquem os papéis e leiam de novo."], dica: "Ler um diálogo várias vezes com vozes diferentes treina ritmo e entonação sem parecer treino." },
