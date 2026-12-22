@@ -362,12 +362,11 @@ export const APOSTILAS: Apostila[] = [
   },
   {
     slug: "sabia-sabia-sabia",
-    seo: { titulo: "Apostila de Acentuação 4º Ano – Sílaba Tônica, PDF Grátis", descricao: "Apostila grátis de acentuação para o 4º ano: sílaba tônica, oxítona, paroxítona e proparoxítona, agudo, circunflexo, til e as regras. PDF com gabarito." },
+    seo: { titulo: "Apostila de Acentuação 4º Ano – Sílaba Tônica, em PDF", descricao: "Apostila de acentuação para o 4º ano com treino diário: sílaba tônica, oxítona, paroxítona e proparoxítona, agudo, circunflexo, til e as regras." },
     titulo: "Sabia, Sábia, Sabiá",
     subtitulo: "Acentuação e sinais gráficos: a sílaba forte, o acento agudo, o circunflexo e o til",
     materia: "por", ano: "4", tema: 3, nomeTema: "Acentuação e sinais gráficos",
-    paginas: 33, preco: "Grátis", checkout: "",
-    arquivo: "/apostilas-pdf/sabia-sabia-sabia.pdf", nomeArquivo: "Sabia-Sabia-Sabia-Atlas-do-Aprender.pdf",
+    paginas: 33, preco: "R$ 9,90", checkout: "https://pay.kiwify.com.br/lXfiCEs",
     resumo: "Sabia, sábia e sabiá têm as mesmas letras, mas são três palavras: quem decide é a sílaba forte. A criança aprende a achar a sílaba tônica chamando a palavra, classifica as palavras em oxítonas, paroxítonas e proparoxítonas, conhece o acento agudo, o circunflexo, o til e a cedilha e aprende as regras que dizem quando a palavra leva acento. Descobre que o acento pode mudar o sentido (avó e avô, e e é) e termina revisando os acentos dos próprios textos.",
     dentro: ["7 partes com explicação e exercícios: a sílaba forte, oxítona, paroxítona e proparoxítona, os sinais, as regras das oxítonas e proparoxítonas, as paroxítonas, o acento que muda o sentido e revisar o próprio texto", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura O sabiá que sabia", "Cartelas e fichas para o Bingo da sílaba forte", "Mão na massa, certificado e gabarito"],
     amostras: ["Oxítona, paroxítona, proparoxítona", "Quando leva acento?", "O acento muda o sentido", "Bingo da sílaba forte"],
@@ -1210,7 +1209,7 @@ const TODOS_GRATUITOS: Gratuito[] = [
   },
   {
     slug: "treino-sabia-sabia-sabia",
-    seo: { titulo: "Atividades de Acentuação 4º Ano – 30 Folhas Grátis", descricao: "30 folhas de acentuação para o 4º ano: sílaba tônica, oxítonas, paroxítonas e proparoxítonas, acentos e til, regras e revisão de texto. PDF grátis com gabarito." },
+    seo: { titulo: "Atividades de Acentuação 4º Ano para Imprimir – 30 Folhas", descricao: "30 folhas de acentuação para o 4º ano: sílaba tônica, oxítonas, paroxítonas e proparoxítonas, acentos e til. Treino diário que vem com a apostila." },
     titulo: "Treino Diário · Sabia, Sábia, Sabiá",
     subtitulo: "30 folhas de sílaba tônica e acentuação, uma por dia",
     paginas: 35,
