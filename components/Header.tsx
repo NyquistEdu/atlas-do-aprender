@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAtlas } from "./Providers";
 import { ADMIN_EMAIL } from "@/lib/admin";
 
@@ -64,11 +64,21 @@ export default function Header() {
   const [aberto, setAberto] = useState(false);
   const [grupo, setGrupo] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
-  useEffect(() => { setAberto(false); setGrupo(null); }, [path]);
+  const botaoDoGrupo = useRef<HTMLButtonElement>(null);
+  const fecharMenu = useCallback(() => {
+    setAberto(false);
+    setGrupo(null);
+  }, []);
+  useEffect(fecharMenu, [path, fecharMenu]);
   useEffect(() => {
     if (!grupo) return;
     const fora = (e: MouseEvent) => { if (navRef.current && !navRef.current.contains(e.target as Node)) setGrupo(null); };
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setGrupo(null); };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      const botao = botaoDoGrupo.current;
+      if (botao?.parentElement?.contains(document.activeElement)) botao.focus();
+      setGrupo(null);
+    };
     document.addEventListener("mousedown", fora);
     document.addEventListener("keydown", esc);
     return () => { document.removeEventListener("mousedown", fora); document.removeEventListener("keydown", esc); };
@@ -87,7 +97,7 @@ export default function Header() {
     const id = "grp-" + nome.toLowerCase().replace(/[^a-z]+/g, "-");
     return (
       <div className="grp" key={nome}>
-        <button type="button" className={`grp-bt${ativo ? " ativo" : ""}`} aria-expanded={grupo === nome} aria-controls={id} onClick={() => setGrupo(grupo === nome ? null : nome)}>
+        <button ref={grupo === nome ? botaoDoGrupo : undefined} type="button" className={`grp-bt${ativo ? " ativo" : ""}`} aria-expanded={grupo === nome} aria-controls={id} onClick={() => setGrupo(grupo === nome ? null : nome)}>
           {nome} <span aria-hidden="true">▾</span>
         </button>
         {grupo === nome && (
@@ -99,7 +109,9 @@ export default function Header() {
     );
   };
   return (
-    <header className="top">
+    <header className="top" onClick={(e) => {
+      if (e.target instanceof Element && e.target.closest("a[href]")) fecharMenu();
+    }}>
       <div className="wrap largo">
         <div className="brand">
           <p className="logo"><Link href="/" style={{ textDecoration: "none" }}><span className="logo-dots" aria-hidden="true"><i style={{ background: "#e0675a" }} /><i style={{ background: "#6f97e0" }} /><i style={{ background: "#5fb37f" }} /></span>Atlas do Aprender</Link> <small>da alfabetização ao 5º ano</small></p>
@@ -117,7 +129,7 @@ export default function Header() {
             </Link>
             {configurado && !user && <Link className="btn small so-pc" href={`/entrar?volta=${encodeURIComponent(path)}&origem=header`}>Entrar</Link>}
             <Tema />
-            <button type="button" className="menu-bt" aria-expanded={aberto} aria-controls="secoes" onClick={() => setAberto(!aberto)}>
+            <button type="button" className="menu-bt" aria-expanded={aberto} aria-controls="secoes" onClick={aberto ? fecharMenu : () => setAberto(true)}>
               <i aria-hidden="true"><b /><b /><b /></i>{aberto ? "Fechar" : "Menu"}
             </button>
           </div>
