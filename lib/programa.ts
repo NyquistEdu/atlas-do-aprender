@@ -188,6 +188,21 @@ export const PROGRAMA: Record<string, Programa> = {
     { titulo: "Nível B · Grupos (folhas 11 a 20)", itens: ["Em que grupo?", "Quem sou eu?", "Pegadinhas", "A vida do sapo e a borboleta", "Inseto ou aranha?", "Tabela dos grupos"] },
     { titulo: "Nível C · Usar o que aprendeu (folhas 21 a 30)", itens: ["Doméstico ou silvestre?", "Cuidar de um bicho", "Animal silvestre não é pet", "Adivinhas do Brasil e compare dois bichos", "Detetive de erros e animal inventado", "Ameaçados e desafio final"] },
   ] },
+  "treino-nascer-e-crescer": { blocos: [
+    { titulo: "Nível A · Ciclo e nascimento (folhas 1 a 10)", itens: ["As etapas", "Parecido ou muda de forma?", "Ovíparo ou vivíparo?", "Por que tantos ovos?", "Quanto vive?", "Ovo de galinha e compare"] },
+    { titulo: "Nível B · Ciclos dos animais (folhas 11 a 20)", itens: ["Ciclo da borboleta", "Que fase?", "Ciclo do sapo e girino × sapo", "Ciclo da galinha e contando dias", "Gestações", "O mosquito da dengue"] },
+    { titulo: "Nível C · Nós e os ciclos (folhas 21 a 30)", itens: ["O ciclo humano", "Minha história", "Entrevista com um idoso", "Quem sou eu?", "Detetive de erros e caça ao foco da dengue", "Cuidado dos pais e desafio final"] },
+  ] },
+  "treino-terra-agua-e-ar": { blocos: [
+    { titulo: "Nível A · O solo (folhas 1 a 10)", itens: ["O que tem no solo?", "Como o solo se forma", "Qual solo?", "Compare os solos", "O que é húmus?", "Para que serve? e a bolinha de terra"] },
+    { titulo: "Nível B · Água e ar (folhas 11 a 20)", itens: ["Permeabilidade", "A corrida da água", "Por que a poça?", "Provas do ar", "O papel que não molha", "Terra que borbulha"] },
+    { titulo: "Nível C · Cuidar do solo (folhas 21 a 30)", itens: ["Erosão", "Ajuda ou atrapalha?", "Chuva na bandeja", "Quem mora no solo e a fábrica de húmus", "Safári no quintal e diário do terrário", "Problemas do jardim e desafio final"] },
+  ] },
+  "treino-ouvir-o-mundo": { blocos: [
+    { titulo: "Nível A · Vibração e viagem (folhas 1 a 10)", itens: ["O que vibra?", "Sem vibração...", "Sinta a sua voz e arroz que dança", "Por onde o som viajou?", "A orelha na mesa", "No espaço"] },
+    { titulo: "Nível B · Grave, agudo, forte e fraco (folhas 11 a 20)", itens: ["Grave ou agudo?", "A régua que canta", "Xilofone de copos", "Do fraco ao forte", "As duas coisas e não confunda!", "Eco"] },
+    { titulo: "Nível C · Ouvir e cuidar (folhas 21 a 30)", itens: ["O caminho do som", "Para que serve cada parte?", "Duas orelhas", "Bem ou mal para o ouvido?", "Telefone de lata e detetive de erros", "Mapa dos sons, invente um instrumento e desafio final"] },
+  ] },
   "treino-olhar-o-ceu": { blocos: [
     { titulo: "Nível A · O céu, o Sol e o dia (folhas 1 a 10)", itens: ["De dia ou de noite?", "Luz própria ou reflete?", "Verdadeiro ou falso sobre o Sol", "Leste ou oeste?", "Sombra comprida ou curta", "Rotação e translação", "Onde é dia, onde é noite", "Explicar com as próprias palavras"] },
     { titulo: "Nível B · A Lua (folhas 11 a 20)", itens: ["A luz da Lua", "Qual é a fase?", "A roda das fases", "O calendário da Lua", "Crescente ou minguante?", "Onde está a Lua?", "O diário da Bia", "Desenhar as fases"] },
@@ -488,6 +503,14 @@ export const PROGRAMA: Record<string, Programa> = {
   "pelo-pena-ou-escama": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · O que cobre o corpo", "Parte 2 · Como se movem", "Parte 3 · O que comem", "Parte 4 · Ovo ou barriga da mãe?", "Parte 5 · Os grandes grupos", "Parte 6 · Bichinhos sem esqueleto", "Parte 7 · Domésticos e silvestres"] },
     { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: Um dia no zoológico", "Cartas e jogo Trunfo dos Bichos", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "nascer-e-crescer": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · O ciclo da vida", "Parte 2 · Ovíparos e vivíparos", "Parte 3 · De lagarta a borboleta", "Parte 4 · De girino a sapo", "Parte 5 · Do ovo ao pintinho", "Parte 6 · Dentro da barriga (mamíferos)", "Parte 7 · O ciclo humano"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e o ciclo do mosquito da dengue", "Treino diário de 5 dias", "Leitura: As lagartas da Clara", "Cartas dos ciclos e jogo Memória dos Ciclos", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "terra-agua-e-ar": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · De que é feito o solo", "Parte 2 · Arenoso, argiloso e humoso", "Parte 3 · A água e o solo (permeabilidade)", "Parte 4 · O ar existe!", "Parte 5 · Bolhas na terra (ar no solo)", "Parte 6 · Quando o solo vai embora (erosão)", "Parte 7 · Quem mora no solo"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A horta do seu Dito", "Cartas e jogo Trilha do Solo", "Terrário de pote, certificado e gabarito"] },
   ] },
   "ouvir-o-mundo": { blocos: [
     { titulo: "Partes da apostila", itens: ["Antes de começar · Como um cientista investiga", "Parte 1 · Todo som é uma vibração", "Parte 2 · O som viaja: pelo ar, pela água e pelos sólidos", "Parte 3 · Grave e agudo: tamanho, esticado e grossura", "Parte 4 · Forte e fraco: a força da vibração e a distância", "Parte 5 · Como a gente ouve", "Parte 6 · Cuidar dos ouvidos", "Instrumentos musicais e ideias erradas sobre o som"] },
