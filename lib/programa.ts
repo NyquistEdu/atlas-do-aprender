@@ -223,6 +223,31 @@ export const PROGRAMA: Record<string, Programa> = {
     { titulo: "Nível B · Sombras e instrumentos (folhas 11 a 20)", itens: ["Para onde vai a sombra?", "Sombra no giz", "O gnômon", "Lendo o gnômon", "A bússola", "Bússola de rolha"] },
     { titulo: "Nível C · Terra, Lua e tempo (folhas 21 a 30)", itens: ["Rotação e translação", "Quem se mexe?", "Fases da Lua e diário da Lua", "De onde vem o calendário?", "Contas da Lua e detetive de erros", "Mapa do tesouro e desafio final"] },
   ] },
+  "treino-maquina-viva": { blocos: [
+    { titulo: "Nível A · Digestão (folhas 1 a 10)", itens: ["Qual sistema?", "Caminho do alimento", "Quem faz?", "Os ajudantes", "Absorção", "Estômago de saquinho"] },
+    { titulo: "Nível B · Respiração e circulação (folhas 11 a 20)", itens: ["Caminho do ar", "Nos alvéolos", "O diafragma", "Contando respirações", "Coração e vasos e meu pulso", "Os rins"] },
+    { titulo: "Nível C · Tudo junto e saúde (folhas 21 a 30)", itens: ["A equipe", "Siga o nutriente", "Siga o oxigênio", "Na corrida", "Grupos de alimentos e meu prato", "Hábitos saudáveis e desafio final"] },
+  ] },
+  "treino-viagem-da-gota": { blocos: [
+    { titulo: "Nível A · Estados da água (folhas 1 a 10)", itens: ["Qual estado?", "Nome da mudança", "Calor ou frio?", "Que mudança é?", "Temperaturas e a fumacinha", "Corrida da evaporação"] },
+    { titulo: "Nível B · O ciclo (folhas 11 a 20)", itens: ["O ciclo e complete o ciclo", "As nuvens", "Chuva, granizo e neve", "Chuva na tigela", "Depois da chuva", "Água do planeta"] },
+    { titulo: "Nível C · Cuidar da água (folhas 21 a 30)", itens: ["A floresta faz chover", "Mata ciliar", "Tratamento da água", "Economiza ou desperdiça?", "Conta de água e contas de economia", "História de uma gota e desafio final"] },
+  ] },
+  "treino-vizinhos-do-sol": { blocos: [
+    { titulo: "Nível A · O Sol e os planetas (folhas 1 a 10)", itens: ["O Sol", "Em ordem", "Qual planeta?", "Rochoso ou gigante?", "Frase para lembrar", "A Terra é especial"] },
+    { titulo: "Nível B · Escala e outros astros (folhas 11 a 20)", itens: ["Modelo em escala", "Contas de distância", "Tamanhos", "Que astro é?", "Plutão, cometas e meteoros", "A gravidade"] },
+    { titulo: "Nível C · Céu e instrumentos (folhas 21 a 30)", itens: ["Constelações", "Em que meses?", "Caça às estrelas", "O céu gira?", "Fases da Lua e prevendo a Lua", "Qual instrumento? e desafio final"] },
+  ] },
+  "treino-liga-acende": { blocos: [
+    { titulo: "Nível A · Energia e materiais (folhas 1 a 10)", itens: ["Formas de energia", "A elétrica vira...", "Transformações", "Duro ou elástico?", "Flutua ou afunda?", "O ímã atrai?"] },
+    { titulo: "Nível B · Calor e circuito (folhas 11 a 20)", itens: ["Calor: conduz ou isola?", "Corrida das colheres", "O agasalho", "Partes do circuito", "Aberto ou fechado?", "Eletricidade: conduz ou isola?"] },
+    { titulo: "Nível C · Segurança e economia (folhas 21 a 30)", itens: ["Pode ou não pode?", "Por que é perigoso?", "As usinas", "Energia no Brasil", "Economiza ou desperdiça? e ronda da energia", "Conserte o circuito e desafio final"] },
+  ] },
+  "treino-lixo-tem-jeito": { blocos: [
+    { titulo: "Nível A · Recursos e destino (folhas 1 a 10)", itens: ["De onde vem?", "Renovável ou não?", "Que tipo de lixo?", "Detetive do lixo", "Lixão ou aterro?", "O chorume e quem cuida do lixo"] },
+    { titulo: "Nível B · Erres e separação (folhas 11 a 20)", itens: ["Os erres", "Qual erre?", "Reduzir primeiro e novo uso", "As cores", "Cada lixo na sua cor", "Lixos especiais"] },
+    { titulo: "Nível C · Compostagem e futuro (folhas 21 a 30)", itens: ["Pode na composteira?", "Quem faz o adubo?", "Plástico no mar", "Sustentabilidade", "Detetive de erros e contas do lixo", "Plano de ação e desafio final"] },
+  ] },
   "treino-olhar-o-ceu": { blocos: [
     { titulo: "Nível A · O céu, o Sol e o dia (folhas 1 a 10)", itens: ["De dia ou de noite?", "Luz própria ou reflete?", "Verdadeiro ou falso sobre o Sol", "Leste ou oeste?", "Sombra comprida ou curta", "Rotação e translação", "Onde é dia, onde é noite", "Explicar com as próprias palavras"] },
     { titulo: "Nível B · A Lua (folhas 11 a 20)", itens: ["A luz da Lua", "Qual é a fase?", "A roda das fases", "O calendário da Lua", "Crescente ou minguante?", "Onde está a Lua?", "O diário da Bia", "Desenhar as fases"] },
@@ -547,6 +572,26 @@ export const PROGRAMA: Record<string, Programa> = {
   "rumo-ao-norte": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · Os pontos cardeais", "Parte 2 · O Sol nasce e se põe", "Parte 3 · A sombra que gira", "Parte 4 · A vareta que acha o norte (gnômon)", "Parte 5 · A agulha que aponta (bússola)", "Parte 6 · Dia e noite (rotação e translação)", "Parte 7 · A Lua e os calendários"] },
     { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: Perdidos na trilha", "Cartas para recortar e jogo Caça ao Tesouro Cardeal", "Relógio de sol de prato, certificado e gabarito"] },
+  ] },
+  "maquina-viva": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · O corpo em equipe (sistemas)", "Parte 2 · A viagem do alimento", "Parte 3 · Onde o nutriente entra (intestinos)", "Parte 4 · O caminho do ar", "Parte 5 · Coração e sangue", "Parte 6 · Os rins e a equipe", "Parte 7 · Alimentação e saúde"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: O dia em que Davi correu", "Cartas para recortar e jogo Corrida do Nutriente", "Pulmão de garrafa, certificado e gabarito"] },
+  ] },
+  "viagem-da-gota": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Sólida, líquida e gasosa", "Parte 2 · A gota sobe (evaporação)", "Parte 3 · Condensação e chuva", "Parte 4 · A viagem completa (ciclo da água)", "Parte 5 · Quanta água doce?", "Parte 6 · Florestas e rios", "Parte 7 · Da torneira ao uso consciente"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A cisterna da escola", "Cartas para recortar e jogo A Viagem da Gota", "Pluviômetro e água de reúso, certificado e gabarito"] },
+  ] },
+  "vizinhos-do-sol": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · O Sol, uma estrela", "Parte 2 · Os oito planetas", "Parte 3 · Tamanhos e distâncias", "Parte 4 · Luas, anões e cometas", "Parte 5 · Estrelas e constelações", "Parte 6 · O céu gira e a Lua muda", "Parte 7 · Lupas, lunetas e telescópios"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A noite do apagão", "Cartas para recortar e jogo Trunfo dos Planetas", "Planetário de lata, certificado e gabarito"] },
+  ] },
+  "liga-acende": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · O que é energia", "Parte 2 · Propriedades dos materiais", "Parte 3 · Conduz ou isola o calor?", "Parte 4 · O circuito simples", "Parte 5 · Deixa a corrente passar?", "Parte 6 · Eletricidade com cuidado", "Parte 7 · De onde vem e como economizar"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A lanterna do acampamento", "Cartas para recortar e jogo Conduz ou Isola?", "Quadro de perguntas que acende, certificado e gabarito"] },
+  ] },
+  "lixo-tem-jeito": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · De onde vêm as coisas", "Parte 2 · Quanto lixo fazemos?", "Parte 3 · Para onde vai o lixo", "Parte 4 · Reduzir, reutilizar, reciclar (os erres)", "Parte 5 · Coleta seletiva e reciclagem", "Parte 6 · O orgânico vira adubo (compostagem)", "Parte 7 · O lixo no mar e o futuro"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A praia da Nana", "Cartas para recortar e jogo Cada Lixo no Seu Lugar", "Oficina de reutilização, certificado e gabarito"] },
   ] },
   "ouvir-o-mundo": { blocos: [
     { titulo: "Partes da apostila", itens: ["Antes de começar · Como um cientista investiga", "Parte 1 · Todo som é uma vibração", "Parte 2 · O som viaja: pelo ar, pela água e pelos sólidos", "Parte 3 · Grave e agudo: tamanho, esticado e grossura", "Parte 4 · Forte e fraco: a força da vibração e a distância", "Parte 5 · Como a gente ouve", "Parte 6 · Cuidar dos ouvidos", "Instrumentos musicais e ideias erradas sobre o som"] },
