@@ -38,6 +38,26 @@ export const PROGRAMA: Record<string, Programa> = {
     { titulo: "Nível B · Partes e propriedades (folhas 11 a 20)", itens: ["Faces do cubo e do bloco", "A pirâmide", "Corpos redondos", "Rola ou não rola? Empilha bem?", "Carimbos e quem carimbou?", "Verdadeiro ou falso"] },
     { titulo: "Nível C · Comparar e montar (folhas 21 a 30)", itens: ["Quem sou eu?", "Parecidos e diferentes", "Planificação do cubo e contando faces", "Por que tem essa forma?", "Detetive de erros, robô de formas e classifique", "Construa e conte e desafio final"] },
   ] },
+  "treino-era-uma-vez": { blocos: [
+    { titulo: "Nível A · Conhecer os contos (folhas 1 a 10)", itens: ["Parece conto de fadas?", "Objetos mágicos", "Herói, vilão ou ajudante?", "Começos e finais", "Como é por dentro e por fora", "Quem atrapalha? Quem ajuda?"] },
+    { titulo: "Nível B · Entender a história (folhas 11 a 20)", itens: ["Começo, meio ou fim?", "Problema e solução", "Onde acontece? Palavras de tempo", "Na ordem", "Perguntas da história", "O mapa da história"] },
+    { titulo: "Nível C · Recontar e criar (folhas 21 a 30)", itens: ["Palavras de ligação e adeus, “e aí”", "Duas versões e e se…?", "Pelo olho do vilão", "Complete o conto e reconto curto", "Detetive de erros", "Meu conto de fadas e desafio final"] },
+  ] },
+  "treino-recado-dado": { blocos: [
+    { titulo: "Nível A · Conhecer os textos (folhas 1 a 10)", itens: ["Que texto usar?", "Intruso na lista e dê um título", "Minha lista e lista em grupos", "Partes do bilhete", "O que falta no bilhete?", "Formal ou informal?"] },
+    { titulo: "Nível B · Completar e corrigir (folhas 11 a 20)", itens: ["Lendo um convite", "O que falta no convite? Complete o convite", "Lendo um aviso", "Bilhete ou aviso?", "Para que é o cartão? O envelope", "Deixe formal e maiúscula e ponto"] },
+    { titulo: "Nível C · Escrever de verdade (folhas 21 a 30)", itens: ["Bilhete que ninguém entende", "Lista do passeio e convite da escola", "Aviso para a casa e cartão de obrigado", "Detetive de erros", "Responda ao bilhete e recado por telefone", "Planeje e escreva e desafio final"] },
+  ] },
+  "treino-pausa-e-ponto": { blocos: [
+    { titulo: "Nível A · Fim da frase (folhas 1 a 10)", itens: ["Maiúscula e ponto", "Nomes próprios", "Quantas frases? Separe as frases", ". ? ou !", "Vire pergunta e palavras de pergunta", "Que emoção? Mesma frase, sentidos diferentes"] },
+    { titulo: "Nível B · Dentro da frase (folhas 11 a 20)", itens: ["Vírgula nas listas", "Vírgula ao chamar", "Vírgula de tempo e lugar", "A vírgula muda tudo", "Dois-pontos, travessão e verbos de fala", "Pontue o diálogo e do balão para o texto"] },
+    { titulo: "Nível C · Textos inteiros (folhas 21 a 30)", itens: ["Onde começa o parágrafo? Parágrafos em ordem", "Escreva em parágrafos", "Detetive da pontuação", "Bilhete e história sem pontuação", "Meu diálogo e leitura em voz alta", "Revise seu texto e desafio final"] },
+  ] },
+  "treino-moral-da-historia": { blocos: [
+    { titulo: "Nível A · Conhecer (folhas 1 a 10)", itens: ["É de fábula?", "O jeito dos bichos", "Personagens da fábula e quem disse?", "Títulos de fábulas", "Bicho com jeito de gente", "Fábula ou conto de fadas?"] },
+    { titulo: "Nível B · Interpretar (folhas 11 a 20)", itens: ["Conflito e desfecho", "Qual é a moral?", "Resumo ou moral?", "Descubra a moral", "Os fabulistas e duas versões", "Moral e ditado"] },
+    { titulo: "Nível C · Opinar e criar (folhas 21 a 30)", itens: ["Concordo ou discordo?", "A moral na vida real", "Nova moral e troque os animais", "Detetive de erros", "Complete a fábula", "Planeje e escreva sua fábula e desafio final"] },
+  ] },
   "treino-tabuada-sem-decoreba": { blocos: [
     { titulo: "Nível A · Entender (folhas 1 a 10)", itens: ["Grupos iguais e da soma para a multiplicação", "Linhas e colunas", "A ordem não muda", "Dobro e triplo", "Tabuadas do 2, do 10 e do 5", "Contar pulando"] },
     { titulo: "Nível B · As tabuadas (folhas 11 a 20)", itens: ["Tabuada do 4: dobro do dobro", "Tabuada do 3: dobro e mais um", "De 3 em 3 e de 4 em 4", "Complete a tabela", "O número escondido", "Vezes 1, vezes 0 e tudo misturado"] },
@@ -260,6 +280,22 @@ export const PROGRAMA: Record<string, Programa> = {
   "formas-que-rolam": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · Formas ao nosso redor: planas e espaciais", "Parte 2 · Cubo e bloco retangular: faces, arestas e vértices", "Parte 3 · A pirâmide", "Parte 4 · Esfera, cilindro e cone", "Parte 5 · Rola ou não rola? Empilha?", "Parte 6 · As marcas das faces (carimbos)", "Parte 7 · Montar e desmontar: a planificação"] },
     { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A cidade de sucata", "Cubo de papel para montar e jogo Saco Misterioso", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "era-uma-vez": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Era uma vez: o que é um conto de fadas", "Parte 2 · Herói, vilão e ajudante", "Parte 3 · Começo, meio e fim", "Parte 4 · Onde e quando", "Parte 5 · Recontar em ordem (palavras de ligação)", "Parte 6 · A mesma história, outro jeito (versões e novos finais)", "Parte 7 · Recontar escrevendo"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A sopa de pedra", "Cenas para recortar e jogo Dado das Histórias", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "recado-dado": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Todo texto tem um leitor: para quem e para quê", "Parte 2 · A lista", "Parte 3 · O bilhete", "Parte 4 · O convite", "Parte 5 · O aviso", "Parte 6 · O cartão e o envelope", "Parte 7 · Planejar, escrever e revisar"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A caixa de correio", "Modelos para recortar e jogo Correio da Família", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "pausa-e-ponto": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Os sinais que falam", "Parte 2 · Ponto final e letra maiúscula", "Parte 3 · Perguntar e se emocionar (? e !)", "Parte 4 · A vírgula", "Parte 5 · Dois-pontos e travessão: o diálogo", "Parte 6 · O parágrafo", "Parte 7 · A pontuação muda o sentido: revisar"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: O papagaio da feira", "Cartas de sinais para recortar e jogo Leitura Maluca", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "moral-da-historia": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Histórias que ensinam: o que é fábula", "Parte 2 · Os animais e seu jeito", "Parte 3 · O conflito", "Parte 4 · A moral", "Parte 5 · Esopo, La Fontaine e Monteiro Lobato", "Parte 6 · Concordo ou discordo?", "Parte 7 · A minha fábula"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A capivara e o tamanduá", "Cartas de animais e morais e jogo Que Moral?", "Mão na massa, certificado e gabarito"] },
   ] },
   "tabuada-sem-decoreba": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · Grupos iguais: da soma de parcelas iguais à multiplicação", "Parte 2 · Linhas e colunas (a ordem não muda o resultado)", "Parte 3 · O sinal ×, dobro, triplo, vezes 1 e vezes 0", "Parte 4 · Tabuadas do 2, do 5 e do 10 pelos padrões", "Parte 5 · Tabuadas do 3 e do 4: o dobro e mais um, o dobro do dobro", "Parte 6 · Estratégias: quebrar em partes, conta vizinha e trocar a ordem", "Parte 7 · Multiplicação no dia a dia"] },
