@@ -278,6 +278,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança descobre que a energia dos alimentos começa no Sol e entra nos seres vivos pelas plantas. Aprende a diferença entre produtores, consumidores (herbívoros, carnívoros e onívoros) e decompositores, monta cadeias e teias alimentares de ambientes brasileiros com as setas certas, entende o ciclo da matéria, prevê o que acontece quando um elo some e faz uma composteira.",
     dentro: ["7 partes com explicação e exercícios: todo ser vivo come, produtores, consumidores, cadeia alimentar, decompositores, teias alimentares e quando um elo some", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura O lago da fazenda", "Cartas da cadeia e o jogo Monte a Cadeia", "Composteira de garrafa, certificado e gabarito"],
     amostras: ["Quem come outros seres", "A cadeia alimentar", "Teias alimentares", "Cartas da cadeia"],
+    viva: "/vivas/quem-come-quem",
   },
   {
     slug: "pequenos-invisiveis",
@@ -290,6 +291,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança descobre que existem seres vivos que só aparecem no microscópio, como bactérias e fungos microscópicos. Vê que eles vivem em quase todo lugar, faz o experimento da bexiga que enche com fermento, entende como eles fazem pão, iogurte e queijo e decompõem restos, aprende como algumas doenças passam e como se proteger lavando as mãos, cuidando da água e dos alimentos e tomando vacinas.",
     dentro: ["7 partes com explicação, experimentos e exercícios: seres invisíveis, onde vivem, microrganismos na cozinha, os recicladores, doenças, como nos proteger e vacinas e remédios", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura A bexiga que encheu sozinha", "Cartas e o jogo Amigo ou Vilão?", "Iogurte caseiro, certificado e gabarito"],
     amostras: ["Pão, iogurte e queijo", "Quando eles fazem mal", "Vacinas e remédios", "Cartas Amigo ou Vilão?"],
+    viva: "/vivas/pequenos-invisiveis",
   },
   {
     slug: "mistura-e-transforma",
@@ -302,6 +304,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança investiga misturas do dia a dia e as classifica em homogêneas e heterogêneas, aprende a separá-las por catação, peneira, filtração, decantação, evaporação e ímã, testa o que dissolve na água, observa o que o calor e o frio fazem com os materiais e separa as transformações reversíveis, como o gelo derretendo, das irreversíveis, como o bolo assado e o prego enferrujado.",
     dentro: ["7 partes com explicação, experimentos e exercícios: o que é mistura, separando misturas, o que dissolve, calor e frio, mudanças que voltam, mudanças que não voltam e transformações na cozinha", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura O mistério da água salgada", "Cartas e o jogo Volta ou Não Volta?", "Filtro de garrafa, certificado e gabarito"],
     amostras: ["Separando misturas", "Derreter, congelar, evaporar", "Mudanças que não voltam", "Cartas Volta ou Não Volta?"],
+    viva: "/vivas/mistura-e-transforma",
   },
   {
     slug: "rumo-ao-norte",
@@ -314,6 +317,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança aprende os pontos cardeais e colaterais, percebe que o Sol nasce do lado leste e se põe do lado oeste, acompanha a sombra ao longo do dia, usa uma vareta (o gnômon) para achar as direções e compara com uma bússola caseira. Entende o dia e a noite pela rotação da Terra, o ano pela translação, conhece as fases da Lua e faz um relógio de sol.",
     dentro: ["7 partes com explicação, experimentos e exercícios: pontos cardeais, o Sol nasce e se põe, a sombra que gira, o gnômon, a bússola, dia e noite e a Lua e os calendários", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura Perdidos na trilha", "Cartas e o jogo Caça ao Tesouro Cardeal", "Relógio de sol de prato, certificado e gabarito"],
     amostras: ["Os pontos cardeais", "A sombra que gira", "A vareta que acha o norte", "A Lua e os calendários"],
+    viva: "/vivas/rumo-ao-norte",
   },
   {
     slug: "maquina-viva",

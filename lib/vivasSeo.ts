@@ -385,6 +385,62 @@ export const VIVAS_SEO: VivaSeo[] = [
       ["Como descobrir o sentido de uma palavra sem dicionário?", "Leia a frase inteira e as vizinhas: muitas vezes o texto explica a palavra logo depois, com exemplos ou com dois-pontos."],
     ],
   },
+  {
+    slug: "quem-come-quem", nome: "Quem Come Quem?", materia: "Ciências", ano: "4º ano", idade: [9, 10],
+    titulo: "Jogo de cadeia alimentar online grátis · produtores, consumidores e decompositores (4º ano)",
+    descricao: "Jogo grátis de cadeia alimentar para o 4º ano: siga a energia do Sol em 3D, classifique produtores, consumidores e decompositores, acerte as setas e veja o que acontece quando um elo some. BNCC EF04CI04 e EF04CI06.",
+    apostila: "quem-come-quem", trilha: "/trilhas/ciencias/4-ano#tema-1",
+    intro: "A energia dos alimentos começa no Sol e entra nos seres vivos pelas plantas. Neste Laboratório a criança monta cadeias alimentares de ambientes brasileiros numa cena 3D, separa produtores, consumidores e decompositores, aprende para onde aponta a seta, descobre o papel dos fungos e bactérias na reciclagem da matéria e prevê o que acontece quando um elo da cadeia desaparece.",
+    aprende: ["Reconhecer produtores, consumidores e decompositores", "Diferenciar herbívoros, carnívoros e onívoros", "Montar cadeias alimentares com as setas certas", "Entender que a energia vem do Sol", "Perceber o papel dos decompositores no ciclo da matéria", "Prever o que acontece quando um elo some"],
+    bncc: [["EF04CI04", "Analisar e construir cadeias alimentares simples, reconhecendo a posição ocupada pelos seres vivos nessas cadeias e o papel do Sol como fonte primária de energia na produção de alimentos."], ["EF04CI05", "Descrever e destacar semelhanças e diferenças entre o ciclo da matéria e o fluxo de energia entre os componentes vivos e não vivos de um ecossistema."], ["EF04CI06", "Relacionar a participação de fungos e bactérias no processo de decomposição, reconhecendo a importância ambiental desse processo."]],
+    faq: [
+      ["Para onde aponta a seta na cadeia alimentar?", "A seta aponta para quem come. Em capim → gafanhoto, o gafanhoto come o capim. A seta mostra o caminho da energia."],
+      ["O que são decompositores?", "São fungos e bactérias que desmancham restos de seres vivos e devolvem os nutrientes ao solo, para as plantas usarem de novo."],
+      ["Toda cadeia alimentar começa com uma planta?", "Começa com um produtor: plantas ou algas, que fazem o próprio alimento com a luz do Sol."],
+    ],
+  },
+  {
+    slug: "pequenos-invisiveis", nome: "Pequenos Invisíveis", materia: "Ciências", ano: "4º ano", idade: [9, 10],
+    titulo: "Jogo de microrganismos online grátis · fermentação, doenças e vacinas (4º ano)",
+    descricao: "Jogo grátis de microrganismos para o 4º ano: experimento da bexiga com fermento em 3D, pão, iogurte e queijo, decomposição, como as doenças passam e como se proteger com higiene e vacinas. BNCC EF04CI07 e EF04CI08.",
+    apostila: "pequenos-invisiveis", trilha: "/trilhas/ciencias/4-ano#tema-2",
+    intro: "Existem seres vivos tão pequenos que só aparecem no microscópio. Neste Laboratório a criança faz em 3D o experimento da bexiga que enche com fermento, descobre como bactérias e fungos ajudam a fazer pão, iogurte e queijo e a reciclar restos, e aprende como algumas doenças passam e como se proteger lavando as mãos, cuidando da água e dos alimentos e tomando vacinas.",
+    aprende: ["Saber o que são microrganismos e onde vivem", "Entender a fermentação no pão e no iogurte", "Reconhecer o papel dos microrganismos na decomposição", "Saber como algumas doenças são transmitidas", "Usar higiene e cuidados com água e alimentos", "Entender para que servem as vacinas"],
+    bncc: [["EF04CI07", "Verificar a participação de microrganismos na produção de alimentos, combustíveis, medicamentos, entre outros."], ["EF04CI08", "Propor, a partir do conhecimento das formas de transmissão de alguns microrganismos (vírus, bactérias e protozoários), atitudes e medidas adequadas para prevenção de doenças a eles associadas."]],
+    faq: [
+      ["Todo microrganismo faz mal?", "Não. Muitos são úteis: ajudam a fazer pão, iogurte e queijo e reciclam restos na natureza. Só alguns causam doenças."],
+      ["Por que a massa do pão cresce?", "O fermento biológico tem fungos vivos que comem o açúcar da massa e soltam gás. O gás forma bolhas e a massa cresce."],
+      ["Como explicar vacina para criança?", "A vacina mostra ao corpo como é o 'inimigo' de um jeito seguro, e o corpo aprende a se defender antes de ficar doente."],
+    ],
+  },
+  {
+    slug: "mistura-e-transforma", nome: "Mistura e Transforma", materia: "Ciências", ano: "4º ano", idade: [9, 10],
+    titulo: "Jogo de misturas e transformações online grátis · reversível ou irreversível (4º ano)",
+    descricao: "Jogo grátis de misturas para o 4º ano: homogênea e heterogênea, catação, filtração, decantação, evaporação e ímã, mudanças de estado e transformações reversíveis e irreversíveis numa bancada 3D. BNCC EF04CI01 a EF04CI03.",
+    apostila: "mistura-e-transforma", trilha: "/trilhas/ciencias/4-ano#tema-3",
+    intro: "Neste Laboratório a criança vira cientista numa bancada 3D: classifica misturas em homogêneas e heterogêneas, escolhe o jeito certo de separar cada uma (catação, peneira, filtração, decantação, evaporação e ímã), descobre o que dissolve na água, acompanha o gelo virar água e vapor e separa as transformações que voltam das que não voltam, como o bolo assado e o prego enferrujado.",
+    aprende: ["Classificar misturas em homogêneas e heterogêneas", "Escolher o método de separação de cada mistura", "Diferenciar materiais solúveis e insolúveis", "Reconhecer as mudanças de estado pelo calor e pelo frio", "Separar transformações reversíveis e irreversíveis", "Relacionar tudo com a cozinha, a salina e o dia a dia"],
+    bncc: [["EF04CI01", "Identificar misturas na vida diária, com base em suas propriedades físicas observáveis, reconhecendo sua composição."], ["EF04CI02", "Testar e relatar transformações nos materiais do dia a dia quando expostos a diferentes condições (aquecimento, resfriamento, luz e umidade)."], ["EF04CI03", "Concluir que algumas mudanças causadas por aquecimento ou resfriamento são reversíveis e outras não."]],
+    faq: [
+      ["Qual a diferença entre mistura homogênea e heterogênea?", "Na homogênea, parece uma coisa só (água com açúcar). Na heterogênea, dá para ver as partes (água com areia, água com óleo)."],
+      ["O que é transformação irreversível?", "É quando o material não volta a ser o que era, porque virou outro material: bolo assado, papel queimado, prego enferrujado."],
+      ["Derreter e dissolver são a mesma coisa?", "Não. Derreter é passar de sólido para líquido com calor (gelo). Dissolver é se espalhar dentro de um líquido (açúcar na água)."],
+    ],
+  },
+  {
+    slug: "rumo-ao-norte", nome: "Rumo ao Norte", materia: "Ciências", ano: "4º ano", idade: [9, 10],
+    titulo: "Jogo de pontos cardeais online grátis · sombra, gnômon e bússola (4º ano)",
+    descricao: "Jogo grátis de pontos cardeais para o 4º ano: acompanhe o Sol e a sombra de um gnômon num quintal 3D, ache o norte, compare com a bússola e entenda rotação, translação e fases da Lua. BNCC EF04CI09 a EF04CI11.",
+    apostila: "rumo-ao-norte", trilha: "/trilhas/ciencias/4-ano#tema-4",
+    intro: "O Sol nasce do lado leste e se põe do lado oeste, e a sombra de uma vareta em pé gira ao longo do dia. Neste Laboratório a criança acompanha essa sombra num quintal 3D, usa o gnômon para achar os pontos cardeais e compara com a bússola. Depois entende o dia e a noite pela rotação da Terra, o ano pela translação e o mês pelas fases da Lua.",
+    aprende: ["Conhecer os pontos cardeais e colaterais", "Saber que o Sol nasce do lado leste e se põe do lado oeste", "Acompanhar a sombra de um gnômon ao longo do dia", "Usar a bússola e comparar com o gnômon", "Relacionar rotação ao dia e translação ao ano", "Relacionar as fases da Lua ao mês e aos calendários"],
+    bncc: [["EF04CI09", "Identificar os pontos cardeais, com base no registro de diferentes posições relativas do Sol e da sombra de uma vara (gnômon)."], ["EF04CI10", "Comparar as indicações dos pontos cardeais resultantes da observação das sombras de uma vara (gnômon) com aquelas obtidas por meio de uma bússola."], ["EF04CI11", "Associar os movimentos cíclicos da Lua e da Terra a períodos de tempo regulares e ao uso desse conhecimento para a construção de calendários em diferentes culturas."]],
+    faq: [
+      ["Como achar o norte sem bússola?", "Fique com o braço direito apontado para onde o Sol nasce (leste). Sua frente estará voltada para o norte, as costas para o sul e o braço esquerdo para o oeste."],
+      ["O que é gnômon?", "É uma vareta fincada em pé no chão. A sombra dela mostra a posição do Sol e ajuda a achar os pontos cardeais e as horas."],
+      ["Qual a diferença entre rotação e translação?", "Rotação é a Terra girando em torno de si, em cerca de 24 horas: dia e noite. Translação é a volta ao redor do Sol, em cerca de um ano."],
+    ],
+  },
 ];
 
 export const seoDe = (slug: string) => VIVAS_SEO.find((x) => x.slug === slug)!;

@@ -29,4 +29,8 @@ export const VIVAS = [
   { slug: "ontem-hoje-e-amanha", titulo: "Ontem, Hoje e Amanhã", tema: "Português · 4º ano · Fase 2", desc: "Verbos e tempos verbais", e: "⏳", livre: true },
   { slug: "sabia-sabia-sabia", titulo: "Sabia, Sábia, Sabiá", tema: "Português · 4º ano · Fase 3", desc: "Acentuação e sílaba tônica", e: "🐦", livre: true },
   { slug: "ler-nas-entrelinhas", titulo: "Ler nas Entrelinhas", tema: "Português · 4º ano · Fase 4", desc: "Inferência e livros com capítulos", e: "🔍", livre: true },
+  { slug: "quem-come-quem", titulo: "Quem Come Quem?", tema: "Ciências · 4º ano · Fase 1", desc: "Cadeias alimentares", e: "🔗", livre: true },
+  { slug: "pequenos-invisiveis", titulo: "Pequenos Invisíveis", tema: "Ciências · 4º ano · Fase 2", desc: "Microrganismos", e: "🦠", livre: true },
+  { slug: "mistura-e-transforma", titulo: "Mistura e Transforma", tema: "Ciências · 4º ano · Fase 3", desc: "Misturas e transformações", e: "🧪", livre: true },
+  { slug: "rumo-ao-norte", titulo: "Rumo ao Norte", tema: "Ciências · 4º ano · Fase 4", desc: "Pontos cardeais e o Sol", e: "🧭", livre: true },
 ];
