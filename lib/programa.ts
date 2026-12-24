@@ -203,6 +203,26 @@ export const PROGRAMA: Record<string, Programa> = {
     { titulo: "Nível B · Grave, agudo, forte e fraco (folhas 11 a 20)", itens: ["Grave ou agudo?", "A régua que canta", "Xilofone de copos", "Do fraco ao forte", "As duas coisas e não confunda!", "Eco"] },
     { titulo: "Nível C · Ouvir e cuidar (folhas 21 a 30)", itens: ["O caminho do som", "Para que serve cada parte?", "Duas orelhas", "Bem ou mal para o ouvido?", "Telefone de lata e detetive de erros", "Mapa dos sons, invente um instrumento e desafio final"] },
   ] },
+  "treino-quem-come-quem": { blocos: [
+    { titulo: "Nível A · Quem produz e quem consome (folhas 1 a 10)", itens: ["De onde vem a energia?", "É produtor?", "A receita da folha", "H, C ou O?", "Do prato à planta", "Primário ou secundário?"] },
+    { titulo: "Nível B · Cadeias e decompositores (folhas 11 a 20)", itens: ["Monte a cadeia", "Corrija a seta", "Por que tão poucas onças?", "Qual é o papel?", "O ciclo da matéria", "Diário da composteira"] },
+    { titulo: "Nível C · Teias e equilíbrio (folhas 21 a 30)", itens: ["Lendo e desenhando a teia", "E se sumir?", "Sem predador", "Protege ou prejudica?", "Teia no quintal e animal ameaçado", "O lago poluído e desafio final"] },
+  ] },
+  "treino-pequenos-invisiveis": { blocos: [
+    { titulo: "Nível A · Invisíveis e úteis (folhas 1 a 10)", itens: ["O que são?", "Vivem aqui?", "Do que gostam?", "Feito com micróbios?", "A bexiga do fermento", "Fermentação e outros usos"] },
+    { titulo: "Nível B · Decomposição e doenças (folhas 11 a 20)", itens: ["Por que estraga?", "Diário do saquinho", "Os recicladores", "Como passa?", "Água segura e saneamento", "Água parada"] },
+    { titulo: "Nível C · Proteção (folhas 21 a 30)", itens: ["Lavar as mãos", "Pimenta que foge", "Na cozinha", "Como a vacina funciona", "Antibióticos e detetive de erros", "Amigo ou vilão? e desafio final"] },
+  ] },
+  "treino-mistura-e-transforma": { blocos: [
+    { titulo: "Nível A · Misturas (folhas 1 a 10)", itens: ["Homogênea ou heterogênea?", "O que é mistura?", "Como separar?", "Separar em etapas", "Solúvel ou insolúvel?", "O açúcar sumiu? e teste dos copos"] },
+    { titulo: "Nível B · Calor e frio (folhas 11 a 20)", itens: ["Os três estados", "Qual mudança?", "Calor ou frio?", "Corrida do gelo", "O copo que sua e roupa no varal", "Derreter × dissolver"] },
+    { titulo: "Nível C · Volta ou não volta? (folhas 21 a 30)", itens: ["Volta ou não volta?", "Como fazer voltar?", "Sinais de transformação", "A ferrugem", "Na cozinha e o bolo", "Salina de pires e desafio final"] },
+  ] },
+  "treino-rumo-ao-norte": { blocos: [
+    { titulo: "Nível A · Direções (folhas 1 a 10)", itens: ["Os quatro rumos", "Os opostos", "Os colaterais", "De frente para o norte", "Desenhe a rosa e no mapa", "Nascente e poente"] },
+    { titulo: "Nível B · Sombras e instrumentos (folhas 11 a 20)", itens: ["Para onde vai a sombra?", "Sombra no giz", "O gnômon", "Lendo o gnômon", "A bússola", "Bússola de rolha"] },
+    { titulo: "Nível C · Terra, Lua e tempo (folhas 21 a 30)", itens: ["Rotação e translação", "Quem se mexe?", "Fases da Lua e diário da Lua", "De onde vem o calendário?", "Contas da Lua e detetive de erros", "Mapa do tesouro e desafio final"] },
+  ] },
   "treino-olhar-o-ceu": { blocos: [
     { titulo: "Nível A · O céu, o Sol e o dia (folhas 1 a 10)", itens: ["De dia ou de noite?", "Luz própria ou reflete?", "Verdadeiro ou falso sobre o Sol", "Leste ou oeste?", "Sombra comprida ou curta", "Rotação e translação", "Onde é dia, onde é noite", "Explicar com as próprias palavras"] },
     { titulo: "Nível B · A Lua (folhas 11 a 20)", itens: ["A luz da Lua", "Qual é a fase?", "A roda das fases", "O calendário da Lua", "Crescente ou minguante?", "Onde está a Lua?", "O diário da Bia", "Desenhar as fases"] },
@@ -511,6 +531,22 @@ export const PROGRAMA: Record<string, Programa> = {
   "terra-agua-e-ar": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · De que é feito o solo", "Parte 2 · Arenoso, argiloso e humoso", "Parte 3 · A água e o solo (permeabilidade)", "Parte 4 · O ar existe!", "Parte 5 · Bolhas na terra (ar no solo)", "Parte 6 · Quando o solo vai embora (erosão)", "Parte 7 · Quem mora no solo"] },
     { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A horta do seu Dito", "Cartas e jogo Trilha do Solo", "Terrário de pote, certificado e gabarito"] },
+  ] },
+  "quem-come-quem": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Todo ser vivo come", "Parte 2 · Quem faz o próprio alimento (produtores)", "Parte 3 · Quem come outros seres (consumidores)", "Parte 4 · A cadeia alimentar", "Parte 5 · Os recicladores da natureza (decompositores)", "Parte 6 · Teias alimentares", "Parte 7 · Quando um elo some"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: O lago da fazenda", "Cartas para recortar e jogo Monte a Cadeia", "Composteira de garrafa, certificado e gabarito"] },
+  ] },
+  "pequenos-invisiveis": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Seres que não vemos", "Parte 2 · Em quase todo lugar", "Parte 3 · Pão, iogurte e queijo (fermentação)", "Parte 4 · Decompondo restos", "Parte 5 · Quando eles fazem mal", "Parte 6 · Como nos proteger", "Parte 7 · Vacinas e remédios"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A bexiga que encheu sozinha", "Cartas para recortar e jogo Amigo ou Vilão?", "Iogurte caseiro, certificado e gabarito"] },
+  ] },
+  "mistura-e-transforma": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · O que é mistura", "Parte 2 · Separando misturas", "Parte 3 · O que dissolve?", "Parte 4 · Derreter, congelar, evaporar", "Parte 5 · Mudanças que voltam (reversíveis)", "Parte 6 · Mudanças que não voltam (irreversíveis)", "Parte 7 · Transformações na cozinha"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: O mistério da água salgada", "Cartas para recortar e jogo Volta ou Não Volta?", "Filtro de garrafa, certificado e gabarito"] },
+  ] },
+  "rumo-ao-norte": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Os pontos cardeais", "Parte 2 · O Sol nasce e se põe", "Parte 3 · A sombra que gira", "Parte 4 · A vareta que acha o norte (gnômon)", "Parte 5 · A agulha que aponta (bússola)", "Parte 6 · Dia e noite (rotação e translação)", "Parte 7 · A Lua e os calendários"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: Perdidos na trilha", "Cartas para recortar e jogo Caça ao Tesouro Cardeal", "Relógio de sol de prato, certificado e gabarito"] },
   ] },
   "ouvir-o-mundo": { blocos: [
     { titulo: "Partes da apostila", itens: ["Antes de começar · Como um cientista investiga", "Parte 1 · Todo som é uma vibração", "Parte 2 · O som viaja: pelo ar, pela água e pelos sólidos", "Parte 3 · Grave e agudo: tamanho, esticado e grossura", "Parte 4 · Forte e fraco: a força da vibração e a distância", "Parte 5 · Como a gente ouve", "Parte 6 · Cuidar dos ouvidos", "Instrumentos musicais e ideias erradas sobre o som"] },
