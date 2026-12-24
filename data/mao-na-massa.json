@@ -1195,7 +1195,7 @@
  {
   "slug": "lanterna-e-bola-dia-e-noite",
   "n": "Lanterna e bola: por que existe noite?",
-  "sub": "No quarto escuro, gire uma bola na frente da lanterna e veja o dia e a noite acontecerem.",
+  "sub": "Use uma lanterna como Sol e gire uma bola no mesmo lugar para observar o dia e a noite.",
   "est": "lab",
   "a": "cie",
   "y": "1",
@@ -1207,30 +1207,38 @@
   "ideia": "A Terra gira",
   "mat": [
    "1 lanterna",
-   "1 bola (ou laranja)",
-   "1 adesivo ou bonequinho pequeno",
-   "Um quarto escuro"
+   "1 bola que não deixe a luz passar",
+   "1 adesivo pequeno ou um pedacinho de fita",
+   "1 apoio baixo para a bola, como um potinho",
+   "Um canto com pouca luz"
   ],
   "comprar": "",
-  "palpite": "Quando o bonequinho estiver do lado da bola que não recebe luz, para ele vai ser dia ou noite?",
+  "palpite": "O que vai acontecer com a luz na sua casa quando o adesivo ficar do outro lado da bola?",
   "st": [
-   "Cole o adesivo na bola: ele é a sua casa na Terra.",
-   "Apague a luz. O adulto acende a lanterna: ela é o Sol.",
-   "Segure a bola na frente da lanterna e veja: metade fica clara, metade fica escura.",
-   "Gire a bola devagar e acompanhe o adesivo passando do claro para o escuro.",
-   "Conte quando o adesivo vê o Sol nascer e quando o Sol se põe."
+   "Cole um adesivo perto da metade da altura da bola. Ele representa a sua casa. Apoie a bola sobre um potinho, de modo que ela possa girar.",
+   "Deixe o ambiente com pouca luz. Peça ao adulto para apontar a lanterna para o meio da bola e segurá-la parada. A lanterna representa o Sol.",
+   "Vire o adesivo para a lanterna. Ele recebe luz: é dia na sua casa. Do outro lado da bola, longe da luz da lanterna, é noite.",
+   "Gire a bola devagar, como um pião, sem mudar a posição da lanterna. Observe o adesivo passar da parte iluminada para a parte escura.",
+   "Continue girando no mesmo sentido. Quando o adesivo passa do escuro para o claro, é como o nascer do Sol. Quando passa do claro para o escuro, é como o pôr do Sol."
   ],
-  "ad": [],
-  "como": "A Terra gira em torno de si mesma. O lado virado para o Sol tem dia, e o outro lado tem noite. Uma volta completa leva 24 horas, que é um dia inteiro.",
-  "turbine": "Cole um segundo adesivo do outro lado da bola, no Japão. Quando é dia na sua casa, como está lá?",
-  "seg": "Não aponte a lanterna para os olhos de ninguém.",
-  "dica": "Gire devagarinho, como a Terra de verdade. Uma volta é um dia inteiro!",
-  "foto": "quarto escuro com lanterna iluminando metade de uma bola com um adesivo colado, criança girando a bola",
+  "ad": [
+   2
+  ],
+  "como": "A Terra gira em torno de si mesma. Em cada momento, o Sol ilumina aproximadamente metade da Terra. Conforme nosso lugar passa pela região iluminada e pela região escura, temos dia e noite. Esse ciclo dura cerca de 24 horas.",
+  "turbine": "Cole um segundo adesivo do lado oposto da bola, na mesma altura. Posicione um deles bem de frente para a lanterna. O outro está no claro ou no escuro? Gire meia volta e compare.",
+  "seg": "Aponte a lanterna para a bola e mantenha-a longe dos olhos. Faça a atividade sobre uma mesa firme.",
+  "dica": "Se a luz atingir só um ponto, afaste um pouco a lanterna até enxergar melhor a parte clara e a escura.",
+  "foto": "lanterna iluminando um lado de uma bola azul com um adesivo amarelo, enquanto o outro lado fica na sombra",
   "temas": [
    "cie1-4",
    "cie2-3",
    "cie4-4"
-  ]
+  ],
+  "fotoAlt": "Lanterna iluminando um lado de uma bola azul com um adesivo amarelo, enquanto o outro lado fica na sombra",
+  "guiaPdf": "/mao-na-massa/lanterna-e-bola-dia-e-noite.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seo": "Dia e noite com lanterna e bola: experimento sobre a rotação",
+  "seoDesc": "Use lanterna, bola e adesivo para entender como a rotação da Terra produz o dia e a noite. Guia gratuito com cinco etapas ilustradas."
  },
  {
   "slug": "observar-a-lua-da-janela",
