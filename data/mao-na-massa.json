@@ -5195,43 +5195,48 @@
  {
   "slug": "cartaz-de-adjetivos",
   "n": "Cartaz de adjetivos para flores",
-  "sub": "Observe flores de perto e faça um cartaz com as palavras que descrevem cor, cheiro e textura.",
+  "sub": "Observe flores, escolha palavras para descrevê-las e use seus adjetivos em um cartaz.",
   "est": "pal",
   "a": "por",
   "y": "3",
   "idade": "7 a 10 anos",
   "tm": "40 minutos",
   "nivel": 1,
-  "adulto": "Por perto",
+  "adulto": "Ajuda a escolher as flores",
   "sujeira": "Pouca",
   "ideia": "Adjetivos descrevem",
   "mat": [
-   "2 ou 3 flores diferentes (do quintal ou da feira)",
-   "Lupa, se tiver",
-   "Cartolina",
-   "Canetinhas e lápis de cor"
+   "2 ou 3 flores conhecidas, escolhidas com um adulto, ou imagens de flores",
+   "Cartolina ou folha grande",
+   "Lápis, canetinhas e lápis de cor",
+   "Lupa, se tiver"
   ],
   "comprar": "",
-  "palpite": "Quantas palavras diferentes você consegue achar para descrever uma só flor?",
+  "palpite": "Quantos detalhes diferentes você consegue observar em uma só flor?",
   "st": [
-   "Observe cada flor de perto, com a lupa se tiver.",
-   "Cheire, toque as pétalas e as folhas com cuidado.",
-   "Para cada flor, escreva palavras de cor, cheiro, tamanho e textura.",
-   "Monte o cartaz: desenhe cada flor e escreva os adjetivos em volta dela.",
-   "Use os adjetivos para escrever uma frase sobre cada flor."
+   "Separe duas ou três flores diferentes com a ajuda de um adulto. Você também pode usar fotos, desenhos ou imagens de revista.",
+   "Compare cores, formatos e tamanhos. Se o adulto disser que você pode manusear a flor, repare também na textura e no cheiro. Com imagens, use apenas o que vê.",
+   "Escolha palavras que digam como cada flor é. Você pode anotar “amarela”, “pequena” ou “arredondada”, se essas palavras combinarem com o que observou.",
+   "Escreva um título. Desenhe as flores com espaço entre elas e coloque os adjetivos ao redor. Ligue cada palavra à flor que ela descreve.",
+   "Use um ou dois adjetivos do cartaz em uma frase sobre cada flor. Leia e confira se as palavras combinam: “A flor é amarela” ou “As pétalas são amarelas”."
   ],
-  "ad": [],
-  "como": "Adjetivo é a palavra que mostra como uma coisa é. Observar com atenção faz aparecer adjetivos mais precisos: em vez de bonita, aveludada, perfumada, alaranjada.",
-  "turbine": "Descreva uma flor só com adjetivos e peça para alguém adivinhar qual é.",
-  "seg": "Não cheire nem toque plantas desconhecidas que soltam seiva. Lave as mãos depois.",
-  "dica": "Proibido usar bonita! Vale qualquer outra palavra.",
-  "foto": "cartolina com desenhos de flores coloridas e adjetivos escritos à mão em volta, flores de verdade num copo ao lado",
+  "ad": [
+   1
+  ],
+  "como": "O adjetivo ajuda a descrever alguém ou alguma coisa. Em “flor amarela”, “flor” dá nome ao que vemos e “amarela” diz como ela é. Em “pétalas amarelas”, a palavra muda para combinar com “pétalas”.",
+  "turbine": "Escolha uma flor do cartaz. Leia dois adjetivos em voz alta e peça a alguém para adivinhar qual flor você descreveu. Se duas flores combinarem, dê mais uma pista.",
+  "seg": "Peça a um adulto para escolher as flores. Se não conhecer uma planta, observe de longe ou use uma imagem. Lave as mãos depois de manusear as flores.",
+  "dica": "Se a primeira palavra for “bonita”, acrescente uma pista mais específica, como “amarela”, “grande” ou “arredondada”.",
+  "foto": "cartaz com uma flor amarela desenhada e adjetivos escritos ao redor, ao lado de uma flor e lápis de cor",
   "temas": [
    "por3-5",
    "cie2-2"
   ],
-  "seo": "Adjetivos para flores: cartaz de cor, cheiro e textura",
-  "seoDesc": "Atividade de adjetivos com flores de verdade: observar, cheirar e tocar, escrever palavras de cor, cheiro, tamanho e textura e montar um cartaz ilustrado."
+  "seo": "Cartaz de adjetivos para flores: observe, descreva e escreva",
+  "seoDesc": "Monte um cartaz com adjetivos que descrevem flores. Guia ilustrado gratuito com exemplo, espaço para desenhar e atividade de escrita.",
+  "fotoAlt": "Cartaz com uma flor amarela desenhada e adjetivos escritos ao redor, ao lado de uma flor e lápis de cor",
+  "guiaPdf": "/mao-na-massa/cartaz-de-adjetivos.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado"
  },
  {
   "slug": "jornal-da-familia",
