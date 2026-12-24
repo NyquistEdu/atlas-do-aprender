@@ -5433,40 +5433,45 @@
  {
   "slug": "linha-do-tempo-da-vida",
   "n": "Linha do tempo da vida",
-  "sub": "Monte a linha do tempo da sua vida com fotos e frases no passado, no presente e no futuro.",
+  "sub": "Organize lembranças, escreva sobre o presente e imagine o futuro na linha do tempo da sua vida.",
   "est": "pal",
   "a": "por",
   "y": "4",
   "idade": "8 a 11 anos",
   "tm": "1 hora",
   "nivel": 2,
-  "adulto": "Conta as histórias",
+  "adulto": "Pode ajudar a lembrar dos acontecimentos",
   "sujeira": "Média",
   "ideia": "Tempos verbais",
   "mat": [
-   "Tira comprida de papel pardo ou várias folhas coladas",
-   "Fotos antigas (ou desenhos)",
-   "Cola, canetinhas e régua"
+   "Papel pardo ou algumas folhas unidas com fita",
+   "Régua, lápis, borracha e três lápis de cor",
+   "Desenhos ou cópias de fotos que você queira usar",
+   "Cola ou fita adesiva"
   ],
   "comprar": "",
-  "palpite": "Quando você escreve sobre o dia em que nasceu, o verbo fica no passado, presente ou futuro?",
+  "palpite": "Para contar algo que você já fez, você escreveria “aprendi”, “aprendo” ou “vou aprender”?",
   "st": [
-   "Trace uma linha comprida no papel e marque os anos, do seu nascimento até hoje.",
-   "Converse com a família sobre fatos marcantes de cada ano.",
-   "Cole uma foto ou desenho em cada fato e escreva uma frase no passado: eu nasci, eu aprendi.",
-   "No ponto de hoje, escreva uma frase no presente: eu gosto, eu estudo.",
-   "Depois de hoje, escreva dois sonhos no futuro: eu vou, eu viajarei."
+   "Use a régua para traçar uma linha com uma seta para a direita. Divida o papel em três partes: antes, hoje e depois.",
+   "Pense em duas coisas que aconteceram com você. Se quiser, converse com alguém de confiança. Coloque a lembrança mais antiga primeiro. Pode marcar o ano, a idade aproximada ou escrever “quando eu era menor”.",
+   "Desenhe ou cole uma foto em cada lembrança. Escreva uma frase contando o que aconteceu. Por exemplo: “Aos 5 anos, empinei uma pipa”.",
+   "No espaço “Hoje”, escreva algo que faz ou gosta de fazer agora. Por exemplo: “Hoje, leio histórias de aventura”.",
+   "No espaço “Depois”, escreva duas coisas que gostaria de fazer. Use frases como “Um dia, vou viajar de trem” ou “No próximo ano, escreverei uma história”."
   ],
   "ad": [],
-  "como": "Os verbos mudam de forma para mostrar quando algo aconteceu: passado, presente ou futuro. Na linha do tempo da própria vida, essa mudança fica fácil de ver e de sentir.",
-  "turbine": "Faça a linha do tempo de alguém da família, entrevistando essa pessoa.",
-  "seg": "Para algumas crianças, falar do passado pode trazer lembranças difíceis. A criança escolhe o que quer contar.",
-  "dica": "Pinte os verbos de cores diferentes: passado azul, presente verde, futuro laranja.",
-  "foto": "faixa comprida de papel pardo na parede com linha do tempo, fotos coladas, anos marcados e frases escritas à mão",
+  "como": "Os verbos ajudam a mostrar quando algo acontece. “Empinei” indica algo que já aconteceu. “Leio” fala do presente. “Vou viajar” e “escreverei” falam de ações futuras.",
+  "turbine": "Com a permissão de alguém de confiança, faça uma entrevista e desenhe a linha do tempo dessa pessoa. Que palavras ajudam a colocar os acontecimentos em ordem?",
+  "seg": "Escolha lembranças que você se sinta à vontade para contar. Fotos são opcionais. Você pode fazer o trabalho só para você ou criar a linha do tempo de um personagem.",
+  "dica": "Sublinhe os verbos: azul para o passado, verde para o presente e laranja para o futuro.",
+  "foto": "linha do tempo em papel pardo com três cartões ilustrados: Antes, Hoje e Depois",
   "temas": [
    "por4-2"
   ],
-  "seo": "Linha do tempo da vida: como fazer com fotos e frases"
+  "seo": "Linha do tempo da vida: como fazer com fotos e frases",
+  "fotoAlt": "Linha do tempo em papel pardo com três cartões ilustrados: antes, hoje e depois",
+  "guiaPdf": "/mao-na-massa/linha-do-tempo-da-vida.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seoDesc": "Monte uma linha do tempo com lembranças, presente e planos. Guia gratuito com exemplos de tempos verbais e modelo para preencher."
  },
  {
   "slug": "capsula-do-tempo",
