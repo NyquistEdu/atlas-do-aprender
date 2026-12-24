@@ -46,7 +46,7 @@ export function Opcoes({ op, resp, certa, onEscolha, duas }: { op: string[]; res
 
 export type Situ = { id: string; e: string; titulo: string; texto: ReactNode; lido: string; p: string; op: string[]; certa: string; explica: string; dica?: string };
 
-export function MundoGen({ titulo, sub, situs, maoNaMassa }: { titulo: string; sub: string; situs: Situ[]; maoNaMassa: string }) {
+export function MundoGen({ titulo, sub, situs, maoNaMassa, selo = "matemática de verdade" }: { titulo: string; sub: string; situs: Situ[]; maoNaMassa: string; selo?: string }) {
   const v = useViva();
   const [aba, setAba] = useState(situs[0].id);
   const [erros, setErros] = useState<Record<string, number>>({});
@@ -71,14 +71,14 @@ export function MundoGen({ titulo, sub, situs, maoNaMassa }: { titulo: string; s
       </div>
       <div className="viva-lab">
         <div className="viva-card">
-          <div className="viva-jogo-topo"><span className="viva-jogo-ic">{s.e}</span><div><b>{s.titulo}</b><small>matemática de verdade</small></div></div>
+          <div className="viva-jogo-topo"><span className="viva-jogo-ic">{s.e}</span><div><b>{s.titulo}</b><small>{selo}</small></div></div>
           <div className="g4-texto">{s.texto}</div>
           <Ouvir texto={s.lido} />
         </div>
         <div className="viva-card">
           <p className="viva-missao">{s.p} <Ouvir texto={s.p} /></p>
           <Opcoes op={s.op} resp={resp[s.id] ?? null} certa={s.certa} onEscolha={responder} />
-          {resp[s.id] && <p className={`viva-feed ${resp[s.id] === s.certa ? "ok" : "erro"}`}><b>{resp[s.id] === s.certa ? "Certo!" : "Tente de novo."}</b> {resp[s.id] === s.certa ? s.explica : (s.dica ?? "Leia de novo com calma e faça a conta no papel.")}</p>}
+          {resp[s.id] && <p className={`viva-feed ${resp[s.id] === s.certa ? "ok" : "erro"}`}><b>{resp[s.id] === s.certa ? "Certo!" : "Tente de novo."}</b> {resp[s.id] === s.certa ? s.explica : (s.dica ?? "Leia de novo com calma e tente outra vez.")}</p>}
           <div className="viva-tracejado">
             <small>MÃO NA MASSA</small>
             <p style={{ margin: "4px 0 0", fontSize: ".92rem" }}>{maoNaMassa}</p>

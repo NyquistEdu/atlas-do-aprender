@@ -20,4 +20,10 @@ export const VIVAS = [
   { slug: "cercas-e-quadradinhos", titulo: "Cercas e Quadradinhos", tema: "Matemática · 4º ano · Fase 4", desc: "Área, perímetro e malha", e: "🌱", livre: true },
   { slug: "cantos-espelhos-e-caminhos", titulo: "Cantos, Espelhos e Caminhos", tema: "Matemática · 4º ano · Fase 5", desc: "Ângulos, simetria e localização", e: "🧭", livre: true },
   { slug: "formas-e-padroes", titulo: "Formas e Padrões", tema: "Matemática · Alfabetização · Fase 4", desc: "Formas geométricas e sequências", e: "🔷", livre: true },
+  { slug: "escrever-o-nome", titulo: "Escrever o Nome", tema: "Português · Alfabetização · Fase 3", desc: "O nome e as primeiras palavras", e: "🪪", livre: true },
+  { slug: "ler-o-que-eu-sei", titulo: "Ler o que Eu Sei", tema: "Português · Alfabetização · Fase 4", desc: "Parlendas, cantigas e listas", e: "📜", livre: true },
+  { slug: "meu-corpo-meus-sentidos", titulo: "Meu Corpo, Meus Sentidos", tema: "Ciências · Alfabetização · Fase 1", desc: "O corpo e os cinco sentidos", e: "👀", livre: true },
+  { slug: "maos-limpas-dentes-fortes", titulo: "Mãos Limpas, Dentes Fortes", tema: "Ciências · Alfabetização · Fase 2", desc: "Higiene e saúde", e: "🧼", livre: true },
+  { slug: "de-que-e-feito", titulo: "De Que É Feito?", tema: "Ciências · Alfabetização · Fase 3", desc: "Materiais do dia a dia", e: "🪵", livre: true },
+  { slug: "de-dia-e-de-noite", titulo: "De Dia e de Noite", tema: "Ciências · Alfabetização · Fase 4", desc: "O Sol, as sombras e a Lua", e: "🌙", livre: true },
 ];

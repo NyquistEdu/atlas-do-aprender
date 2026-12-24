@@ -65,6 +65,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "O nome é a primeira palavra que a criança aprende a escrever de verdade, e a porta para todas as outras. Aqui ela escreve o próprio nome sem copiar, descobre quantas e quais letras ele tem, usa os nomes da família como modelo e começa a escrever palavras simples ouvindo os sons, até fazer listas, etiquetas e bilhetes. Com uma página para o adulto sobre como a criança pensa a escrita.",
     dentro: ["6 partes com explicação e exercícios, tudo em letra de forma maiúscula", "Para o adulto: as fases da escrita e um ditado para ver por onde começar", "Erros que são pistas, exercícios guiados e 5 treinos diários", "Cartões de dobrar, alfabeto móvel para recortar, forca da flor e stop dos nomes", "Mão na massa, certificado e gabarito"],
     amostras: ["Meu nome tem letras", "Quantas e quais letras?", "Escrever do meu jeito", "Cartões de dobrar"],
+    viva: "/vivas/escrever-o-nome",
   },
   {
     slug: "ler-o-que-eu-sei",
@@ -76,6 +77,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança já sabe de cor muitas parlendas e cantigas. Aqui ela usa isso para dar o grande passo: descobrir onde está escrito o que ela fala. Primeiro ela lê apontando com o dedo um texto que sabe de memória; depois acha palavras pelas pistas da primeira letra e do tamanho, ordena versos, usa as rimas para conferir e chega a ler sozinha listas e frases curtas. Com uma página para o adulto sobre como a criança lê antes de ler.",
     dentro: ["6 partes com explicação e exercícios, com Batatinha quando nasce, Ciranda, O sapo não lava o pé e outras cantigas e parlendas", "Para o adulto: como a criança lê antes de ler e uma leitura inicial para ver por onde começar", "Erros que são pistas, exercícios guiados e 5 treinos diários", "Dominó de palavra e figura, memória e tiras de versos para recortar", "Varal de poesias, molde de livrinho dobrado, certificado e gabarito"],
     amostras: ["Ler o que eu sei de cor", "Versos em ordem", "Listas", "Dominó de palavra e figura"],
+    viva: "/vivas/ler-o-que-eu-sei",
   },
   {
     slug: "contar-ate-cem",
@@ -151,6 +153,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Feita para a criança que está aprendendo a ler: o adulto lê, e ela observa, aponta, circula, liga, pinta e desenha. Ela nomeia as partes do corpo e descobre para que cada uma serve, conhece os cinco sentidos (visão, audição, tato, olfato e paladar) com experiências simples, percebe que eles trabalham juntos, entende por que lavamos as mãos e escovamos os dentes e termina olhando para as diferenças entre as pessoas com respeito.",
     dentro: ["7 partes com explicação e exercícios: partes do corpo, o que cada parte faz, visão e audição, tato, olfato e paladar, sentidos juntos, higiene e diferenças", "Experiências com o corpo: caixa misteriosa, caminho do som, nariz tapado e a tinta-micróbio", "Ideias que confundem, exercícios guiados e 5 treinos diários", "Leitura O piquenique, desenho do meu corpo e 16 cartas para o jogo Memória dos sentidos", "Mão na massa, certificado e gabarito"],
     amostras: ["As partes do corpo", "Tato, olfato e paladar", "Cuidar do corpo", "Cartas da memória"],
+    viva: "/vivas/meu-corpo-meus-sentidos",
   },
   {
     slug: "maos-limpas-dentes-fortes",
@@ -163,6 +166,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Feita para a criança que está aprendendo a ler: o adulto lê, e ela observa, circula, liga, pinta e desenha. Ela descobre que existem micróbios, seres pequenos demais para ver, e entende por que lavamos as mãos (e como), escovamos os dentes e tomamos banho. Depois percebe que comer bem, beber água, dormir e brincar também cuidam do corpo, e aprende a proteger os outros: espirro no cotovelo, vacina e consultas ao médico e ao dentista. Tudo sem susto e sem culpa.",
     dentro: ["7 partes com explicação e exercícios: micróbios, lavar as mãos, dentes fortes, banho, cabelo e unhas, comer e beber, dormir e brincar, e cuidar de todo mundo", "Para o adulto: o que a criança aprende e uma observação inicial", "Experiências: purpurina-micróbio, a pimenta que foge, dentes coloridos e o pão que mofa", "Ideias que confundem, exercícios guiados e 5 treinos diários", "Leitura A Nina e o sabão, cartas da memória dos hábitos, tabelas da semana, certificado e gabarito"],
     amostras: ["Lavar as mãos: quando e como", "Dentes fortes", "Espirro, vacina e médico", "Cartas da memória dos hábitos"],
+    viva: "/vivas/maos-limpas-dentes-fortes",
   },
   {
     slug: "de-que-e-feito",
@@ -175,6 +179,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Tudo o que existe é feito de algum material. A criança aprende a diferença entre objeto e material, separa coisas de madeira, metal, plástico, vidro, tecido e papel, descobre de onde vêm os materiais e como separar o lixo para reciclar. Depois investiga como um cientista: duro ou mole, transparente ou opaco, absorve água ou não, flutua ou afunda, o ímã atrai ou não. Sempre prevendo antes de testar.",
     dentro: ["7 partes com explicação e exercícios: objeto e material, natural ou fabricado, sentir com as mãos, olhar e testar, flutua ou afunda, o ímã e o material certo para cada uso", "Para o adulto: o que a criança aprende e uma observação inicial com 8 objetos", "Experiências com registro de previsão e resultado, erros que são pistas e 5 treinos diários", "Leitura Os três porquinhos e os materiais, 16 cartas e 6 placas para recortar e 4 jogos", "Mão na massa (bacia, ímã, caixa dos sentidos, barquinho de massinha), certificado e gabarito"],
     amostras: ["Objeto e material", "Flutua ou afunda?", "O que o ímã atrai?", "Cientista em casa"],
+    viva: "/vivas/de-que-e-feito",
   },
   {
     slug: "de-dia-e-de-noite",
@@ -187,6 +192,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Feita para a criança que está aprendendo a ler: o adulto lê, e ela observa o céu, circula, liga e desenha. Ela percebe o que muda do dia para a noite (e quais bichos são noturnos), descobre que o Sol é uma estrela, entende com uma lanterna e uma bola por que existe a noite, marca a própria sombra no chão de manhã, ao meio-dia e à tarde, acompanha as formas da Lua, procura o Cruzeiro do Sul e organiza o tempo: manhã, tarde, noite, ontem, hoje, amanhã e os dias da semana.",
     dentro: ["7 partes com explicação e exercícios: dia e noite, o Sol, por que existe a noite, as sombras, a Lua, as estrelas e o tempo que passa", "Para o adulto: o que a criança aprende e uma observação inicial com desenhos do céu", "Experiências: lanterna e bola, sombra no chão, céu na caixa e relógio de sombra", "Ideias que confundem, exercícios guiados e 5 treinos diários", "Leitura A coruja e o galo, cartas Dia ou Noite, diário da Lua, certificado e gabarito"],
     amostras: ["Por que existe a noite?", "As sombras", "As fases da Lua", "Diário da Lua"],
+    viva: "/vivas/de-dia-e-de-noite",
   },
 
   {
