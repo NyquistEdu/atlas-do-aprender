@@ -553,6 +553,62 @@ export const VIVAS_SEO: VivaSeo[] = [
       ["Onde jogar óleo de cozinha usado?", "Guarde numa garrafa fechada e leve a um ponto de coleta. Na pia, ele polui a água e entope os canos; reciclado, pode virar sabão."],
     ],
   },
+  {
+    slug: "quem-mora-aqui", nome: "Quem Mora Aqui?", materia: "Ciências", ano: "2º ano", idade: [7, 8],
+    titulo: "Jogo de seres vivos e ambientes online grátis · vivo ou não vivo (2º ano)",
+    descricao: "Jogo grátis de seres vivos para o 2º ano: safári no quintal em 3D, vivo ou não vivo, do que todo ser vivo precisa, ambientes do Brasil e como os seres vivos dependem uns dos outros. BNCC EF02CI04 e EF02CI05.",
+    apostila: "quem-mora-aqui", trilha: "/trilhas/ciencias/2-ano#tema-1",
+    intro: "Neste Laboratório a criança faz um safári no quintal em 3D, separa os seres vivos dos elementos não vivos, descobre do que todo ser vivo precisa (água, alimento, ar, abrigo e luz para as plantas), conhece ambientes como a mata, o mar, o mangue e a caatinga e percebe que os seres vivos dependem uns dos outros.",
+    aprende: ["Separar seres vivos e elementos não vivos", "Saber do que os seres vivos precisam", "Reconhecer ambientes aquáticos e terrestres", "Conhecer ambientes do Brasil", "Perceber a dependência entre os seres vivos", "Pensar em atitudes para cuidar da natureza"],
+    bncc: [["EF02CI04", "Descrever características de plantas e animais (tamanho, forma, cor, fase da vida, local onde se desenvolvem etc.) que fazem parte de seu cotidiano e relacioná-las ao ambiente em que eles vivem."], ["EF02CI05", "Investigar a importância da água e da luz para a manutenção da vida de plantas em geral."]],
+    faq: [
+      ["Como saber se algo é ser vivo?", "Ser vivo nasce, cresce, se alimenta e se reproduz. A formiga e a árvore são vivas; a pedra e a água não são."],
+      ["Do que todo ser vivo precisa?", "De água, alimento, ar e abrigo. As plantas precisam também de luz do Sol para fazer seu alimento."],
+      ["O Sol é um ser vivo?", "Não. O Sol é essencial para a vida, mas é uma estrela, não um ser vivo."],
+    ],
+  },
+  {
+    slug: "da-semente-a-flor", nome: "Da Semente à Flor", materia: "Ciências", ano: "2º ano", idade: [7, 8],
+    titulo: "Jogo das partes da planta online grátis · raiz, caule, folha, flor e fruto (2º ano)",
+    descricao: "Jogo grátis das partes da planta para o 2º ano: raiz, caule, folha, flor, fruto e semente em 3D, germinação do feijão no algodão, água e luz para as plantas e as partes das plantas que comemos. BNCC EF02CI05 e EF02CI06.",
+    apostila: "da-semente-a-flor", trilha: "/trilhas/ciencias/2-ano#tema-2",
+    intro: "Neste Laboratório a criança conhece o pé de feijão em 3D, parte por parte: a raiz que segura e absorve água, o caule que sustenta, a folha que fabrica o alimento com a luz, a flor que vira fruto e a semente que vira nova planta. Faz o experimento do feijão no algodão, compara plantas na luz e no escuro e descobre que comemos raízes, caules, folhas, flores, frutos e sementes.",
+    aprende: ["Nomear as partes da planta", "Saber a função de cada parte", "Acompanhar a germinação", "Entender que as plantas precisam de água e luz", "Reconhecer as partes das plantas que comemos", "Perceber a relação entre flores, abelhas e frutos"],
+    bncc: [["EF02CI05", "Investigar a importância da água e da luz para a manutenção da vida de plantas em geral."], ["EF02CI06", "Identificar as principais partes de uma planta (raiz, caule, folhas, flores e frutos) e a função desempenhada por cada uma delas, e analisar as relações entre as plantas, o ambiente e os demais seres vivos."]],
+    faq: [
+      ["Quais são as partes de uma planta?", "Raiz, caule, folhas, flores, frutos e sementes. Cada parte tem uma função: a raiz absorve água, a folha faz o alimento, a flor vira fruto."],
+      ["Como fazer o feijão no algodão?", "Coloque algodão num copo, molhe, ponha alguns grãos de feijão e deixe perto da janela. Mantenha úmido e observe a raizinha aparecer em poucos dias."],
+      ["Tomate é fruta ou legume?", "Na Ciência, tomate é fruto: ele se forma da flor e guarda as sementes."],
+    ],
+  },
+  {
+    slug: "brincando-com-a-sombra", nome: "Brincando com a Sombra", materia: "Ciências", ano: "2º ano", idade: [7, 8],
+    titulo: "Jogo de luz e sombra online grátis · sombra ao longo do dia (2º ano)",
+    descricao: "Jogo grátis de luz e sombra para o 2º ano: fontes de luz, transparente, translúcido e opaco, a sombra de um cabo de vassoura num quintal 3D ao longo do dia, o Sol que aquece e os cuidados com o Sol. BNCC EF02CI07 e EF02CI08.",
+    apostila: "brincando-com-a-sombra", trilha: "/trilhas/ciencias/2-ano#tema-3",
+    intro: "Neste Laboratório a criança acende a lanterna, separa fontes de luz naturais e artificiais, testa quais materiais deixam a luz passar e acompanha num quintal 3D a sombra de um cabo de vassoura de manhã, ao meio-dia e à tarde. Depois compara camisetas claras e escuras ao Sol e aprende a se proteger do Sol forte.",
+    aprende: ["Reconhecer fontes de luz naturais e artificiais", "Diferenciar transparente, translúcido e opaco", "Entender como a sombra se forma", "Relacionar a posição do Sol ao tamanho da sombra", "Comparar o aquecimento de cores claras e escuras", "Cuidar da pele e dos olhos no Sol"],
+    bncc: [["EF02CI07", "Descrever as posições do Sol em diversos horários do dia e associá-las ao tamanho da sombra projetada."], ["EF02CI08", "Comparar o efeito da radiação solar (aquecimento e reflexão) em diferentes tipos de superfície (água, areia, solo, superfícies escura, clara e metálica etc.)."]],
+    faq: [
+      ["Por que a sombra muda de tamanho durante o dia?", "Porque o Sol muda de posição no céu. De manhã e à tarde, com o Sol baixo, a sombra é comprida; perto do meio-dia, com o Sol alto, ela fica curta."],
+      ["O que é um objeto opaco?", "É o que não deixa a luz passar, como madeira, livro e parede. Por isso forma sombra."],
+      ["Por que roupa escura esquenta mais no Sol?", "Cores escuras absorvem mais a luz do Sol e esquentam mais. Roupas claras refletem mais e esquentam menos."],
+    ],
+  },
+  {
+    slug: "pelo-pena-ou-escama", nome: "Pelo, Pena ou Escama", materia: "Ciências", ano: "2º ano", idade: [7, 8],
+    titulo: "Jogo de classificação dos animais online grátis · mamíferos, aves, peixes (2º ano)",
+    descricao: "Jogo grátis de classificação dos animais para o 2º ano: pelo, pena, escama, casco e pele lisa, mamíferos, aves, peixes, répteis e anfíbios, as pegadinhas da baleia, do morcego e do pinguim, insetos e aranhas. BNCC EF02CI04.",
+    apostila: "pelo-pena-ou-escama", trilha: "/trilhas/ciencias/2-ano#tema-4",
+    intro: "Neste Laboratório a criança passeia por um zoológico em 3D e classifica os animais pelo que cobre o corpo, pelo jeito de se mover, pelo que comem e pelo jeito de nascer. Conhece mamíferos, aves, peixes, répteis e anfíbios, desvenda as pegadinhas da baleia, do morcego e do pinguim, conta as pernas de insetos e aranhas e separa animais domésticos de silvestres.",
+    aprende: ["Classificar animais pela cobertura do corpo", "Reconhecer mamíferos, aves, peixes, répteis e anfíbios", "Resolver as pegadinhas da baleia, do morcego e do pinguim", "Diferenciar insetos e aranhas", "Classificar pelo que comem e pelo jeito de nascer", "Separar animais domésticos e silvestres"],
+    bncc: [["EF02CI04", "Descrever características de plantas e animais (tamanho, forma, cor, fase da vida, local onde se desenvolvem etc.) que fazem parte de seu cotidiano e relacioná-las ao ambiente em que eles vivem."]],
+    faq: [
+      ["A baleia é peixe?", "Não. A baleia é mamífero: respira com pulmões e o filhote mama no leite da mãe."],
+      ["O morcego é ave?", "Não. O morcego voa, mas tem pelos e mama quando filhote: é mamífero."],
+      ["Aranha é inseto?", "Não. Insetos têm 6 pernas; a aranha tem 8 e é um aracnídeo."],
+    ],
+  },
 ];
 
 export const seoDe = (slug: string) => VIVAS_SEO.find((x) => x.slug === slug)!;

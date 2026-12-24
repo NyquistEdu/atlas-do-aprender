@@ -41,4 +41,8 @@ export const VIVAS = [
   { slug: "vizinhos-do-sol", titulo: "Vizinhos do Sol", tema: "Ciências · 5º ano · Fase 3", desc: "Sistema solar", e: "🪐", livre: true },
   { slug: "liga-acende", titulo: "Liga, Acende!", tema: "Ciências · 5º ano · Fase 4", desc: "Eletricidade e materiais", e: "💡", livre: true },
   { slug: "lixo-tem-jeito", titulo: "Lixo Tem Jeito", tema: "Ciências · 5º ano · Fase 5", desc: "Resíduos e reciclagem", e: "♻️", livre: true },
+  { slug: "quem-mora-aqui", titulo: "Quem Mora Aqui?", tema: "Ciências · 2º ano · Fase 1", desc: "Seres vivos e ambientes", e: "🔍", livre: true },
+  { slug: "da-semente-a-flor", titulo: "Da Semente à Flor", tema: "Ciências · 2º ano · Fase 2", desc: "Partes da planta", e: "🌱", livre: true },
+  { slug: "brincando-com-a-sombra", titulo: "Brincando com a Sombra", tema: "Ciências · 2º ano · Fase 3", desc: "Luz e sombra", e: "🔦", livre: true },
+  { slug: "pelo-pena-ou-escama", titulo: "Pelo, Pena ou Escama", tema: "Ciências · 2º ano · Fase 4", desc: "Classificação dos animais", e: "🐾", livre: true },
 ];

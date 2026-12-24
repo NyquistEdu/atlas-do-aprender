@@ -206,6 +206,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança aprende a separar os seres vivos dos elementos não vivos, descobre do que todo ser vivo precisa (água, alimento, ar e abrigo, e luz para as plantas), conhece ambientes terrestres e aquáticos e os grandes ambientes do Brasil, faz um safári no quintal com lupa, percebe que os seres vivos dependem uns dos outros e pensa em atitudes para cuidar da natureza.",
     dentro: ["7 partes com explicação, experimentos e exercícios: vivo ou não vivo, necessidades, ambientes, ambientes do Brasil, safári no quintal, relações e cuidado", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura O safári de Nina", "Fichas de seres e ambientes e o jogo Quem Mora Onde?", "Mão na massa, certificado e gabarito"],
     amostras: ["Vivo ou não vivo?", "Ambientes do Brasil", "Safári no quintal", "Jogo: Quem Mora Onde?"],
+    viva: "/vivas/quem-mora-aqui",
   },
   {
     slug: "da-semente-a-flor",
@@ -218,6 +219,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança descobre que as plantas são seres vivos com partes que têm funções: a raiz segura e absorve água, o caule sustenta e leva a água, a folha fabrica o alimento com a luz, a flor forma o fruto, que guarda a semente. Investiga com experimentos do que a planta precisa, acompanha o feijão germinando no algodão e descobre que partes das plantas estão no prato.",
     dentro: ["7 partes com explicação, experimentos e exercícios: partes da planta, raiz e caule, folha, flor, fruto e semente, necessidades, germinação e plantas que comemos", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura O pé de feijão da Lia", "Cartas de alimentos e partes e o jogo Que Parte Eu Como?", "Mão na massa, certificado e gabarito"],
     amostras: ["As partes da planta", "Raiz e caule", "Da semente à planta", "Jogo: Que Parte Eu Como?"],
+    viva: "/vivas/da-semente-a-flor",
   },
   {
     slug: "brincando-com-a-sombra",
@@ -230,6 +232,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança descobre as fontes de luz naturais e artificiais, testa com a lanterna quais materiais são transparentes, translúcidos e opacos, entende como nasce a sombra e por que ela cresce ou diminui, acompanha com giz a sombra de um objeto ao longo do dia, compara o aquecimento de cores claras e escuras ao Sol e aprende os cuidados com o Sol.",
     dentro: ["7 partes com explicação, experimentos e exercícios: fontes de luz, deixa a luz passar?, como nasce a sombra, sombra grande e pequena, a sombra ao longo do dia, o Sol aquece e cuidados com o Sol", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura O teatro de sombras", "Bonecos de sombra para recortar e o jogo Adivinhe a Sombra", "Mão na massa, certificado e gabarito"],
     amostras: ["Deixa a luz passar?", "Como nasce a sombra", "A sombra ao longo do dia", "Jogo: Adivinhe a Sombra"],
+    viva: "/vivas/brincando-com-a-sombra",
   },
   {
     slug: "pelo-pena-ou-escama",
@@ -242,6 +245,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança aprende a classificar os animais pelo que cobre o corpo (pelo, pena, escama, casco ou pele lisa), pelo jeito de se mover, pelo que comem (herbívoros, carnívoros e onívoros) e pelo jeito de nascer. Conhece os mamíferos, aves, peixes, répteis e anfíbios, com as pegadinhas da baleia, do morcego e do pinguim, os insetos e as aranhas e a diferença entre animais domésticos e silvestres.",
     dentro: ["7 partes com explicação, experimentos e exercícios: cobertura, movimento, alimentação, nascimento, os grandes grupos, bichinhos sem esqueleto e domésticos e silvestres", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura Um dia no zoológico", "Cartas e o jogo Trunfo dos Bichos", "Mão na massa, certificado e gabarito"],
     amostras: ["O que cobre o corpo", "O que comem", "Os grandes grupos", "Cartas do Trunfo dos Bichos"],
+    viva: "/vivas/pelo-pena-ou-escama",
   },
   {
     slug: "nascer-e-crescer",
