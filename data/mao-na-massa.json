@@ -3411,41 +3411,44 @@
  {
   "slug": "caixa-de-ovos-da-tabuada",
   "n": "Caixa de ovos da tabuada",
-  "sub": "Use uma caixa de ovos e grãos para montar e descobrir as multiplicações.",
+  "sub": "Use as cavidades de uma caixa de ovos para montar grupos iguais e descobrir a tabuada.",
   "est": "num",
   "a": "mat",
   "y": "3",
   "idade": "7 a 10 anos",
   "tm": "30 minutos",
   "nivel": 1,
-  "adulto": "Por perto",
+  "adulto": "Acompanha a montagem dos grupos",
   "sujeira": "Pouca",
   "ideia": "Multiplicar é somar grupos iguais",
   "mat": [
-   "1 caixa de ovos vazia (de 12 ou de 30)",
-   "Grãos de feijão ou tampinhas",
-   "Folha para anotar",
-   "Lápis"
+   "1 caixa limpa, seca e vazia, com espaço para 12 ou mais ovos",
+   "Feijões secos ou bolinhas de papel que caibam nas cavidades",
+   "Folha e lápis para anotar"
   ],
   "comprar": "",
-  "palpite": "3 casinhas com 4 feijões em cada: quantos feijões no total?",
+  "palpite": "Se você colocar quatro feijões em cada uma de três cavidades, quantos terá ao todo?",
   "st": [
-   "Coloque o mesmo número de feijões em algumas casinhas, por exemplo 4 em cada uma de 3 casinhas.",
-   "Conte o total.",
-   "Escreva como soma (4 + 4 + 4) e como multiplicação (3 × 4 = 12).",
-   "Troque: 4 casinhas com 3 feijões. O total muda?",
-   "Monte a tabuada de um número, enchendo uma casinha a mais de cada vez."
+   "Escolha três cavidades da caixa. Coloque quatro feijões em cada uma. Cada cavidade preenchida representa um grupo.",
+   "Conte de quatro em quatro: 4, 8, 12. Confira se as três cavidades juntas têm 12 feijões.",
+   "Registre a soma 4 + 4 + 4 = 12. Depois, escreva 3 × 4 = 12. O 3 indica quantos grupos você montou. O 4 indica quantos feijões há em cada grupo.",
+   "Redistribua os 12 feijões em quatro cavidades, com três em cada uma. Registre 3 + 3 + 3 + 3 = 12 e 4 × 3 = 12. O que mudou? O que ficou igual?",
+   "Escolha quantos feijões vai colocar em cada cavidade. Comece com uma cavidade e preencha mais uma por vez com a mesma quantidade. Anote a multiplicação e o total a cada rodada."
   ],
   "ad": [],
-  "como": "Multiplicar é um jeito rápido de somar grupos iguais. 3 × 4 quer dizer 3 grupos de 4. E 3 × 4 é igual a 4 × 3: a ordem muda os grupos, mas não o total.",
-  "turbine": "Com a caixa de 30, monte a tabuada do 6 inteira. Que padrão aparece nos resultados?",
-  "seg": "Grãos e tampinhas longe de crianças menores de 3 anos. Feijão cru não é para comer.",
-  "dica": "Fileiras da caixa de ovos já são grupos prontos. Use!",
-  "foto": "caixa de ovos aberta com feijões distribuídos em algumas casinhas, folha com multiplicações escritas à mão ao lado",
+  "como": "A multiplicação registra uma soma de parcelas iguais. Neste modelo, escrevemos primeiro a quantidade de grupos e depois a quantidade em cada grupo. Ao trocar de 3 × 4 para 4 × 3, mudamos os grupos e mantemos o total de 12.",
+  "turbine": "Experimente a tabuada do 6. Coloque seis feijões em cada cavidade. Preencha até dez cavidades, uma por vez, se houver peças suficientes. De quanto em quanto cresce o total?",
+  "seg": "Use os feijões apenas para contar. Mantenha grãos e outras peças pequenas longe de crianças menores.",
+  "dica": "Confira quantos grupos foram preenchidos e se todos têm a mesma quantidade. Conte só os feijões dentro da caixa.",
+  "foto": "caixa de ovos vazia e aberta, com uma tigela de feijões, papel e lápis ao lado",
   "temas": [
    "mat3-1"
   ],
-  "seo": "Tabuada com caixa de ovos: atividade de multiplicação"
+  "fotoAlt": "Caixa de ovos vazia e aberta, com uma tigela de feijões, papel e lápis ao lado",
+  "guiaPdf": "/mao-na-massa/caixa-de-ovos-da-tabuada.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seo": "Caixa de ovos da tabuada: multiplicação com grupos iguais",
+  "seoDesc": "Pratique multiplicação com uma caixa de ovos e feijões. Guia ilustrado gratuito com exemplo de grupos iguais e ficha para montar a tabuada."
  },
  {
   "slug": "mudas-em-fileiras",
