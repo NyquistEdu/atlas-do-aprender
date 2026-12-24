@@ -5476,43 +5476,48 @@
  {
   "slug": "capsula-do-tempo",
   "n": "Cápsula do tempo",
-  "sub": "Escreva uma carta para você mesmo ler daqui a um ano e guarde com objetos de hoje.",
+  "sub": "Escreva uma carta para o seu eu do futuro e guarde lembranças de hoje até a data escolhida.",
   "est": "pal",
   "a": "por",
   "y": "4",
   "idade": "8 a 11 anos",
   "tm": "45 minutos",
   "nivel": 1,
-  "adulto": "Guarda a cápsula",
+  "adulto": "Ajuda a escolher a data e guardar a cápsula",
   "sujeira": "Pouca",
   "ideia": "Escrever para o futuro",
   "mat": [
-   "1 pote ou caixa com tampa",
-   "Papel de carta e envelope",
-   "Objetos pequenos de hoje: foto, desenho, ingresso, lista de favoritos",
-   "Fita adesiva e canetinha"
+   "1 caixa ou pote com tampa que você possa guardar em casa",
+   "Papel ou a folha de carta deste guia, lápis e um envelope",
+   "1 ou 2 lembranças, como um desenho, um ingresso ou a cópia de uma foto",
+   "Fita adesiva e canetinha para a etiqueta"
   ],
   "comprar": "",
-  "palpite": "O que você acha que vai ter mudado em você daqui a um ano?",
+  "palpite": "Daqui a um tempo, o que você acha que vai continuar gostando de fazer?",
   "st": [
-   "Escreva uma carta para você mesmo: como você é hoje, do que gosta, o que te preocupa.",
-   "Faça perguntas para o você do futuro: ainda gosta de…? Já aprendeu…?",
-   "Escreva uma lista de favoritos: música, comida, livro, amigo.",
-   "Coloque a carta e os objetos no pote e feche com fita.",
-   "Escreva na tampa: abrir em (data daqui a um ano) e entregue ao adulto para guardar."
+   "Coloque a data e comece com “Querido eu do futuro”. Escreva uma coisa de que você gosta, algo que costuma fazer ou um momento que quer lembrar.",
+   "Imagine como será abrir a carta daqui a algum tempo. Pergunte, por exemplo: “Você ainda gosta desse livro?” ou “Qual lugar você gostaria de conhecer?”.",
+   "Escolha uma ou duas lembranças: pode ser uma lista de favoritos, um desenho ou a cópia de uma foto. Escreva uma frase dizendo por que escolheu cada lembrança.",
+   "Termine a carta com uma despedida, como “Um abraço do meu eu de hoje”, e assine. Dobre a carta, coloque no envelope e guarde na caixa com as lembranças. Feche a tampa.",
+   "Escolha com um adulto uma data para abrir a cápsula. Pode ser daqui a um ano. Prenda a etiqueta com a data na tampa e guarde a caixa em um lugar seco."
   ],
-  "ad": [],
-  "como": "Escrever para o futuro mistura os tempos verbais: o que sou hoje no presente, o que espero no futuro. A carta tem destinatário, saudação e despedida, e daqui a um ano vira um documento da sua história.",
-  "turbine": "Combine com a família: cada um faz a sua cápsula, e abrem todas juntas no mesmo dia.",
-  "seg": "Sem cuidados especiais.",
-  "dica": "Anote no calendário do celular do adulto a data para abrir. Ninguém esquece!",
-  "foto": "pote de vidro com tampa contendo carta enrolada, foto e desenhos, etiqueta escrito abrir em com data",
+  "ad": [
+   5
+  ],
+  "como": "Uma carta tem data, saudação, mensagem, despedida e assinatura. Para contar como é a sua vida hoje, você pode usar o presente: “Hoje eu gosto de desenhar”. Complete com uma pergunta ou um plano para a próxima vez que ler a carta.",
+  "turbine": "No dia de abrir a cápsula, responda à carta. Escreva uma coisa que mudou, uma que continua igual e o que você quer guardar para a próxima vez.",
+  "seg": "Escolha o que você quer guardar. Fotos são opcionais e a carta pode ficar só para você. Separe lembranças de papel ou outros objetos secos.",
+  "dica": "Anote a data de abertura no calendário e combine com um adulto onde a caixa vai ficar.",
+  "foto": "caixa azul com uma carta e desenhos, ao lado da tampa com uma etiqueta escrita Abrir em",
   "temas": [
    "por4-2",
    "por4-1"
   ],
   "seo": "Cápsula do tempo: atividade com carta e perguntas",
-  "seoDesc": "Como fazer uma cápsula do tempo com crianças: carta para o eu do futuro, perguntas para responder daqui a um ano, lista de favoritos e objetos de hoje."
+  "seoDesc": "Monte uma cápsula do tempo com uma carta e lembranças do presente. Guia ilustrado gratuito com folha de carta e etiqueta de abertura.",
+  "fotoAlt": "Caixa azul com uma carta e desenhos, ao lado da tampa com uma etiqueta escrita abrir em",
+  "guiaPdf": "/mao-na-massa/capsula-do-tempo.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado"
  },
  {
   "slug": "batida-da-silaba-forte",
