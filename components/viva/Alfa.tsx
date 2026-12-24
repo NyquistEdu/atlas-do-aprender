@@ -122,7 +122,7 @@ export function TreinoAlfa({ jogos, sub }: { jogos: JogoAlfa[]; sub?: string }) 
 export type MissaoAlfa = MissaoPassos & { itens: ItemVitrine[]; marca: number[][] };
 
 export type DadosAlfa = {
-  slug: string; titulo: string; kick: string; formula: string; mao: string; materia: "por" | "mat" | "cie";
+  slug: string; titulo: string; kick: string; formula: string; mao: string; materia: "por" | "mat" | "cie"; serie?: string;
   desc: Record<number, string>; telaEstacao: { nome: string; curto: string; icone: string };
   capa: CasoVitrine[]; chao?: ChaoVitrine; capaCena?: (setLeg: (s: string) => void) => ReactNode;
   oficina: { titulo: string; sub: string; missoes: MissaoAlfa[]; aoVivo: string; cena?: (mi: number, pi: number, chave: string) => ReactNode };
@@ -161,7 +161,7 @@ export function VivaAlfa({ d }: { d: DadosAlfa }) {
   const nomeMat = d.materia === "por" ? "Português" : d.materia === "mat" ? "Matemática" : "Ciências";
   const est = d.estacao;
   return (
-    <Shell chave={`viva-${d.slug}`} titulo={`${d.titulo} · ${nomeMat} · Alfabetização`} telas={telas} materia={d.materia} nomeFase={d.titulo}>
+    <Shell chave={`viva-${d.slug}`} titulo={`${d.titulo} · ${nomeMat} · ${d.serie ?? "Alfabetização"}`} telas={telas} materia={d.materia} nomeFase={d.titulo}>
       {(t) => (
         <>
           {t === 1 && <CapaAlfa d={d} telas={telas} />}

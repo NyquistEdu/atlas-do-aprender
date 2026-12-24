@@ -343,6 +343,48 @@ export const VIVAS_SEO: VivaSeo[] = [
       ["Por que a Lua muda de forma?", "A Lua não tem luz própria: ela é iluminada pelo Sol. Conforme ela gira em volta da Terra, vemos partes diferentes do lado iluminado."],
     ],
   },
+  {
+    slug: "ontem-hoje-e-amanha", nome: "Ontem, Hoje e Amanhã", materia: "Português", ano: "4º ano", idade: [9, 10],
+    titulo: "Jogo de verbos e tempos verbais online grátis · passado, presente e futuro (4º ano)",
+    descricao: "Jogo grátis de verbos para o 4º ano: a frase anda num trem 3D e o verbo muda de tempo, infinitivo e grupos -AR, -ER e -IR, concordância e o truque do -AM e -ÃO. BNCC EF04LP06.",
+    apostila: "ontem-hoje-e-amanha", trilha: "/trilhas/portugues/4-ano#tema-2",
+    intro: "O verbo é o coração da frase. Neste Laboratório cada palavra da frase viaja num vagão do trem em 3D, e a criança vê o verbo mudar de tempo (brinco, brinquei, vou brincar) e de pessoa (a menina acorda, as meninas acordam). Ela treina o infinitivo, os grupos -AR, -ER e -IR, a concordância e a diferença entre cantaram e cantarão, e caça verbos numa mesa 3D.",
+    aprende: ["Reconhecer verbos: ação, estado e fenômeno da natureza", "Achar o infinitivo e os grupos -AR, -ER e -IR", "Usar passado, presente e futuro", "Fazer o verbo concordar com quem pratica a ação", "Diferenciar -AM (passado) de -ÃO (futuro)", "Manter o mesmo tempo verbal ao escrever um texto"],
+    bncc: [["EF04LP06", "Identificar em textos e usar na produção textual a concordância entre substantivo ou pronome pessoal e verbo (concordância verbal)."]],
+    faq: [
+      ["Como explicar tempo verbal para criança?", "Use palavras de tempo: ontem (passado), hoje (presente) e amanhã (futuro). Peça para a criança dizer a mesma frase nos três tempos: ontem eu brinquei, hoje eu brinco, amanhã eu vou brincar."],
+      ["Qual a diferença entre -AM e -ÃO?", "-AM indica passado (cantaram, falaram) e -ÃO indica futuro (cantarão, falarão). Um truque: se dá para pôr AMANHÃ antes, é -ÃO."],
+      ["O que é infinitivo?", "É o nome do verbo, como ele aparece no dicionário: cantar, comer, partir. Termina em -AR, -ER ou -IR."],
+    ],
+  },
+  {
+    slug: "sabia-sabia-sabia", nome: "Sabia, Sábia, Sabiá", materia: "Português", ano: "4º ano", idade: [9, 10],
+    titulo: "Jogo de acentuação e sílaba tônica online grátis · oxítona, paroxítona e proparoxítona",
+    descricao: "Jogo grátis de acentuação para o 4º ano: separe as sílabas no trem 3D, ache a sílaba tônica, classifique oxítona, paroxítona e proparoxítona e use agudo, circunflexo e til. BNCC EF04LP04.",
+    apostila: "sabia-sabia-sabia", trilha: "/trilhas/portugues/4-ano#tema-3",
+    intro: "Sabia, sábia e sabiá têm as mesmas letras, mas são três palavras: quem decide é a sílaba forte. Neste Laboratório cada sílaba vira um vagão do trem em 3D e a sílaba tônica ganha uma estrela. A criança classifica as palavras em oxítonas, paroxítonas e proparoxítonas, escolhe entre acento agudo, circunflexo e til e descobre que o acento pode mudar o sentido (avó e avô, e e é).",
+    aprende: ["Separar sílabas e achar a sílaba tônica", "Classificar oxítonas, paroxítonas e proparoxítonas", "Usar acento agudo e circunflexo", "Reconhecer o til como marca de som nasal", "Saber que toda proparoxítona leva acento", "Perceber que o acento pode mudar o sentido da palavra"],
+    bncc: [["EF04LP04", "Usar acento gráfico (agudo ou circunflexo) em paroxítonas terminadas em -i(s), -l, -r, -ão(s)."], ["EF04LP01", "Grafar palavras utilizando regras de correspondência fonema–grafema regulares diretas e contextuais."]],
+    faq: [
+      ["Como achar a sílaba tônica?", "Fale a palavra como se estivesse chamando alguém de longe. A sílaba que sai mais forte e mais demorada é a tônica: ca-FÉ, BO-la, PÁS-sa-ro."],
+      ["Qual a diferença entre acento agudo e circunflexo?", "O agudo marca som aberto (avó, café) e o circunflexo marca som fechado (avô, você)."],
+      ["Toda proparoxítona tem acento?", "Sim. Lâmpada, pássaro, música, número: todas as proparoxítonas são acentuadas."],
+    ],
+  },
+  {
+    slug: "ler-nas-entrelinhas", nome: "Ler nas Entrelinhas", materia: "Português", ano: "4º ano", idade: [9, 10],
+    titulo: "Jogo de interpretação de texto e inferência online grátis · ler nas entrelinhas (4º ano)",
+    descricao: "Jogo grátis de interpretação para o 4º ano: junte pistas numa mesa de detetive em 3D para descobrir o que o texto não diz, entenda sentimentos e intenções, palavras pelo contexto e preveja o que vem depois. BNCC EF35LP04 e EF35LP05.",
+    apostila: "ler-nas-entrelinhas", trilha: "/trilhas/portugues/4-ano#tema-4",
+    intro: "Nem tudo o que acontece numa história está escrito. Neste Laboratório a criança lê textos curtos e coloca as pistas numa mesa de detetive em 3D: guarda-chuva pingando, tênis encharcados… estava chovendo! Ela descobre sentimentos e intenções dos personagens, o sentido de palavras pelo contexto, prevê o que vem depois e conhece as partes de um livro com capítulos.",
+    aprende: ["Fazer inferências juntando pistas do texto com o que já sabe", "Perceber sentimentos e intenções dos personagens", "Descobrir o sentido de palavras pelo contexto", "Prever o que vem depois e conferir", "Usar imagens como pistas em tirinhas e capas", "Conhecer capa, sumário e capítulos de um livro"],
+    bncc: [["EF35LP04", "Inferir informações implícitas nos textos lidos."], ["EF35LP05", "Inferir o sentido de palavras ou expressões desconhecidas em textos, com base no contexto da frase ou do texto."]],
+    faq: [
+      ["O que é leitura inferencial?", "É descobrir o que o texto não diz com todas as letras, juntando pistas do texto com o que a gente já sabe. Pista + o que eu sei = inferência."],
+      ["Como ajudar a criança a interpretar textos?", "Durante a leitura, pergunte: como você sabe? Que pista mostrou isso? E antes de virar a página: o que você acha que vai acontecer?"],
+      ["Como descobrir o sentido de uma palavra sem dicionário?", "Leia a frase inteira e as vizinhas: muitas vezes o texto explica a palavra logo depois, com exemplos ou com dois-pontos."],
+    ],
+  },
 ];
 
 export const seoDe = (slug: string) => VIVAS_SEO.find((x) => x.slug === slug)!;

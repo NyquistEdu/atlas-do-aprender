@@ -630,6 +630,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Sabia, sábia e sabiá têm as mesmas letras, mas são três palavras: quem decide é a sílaba forte. A criança aprende a achar a sílaba tônica chamando a palavra, classifica as palavras em oxítonas, paroxítonas e proparoxítonas, conhece o acento agudo, o circunflexo, o til e a cedilha e aprende as regras que dizem quando a palavra leva acento. Descobre que o acento pode mudar o sentido (avó e avô, e e é) e termina revisando os acentos dos próprios textos.",
     dentro: ["7 partes com explicação e exercícios: a sílaba forte, oxítona, paroxítona e proparoxítona, os sinais, as regras das oxítonas e proparoxítonas, as paroxítonas, o acento que muda o sentido e revisar o próprio texto", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura O sabiá que sabia", "Cartelas e fichas para o Bingo da sílaba forte", "Mão na massa, certificado e gabarito"],
     amostras: ["Oxítona, paroxítona, proparoxítona", "Quando leva acento?", "O acento muda o sentido", "Bingo da sílaba forte"],
+    viva: "/vivas/sabia-sabia-sabia",
   },
   {
     slug: "ler-nas-entrelinhas",
@@ -642,6 +643,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Nem tudo o que acontece numa história está escrito. Acompanhando uma novela curta em cinco capítulos, O Bilhete na Lancheira, escrita para esta apostila, a criança conhece as partes do livro, lê um capítulo por dia com um diário de leitura e aprende a juntar pistas do texto com o que já sabe para descobrir o que não foi dito. Entende sentimentos e intenções dos personagens, descobre palavras pelo contexto, percebe pistas falsas, prevê o próximo capítulo e dá a sua opinião.",
     dentro: ["7 partes com explicação e exercícios: o livro por dentro, um capítulo por dia, pista + o que eu sei = inferência, sentimentos e intenções, palavras pelo contexto, prever e ideia principal", "A novela O Bilhete na Lancheira em 5 capítulos e um capítulo extra", "Erros comuns, exercícios guiados e 5 treinos diários", "Diário de leitura, marcadores de página e o jogo Detetive das pistas", "Mão na massa, certificado e gabarito"],
     amostras: ["Ler nas entrelinhas", "Por que ele fez isso?", "Prever o próximo capítulo", "Jogo: Detetive das pistas"],
+    viva: "/vivas/ler-nas-entrelinhas",
   },
   {
     slug: "textos-do-dia-a-dia",
@@ -814,6 +816,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "O verbo é o coração da frase. A criança descobre o que é verbo (ação, estado e fenômeno da natureza), acha o infinitivo e os grupos -AR, -ER e -IR, faz o verbo combinar com quem pratica a ação e usa passado, presente e futuro, incluindo a diferença entre “brinquei” e “brincava”, os verbos irregulares e o eterno -AM ou -ÃO. No fim, escreve textos sem misturar os tempos. Com cartas de mímica e dados do tempo para montar.",
     dentro: ["8 partes com explicação e exercícios", "Tabelas de conjugação, verbos irregulares e o truque do -AM e -ÃO", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura original, cartas de mímica e dados do tempo para recortar", "Mão na massa, certificado e gabarito"],
     amostras: ["O que é verbo", "Ontem, hoje e amanhã", "Cantaram ou cantarão?", "Cartas de mímica"],
+    viva: "/vivas/ontem-hoje-e-amanha",
   },
 ];
 
