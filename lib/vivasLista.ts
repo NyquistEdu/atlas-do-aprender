@@ -33,4 +33,12 @@ export const VIVAS = [
   { slug: "pequenos-invisiveis", titulo: "Pequenos Invisíveis", tema: "Ciências · 4º ano · Fase 2", desc: "Microrganismos", e: "🦠", livre: true },
   { slug: "mistura-e-transforma", titulo: "Mistura e Transforma", tema: "Ciências · 4º ano · Fase 3", desc: "Misturas e transformações", e: "🧪", livre: true },
   { slug: "rumo-ao-norte", titulo: "Rumo ao Norte", tema: "Ciências · 4º ano · Fase 4", desc: "Pontos cardeais e o Sol", e: "🧭", livre: true },
+  { slug: "nascer-e-crescer", titulo: "Nascer e Crescer", tema: "Ciências · 3º ano · Fase 1", desc: "Ciclos de vida dos animais", e: "🐣", livre: true },
+  { slug: "ouvir-o-mundo", titulo: "Ouvir o Mundo", tema: "Ciências · 3º ano · Fase 2", desc: "Som e vibração", e: "🎵", livre: true },
+  { slug: "terra-agua-e-ar", titulo: "Terra, Água e Ar", tema: "Ciências · 3º ano · Fase 3", desc: "Solo, água e ar", e: "🪱", livre: true },
+  { slug: "maquina-viva", titulo: "Máquina Viva", tema: "Ciências · 5º ano · Fase 1", desc: "Corpo humano", e: "🫀", livre: true },
+  { slug: "viagem-da-gota", titulo: "Viagem da Gota", tema: "Ciências · 5º ano · Fase 2", desc: "Ciclo da água", e: "💧", livre: true },
+  { slug: "vizinhos-do-sol", titulo: "Vizinhos do Sol", tema: "Ciências · 5º ano · Fase 3", desc: "Sistema solar", e: "🪐", livre: true },
+  { slug: "liga-acende", titulo: "Liga, Acende!", tema: "Ciências · 5º ano · Fase 4", desc: "Eletricidade e materiais", e: "💡", livre: true },
+  { slug: "lixo-tem-jeito", titulo: "Lixo Tem Jeito", tema: "Ciências · 5º ano · Fase 5", desc: "Resíduos e reciclagem", e: "♻️", livre: true },
 ];

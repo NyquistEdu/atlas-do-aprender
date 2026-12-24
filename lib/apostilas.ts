@@ -254,6 +254,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança entende que todo animal passa por um ciclo de vida: nasce, cresce, se reproduz e morre. Compara animais ovíparos e vivíparos, acompanha as metamorfoses da borboleta e do sapo, conhece o ciclo da galinha, compara o tempo de gestação de alguns mamíferos, monta a própria linha do tempo e descobre por que a água parada ajuda o mosquito da dengue.",
     dentro: ["7 partes com explicação e exercícios: o ciclo da vida, ovíparos e vivíparos, a borboleta, o sapo, a galinha, os mamíferos e o ciclo humano", "Erros comuns, exercícios guiados, o ciclo do mosquito da dengue e 5 treinos diários", "Leitura As lagartas da Clara", "Cartas dos ciclos e o jogo Memória dos Ciclos", "Mão na massa, certificado e gabarito"],
     amostras: ["Ovíparos e vivíparos", "De lagarta a borboleta", "De girino a sapo", "Cartas dos ciclos"],
+    viva: "/vivas/nascer-e-crescer",
   },
   {
     slug: "terra-agua-e-ar",
@@ -266,6 +267,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança descobre do que o solo é feito e compara solos arenoso, argiloso e humoso. Faz experimentos para ver por qual solo a água passa mais rápido, prova que o ar existe e ocupa espaço, vê as bolhas de ar saindo da terra, entende a erosão e como as plantas protegem o solo, conhece os seres vivos do solo e monta um terrário.",
     dentro: ["7 partes com explicação, experimentos e exercícios: de que é feito o solo, tipos de solo, a água e o solo, o ar existe, ar no solo, erosão e vida no solo", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura A horta do seu Dito", "Cartas e o jogo Trilha do Solo", "Terrário de pote, certificado e gabarito"],
     amostras: ["Arenoso, argiloso e humoso", "A água e o solo", "O ar existe!", "Quando o solo vai embora"],
+    viva: "/vivas/terra-agua-e-ar",
   },
   {
     slug: "quem-come-quem",
@@ -330,6 +332,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança acompanha a viagem do alimento da boca ao intestino, descobre onde os nutrientes passam para o sangue, segue o caminho do ar até os alvéolos, conhece o coração, as artérias e as veias, mede o próprio pulso, vê como os rins limpam o sangue e entende que os sistemas trabalham em equipe. No fim, monta um cardápio equilibrado e um pulmão de garrafa.",
     dentro: ["7 partes com explicação, experimentos e exercícios: o corpo em equipe, a viagem do alimento, os intestinos, o caminho do ar, coração e sangue, os rins e a equipe, e alimentação e saúde", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura O dia em que Davi correu", "Cartas e o jogo Corrida do Nutriente", "Pulmão de garrafa, certificado e gabarito"],
     amostras: ["A viagem do alimento", "O caminho do ar", "Coração e sangue", "Os rins e a equipe"],
+    viva: "/vivas/maquina-viva",
   },
   {
     slug: "viagem-da-gota",
@@ -342,6 +345,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança segue a viagem de uma gota: os estados da água, a evaporação, a condensação que forma as nuvens e a precipitação, o escoamento e a infiltração. Descobre que a água doce fácil de usar é pouquinha, como as florestas ajudam a chover e a mata ciliar protege os rios, como a água é tratada até a torneira e como usá-la com consciência, com experimentos de chuva na tigela e pluviômetro.",
     dentro: ["7 partes com explicação, experimentos e exercícios: estados da água, evaporação, condensação e chuva, o ciclo completo, a água do planeta, florestas e rios, e da torneira ao uso consciente", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura A cisterna da escola", "Cartas e o jogo A Viagem da Gota", "Pluviômetro e água de reúso, certificado e gabarito"],
     amostras: ["Condensação e chuva", "A viagem completa", "Quanta água doce?", "Florestas e rios"],
+    viva: "/vivas/viagem-da-gota",
   },
   {
     slug: "vizinhos-do-sol",
@@ -354,6 +358,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança conhece o Sol, uma estrela, e os oito planetas, compara tamanhos e distâncias montando um corredor do sistema solar em escala, descobre luas, planetas-anões, asteroides e cometas, aprende o que são estrelas e constelações e procura no céu o Cruzeiro do Sul e as Três Marias, confirma que as fases da Lua se repetem e conhece lupas, lunetas e telescópios.",
     dentro: ["7 partes com explicação, experimentos e exercícios: o Sol, os oito planetas, tamanhos e distâncias, luas, anões e cometas, estrelas e constelações, o céu gira e a Lua muda, e instrumentos do céu", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura A noite do apagão", "Cartas e o jogo Trunfo dos Planetas", "Planetário de lata, certificado e gabarito"],
     amostras: ["Os oito planetas", "Tamanhos e distâncias", "Estrelas e constelações", "Cartas do Trunfo dos Planetas"],
+    viva: "/vivas/vizinhos-do-sol",
   },
   {
     slug: "liga-acende",
@@ -366,6 +371,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança descobre que energia faz as coisas acontecerem e que ela se transforma, compara materiais por dureza, elasticidade, flutuação e magnetismo, testa condutores e isolantes de calor com colheres na água quente, monta um circuito simples com duas pilhas AA e uma lampadinha, testa quais objetos conduzem eletricidade, aprende as regras de segurança e pensa em como economizar energia.",
     dentro: ["7 partes com explicação, experimentos e exercícios: o que é energia, propriedades dos materiais, calor, o circuito simples, condutores e isolantes elétricos, segurança e de onde vem a energia", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura A lanterna do acampamento", "Cartas e o jogo Conduz ou Isola?", "Quadro de perguntas que acende, certificado e gabarito"],
     amostras: ["O que é energia", "Conduz ou isola o calor?", "O circuito simples", "Deixa a corrente passar?"],
+    viva: "/vivas/liga-acende",
   },
   {
     slug: "lixo-tem-jeito",
@@ -378,6 +384,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança descobre que tudo o que usamos vem de recursos naturais, investiga o lixo da própria casa, compara lixão, aterro sanitário e reciclagem, aprende os erres do consumo consciente, as cores da coleta seletiva e onde descartar pilhas, óleo e remédios, monta uma composteira, entende o problema do plástico no mar e faz um plano de ação para casa ou para a escola.",
     dentro: ["7 partes com explicação, experimentos e exercícios: de onde vêm as coisas, quanto lixo fazemos, para onde vai o lixo, os erres, coleta seletiva e reciclagem, compostagem e o lixo no mar", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura A praia da Nana", "Cartas e o jogo Cada Lixo no Seu Lugar", "Oficina de reutilização, certificado e gabarito"],
     amostras: ["Para onde vai o lixo", "Reduzir, reutilizar, reciclar", "Coleta seletiva e reciclagem", "O orgânico vira adubo"],
+    viva: "/vivas/lixo-tem-jeito",
   },
   {
     slug: "ouvir-o-mundo",
@@ -390,6 +397,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Com experimentos simples, feitos com régua, elástico, arroz, copos e latas, a criança descobre que todo som nasce de uma vibração e que ele viaja pelo ar, pela água e pelos sólidos. Depois investiga o que deixa um som grave ou agudo, forte ou fraco, acompanha a viagem do som até o cérebro e aprende a cuidar da audição. Sempre do jeito de um cientista: pergunta, palpite, teste e conclusão.",
     dentro: ["6 partes com explicação, experimentos e exercícios: vibração, o som viaja, grave e agudo, forte e fraco, como a gente ouve e cuidar dos ouvidos", "Como um cientista investiga, instrumentos musicais e ideias erradas sobre o som", "Exercícios guiados, 5 treinos diários e a leitura O telefone de lata do vovô", "Bingo dos sons para jogar em casa", "Telefone de lata, xilofone de copos, violão de caixa, tambor e chocalho, certificado e gabarito"],
     amostras: ["Todo som é uma vibração", "Grave e agudo", "Como a gente ouve", "Telefone de lata"],
+    viva: "/vivas/ouvir-o-mundo",
   },
   {
     slug: "olhar-o-ceu",
