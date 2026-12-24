@@ -45,7 +45,8 @@
    "mat2-5",
    "cie5-5",
    "cie1-1"
-  ]
+  ],
+  "seo": "Robô de caixa de papelão com braços que mexem: como fazer"
  },
  {
   "slug": "robo-que-acena",
@@ -136,7 +137,8 @@
   ],
   "fotoAlt": "Foguete de papel amarelo com duas aletas azuis e um canudo encaixado na abertura, ao lado de lápis e fita adesiva",
   "guiaPdf": "/mao-na-massa/foguete-de-canudo.pdf",
-  "guiaPdfRotulo": "Baixar o guia ilustrado"
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seo": "Foguete de canudo de papel: como fazer e lançar"
  },
  {
   "slug": "piao-de-tampinha",
@@ -175,7 +177,8 @@
   "seg": "Tampinhas e massinha são pequenas: longe de crianças menores de 3 anos. O adulto fura com prego e martelo, sobre uma tábua.",
   "dica": "Furo bem no centrinho! Um milímetro torto e o pião bambeia.",
   "foto": "três piões de tampinha coloridos girando numa mesa de madeira, com espirais pintadas que parecem borradas pelo movimento",
-  "temas": []
+  "temas": [],
+  "seo": "Pião de tampinha de garrafa: como fazer"
  },
  {
   "slug": "carrinho-de-tampinhas",
@@ -219,7 +222,8 @@
   "temas": [
    "mat3-3",
    "cie5-5"
-  ]
+  ],
+  "seo": "Carrinho de caixa de leite e tampinhas: como fazer"
  },
  {
   "slug": "catapulta-de-palitos",
@@ -260,7 +264,8 @@
   "temas": [
    "mat3-3",
    "cie5-4"
-  ]
+  ],
+  "seo": "Catapulta de palito de picolé e elástico: como fazer"
  },
  {
   "slug": "paraquedas-de-guardanapo",
@@ -300,7 +305,8 @@
   "temas": [
    "cie3-3",
    "mat3-4"
-  ]
+  ],
+  "seo": "Paraquedas de guardanapo: como fazer com crianças"
  },
  {
   "slug": "labirinto-de-bolinha",
@@ -337,7 +343,8 @@
   "seg": "Bolinha de gude é pequena: longe de crianças menores de 3 anos. Para os pequenos, use bolinha de papel alumínio grande.",
   "dica": "Caminho largo no começo, estreito no fim. Assim o desafio cresce aos poucos!",
   "foto": "tampa de caixa de sapato com labirinto de canudos coloridos colados e uma bolinha de gude no caminho, mãos de criança inclinando a tampa",
-  "temas": []
+  "temas": [],
+  "seo": "Labirinto de bolinha na caixa de sapato: como fazer"
  },
  {
   "slug": "ponte-de-papel",
@@ -425,7 +432,8 @@
   "temas": [
    "mat3-3",
    "mat1-2"
-  ]
+  ],
+  "seo": "Balança de cabide: como fazer na educação infantil"
  },
  {
   "slug": "carrinho-a-balao",
@@ -468,7 +476,8 @@
   "temas": [
    "cie3-3",
    "mat3-3"
-  ]
+  ],
+  "seo": "Carrinho movido a balão: como fazer passo a passo"
  },
  {
   "slug": "guindaste-de-manivela",
@@ -510,7 +519,8 @@
   "temas": [],
   "fotoAlt": "Guindaste de papelão com uma caixa de leite como torre, eixo de lápis com manivela azul e copinho suspenso por barbante",
   "guiaPdf": "/mao-na-massa/guindaste-de-manivela.pdf",
-  "guiaPdfRotulo": "Baixar o guia ilustrado"
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seo": "Guindaste de papelão com manivela: como fazer"
  },
  {
   "slug": "braco-sanfona-que-estica",
@@ -552,7 +562,8 @@
   "foto": "braço extensível de tiras de papelão em zigue-zague presas com colchetes, com prendedores de roupa na ponta pegando um carrinho de brinquedo",
   "temas": [
    "mat4-5"
-  ]
+  ],
+  "seo": "Braço de papelão que estica: como fazer o pegador sanfona"
  },
  {
   "slug": "mao-robotica-de-papelao",
@@ -645,7 +656,8 @@
   ],
   "fotoAlt": "Balão laranja preso ao bico de uma tampa azul no centro de um CD sobre a mesa",
   "guiaPdf": "/mao-na-massa/hovercraft-de-cd.pdf",
-  "guiaPdfRotulo": "Baixar o guia ilustrado"
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seo": "Hovercraft de CD e balão: como fazer e por que desliza"
  },
  {
   "slug": "barco-de-elastico",
@@ -687,7 +699,8 @@
   "foto": "barquinho de caixa de leite com pá de plástico presa num elástico entre dois palitos de picolé, navegando numa bacia de água",
   "temas": [
    "cie5-4"
-  ]
+  ],
+  "seo": "Barco movido a elástico com caixa de leite: como fazer"
  },
  {
   "slug": "torre-de-jornal",
@@ -728,7 +741,8 @@
    "mat1-4",
    "mat3-3",
    "cie5-5"
-  ]
+  ],
+  "seo": "Torre de jornal: desafio de construção para crianças"
  },
  {
   "slug": "roda-dagua",
@@ -774,7 +788,8 @@
   "guiaPdfRotulo": "Baixar o guia ilustrado",
   "temas": [
    "cie5-4"
-  ]
+  ],
+  "seo": "Roda-d'água caseira: como fazer com material reciclado"
  },
  {
   "slug": "elevador-hidraulico-de-seringas",
@@ -868,7 +883,7 @@
    "cie2-3",
    "mat4-5"
   ],
-  "seo": "Como fazer um periscópio com caixa de leite (passo a passo para crianças)"
+  "seo": "Periscópio com caixa de leite: como fazer passo a passo"
  },
  {
   "slug": "brinquedo-de-sucata",
@@ -908,7 +923,8 @@
   "temas": [
    "cie5-5",
    "cie1-3"
-  ]
+  ],
+  "seo": "Brinquedo de sucata: como criar com embalagens recicladas"
  },
  {
   "slug": "leite-magico",
@@ -995,7 +1011,8 @@
   "guiaPdfRotulo": "Baixar o guia ilustrado",
   "temas": [
    "cie1-3"
-  ]
+  ],
+  "seo": "Flutua ou afunda: experimento para crianças com tabela"
  },
  {
   "slug": "desenho-do-corpo-em-tamanho-real",
@@ -1034,7 +1051,8 @@
   "temas": [
    "cie1-1",
    "mat3-3"
-  ]
+  ],
+  "seo": "Desenho do corpo humano em tamanho real no papel pardo"
  },
  {
   "slug": "passeio-dos-sentidos",
@@ -1072,7 +1090,8 @@
   "temas": [
    "cie1-1",
    "cie2-1"
-  ]
+  ],
+  "seo": "Atividade dos cinco sentidos ao ar livre: passo a passo"
  },
  {
   "slug": "pimenta-e-sabao",
@@ -1111,7 +1130,8 @@
   "temas": [
    "cie1-2",
    "cie4-2"
-  ]
+  ],
+  "seo": "Experimento da pimenta e do sabão: como fazer e explicação"
  },
  {
   "slug": "tinta-reveladora-de-placa",
@@ -1152,7 +1172,8 @@
   "temas": [
    "cie1-2",
    "cie4-2"
-  ]
+  ],
+  "seo": "Revelador de placa: atividade de escovação para crianças"
  },
  {
   "slug": "caca-ao-metal-com-ima",
@@ -1190,7 +1211,8 @@
   "temas": [
    "cie1-3",
    "cie5-4"
-  ]
+  ],
+  "seo": "Experimento com ímã: o que ele atrai e o que não atrai"
  },
  {
   "slug": "lanterna-e-bola-dia-e-noite",
@@ -1276,7 +1298,8 @@
   "temas": [
    "cie1-4",
    "cie3-4"
-  ]
+  ],
+  "seo": "Diário da Lua: como observar as fases da Lua com crianças"
  },
  {
   "slug": "flor-que-muda-de-cor",
@@ -1317,7 +1340,8 @@
   "foto": "três cravos brancos em copos transparentes com água azul, vermelha e amarela, pétalas já tingidas nas pontas, desenhos de criança ao lado",
   "temas": [
    "cie2-2"
-  ]
+  ],
+  "seo": "Flor que muda de cor com corante: experimento explicado"
  },
  {
   "slug": "feijao-no-algodao",
@@ -1359,7 +1383,8 @@
    "cie2-2",
    "mat3-3",
    "mat3-4"
-  ]
+  ],
+  "seo": "Feijão no algodão: como plantar e tabela de crescimento"
  },
  {
   "slug": "herbario-de-flores-prensadas",
@@ -1400,7 +1425,8 @@
   "temas": [
    "cie2-2",
    "mat1-2"
-  ]
+  ],
+  "seo": "Herbário: como fazer com flores e folhas prensadas"
  },
  {
   "slug": "safari-no-quintal",
@@ -1439,7 +1465,8 @@
   "temas": [
    "cie2-1",
    "cie2-4"
-  ]
+  ],
+  "seo": "Safári no quintal: atividade com lupa sobre seres vivos"
  },
  {
   "slug": "hotel-de-insetos",
@@ -1482,7 +1509,8 @@
    "cie2-1",
    "cie2-4",
    "cie5-5"
-  ]
+  ],
+  "seo": "Hotel de insetos com garrafa PET: como fazer"
  },
  {
   "slug": "teatro-de-sombras",
@@ -1562,7 +1590,8 @@
   "temas": [
    "cie2-4",
    "cie2-1"
-  ]
+  ],
+  "seo": "Visita ao zoológico: ficha de observação dos animais"
  },
  {
   "slug": "vulcao-de-bicarbonato",
@@ -1651,7 +1680,8 @@
   "temas": [
    "cie4-3",
    "cie1-3"
-  ]
+  ],
+  "seo": "Ovo que flutua na água com sal: experimento e explicação"
  },
  {
   "slug": "telefone-de-lata",
@@ -1692,7 +1722,7 @@
   "temas": [
    "cie3-2"
   ],
-  "seo": "Telefone de lata: como fazer e por que funciona (experimento de som)"
+  "seo": "Telefone de lata: como fazer e por que funciona"
  },
  {
   "slug": "xilofone-de-copos",
@@ -1731,7 +1761,8 @@
   "foto": "fila de copos de vidro com água colorida em alturas diferentes, como um arco-íris, colher batendo de leve num deles",
   "temas": [
    "cie3-2"
-  ]
+  ],
+  "seo": "Xilofone de copos com água: como fazer e afinar"
  },
  {
   "slug": "terrario-em-pote",
@@ -1775,7 +1806,8 @@
    "cie5-2",
    "cie2-1",
    "cie2-2"
-  ]
+  ],
+  "seo": "Terrário em pote de vidro fechado: como fazer com crianças"
  },
  {
   "slug": "fases-da-lua-com-biscoito",
@@ -1814,7 +1846,8 @@
   "temas": [
    "cie3-4",
    "cie1-4"
-  ]
+  ],
+  "seo": "Fases da Lua com biscoito recheado: atividade para crianças"
  },
  {
   "slug": "criar-lagartas-em-pote",
@@ -1856,7 +1889,8 @@
   "temas": [
    "cie3-1",
    "cie2-4"
-  ]
+  ],
+  "seo": "Como criar lagarta em pote até virar borboleta"
  },
  {
   "slug": "observar-formigas",
@@ -1900,7 +1934,8 @@
    "cie3-1",
    "cie2-4",
    "mat3-4"
-  ]
+  ],
+  "seo": "Observar formigas: experimento sobre o que elas comem"
  },
  {
   "slug": "permeabilidade-do-solo",
@@ -1946,7 +1981,8 @@
   ],
   "fotoAlt": "Três funis de garrafa PET com areia, terra escura e argila avermelhada, sobre bases que recolhem a água",
   "guiaPdf": "/mao-na-massa/permeabilidade-do-solo.pdf",
-  "guiaPdfRotulo": "Baixar o guia ilustrado"
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seo": "Experimento de permeabilidade do solo com garrafa PET"
  },
  {
   "slug": "visita-a-um-planetario",
@@ -1984,7 +2020,8 @@
   "temas": [
    "cie3-4",
    "cie5-3"
-  ]
+  ],
+  "seo": "Visita ao planetário com crianças: o que observar no céu"
  },
  {
   "slug": "indicador-de-repolho-roxo",
@@ -2027,7 +2064,8 @@
   "naocoma": true,
   "temas": [
    "cie4-3"
-  ]
+  ],
+  "seo": "Repolho roxo como indicador ácido e base: experimento"
  },
  {
   "slug": "torre-de-densidade",
@@ -2069,7 +2107,8 @@
   "naocoma": true,
   "temas": [
    "cie4-3"
-  ]
+  ],
+  "seo": "Torre de densidade: experimento com líquidos coloridos"
  },
  {
   "slug": "cristais-de-acucar",
@@ -2113,7 +2152,8 @@
   "foto": "pote de vidro com barbante coberto de cristais de açúcar transparentes, lápis atravessado na boca do pote, lupa ao lado",
   "temas": [
    "cie4-3"
-  ]
+  ],
+  "seo": "Cristais de açúcar: como fazer o experimento em casa"
  },
  {
   "slug": "cromatografia-com-canetinha",
@@ -2152,7 +2192,8 @@
   "foto": "tiras de filtro de café penduradas em copos com faixas de cores separadas, rosa, azul e amarelo, canetinhas ao lado",
   "temas": [
    "cie4-3"
-  ]
+  ],
+  "seo": "Cromatografia com canetinha e filtro de café: como fazer"
  },
  {
   "slug": "balao-que-enche-com-fermento",
@@ -2240,7 +2281,8 @@
    "cie4-1",
    "cie5-5",
    "cie4-2"
-  ]
+  ],
+  "seo": "Composteira de garrafa PET: como fazer com crianças"
  },
  {
   "slug": "relogio-de-sol",
@@ -2281,7 +2323,8 @@
    "cie4-4",
    "cie2-3",
    "mat2-4"
-  ]
+  ],
+  "seo": "Relógio de sol caseiro: como fazer com uma vareta"
  },
  {
   "slug": "teia-alimentar-com-barbante",
@@ -2318,7 +2361,8 @@
   "foto": "família em roda segurando um barbante cruzado formando uma teia, cartões com nomes de animais presos nas roupas",
   "temas": [
    "cie4-1"
-  ]
+  ],
+  "seo": "Teia alimentar com barbante: dinâmica passo a passo"
  },
  {
   "slug": "pao-mofando",
@@ -2357,7 +2401,8 @@
   "foto": "três saquinhos plásticos fechados com fatias de pão em diferentes estágios de mofo, etiquetas escritas à mão, lupa ao lado",
   "temas": [
    "cie4-2"
-  ]
+  ],
+  "seo": "Experimento do pão mofado: com e sem umidade"
  },
  {
   "slug": "bussola-de-agulha-e-rolha",
@@ -2399,7 +2444,8 @@
   "foto": "prato branco com água e uma rodela de rolha boiando com agulha em cima, bússola de celular ao lado mostrando o norte",
   "temas": [
    "cie4-4"
-  ]
+  ],
+  "seo": "Bússola caseira com agulha e rolha: como fazer"
  },
  {
   "slug": "ciclo-da-agua-no-saco",
@@ -2494,7 +2540,8 @@
    "cie5-2",
    "cie3-3",
    "cie4-3"
-  ]
+  ],
+  "seo": "Filtro de água com garrafa PET: como fazer o experimento"
  },
  {
   "slug": "pulmao-de-garrafa",
@@ -2538,7 +2585,8 @@
   "foto": "garrafa pet cortada com um balão vermelho dentro preso a um canudo e uma membrana de balão esticada no fundo, mão puxando a membrana",
   "temas": [
    "cie5-1"
-  ]
+  ],
+  "seo": "Pulmão de garrafa PET e balão: como fazer e explicação"
  },
  {
   "slug": "estetoscopio-caseiro",
@@ -2578,7 +2626,8 @@
   "temas": [
    "cie5-1",
    "cie3-2"
-  ]
+  ],
+  "seo": "Estetoscópio caseiro com funil e mangueira: como fazer"
  },
  {
   "slug": "circuito-com-pilha-e-led",
@@ -2666,7 +2715,8 @@
   ],
   "fotoAlt": "Catavento de quatro pás curvas de papel amarelo e coral preso à borracha de um lápis",
   "guiaPdf": "/mao-na-massa/catavento.pdf",
-  "guiaPdfRotulo": "Baixar o guia ilustrado"
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seo": "Catavento de papel: como fazer passo a passo"
  },
  {
   "slug": "sistema-solar-em-escala",
@@ -2705,7 +2755,8 @@
   "temas": [
    "cie5-3",
    "mat5-2"
-  ]
+  ],
+  "seo": "Sistema solar em escala com papel higiênico: como fazer"
  },
  {
   "slug": "constelacao-em-lata",
@@ -2748,7 +2799,8 @@
   "temas": [
    "cie5-3",
    "cie3-4"
-  ]
+  ],
+  "seo": "Constelação na lata: como projetar estrelas no teto"
  },
  {
   "slug": "caca-ao-numero-na-rua",
@@ -2785,7 +2837,8 @@
   "foto": "criança pequena com prancheta apontando para o número de uma casa num muro colorido, adulto ao lado na calçada",
   "temas": [
    "mat1-1"
-  ]
+  ],
+  "seo": "Caça aos números na rua: atividade com números até 100"
  },
  {
   "slug": "gaveta-organizada-por-criterio",
@@ -2821,7 +2874,8 @@
   "foto": "meias coloridas separadas em grupos por cor sobre um tapete, criança pequena colocando uma meia num pote",
   "temas": [
    "mat1-2"
-  ]
+  ],
+  "seo": "Atividade de classificação: organizar a gaveta por critério"
  },
  {
   "slug": "boliche-de-garrafas",
@@ -2861,7 +2915,8 @@
   "temas": [
    "mat1-3",
    "mat1-1"
-  ]
+  ],
+  "seo": "Boliche de garrafa PET com números: jogo de somar"
  },
  {
   "slug": "colagem-de-formas",
@@ -2900,7 +2955,8 @@
   "foto": "colagem de papel colorido em formato de robô feita com quadrados, triângulos e círculos sobre folha branca, tesoura sem ponta ao lado",
   "temas": [
    "mat1-4"
-  ]
+  ],
+  "seo": "Colagem com formas geométricas: atividade para crianças"
  },
  {
   "slug": "colares-de-padrao",
@@ -2938,7 +2994,8 @@
   "foto": "colares de macarrão pintado em padrão de cores alternadas sobre uma mesa, potes de tinta e barbante",
   "temas": [
    "mat1-4"
-  ]
+  ],
+  "seo": "Colar de macarrão: atividade de sequência e padrões"
  },
  {
   "slug": "mercadinho-em-casa",
@@ -2979,7 +3036,8 @@
    "mat1-1",
    "mat2-3",
    "mat2-2"
-  ]
+  ],
+  "seo": "Mercadinho em casa: atividade de dinheiro e troco"
  },
  {
   "slug": "solidos-com-palito-e-massinha",
@@ -3057,7 +3115,8 @@
   "temas": [
    "mat2-1",
    "mat2-3"
-  ]
+  ],
+  "seo": "Banco da família: atividade de dezenas e unidades"
  },
  {
   "slug": "lanche-com-orcamento",
@@ -3095,7 +3154,8 @@
   "temas": [
    "mat2-2",
    "mat2-3"
-  ]
+  ],
+  "seo": "Lanche com orçamento: atividade de educação financeira"
  },
  {
   "slug": "cofrinho-com-registro",
@@ -3135,7 +3195,8 @@
    "mat2-3",
    "mat3-4",
    "mat4-3"
-  ]
+  ],
+  "seo": "Cofrinho com gráfico: educação financeira para crianças"
  },
  {
   "slug": "rotina-ilustrada-do-dia",
@@ -3173,7 +3234,8 @@
   "foto": "cartolina na parede com quadros desenhados da rotina do dia, cada um com um relógio de ponteiros e o horário escrito",
   "temas": [
    "mat2-4"
-  ]
+  ],
+  "seo": "Rotina ilustrada com relógio: como fazer com a criança"
  },
  {
   "slug": "ampulheta-de-garrafa",
@@ -3215,7 +3277,8 @@
   "foto": "ampulheta feita de duas garrafas pet pequenas unidas pela tampa com fita, areia colorida caindo, cronômetro ao lado",
   "temas": [
    "mat2-4"
-  ]
+  ],
+  "seo": "Ampulheta de garrafa PET: como fazer com areia ou sal"
  },
  {
   "slug": "cidade-de-sucata",
@@ -3255,7 +3318,8 @@
   "temas": [
    "mat2-5",
    "cie5-5"
-  ]
+  ],
+  "seo": "Cidade de sucata: maquete com sólidos geométricos"
  },
  {
   "slug": "receita-medida",
@@ -3298,7 +3362,8 @@
    "mat3-3",
    "mat3-5",
    "por4-1"
-  ]
+  ],
+  "seo": "Receita com medidas: atividade de matemática na cozinha"
  },
  {
   "slug": "pesquisa-e-grafico-da-familia",
@@ -3379,7 +3444,8 @@
   "foto": "caixa de ovos aberta com feijões distribuídos em algumas casinhas, folha com multiplicações escritas à mão ao lado",
   "temas": [
    "mat3-1"
-  ]
+  ],
+  "seo": "Tabuada com caixa de ovos: atividade de multiplicação"
  },
  {
   "slug": "mudas-em-fileiras",
@@ -3419,7 +3485,8 @@
   "temas": [
    "mat3-1",
    "cie2-2"
-  ]
+  ],
+  "seo": "Multiplicação com fileiras e colunas: atividade com sementes"
  },
  {
   "slug": "dividir-a-pizza",
@@ -3499,7 +3566,8 @@
   "foto": "figurinhas organizadas em pequenos montes presos com elásticos sobre a mesa, papel com conta de divisão escrita à mão",
   "temas": [
    "mat3-2"
-  ]
+  ],
+  "seo": "Atividade de divisão com figurinhas: repartir em pacotes"
  },
  {
   "slug": "regua-de-crescimento",
@@ -3538,7 +3606,8 @@
   "foto": "régua de papel colada na parede da casa com marcas de altura, nomes e datas, criança descalça encostada sendo medida",
   "temas": [
    "mat3-3"
-  ]
+  ],
+  "seo": "Régua de crescimento infantil: como fazer na parede"
  },
  {
   "slug": "pluviometro-e-grafico-de-chuva",
@@ -3582,7 +3651,8 @@
    "mat3-4",
    "mat3-3",
    "cie5-2"
-  ]
+  ],
+  "seo": "Pluviômetro de garrafa PET: como fazer e montar o gráfico"
  },
  {
   "slug": "flores-por-cor-no-grafico",
@@ -3624,7 +3694,8 @@
   ],
   "fotoAlt": "Mão segurando um lápis diante de uma folha com marcas de contagem e vasos com flores amarelas, roxas, rosas e brancas",
   "guiaPdf": "/mao-na-massa/flores-por-cor-no-grafico.pdf",
-  "guiaPdfRotulo": "Baixar o guia ilustrado"
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seo": "Gráfico de colunas com flores: atividade para crianças"
  },
  {
   "slug": "fracoes-do-lanche",
@@ -3662,7 +3733,8 @@
   "foto": "tábua de madeira com sanduíche cortado em metades e outro em quartos, laranja aberta em gomos, papel com frações escritas",
   "temas": [
    "mat3-5"
-  ]
+  ],
+  "seo": "Frações com comida: metade, terço e quarto no lanche"
  },
  {
   "slug": "geoplano-caseiro",
@@ -3706,7 +3778,8 @@
   "temas": [
    "mat4-4",
    "mat1-4"
-  ]
+  ],
+  "seo": "Geoplano caseiro: como fazer com pregos e elásticos"
  },
  {
   "slug": "caca-ao-tesouro-com-mapa",
@@ -3750,7 +3823,8 @@
    "mat4-5",
    "mat5-5",
    "por2-4"
-  ]
+  ],
+  "seo": "Mapa de caça ao tesouro infantil: como fazer em casa"
  },
  {
   "slug": "compras-do-mes-com-encarte",
@@ -3787,7 +3861,8 @@
   "foto": "encarte de supermercado aberto ao lado de lista de compras organizada em colunas escrita por criança, calculadora sobre a mesa",
   "temas": [
    "mat4-1"
-  ]
+  ],
+  "seo": "Atividade com encarte de supermercado: lista e total"
  },
  {
   "slug": "pizza-de-papel-das-fracoes",
@@ -3830,7 +3905,8 @@
   "temas": [
    "mat4-2",
    "mat3-5"
-  ]
+  ],
+  "seo": "Pizza de papel das frações: como fazer frações equivalentes"
  },
  {
   "slug": "preco-por-quilo",
@@ -3867,7 +3943,8 @@
   "foto": "prateleira de supermercado com pacotes de café de tamanhos diferentes, mão de criança segurando caderninho com contas",
   "temas": [
    "mat4-3"
-  ]
+  ],
+  "seo": "Preço por quilo: atividade de comparar embalagens"
  },
  {
   "slug": "planta-baixa-do-quarto",
@@ -3905,7 +3982,8 @@
   "foto": "planta baixa de quarto desenhada em papel quadriculado com cama e armário coloridos, trena e régua ao lado",
   "temas": [
    "mat4-4"
-  ]
+  ],
+  "seo": "Planta baixa do quarto em escala: atividade para crianças"
  },
  {
   "slug": "area-do-canteiro",
@@ -3945,7 +4023,8 @@
   "temas": [
    "mat4-4",
    "cie2-2"
-  ]
+  ],
+  "seo": "Área do canteiro da horta: atividade de matemática"
  },
  {
   "slug": "borboletas-de-tinta",
@@ -3987,7 +4066,8 @@
   "guiaPdfRotulo": "Baixar o guia ilustrado",
   "temas": [
    "mat4-5"
-  ]
+  ],
+  "seo": "Borboleta com tinta guache: atividade de simetria"
  },
  {
   "slug": "somas-com-dois-dados",
@@ -4025,7 +4105,8 @@
   "foto": "dois dados sobre folha com números de 2 a 12 e muitos risquinhos de contagem, gráfico em forma de montanha ao lado",
   "temas": [
    "mat5-4"
-  ]
+  ],
+  "seo": "Soma de dois dados: experimento de probabilidade"
  },
  {
   "slug": "pesquisa-de-precos-com-desconto",
@@ -4062,7 +4143,8 @@
   "foto": "anúncios de promoção recortados com porcentagens circuladas, folha com contas de desconto e calculadora",
   "temas": [
    "mat5-1"
-  ]
+  ],
+  "seo": "Desconto e porcentagem: atividade com encartes de loja"
  },
  {
   "slug": "grafico-de-setores-do-dia",
@@ -4101,7 +4183,8 @@
   "temas": [
    "mat5-1",
    "mat2-4"
-  ]
+  ],
+  "seo": "Gráfico de setores do seu dia: atividade das 24 horas"
  },
  {
   "slug": "estimar-graos-no-pote",
@@ -4139,7 +4222,8 @@
   "foto": "pote transparente cheio de feijões, colher de sopa com grãos e montinhos de dez grãos organizados sobre a mesa",
   "temas": [
    "mat5-2"
-  ]
+  ],
+  "seo": "Quantos grãos tem no pote? Atividade de estimativa"
  },
  {
   "slug": "caixa-de-1-litro",
@@ -4179,7 +4263,8 @@
   "temas": [
    "mat5-3",
    "mat2-5"
-  ]
+  ],
+  "seo": "Cubo de 1 litro: atividade de volume e capacidade"
  },
  {
   "slug": "mapa-do-bairro-em-malha",
@@ -4217,7 +4302,8 @@
   "temas": [
    "mat5-5",
    "mat4-5"
-  ]
+  ],
+  "seo": "Mapa do bairro na malha quadriculada: coordenadas"
  },
  {
   "slug": "desafio-dos-35-camelos",
@@ -4255,7 +4341,8 @@
   "temas": [
    "mat5-5",
    "mat3-5"
-  ]
+  ],
+  "seo": "Desafio dos 35 camelos: solução com objetos para crianças"
  },
  {
   "slug": "livro-do-alfabeto-da-familia",
@@ -4294,7 +4381,8 @@
   "foto": "livro artesanal aberto com uma letra B gigante, foto colada de bola e palavra escrita à mão por criança pequena",
   "temas": [
    "por1-2"
-  ]
+  ],
+  "seo": "Livro do alfabeto com fotos da família: como fazer"
  },
  {
   "slug": "caca-as-letras-na-rua",
@@ -4331,7 +4419,8 @@
   "foto": "criança pequena com prancheta apontando para letreiro de padaria numa rua de bairro, adulto ao lado",
   "temas": [
    "por1-2"
-  ]
+  ],
+  "seo": "Caça às letras na rua: atividade de alfabetização"
  },
  {
   "slug": "caixa-de-rimas",
@@ -4369,7 +4458,8 @@
   "foto": "caixa de sapato aberta com pares de objetos que rimam lado a lado, como meia e teia de brinquedo, mão de criança segurando um gatinho de pelúcia e um pato de borracha",
   "temas": [
    "por1-1"
-  ]
+  ],
+  "seo": "Objetos que rimam: como montar a caixa de rimas"
  },
  {
   "slug": "parlenda-da-familia",
@@ -4410,7 +4500,8 @@
   "temas": [
    "por1-1",
    "por1-4"
-  ]
+  ],
+  "seo": "Parlendas: atividade para brincar e inventar uma nova"
  },
  {
   "slug": "letras-com-massinha",
@@ -4448,7 +4539,8 @@
   "temas": [
    "por1-2",
    "por1-3"
-  ]
+  ],
+  "seo": "Letras com massinha: atividade para formar o nome"
  },
  {
   "slug": "etiquetar-objetos-da-casa",
@@ -4485,7 +4577,8 @@
   "foto": "geladeira e porta de cozinha com etiquetas de papel escritas à mão por criança, letras grandes de forma",
   "temas": [
    "por1-3"
-  ]
+  ],
+  "seo": "Etiquetas nos objetos da casa: atividade de alfabetização"
  },
  {
   "slug": "varal-de-poesias",
@@ -4567,7 +4660,8 @@
   "foto": "livrinho de papel dobrado em 8 páginas aberto, com versos de cantiga escritos e desenhos coloridos de criança",
   "temas": [
    "por1-4"
-  ]
+  ],
+  "seo": "Livrinho dobrado de uma folha só: cantiga ilustrada"
  },
  {
   "slug": "teatro-de-fantoches",
@@ -4606,7 +4700,8 @@
   "foto": "três fantoches de meia coloridos com olhos de botão e cabelo de lã aparecendo atrás de uma caixa de papelão decorada como palco",
   "temas": [
    "por2-3"
-  ]
+  ],
+  "seo": "Teatro de fantoches de meia: como fazer em casa"
  },
  {
   "slug": "correio-da-familia",
@@ -4646,7 +4741,8 @@
    "por1-3",
    "por2-4",
    "por4-1"
-  ]
+  ],
+  "seo": "Correio da família: atividade de bilhetes e cartas"
  },
  {
   "slug": "fabrica-de-palavras",
@@ -4685,7 +4781,8 @@
   "temas": [
    "por2-1",
    "por1-1"
-  ]
+  ],
+  "seo": "Dado de sílabas: como fazer o jogo de formar palavras"
  },
  {
   "slug": "caca-palavras-para-o-irmao",
@@ -4724,7 +4821,8 @@
   "temas": [
    "por2-1",
    "por3-1"
-  ]
+  ],
+  "seo": "Como fazer um caça-palavras à mão em papel quadriculado"
  },
  {
   "slug": "teatro-de-leitura-com-gibi",
@@ -4761,7 +4859,8 @@
   "temas": [
    "por2-2",
    "por3-2"
-  ]
+  ],
+  "seo": "Teatro de leitura com gibi: atividade de fluência leitora"
  },
  {
   "slug": "gravar-a-leitura-em-video",
@@ -4798,7 +4897,8 @@
   "foto": "criança lendo um livro em voz alta enquanto um adulto segura o celular gravando, sala iluminada",
   "temas": [
    "por2-2"
-  ]
+  ],
+  "seo": "Gravar a leitura em vídeo: atividade de fluência leitora"
  },
  {
   "slug": "mapa-da-historia",
@@ -4836,7 +4936,8 @@
   "foto": "papel pardo grande no chão com caminho desenhado em giz de cera ligando casinhas e floresta, criança movendo um bonequinho",
   "temas": [
    "por2-3"
-  ]
+  ],
+  "seo": "Mapa da história: atividade de reconto para crianças"
  },
  {
   "slug": "cardapio-do-jantar",
@@ -4873,7 +4974,8 @@
   "foto": "cardápio artesanal colorido escrito à mão por criança apoiado num prato numa mesa de jantar posta",
   "temas": [
    "por2-4"
-  ]
+  ],
+  "seo": "Cardápio do jantar: atividade de escrita para crianças"
  },
  {
   "slug": "detetive-da-ortografia",
@@ -4913,7 +5015,8 @@
   "guiaPdfRotulo": "Baixar o guia ilustrado",
   "temas": [
    "por3-1"
-  ]
+  ],
+  "seo": "Detetive da ortografia: caça aos erros em placas"
  },
  {
   "slug": "dicionario-ilustrado-da-familia",
@@ -4952,7 +5055,8 @@
   "temas": [
    "por3-1",
    "por3-5"
-  ]
+  ],
+  "seo": "Dicionário ilustrado: como fazer em ordem alfabética"
  },
  {
   "slug": "historia-em-quadrinhos-de-4-quadros",
@@ -5030,7 +5134,8 @@
   "temas": [
    "por3-2",
    "por2-2"
-  ]
+  ],
+  "seo": "Leitura dramática: atividade de pontuação em voz alta"
  },
  {
   "slug": "fabula-da-familia",
@@ -5067,7 +5172,8 @@
   "foto": "folhas com fábula escrita à mão e ilustrações de tartaruga e coelho coloridas por criança, livro de fábulas aberto ao lado",
   "temas": [
    "por3-3"
-  ]
+  ],
+  "seo": "Como escrever uma fábula com moral: atividade em família"
  },
  {
   "slug": "mascaras-de-animais",
@@ -5110,7 +5216,8 @@
   "temas": [
    "por3-3",
    "por2-3"
-  ]
+  ],
+  "seo": "Máscaras de animais de papel: como fazer e encenar"
  },
  {
   "slug": "sarau-em-casa",
@@ -5152,7 +5259,8 @@
   ],
   "fotoAlt": "Criança com um livro aberto lendo para duas pessoas perto de um abajur, com outros livros e um convite sobre a mesa",
   "guiaPdf": "/mao-na-massa/sarau-em-casa.pdf",
-  "guiaPdfRotulo": "Baixar o guia ilustrado"
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seo": "Sarau de poesia em casa: como organizar com crianças"
  },
  {
   "slug": "caixa-misteriosa",
@@ -5190,7 +5298,8 @@
   "temas": [
    "por3-5",
    "cie1-1"
-  ]
+  ],
+  "seo": "Caixa misteriosa: brincadeira de adjetivos e texturas"
  },
  {
   "slug": "cartaz-de-adjetivos",
@@ -5274,7 +5383,8 @@
   "foto": "página de jornal artesanal em cartolina com nome do jornal, manchetes escritas à mão, fotos da família coladas e colunas desenhadas",
   "temas": [
    "por4-1"
-  ]
+  ],
+  "seo": "Jornal da família: atividade de notícia para crianças"
  },
  {
   "slug": "receita-escrita-pela-crianca",
@@ -5314,7 +5424,8 @@
   "temas": [
    "por4-1",
    "mat3-3"
-  ]
+  ],
+  "seo": "Texto instrucional: a criança escreve uma receita"
  },
  {
   "slug": "linha-do-tempo-da-vida",
@@ -5351,7 +5462,8 @@
   "foto": "faixa comprida de papel pardo na parede com linha do tempo, fotos coladas, anos marcados e frases escritas à mão",
   "temas": [
    "por4-2"
-  ]
+  ],
+  "seo": "Linha do tempo da vida: como fazer com fotos e frases"
  },
  {
   "slug": "capsula-do-tempo",
@@ -5429,7 +5541,8 @@
   "foto": "criança batendo numa panela virada com colher de pau, folha com três colunas de palavras ao lado",
   "temas": [
    "por4-3"
-  ]
+  ],
+  "seo": "Sílaba tônica com palmas: atividade para crianças"
  },
  {
   "slug": "clube-do-livro-em-familia",
@@ -5466,7 +5579,8 @@
   "foto": "família sentada à mesa com um livro aberto, lanche temático colorido e papéis com perguntas escritas",
   "temas": [
    "por4-4"
-  ]
+  ],
+  "seo": "Clube do livro em família: como fazer com crianças"
  },
  {
   "slug": "caixa-de-objetos-da-historia",
@@ -5505,7 +5619,8 @@
   "temas": [
    "por4-4",
    "por2-3"
-  ]
+  ],
+  "seo": "Caixa de objetos para recontar histórias: como montar"
  },
  {
   "slug": "minipodcast",
@@ -5543,7 +5658,8 @@
   "foto": "criança falando ao celular apoiado num suporte, folha de roteiro escrita à mão na mesa, cobertor ao fundo",
   "temas": [
    "por5-4"
-  ]
+  ],
+  "seo": "Podcast com crianças: roteiro e gravação em casa"
  },
  {
   "slug": "campanha-economizar-agua",
@@ -5582,7 +5698,8 @@
   "temas": [
    "por5-1",
    "cie5-2"
-  ]
+  ],
+  "seo": "Cartaz para economizar água: atividade de argumentação"
  },
  {
   "slug": "assembleia-da-casa",
@@ -5620,7 +5737,8 @@
   "foto": "mesa de cozinha com família reunida, criança com folha de pauta e lápis na mão, cronômetro do celular na mesa",
   "temas": [
    "por5-1"
-  ]
+  ],
+  "seo": "Assembleia em família: pauta, falas e votação"
  },
  {
   "slug": "editora-da-familia",
@@ -5658,7 +5776,8 @@
   "foto": "livrinho artesanal grampeado com capa ilustrada, título e nome do autor, rascunho riscado com correções ao lado",
   "temas": [
    "por5-2"
-  ]
+  ],
+  "seo": "Como fazer um livro com a criança: escrever e publicar"
  },
  {
   "slug": "caderno-de-cronicas",
@@ -5695,7 +5814,8 @@
   "foto": "caderno aberto com crônica escrita à mão e título sublinhado, xícara de café ao lado na mesa da cozinha",
   "temas": [
    "por5-3"
-  ]
+  ],
+  "seo": "Como escrever crônicas do dia a dia: atividade em casa"
  },
  {
   "slug": "visita-a-biblioteca",
@@ -5733,7 +5853,8 @@
   "temas": [
    "por5-4",
    "por5-3"
-  ]
+  ],
+  "seo": "Visita à biblioteca com crianças: missões de leitor"
  },
  {
   "slug": "cartaz-de-apresentacao",
@@ -5771,7 +5892,8 @@
   "foto": "criança apresentando um cartaz de cartolina sobre o sistema solar para a família sentada no sofá",
   "temas": [
    "por5-4"
-  ]
+  ],
+  "seo": "Cartaz de apresentação: como fazer para um trabalho"
  },
  {
   "slug": "flocos-de-neve-de-papel",
@@ -5815,7 +5937,8 @@
   "guiaPdf": "/mao-na-massa/flocos-de-neve-de-papel.pdf",
   "temas": [
    "mat4-5"
-  ]
+  ],
+  "seo": "Flocos de neve de papel: como fazer passo a passo"
  },
  {
   "slug": "neve-de-mentira",
@@ -5860,6 +5983,7 @@
   "temas": [
    "cie1-3",
    "cie4-3"
-  ]
+  ],
+  "seo": "Neve de mentira com bicarbonato e creme: como fazer"
  }
 ]

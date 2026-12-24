@@ -6,7 +6,7 @@ const artigo: Artigo = {
   tema: "alfabetizacao",
   emoji: "🔤",
   pergunta: "Como alfabetizar meu filho em casa?",
-  titulo: "Como alfabetizar meu filho em casa: por onde começar e o passo a passo",
+  titulo: "Como alfabetizar meu filho em casa: passo a passo",
   descricao: "Por onde começar a ensinar uma criança a ler em casa: os sons antes das letras, letra e som juntos, juntar sílabas e ler textos curtos. O que a pesquisa diz, uma sessão de 15 minutos de exemplo e materiais gratuitos.",
   resposta: "Comece pelos sons, não pelas letras: brinque com rimas e sílabas. Depois ensine cada letra junto com o seu som, passe a juntar os sons em sílabas e palavras curtas e, por fim, leia frases e textos pequenos mais de uma vez. De 15 a 20 minutos por dia, todo dia, e muita leitura em voz alta para a criança.",
   explicacao: [

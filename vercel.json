@@ -40,12 +40,12 @@
     {
       "source": "/apostilas/caderno-de-conversa",
       "destination": "/livros",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/caderno-de-conversa.pdf",
       "destination": "/livros",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/apostilas/bruxa-matilda",

@@ -6,7 +6,7 @@ const artigo: Artigo = {
   tema: "ferias",
   emoji: "🎒",
   pergunta: "Como preparar a criança para o próximo ano escolar?",
-  titulo: "Como preparar a criança para o próximo ano escolar: o que revisar e como chegar tranquilo",
+  titulo: "Como preparar a criança para o próximo ano escolar",
   descricao: "O que revisar antes do próximo ano (sem adiantar conteúdo), o que costuma pesar em cada passagem, do 1º ao 6º ano, e como cuidar da rotina e da ansiedade na volta às aulas.",
   resposta: "Revise o que a criança já aprendeu, em vez de adiantar conteúdo, e descubra o que ainda não está firme. Mantenha a leitura todos os dias e, uma ou duas semanas antes das aulas, volte aos horários de sono. Conversar sobre a nova turma e a nova professora também reduz a ansiedade.",
   explicacao: [

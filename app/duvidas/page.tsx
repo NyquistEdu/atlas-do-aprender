@@ -8,7 +8,7 @@ import Perguntar from "@/components/Perguntar";
 export const revalidate = 600;
 
 export const metadata: Metadata = {
-  title: "Pergunte à professora: dúvidas das famílias sobre o estudo das crianças",
+  title: "Pergunte à professora: dúvidas sobre o estudo dos filhos",
   description: "Mande a sua dúvida sobre leitura, matemática, rotina e aprendizagem e receba a resposta de uma professora. O que a criança aprende em cada ano, o que fazer se ela não lê no 3º ano, quanto tempo estudar em casa e mais.",
   alternates: { canonical: "/duvidas" },
 };

@@ -5,7 +5,7 @@ import { gratuitosDa, kitsDa } from "@/lib/linhas";
 import { PREOCUPACOES, hrefGuia } from "@/lib/preocupacoes";
 
 export const metadata: Metadata = {
-  title: "Atlas Habilidades: consciência fonológica, fluência leitora e troca de letras",
+  title: "Habilidades de leitura e escrita: como ajudar em casa",
   description: "Para fortalecer e desenvolver habilidades de leitura e escrita: testes gratuitos de consciência fonológica e de fluência leitora, treino para a troca de T e D e programas de 30 dias de fluência leitora.",
   alternates: { canonical: "/habilidades" },
 };

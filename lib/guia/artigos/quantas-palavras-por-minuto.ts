@@ -6,7 +6,7 @@ const artigo: Artigo = {
   tema: "fluencia",
   emoji: "⏱️",
   pergunta: "Quantas palavras por minuto uma criança deve ler?",
-  titulo: "Quantas palavras por minuto uma criança deve ler? Referências e como medir em casa",
+  titulo: "Quantas palavras por minuto uma criança deve ler? Veja como medir",
   descricao: "Quantas palavras por minuto esperar na leitura de uma criança, o que é leitor fluente nas avaliações do 2º ano, referências para os anos seguintes e como medir em casa em 1 minuto, com exemplo de cálculo.",
   resposta: "Como referência, nas avaliações de fluência aplicadas em redes públicas brasileiras até o 2º ano, é considerado leitor fluente quem lê mais de 65 palavras em 1 minuto num texto, com mais de 90% de acerto. Mais importante do que bater um número é ver a criança avançar em relação a ela mesma, lendo com precisão e entendendo o que leu.",
   ilustracao: {

@@ -6,7 +6,7 @@ const artigo: Artigo = {
   tema: "ferias",
   emoji: "✖️",
   pergunta: "O que revisar nas férias antes do 4º ano?",
-  titulo: "O que revisar nas férias antes do 4º ano: compreensão, tabuada e frações",
+  titulo: "O que revisar nas férias antes do 4º ano: tabuada e frações",
   descricao: "As lacunas do 3º ano que mais pesam no 4º, o que revisar em Português e Matemática, um teste rápido em casa e uma rotina de 15 a 20 minutos por dia nas férias.",
   resposta: "Antes do 4º ano, revise a fluência e a compreensão de textos com mais de um parágrafo, a ortografia (R e RR, S e SS, Ç, M antes de P e B) e a pontuação. Na Matemática, o centro é a multiplicação como grupos iguais, as tabuadas mais usadas, a divisão em partes iguais e frações simples, como metade e quarto. O 4º ano usa tudo isso em contas com números maiores, frações equivalentes e textos que pedem inferência.",
   explicacao: [

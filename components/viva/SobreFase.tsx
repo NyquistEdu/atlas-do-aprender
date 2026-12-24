@@ -1,12 +1,25 @@
 import PerguntasFrequentes from "@/components/PerguntasFrequentes";
 import Link from "next/link";
 import { url, jsonLd } from "@/lib/seo";
-import { seoDe } from "@/lib/vivasSeo";
+import { seoDe, VIVAS_SEO } from "@/lib/vivasSeo";
+import { caminhoGerador } from "@/lib/geradores/catalogo";
+
+/** Gerador de folhas que combina com o tema do Laboratório. */
+const GERADOR: Record<string, [string, string]> = {
+  ...Object.fromEntries(["ouvir-as-letras", "escrever-o-nome", "ler-o-que-eu-sei"].map((x) => [x, ["caligrafia", "Criar folhas de caligrafia com o nome da criança"]])),
+  ...Object.fromEntries(["brincar-com-as-palavras", "sabia-sabia-sabia", "nomear-e-descrever"].map((x) => [x, ["caca-palavras", "Criar um caça-palavras para imprimir"]])),
+  ...Object.fromEntries(["contar-ate-cem", "juntar-e-tirar", "divide-ai", "contas-grandes", "centavos-e-virgulas"].map((x) => [x, ["atividades-de-matematica", "Criar atividades de Matemática para imprimir"]])),
+  ...Object.fromEntries(["pedaco-por-pedaco", "metade-e-dois-quartos"].map((x) => [x, ["atividades-de-fracoes", "Criar atividades de frações para imprimir"]])),
+};
 
 /** Bloco fixo (renderizado no servidor) embaixo de cada Laboratório: o que a criança aprende, BNCC e perguntas frequentes. */
 export default function SobreFase({ slug }: { slug: string }) {
   const s = seoDe(slug);
   const pagina = url(`/vivas/${slug}`);
+  // Mesma matéria e mesmo ano primeiro; depois, outras matérias do mesmo ano.
+  const outros = VIVAS_SEO.filter((x) => x.slug !== slug && x.ano === s.ano)
+    .sort((a, b) => Number(b.materia === s.materia) - Number(a.materia === s.materia)).slice(0, 6);
+  const gerador = GERADOR[slug];
   return (
     <section className="viva-sobre" aria-labelledby="sobre-fase">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
@@ -46,10 +59,15 @@ export default function SobreFase({ slug }: { slug: string }) {
       </div>
       <h3>Perguntas frequentes</h3>
       <PerguntasFrequentes perguntas={s.faq} />
+      {outros.length > 0 && <>
+        <h3>Outros jogos do mesmo ano</h3>
+        <ul>{outros.map((x) => <li key={x.slug}><Link href={`/vivas/${x.slug}`}>{x.nome}</Link>: {x.titulo.split(" online")[0].toLowerCase()}</li>)}</ul>
+      </>}
       <p className="viva-sobre-links">
         {s.apostila && <Link href={`/apostilas/${s.apostila}`}>📘 Apostila do tema para imprimir</Link>}
         <Link href={s.trilha}>🗺️ Ver o tema na trilha</Link>
-        <Link href="/vivas">✨ Todos os Laboratórios</Link>
+        {gerador && <Link href={caminhoGerador(gerador[0])}>✏️ {gerador[1]}</Link>}
+        <Link href="/vivas">✨ Todos os jogos online</Link>
       </p>
     </section>
   );

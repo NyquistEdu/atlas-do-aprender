@@ -5,7 +5,7 @@ import Fluencia from "./Fluencia";
 import { jsonLd, url } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Teste de fluência leitora grátis: palavras por minuto, precisão e compreensão (1º ao 5º ano)",
+  title: "Teste de fluência leitora online grátis, do 1º ao 5º ano",
   description: "Em 10 minutos, descubra quantas palavras por minuto a criança lê, com que precisão e se entende o texto. Três leituras de 1 minuto, como nas avaliações das escolas, com resultado na hora, histórico de evolução e o material certo para treinar. Gratuito.",
   alternates: { canonical: "/fluencia" },
 };

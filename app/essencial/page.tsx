@@ -7,7 +7,7 @@ import { apostilasDa, gratuitosDa } from "@/lib/linhas";
 import { VIVAS } from "@/lib/vivasLista";
 
 export const metadata: Metadata = {
-  title: "Atlas Essencial: apostilas de Português, Matemática e Ciências por série e fase",
+  title: "Apostilas de Português, Matemática e Ciências por ano",
   description: "Aprender e avançar: apostilas, treinos diários e Laboratórios organizados por matéria, série e fase, da alfabetização ao 5º ano. A primeira fase de cada matéria é gratuita.",
   alternates: { canonical: "/essencial" },
 };

@@ -6,7 +6,7 @@ const artigo: Artigo = {
   tema: "matematica",
   emoji: "🔢",
   pergunta: "Como desenvolver o senso numérico da criança?",
-  titulo: "Atividades para desenvolver o senso numérico: jogos e brincadeiras para fazer em casa",
+  titulo: "Senso numérico: atividades e brincadeiras para fazer em casa",
   descricao: "O que é senso numérico, por que ele prevê o desempenho em matemática nos anos seguintes e atividades simples para casa: contar, comparar, estimar, jogos de trilha numerada e dados.",
   resposta: "Senso numérico é a intimidade com os números: saber quanto é cada um, comparar, estimar e perceber como eles se relacionam (5 é 2 mais 3, 10 é o dobro de 5). Ele se desenvolve com contagem no dia a dia, jogos de tabuleiro com casas numeradas, comparação de quantidades e estimativas antes de contar.",
   explicacao: [

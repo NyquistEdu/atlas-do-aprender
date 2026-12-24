@@ -6,7 +6,7 @@ const artigo: Artigo = {
   tema: "ferias",
   emoji: "📖",
   pergunta: "O que revisar nas férias antes do 3º ano?",
-  titulo: "O que revisar nas férias antes do 3º ano: fluência, ortografia e contas",
+  titulo: "O que revisar nas férias antes do 3º ano: leitura e contas",
   descricao: "O que o 3º ano cobra, as habilidades do 2º ano para revisar em Português e Matemática, um teste rápido em casa e uma semana de exemplo com 15 minutos por dia.",
   resposta: "Antes do 3º ano, revise o que fecha a alfabetização: ler pequenos textos com ritmo e entendendo, escrever palavras com sílabas mais difíceis (BR, LH, NH, R ou RR) e usar maiúscula e ponto final. Na Matemática, o essencial é entender dezenas e centenas para somar e subtrair com “vai um” e “empresta”, além de ler as horas e lidar com dinheiro. É essa base que o 3º ano usa para ler textos maiores e começar a multiplicação.",
   explicacao: [

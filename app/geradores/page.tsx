@@ -39,7 +39,7 @@ export default function CentralGeradores() {
         <div className={s.cardTexto}><div className={s.cardInfo}>{g.categoria} <span aria-hidden="true">·</span> {g.publico}</div><h3>{g.nome}</h3><p>{g.descricao}</p><span className={s.cardAcao}>Abrir gerador <span aria-hidden="true">↗</span></span></div>
       </Link>)}
       <aside className={s.conectar}><h3>Da tela para o papel</h3><p>Explore um conceito nos Laboratórios, pratique com uma folha personalizada e aprofunde o assunto nas Trilhas.</p>
-        <Link href="/laboratorios">Explorar os Laboratórios <span aria-hidden="true">↗</span></Link><Link href="/trilhas">Ver Trilhas de aprendizagem <span aria-hidden="true">↗</span></Link>
+        <Link href="/laboratorios">Explorar os Laboratórios <span aria-hidden="true">↗</span></Link><Link href="/vivas">Jogos educativos online <span aria-hidden="true">↗</span></Link><Link href="/trilhas">Ver Trilhas de aprendizagem <span aria-hidden="true">↗</span></Link>
       </aside>
     </div>
     <section className={s.editorial}><div><h2>Como funciona?</h2><p>Abra um gerador e escolha as opções para a sua turma ou para estudar em casa. Navegue pela prévia para conferir a atividade e o gabarito. Baixe o PDF e imprima quantas cópias precisar.</p></div>

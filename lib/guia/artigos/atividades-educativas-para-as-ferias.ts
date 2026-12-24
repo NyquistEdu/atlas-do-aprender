@@ -6,7 +6,7 @@ const artigo: Artigo = {
   tema: "ferias",
   emoji: "☀️",
   pergunta: "Quais atividades educativas fazer com a criança nas férias?",
-  titulo: "Atividades educativas para as férias escolares: ideias, rotina leve e tempo de tela",
+  titulo: "Atividades educativas para as férias: ideias e rotina leve",
   descricao: "Como manter a criança aprendendo nas férias sem transformar o descanso em escola: rotina de 15 a 20 minutos, leitura, brincadeiras que usam o que ela aprendeu, uma semana de exemplo e quanto tempo de tela é recomendado.",
   resposta: "Nas férias, a criança não precisa de horas de estudo. Funciona melhor uma rotina leve: de 15 a 20 minutos por dia de leitura e um pouco de matemática, brincadeiras que usam o que ela aprendeu (cozinhar medindo, jogos, experimentos) e um limite de telas combinado antes. Para crianças de 6 a 10 anos, a Sociedade Brasileira de Pediatria recomenda no máximo 1 a 2 horas de tela por dia, com supervisão.",
   explicacao: [

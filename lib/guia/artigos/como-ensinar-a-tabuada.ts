@@ -6,7 +6,7 @@ const artigo: Artigo = {
   tema: "matematica",
   emoji: "✖️",
   pergunta: "Como ensinar a tabuada de forma divertida?",
-  titulo: "Como ensinar a tabuada de forma divertida: entender, memorizar e jogos para casa",
+  titulo: "Como ensinar a tabuada de forma divertida, com jogos em casa",
   descricao: "Como ensinar a tabuada sem decoreba: entender a multiplicação como grupos iguais, uma ordem que facilita (2, 10, 5, 4…), treino curto e espaçado e jogos para fazer em casa.",
   resposta: "Primeiro a criança precisa entender o que é multiplicar: juntar grupos iguais. Depois, memorizar aos poucos, começando pelas tabuadas mais fáceis (2, 10 e 5), com jogos rápidos e alguns minutos de treino todos os dias, revendo as que já sabe. Decorar tudo de uma vez, sem entender, costuma não durar.",
   explicacao: [

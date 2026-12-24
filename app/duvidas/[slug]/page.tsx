@@ -39,7 +39,7 @@ function TemasDoAno({ ano }: { ano: string }) {
             <h4><Link href={`/trilhas/${SLUG[m]}/${anoSlug(ano)}`}>{MATERIAS[m]}</Link></h4>
             <ul>{TRILHAS[m][ano].map((t, i) => {
               const ap = apostilaDoTema(m, ano, i + 1);
-              return <li key={t.t}><Link href={`/trilhas/${SLUG[m]}/${anoSlug(ano)}#tema-${i + 1}`}>{t.t}</Link>{ap && <> · <Link href={`/apostilas/${ap.slug}`}>apostila</Link></>}</li>;
+              return <li key={t.t}><Link href={`/trilhas/${SLUG[m]}/${anoSlug(ano)}#tema-${i + 1}`}>{t.t}</Link>{ap && <> · <Link href={`/apostilas/${ap.slug}`}>apostila</Link></>}{ap?.viva && <> · <Link href={ap.viva}>jogo online</Link></>}</li>;
             })}</ul>
           </section>
         ))}

@@ -5,7 +5,7 @@ import Teste from "./Teste";
 import { jsonLd, url } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Teste de consciência fonológica grátis: rimas, sílabas e sons (4 a 7 anos)",
+  title: "Teste de consciência fonológica online grátis (4 a 7 anos)",
   description: "Em 10 minutos, veja se a criança já percebe rimas, sílabas e os sons das palavras, a base para aprender a ler. Teste oral, feito em casa com o adulto, com resultado na hora e o próximo passo para treinar. Gratuito.",
   alternates: { canonical: "/consciencia-fonologica" },
 };

@@ -6,7 +6,7 @@ const artigo: Artigo = {
   tema: "matematica",
   emoji: "🧮",
   pergunta: "Meu filho tem dificuldade em matemática. O que fazer?",
-  titulo: "Meu filho tem dificuldade em matemática: onde está a lacuna e como ajudar em casa",
+  titulo: "Meu filho tem dificuldade em matemática: como ajudar em casa",
   descricao: "Como descobrir onde está a dificuldade em matemática (senso numérico, dezenas e unidades, continhas básicas, interpretação de problemas), o que a pesquisa recomenda e como ajudar em casa, 15 minutos por dia.",
   resposta: "Descubra onde está a lacuna: muitas vezes é algo de anos anteriores, como entender dezenas e unidades ou saber as continhas básicas. Volte ao concreto, com objetos e desenhos, treine pouco e todo dia e converse com a escola. Se a dificuldade é grande e continua mesmo com apoio, vale uma avaliação.",
   explicacao: [

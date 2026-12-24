@@ -5,7 +5,7 @@ import OlharAtento from "./OlharAtento";
 import { jsonLd, url } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Olhar Atento: o que observar no meu filho? Leitura, escrita, matemática, atenção e comportamento",
+  title: "Olhar Atento: o que observar na aprendizagem do meu filho",
   description: "Fichas e jogos gratuitos para a família observar sinais ligados a dislexia, disgrafia, discalculia, TDAH, autismo e altas habilidades, com resultado na hora, o que treinar em casa e quando procurar um profissional. Não é diagnóstico. Gratuito e sem cadastro.",
   alternates: { canonical: "/olhar-atento" },
 };

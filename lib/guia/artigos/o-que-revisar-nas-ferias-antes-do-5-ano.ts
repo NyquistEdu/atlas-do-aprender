@@ -6,7 +6,7 @@ const artigo: Artigo = {
   tema: "ferias",
   emoji: "➗",
   pergunta: "O que revisar nas férias antes do 5º ano?",
-  titulo: "O que revisar nas férias antes do 5º ano: textos, tabuada, frações e decimais",
+  titulo: "O que revisar nas férias antes do 5º ano: textos e frações",
   descricao: "O que o 5º ano cobra, as habilidades do 4º ano para revisar em Português e Matemática, um teste rápido em casa e uma semana de revisão de 20 a 30 minutos por dia.",
   resposta: "Antes do 5º ano, revise a compreensão de textos mais longos, inclusive o que está nas entrelinhas, os tempos verbais e a acentuação. Na Matemática, o essencial é multiplicar e dividir com segurança, com a tabuada firme, comparar frações equivalentes e entender os números decimais pelo dinheiro. O 5º ano usa essa base em porcentagem, frações, decimais e números grandes.",
   explicacao: [

@@ -5,7 +5,7 @@ import { gratuitosDa, kitsDa } from "@/lib/linhas";
 import { EXPERIMENTOS, JOGOS } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Atlas Especial: kits de Natal, cadernos de férias, olimpíadas e experimentos",
+  title: "Atlas Especial: Natal, férias, olimpíadas e experimentos",
   description: "Aprender brincando: calendário do Advento do Duende Tico, cadernos de férias do 1º ao 5º ano, materiais para a Olimpíada de Literatura, experimentos, jogos e livros.",
   alternates: { canonical: "/especial" },
 };

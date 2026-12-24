@@ -5,7 +5,7 @@ import Diagnostico from "./Diagnostico";
 import { jsonLd, url } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Diagnóstico grátis: onde estão as lacunas do meu filho? (1º ao 5º ano)",
+  title: "Diagnóstico de aprendizagem grátis, do 1º ao 5º ano",
   description: "Responda perguntas rápidas sobre o que a criança já faz em Português, Matemática e Ciências e descubra onde estão as lacunas, inclusive de anos anteriores, e por qual fase da trilha começar. Da alfabetização ao 5º ano. Gratuito e sem cadastro.",
   alternates: { canonical: "/diagnostico" },
 };

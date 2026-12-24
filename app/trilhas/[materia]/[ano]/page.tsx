@@ -32,7 +32,7 @@ export function generateMetadata({ params }: P): Metadata {
   const temas = (TRILHAS[s][ano[0]] || []).map((t) => t.t);
   const nome = `${MATERIAS[s]} do ${ano[1].replace("Alfabetização · ", "")}`;
   return {
-    title: `${nome}: atividades, livros e jogos para estudar em casa`,
+    title: `${nome}: atividades, jogos e livros para casa`,
     description: `Trilha de ${MATERIAS[s]} ${ano[0] === "1" ? "da alfabetização (1º ano)" : `do ${ano[1]}`} alinhada à BNCC: ${temas.slice(0, 4).join(", ")} e mais. Livros paradidáticos, exercícios, filmes, jogos e mão na massa para cada tema.`,
     alternates: { canonical: `/trilhas/${params.materia}/${params.ano}` },
   };

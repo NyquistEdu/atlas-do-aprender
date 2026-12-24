@@ -4,8 +4,8 @@ import Link from "next/link";
 import "./viva.css";
 
 export const metadata: Metadata = {
-  title: "Laboratórios: jogos educativos online grátis da alfabetização ao 5º ano",
-  description: "Cada Laboratório transforma um tema da trilha em 7 telas interativas: cena 3D, oficina, jogos relâmpago, jogo de contexto, mundo real, desafio do chefão e resumo. Modo sozinho e modo juntos.",
+  title: "Jogos educativos online grátis, do 1º ao 5º ano",
+  description: "Jogos educativos online grátis de Matemática, Português e Ciências, da alfabetização ao 5º ano, com cenas em 3D e desafios. No celular, no computador ou na TV.",
   alternates: { canonical: "/vivas" },
 };
 
@@ -26,9 +26,9 @@ export default function Page() {
     <div className="wrap" style={{ paddingBlock: "24px 60px", display: "grid", gap: 22 }}>
       <div>
         <p className="viva-kick" style={{ color: "var(--por)" }}>● Laboratórios</p>
-        <h1 className="hero-t">A fase da trilha que <span className="marca-amarela">ganhou vida</span>.</h1>
-        <p className="lead">Cada tema da trilha vira 7 telas para mexer, jogar e resolver. A criança prevê pela conta antes de ver a cena confirmar. No celular, no computador ou na TV, sem instalar nada. A capa e a oficina são abertas; do treino em diante, basta entrar na conta grátis do Atlas.</p>
-        <p><Link className="btn ghost small" href="/laboratorios">Conhecer a Central de Laboratórios</Link></p>
+        <h1 className="hero-t">Jogos educativos <span className="marca-amarela">online grátis</span>, do 1º ao 5º ano</h1>
+        <p className="lead">Nos Laboratórios do Atlas, cada tema de Matemática, Português e Ciências vira 7 telas para mexer, jogar e resolver. A criança prevê pela conta antes de ver a cena confirmar. No celular, no computador ou na TV, sem instalar nada. A capa e a oficina são abertas; do treino em diante, basta entrar na conta grátis do Atlas.</p>
+        <p><Link className="btn ghost small" href="/laboratorios">Conhecer a Central de Laboratórios</Link> <Link className="btn ghost small" href="/geradores">Criar atividades para imprimir</Link> <Link className="btn ghost small" href="/jogos">Ver jogos de tabuleiro e cartas</Link></p>
       </div>
       <Lista />
       <section className="card">

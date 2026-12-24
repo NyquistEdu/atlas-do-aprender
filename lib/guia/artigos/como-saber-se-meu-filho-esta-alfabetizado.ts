@@ -6,7 +6,7 @@ const artigo: Artigo = {
   tema: "alfabetizacao",
   emoji: "✅",
   pergunta: "Como saber se meu filho está alfabetizado?",
-  titulo: "Como saber se meu filho está alfabetizado: o que o MEC considera e um teste para fazer em casa",
+  titulo: "Como saber se meu filho está alfabetizado: teste em casa",
   descricao: "O que é uma criança alfabetizada segundo o critério do MEC/Inep para o fim do 2º ano, as fases do caminho até lá e um teste caseiro em 5 passos para ver em que ponto a criança está.",
   resposta: "Uma criança alfabetizada lê sozinha palavras, frases e textos curtos que nunca viu, entende o que leu e escreve palavras e pequenos textos que outra pessoa consegue ler, mesmo com erros de ortografia. Essa é a referência usada pelo MEC para o fim do 2º ano.",
   explicacao: [

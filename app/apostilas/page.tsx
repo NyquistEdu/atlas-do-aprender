@@ -12,7 +12,7 @@ import PedirApostila from "./PedirApostila";
 import Vitrine from "./Vitrine";
 import styles from "./livraria.module.css";
 
-const TITLE = "Apostilas Educativas para Imprimir – Alfabetização, Reforço Escolar e Férias | Atlas do Aprender";
+const TITLE = "Apostilas Educativas para Imprimir: Reforço Escolar e Férias";
 const DESCRIPTION = "Encontre apostilas educativas gratuitas e pagas para imprimir. Atividades de alfabetização, Português, Matemática, revisão escolar, férias e materiais temáticos para crianças.";
 const PATH = "/apostilas";
 const NOME = "Encontre a apostila ideal para seu filho";

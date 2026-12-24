@@ -16,7 +16,7 @@ const DESC = "O Atlas do Aprender encontra as lacunas de aprendizagem da crianç
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: "Atlas do Aprender · encontre as lacunas e siga o caminho, da alfabetização ao 5º ano", template: "%s · Atlas do Aprender" },
+  title: { default: "Atlas do Aprender · encontre as lacunas e siga o caminho, da alfabetização ao 5º ano", template: "%s" },
   description: DESC,
   applicationName: "Atlas do Aprender",
   authors: [{ name: "Stephanie Kamarry" }],

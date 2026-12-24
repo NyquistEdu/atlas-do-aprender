@@ -9,7 +9,7 @@ export type VivaSeo = {
 export const VIVAS_SEO: VivaSeo[] = [
   {
     slug: "brincar-com-as-palavras", nome: "Brincar com as Palavras", materia: "Português", ano: "Alfabetização (1º ano)", idade: [5, 7],
-    titulo: "Jogo de sílabas e rimas online grátis · consciência fonológica para a alfabetização",
+    titulo: "Jogo de sílabas e rimas online grátis para alfabetização",
     descricao: "Jogo grátis de consciência fonológica: a criança bate palmas nas sílabas no trem 3D, acha rimas na estação, brinca com parlendas e trava-línguas. Com voz para quem ainda não lê. BNCC EF01LP06 e EF12LP07.",
     apostila: "brincar-com-as-palavras", trilha: "/trilhas/portugues/1-ano#tema-1",
     intro: "Antes de ler, a criança precisa perceber que as palavras são feitas de pedaços (sílabas) e que algumas terminam com o mesmo som (rimas). Neste Laboratório ela escuta cada palavra, bate uma palma para cada sílaba e vê um vagão chegar no trem para cada palma. Na estação das rimas, ajuda o passageiro certo a embarcar. Tudo tem figura e voz, então dá para brincar mesmo sem saber ler.",
@@ -23,7 +23,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "ouvir-as-letras", nome: "Ouvir as Letras", materia: "Português", ano: "Alfabetização (1º ano)", idade: [5, 7],
-    titulo: "Jogo do alfabeto online grátis · letras e seus sons para a alfabetização",
+    titulo: "Jogo do alfabeto online grátis: letras e seus sons",
     descricao: "Jogo grátis para aprender o alfabeto: a criança monta palavras letra por letra no trem 3D, descobre o som do começo das palavras, liga maiúscula e minúscula e separa vogais e consoantes. Com voz para quem ainda não lê. BNCC EF01LP04, EF01LP05 e EF01LP07.",
     apostila: "ouvir-as-letras", trilha: "/trilhas/portugues/1-ano#tema-2",
     intro: "Para ler, a criança precisa reconhecer cada letra e saber que som ela representa. Neste Laboratório ela ouve a palavra, toca nas letras na ordem certa e vê cada letra virar um vagão do trem. Depois descobre a primeira letra pelo som do começo, liga letras grandes e pequenas, separa vogais e consoantes e procura letras em placas, mochilas e embalagens. Tudo tem figura e voz, então dá para brincar mesmo sem saber ler.",
@@ -37,7 +37,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "contar-ate-cem", nome: "Contar até Cem", materia: "Matemática", ano: "Alfabetização (1º ano)", idade: [5, 7],
-    titulo: "Jogo de contagem até 100 online grátis · dezenas e unidades para o 1º ano",
+    titulo: "Jogo de contar até 100 online grátis para o 1º ano",
     descricao: "Jogo grátis para aprender a contar até 100: material dourado em 3D em que 10 cubinhos viram 1 dezena, quadro dos 100, caminhão da feira com caixas de 10 e contagem de 2 em 2, 5 em 5 e 10 em 10. Com voz. BNCC EF01MA04 e EF01MA07.",
     apostila: "contar-ate-cem", trilha: "/trilhas/matematica/1-ano#tema-1",
     intro: "Contar até 100 é muito mais do que decorar a sequência: a criança precisa entender que 10 unidades formam 1 dezena. Neste Laboratório ela junta cubinhos de material dourado em 3D e vê 10 deles virarem uma barra, monta números no quadro dos 100 e carrega o caminhão da feira com caixas de 10 laranjas.",
@@ -51,7 +51,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "separar-e-comparar", nome: "Separar e Comparar", materia: "Matemática", ano: "Alfabetização (1º ano)", idade: [5, 7],
-    titulo: "Jogo de classificar, comparar e ordenar online grátis · matemática para a alfabetização",
+    titulo: "Jogo de comparar e ordenar online grátis: alfabetização",
     descricao: "Jogo grátis para o 1º ano: a criança separa peças 3D por cor, forma e tamanho, acha o intruso, compara quantidades ligando um a um (mais, menos ou igual), descobre quantos faltam e coloca em ordem. Com voz. BNCC EF01MA01, EF01MA03 e EF01MA09.",
     apostila: "separar-e-comparar", trilha: "/trilhas/matematica/1-ano#tema-2",
     intro: "Antes de fazer contas, a criança precisa aprender a olhar com atenção: o que estas coisas têm de igual? Quem tem mais? Qual vem primeiro? Neste Laboratório ela arruma uma gaveta bagunçada de peças em 3D, separando por cor, forma e tamanho, descobre a peça intrusa, liga um a um para ver quem tem mais e coloca torres em ordem. Na festa dos pares, decide se sobra ou falta bolinho para as crianças.",
@@ -65,7 +65,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "juntar-e-tirar", nome: "Juntar e Tirar", materia: "Matemática", ano: "Alfabetização (1º ano)", idade: [5, 7],
-    titulo: "Jogo de adição e subtração online grátis · somar e subtrair até 10 para o 1º ano",
+    titulo: "Jogo de adição e subtração online grátis para o 1º ano",
     descricao: "Jogo grátis de adição e subtração para o 1º ano: quadro de dez com bolinhas, mesa 3D, ônibus da escola na reta numérica, amigos do 10 e problemas para decidir se a conta é de mais ou de menos. Com voz. BNCC EF01MA06, EF01MA07 e EF01MA08.",
     apostila: "juntar-e-tirar", trilha: "/trilhas/matematica/1-ano#tema-3",
     intro: "Somar e subtrair começa com as mãos. Neste Laboratório a criança coloca e tira bolinhas no quadro de dez, vê a conta acontecer numa mesa 3D e descobre quanto falta para 10. No ônibus da escola, sobe e desce gente a cada parada, e ela responde tocando na reta numérica, pulando para a frente ou para trás. No fim, aprende a ler um probleminha e decidir: a conta é de mais ou de menos?",
@@ -79,7 +79,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "contas-grandes", nome: "Contas Grandes", materia: "Matemática", ano: "4º ano", idade: [9, 10],
-    titulo: "Jogo de multiplicação e divisão online grátis · contas com números maiores para o 4º ano",
+    titulo: "Jogo de multiplicação e divisão online grátis: 4º ano",
     descricao: "Jogo grátis de multiplicação e divisão para o 4º ano: a conta vira retângulo em 3D, separe em dezenas e unidades (23 × 4 = 80 + 12), divida em pedaços e encaixote na fábrica. BNCC EF04MA06 e EF04MA07.",
     apostila: "contas-grandes-sem-medo", trilha: "/trilhas/matematica/4-ano#tema-1",
     intro: "No 4º ano as contas crescem, e o segredo é separar em pedaços. Neste Laboratório a multiplicação vira um retângulo de quadradinhos em 3D: 23 × 4 é cortado em 20 × 4 e 3 × 4, e a criança calcula cada parte antes de juntar. A divisão usa o mesmo retângulo, ao contrário. Depois ela encaixota pedidos numa fábrica, descobrindo quantas caixas ficam cheias e quanto sobra, e resolve problemas de excursão, figurinhas e compras.",
@@ -93,7 +93,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "metade-e-dois-quartos", nome: "Metade é Dois Quartos", materia: "Matemática", ano: "4º ano", idade: [9, 10],
-    titulo: "Jogo de frações equivalentes online grátis · comparar e ordenar frações no 4º ano",
+    titulo: "Jogo de frações equivalentes online grátis: 4º ano",
     descricao: "Jogo grátis de frações equivalentes para o 4º ano: corte de novo a barra em 3D e veja que 1/2 = 2/4 = 4/8, compare e ordene frações, fração de quantidade e a confeitaria de pedidos. BNCC EF04MA09.",
     apostila: "metade-e-dois-quartos", trilha: "/trilhas/matematica/4-ano#tema-2",
     intro: "Metade é a mesma coisa que dois quartos? Neste Laboratório a criança corta de novo cada pedaço de uma barra de chocolate em 3D e vê a fração mudar de nome sem mudar de tamanho: 1/2 vira 2/4 e 4/8. Aprende a achar frações equivalentes multiplicando em cima e embaixo, compara e ordena frações, calcula fração de quantidade e atende pedidos numa confeitaria em que o bolo está cortado em outras partes.",
@@ -107,7 +107,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "centavos-e-virgulas", nome: "Centavos e Vírgulas", materia: "Matemática", ano: "4º ano", idade: [9, 10],
-    titulo: "Jogo de números decimais e dinheiro online grátis · décimos, centésimos e troco no 4º ano",
+    titulo: "Jogo de números decimais online grátis para o 4º ano",
     descricao: "Jogo grátis de números decimais para o 4º ano: pinte décimos e centésimos na grade de 100 em 3D, compare decimais, some preços e monte o troco no caixa do mercadinho. BNCC EF04MA10.",
     apostila: "centavos-e-virgulas", trilha: "/trilhas/matematica/4-ano#tema-3",
     intro: "1 real tem 100 centavos, e é por aí que os números com vírgula fazem sentido. Neste Laboratório a criança pinta décimos (colunas) e centésimos (quadradinhos) numa grade de 100 em 3D, descobre que 0,5 = 0,50 e que 0,08 é bem menor que 0,8. Depois compara decimais, soma preços, calcula troco e trabalha como caixa de um mercadinho, montando o troco com notas e moedas.",
@@ -121,7 +121,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "cercas-e-quadradinhos", nome: "Cercas e Quadradinhos", materia: "Matemática", ano: "4º ano", idade: [9, 10],
-    titulo: "Jogo de área e perímetro online grátis · malha quadriculada para o 4º ano",
+    titulo: "Jogo de área e perímetro online grátis para o 4º ano",
     descricao: "Jogo grátis de área e perímetro para o 4º ano: monte canteiros na malha quadriculada, veja a cerca em 3D, descubra figuras com a mesma área e perímetros diferentes e ajude o jardineiro. BNCC EF04MA20 e EF04MA21.",
     apostila: "cercas-e-quadradinhos", trilha: "/trilhas/matematica/4-ano#tema-4",
     intro: "Área é o que cobre; perímetro é o que contorna. Neste Laboratório a criança monta canteiros tocando nos quadradinhos de uma malha e vê, num jardim em 3D, a grama (área) e a cerca (perímetro) aparecerem. Descobre que duas figuras com a mesma área podem ter perímetros diferentes, calcula área e perímetro de retângulos e ajuda um jardineiro a cercar e plantar canteiros.",
@@ -135,7 +135,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "cantos-espelhos-e-caminhos", nome: "Cantos, Espelhos e Caminhos", materia: "Matemática", ano: "4º ano", idade: [9, 10],
-    titulo: "Jogo de ângulos, simetria e localização online grátis · malha e direções no 4º ano",
+    titulo: "Jogo de ângulos e simetria online grátis para o 4º ano",
     descricao: "Jogo grátis de geometria para o 4º ano: ache ângulos retos, complete figuras simétricas no espelho, programe um robô na malha com direita e esquerda e encontre o tesouro no mapa. BNCC EF04MA16, EF04MA18 e EF04MA19.",
     apostila: "cantos-espelhos-e-caminhos", trilha: "/trilhas/matematica/4-ano#tema-5",
     intro: "O canto da folha é um ângulo reto, a dobra da borboleta é um eixo de simetria e virar à direita depende para onde você olha. Neste Laboratório a criança acha ângulos retos, completa figuras simétricas diante de um espelho em 3D, programa um robô numa malha com frente, direita e esquerda e caça tesouros em mapas com árvores no caminho. Também localiza casas por letra e número e reconhece ruas paralelas e perpendiculares.",
@@ -149,7 +149,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "formas-e-padroes", nome: "Formas e Padrões", materia: "Matemática", ano: "Alfabetização (1º ano)", idade: [5, 7],
-    titulo: "Jogo de formas geométricas online grátis · círculo, quadrado, triângulo, retângulo e sequências para o 1º ano",
+    titulo: "Jogo de formas geométricas online grátis para o 1º ano",
     descricao: "Jogo grátis de formas geométricas e padrões para o 1º ano: desenhe triângulos e quadrados na malha de pontos, veja as formas em 3D, conte lados e pontas, diferencie quadrado e retângulo e continue o colar de contas. Com voz. BNCC EF01MA10 e EF01MA14.",
     apostila: "formas-e-padroes", trilha: "/trilhas/matematica/1-ano#tema-4",
     intro: "Reconhecer uma forma é perceber os lados e as pontas, e não a posição em que ela está. Neste Laboratório a criança desenha triângulos, quadrados e retângulos tocando nos pontos de uma malha e vê a forma que fez aparecer numa mesa 3D. Descobre que o quadrado de ponta continua quadrado e que o triângulo de ponta-cabeça continua triângulo. Depois monta colares de contas seguindo padrões cada vez mais difíceis e procura formas no relógio, no sanduíche, na porta e na calçada.",
@@ -163,7 +163,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "divide-ai", nome: "Divide Aí!", materia: "Matemática", ano: "3º ano", idade: [8, 9],
-    titulo: "Jogo de divisão online grátis para o 3º ano · repartir e agrupar",
+    titulo: "Jogo de divisão online grátis para o 3º ano",
     descricao: "Jogo grátis de divisão para o 3º ano: reparta biscoitos nos pratos em 3D, encha as vans do passeio, descubra o resto e enfrente o chefão. Modo sozinho e modo família. BNCC EF03MA08.",
     apostila: "divide-ai", trilha: "/trilhas/matematica/3-ano#tema-2",
     intro: "Dividir tem dois sentidos que a criança precisa conhecer: repartir igualmente (quanto fica para cada um?) e agrupar (quantos grupos dá para formar?). Neste Laboratório ela reparte biscoitos nos pratos em 3D, descobre o que sobra e decide quantas vans a escola precisa chamar para o passeio, onde o resto faz toda a diferença.",
@@ -177,7 +177,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "pedaco-por-pedaco", nome: "Pedaço por Pedaço", materia: "Matemática", ano: "3º ano", idade: [8, 9],
-    titulo: "Jogo de frações online grátis · metade, terço e quarto para o 3º ano",
+    titulo: "Jogo de frações online grátis: metade, terço e quarto",
     descricao: "Jogo grátis de frações: corte pizza e chocolate em partes iguais em 3D, monte pedidos na pizzaria, compare pedaços e use meia dúzia, meia hora e meio litro. BNCC EF03MA09.",
     apostila: "pedaco-por-pedaco", trilha: "/trilhas/matematica/3-ano#tema-5",
     intro: "Fração começa com uma ideia simples: partes iguais. Neste Laboratório a criança corta uma pizza ou uma barra de chocolate em 3D, coloca pedaços no prato e vê a fração se formar. Na pizzaria, monta pedidos como \"três quartos da pizza\" e descobre que 2/4 é o mesmo tanto que a metade.",
@@ -191,7 +191,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "detetives-de-dados", nome: "Detetives de Dados", materia: "Matemática", ano: "3º ano", idade: [8, 9],
-    titulo: "Jogo de tabelas e gráficos online grátis para o 3º ano · pesquisa e gráfico de barras",
+    titulo: "Jogo de tabelas e gráficos online grátis para o 3º ano",
     descricao: "Jogo grátis de estatística para o 3º ano: faça uma pesquisa, marque votos com risquinhos, veja o gráfico de barras crescer, leia pictogramas e tabelas de dupla entrada. BNCC EF03MA26, EF03MA27 e EF03MA28.",
     apostila: "detetives-de-dados", trilha: "/trilhas/matematica/3-ano#tema-4",
     intro: "Tabelas e gráficos aparecem no jornal, na escola e no supermercado. Neste Laboratório a criança faz uma pesquisa de verdade, marca os votos com risquinhos de 5 em 5, monta a tabela e vê o gráfico de barras crescer quadradinho por quadradinho. Depois monta o mural da cantina e decide qual lanche comprar.",
@@ -205,7 +205,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "medir-o-mundo", nome: "Medir o Mundo", materia: "Matemática", ano: "3º ano", idade: [8, 9],
-    titulo: "Jogo de medidas online grátis · comprimento, massa e capacidade para o 3º ano",
+    titulo: "Jogo de medidas online grátis: metro, quilo e litro",
     descricao: "Jogo grátis de medidas para o 3º ano: régua, balança e jarra em 3D, metro e centímetro, quilo e grama, litro e mililitro, receita da vovó e estimativas. BNCC EF03MA19 e EF03MA20.",
     apostila: "medir-o-mundo", trilha: "/trilhas/matematica/3-ano#tema-3",
     intro: "Medir é comparar com uma unidade. Neste Laboratório a criança usa régua, balança e jarra em 3D, aprende quando usar metro, quilo ou litro, faz a receita da vovó medindo leite e farinha e treina estimar antes de medir.",
@@ -219,7 +219,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "olhar-o-ceu", nome: "Olhar o Céu", materia: "Ciências", ano: "3º ano", idade: [8, 9],
-    titulo: "Jogo de astronomia para crianças online grátis · dia e noite, fases da Lua e estrelas (3º ano)",
+    titulo: "Jogo de astronomia para crianças online grátis: 3º ano",
     descricao: "Jogo grátis de ciências para o 3º ano: gire a Terra e veja o dia e a noite, mude as fases da Lua, use um relógio de sol em 3D e ache o Cruzeiro do Sul num céu noturno de planetário. BNCC EF03CI08.",
     apostila: "olhar-o-ceu", trilha: "/trilhas/ciencias/3-ano#tema-4",
     intro: "Por que existe dia e noite? Por que a Lua muda de forma? Neste Laboratório a criança gira a Terra em 3D, acompanha as fases da Lua, usa a sombra de um cabo de vassoura como relógio de sol e explora um céu noturno de planetário para achar o Cruzeiro do Sul e as Três Marias.",
@@ -233,7 +233,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "nomear-e-descrever", nome: "Nomear e Descrever", materia: "Português", ano: "3º ano", idade: [8, 9],
-    titulo: "Jogo de substantivo e adjetivo online grátis para o 3º ano · concordância",
+    titulo: "Jogo de substantivo e adjetivo online grátis: 3º ano",
     descricao: "Jogo grátis de substantivos e adjetivos: monte personagens 3D com palavras e veja cada adjetivo mudar o monstro, a coruja ou o robô, com concordância de gênero e número. Inclui comum e próprio e achados e perdidos.",
     apostila: "nomear-e-descrever", trilha: "/trilhas/portugues/3-ano#tema-5",
     intro: "O substantivo dá o nome; o adjetivo dá o jeito. Neste Laboratório a criança monta personagens numa fábrica em 3D: escolhe o substantivo (monstro, coruja, robô), a quantidade e os adjetivos (grande, azul, peludo, bravo), e vê o personagem mudar a cada palavra, com a concordância certinha: \"duas corujas peludas e bravas\".",
@@ -247,7 +247,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "textos-do-dia-a-dia", nome: "Textos do Dia a Dia", materia: "Português", ano: "4º ano", idade: [9, 10],
-    titulo: "Jogo de gêneros textuais online grátis · notícia, carta e receita para o 4º ano",
+    titulo: "Jogo de gêneros textuais online grátis para o 4º ano",
     descricao: "Jogo grátis de gêneros textuais para o 4º ano: monte notícia, carta e receita parte por parte numa mesa 3D, separe trechos no correio da escola e treine fato e opinião e linguagem formal e informal. BNCC EF04LP10, EF04LP13 e EF04LP14.",
     apostila: "textos-do-dia-a-dia", trilha: "/trilhas/portugues/4-ano#tema-1",
     intro: "Cada texto tem um jeito e uma função: a notícia informa, a carta conversa, a receita ensina. Neste Laboratório a criança monta uma notícia, uma carta e uma receita parte por parte numa prancheta em 3D (manchete, lide, saudação, despedida, ingredientes, modo de preparo) e depois separa trechos no correio da escola.",
@@ -261,7 +261,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "escrever-o-nome", nome: "Escrever o Nome", materia: "Português", ano: "Alfabetização (1º ano)", idade: [5, 7],
-    titulo: "Jogo para escrever o próprio nome online grátis · primeiras palavras na alfabetização",
+    titulo: "Jogo para escrever o próprio nome online grátis",
     descricao: "Jogo grátis para a criança aprender a escrever o próprio nome: monte crachás letra por letra no trem 3D, descubra a primeira e a última letra, conte as letras e compare nomes. Com voz. BNCC EF01LP02 e EF01LP13.",
     apostila: "escrever-o-nome", trilha: "/trilhas/portugues/1-ano#tema-3",
     intro: "O nome é a primeira palavra que a criança aprende a escrever de verdade. Neste Laboratório ela monta crachás da turma letra por letra e vê cada letra virar um vagão do trem em 3D, descobre com que letra cada nome começa e termina, conta as letras, encontra nomes e palavras que começam igual e lê listas, etiquetas e bilhetes. Tudo tem voz, então dá para brincar mesmo antes de ler sozinho.",
@@ -275,7 +275,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "ler-o-que-eu-sei", nome: "Ler o que Eu Sei", materia: "Português", ano: "Alfabetização (1º ano)", idade: [5, 7],
-    titulo: "Jogo de primeiras leituras online grátis · parlendas, cantigas e listas na alfabetização",
+    titulo: "Jogo de primeiras leituras online grátis: alfabetização",
     descricao: "Jogo grátis de primeiras leituras: a criança acha as palavras de parlendas e cantigas que sabe de cor num trem 3D, usa a primeira letra, o tamanho e as rimas como pistas e lê listas e placas. Com voz. BNCC EF12LP01 e EF01LP16.",
     apostila: "ler-o-que-eu-sei", trilha: "/trilhas/portugues/1-ano#tema-4",
     intro: "A criança já sabe de cor muitas parlendas e cantigas. Neste Laboratório ela usa isso para descobrir onde está escrito o que ela fala: cada palavra de um verso viaja num vagão do trem em 3D, e ela acha as palavras pela primeira letra, pelo tamanho e pelas rimas. Depois lê listas, placas, convites e embalagens. Tudo tem voz.",
@@ -289,7 +289,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "meu-corpo-meus-sentidos", nome: "Meu Corpo, Meus Sentidos", materia: "Ciências", ano: "Alfabetização (1º ano)", idade: [5, 7],
-    titulo: "Jogo dos cinco sentidos online grátis · corpo humano para a alfabetização",
+    titulo: "Jogo dos cinco sentidos online grátis para o 1º ano",
     descricao: "Jogo grátis de ciências para o 1º ano: a criança descobre os cinco sentidos numa mesa 3D, faz a caixa misteriosa, reconhece as partes do corpo e para que servem e brinca na feira dos sentidos. Com voz. BNCC EF01CI02 e EF01CI04.",
     apostila: "meu-corpo-meus-sentidos", trilha: "/trilhas/ciencias/1-ano#tema-1",
     intro: "Com o corpo a gente vê, ouve, toca, cheira e prova o mundo. Neste Laboratório a criança faz pequenas experiências, como a caixa misteriosa e o cheiro do pão, e vê numa mesa em 3D qual sentido trabalhou. Depois reconhece as partes do corpo e para que servem, separa coisas na feira dos sentidos e conhece jeitos diferentes de perceber o mundo, como o braile e a Libras. Tudo tem voz.",
@@ -303,7 +303,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "maos-limpas-dentes-fortes", nome: "Mãos Limpas, Dentes Fortes", materia: "Ciências", ano: "Alfabetização (1º ano)", idade: [5, 7],
-    titulo: "Jogo de higiene e saúde online grátis · lavar as mãos e escovar os dentes (1º ano)",
+    titulo: "Jogo de higiene e saúde online grátis para o 1º ano",
     descricao: "Jogo grátis de higiene para o 1º ano: a criança lava as mãos passo a passo, cuida dos dentes, aprende a espirrar no cotovelo e escolhe hábitos saudáveis numa casa em 3D. Sem susto e sem culpa. Com voz. BNCC EF01CI03.",
     apostila: "maos-limpas-dentes-fortes", trilha: "/trilhas/ciencias/1-ano#tema-2",
     intro: "Existem micróbios pequenos demais para ver, e por isso lavamos as mãos, escovamos os dentes e tomamos banho. Neste Laboratório a criança faz cada cuidado passo a passo, vê numa mesa em 3D os objetos que usa, descobre as horas certas de lavar as mãos e escolhe os hábitos que fazem bem: comer comida de verdade, beber água, dormir, brincar, tomar vacina e espirrar no cotovelo. Tudo sem susto e com voz.",
@@ -317,7 +317,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "de-que-e-feito", nome: "De Que É Feito?", materia: "Ciências", ano: "Alfabetização (1º ano)", idade: [5, 7],
-    titulo: "Jogo dos materiais online grátis · madeira, metal, plástico, flutua ou afunda (1º ano)",
+    titulo: "Jogo dos materiais online grátis: madeira, metal, plástico",
     descricao: "Jogo grátis de ciências para o 1º ano: a criança separa objetos de madeira, metal, plástico, vidro, tecido e papel, testa o que flutua e o que o ímã atrai e arruma um armário em 3D. Com voz. BNCC EF01CI01.",
     apostila: "de-que-e-feito", trilha: "/trilhas/ciencias/1-ano#tema-3",
     intro: "Tudo o que existe é feito de algum material. Neste Laboratório a criança aprende a diferença entre objeto e material, separa coisas de madeira, metal, plástico, vidro, tecido e papel, faz palpites e testes na bacia de água e com o ímã e escolhe o material certo para cada uso, numa bancada em 3D. Também pensa em como separar o lixo para reciclar. Tudo tem voz.",
@@ -331,7 +331,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "de-dia-e-de-noite", nome: "De Dia e de Noite", materia: "Ciências", ano: "Alfabetização (1º ano)", idade: [5, 7],
-    titulo: "Jogo de dia e noite online grátis · o Sol, as sombras e a Lua para a alfabetização",
+    titulo: "Jogo de dia e noite online grátis para o 1º ano",
     descricao: "Jogo grátis de ciências para o 1º ano: a criança gira a Terra em 3D para ver o dia e a noite, olha a sombra mudar no quintal, acompanha as formas da Lua e separa bichos noturnos. Com voz. BNCC EF01CI05 e EF01CI06.",
     apostila: "de-dia-e-de-noite", trilha: "/trilhas/ciencias/1-ano#tema-4",
     intro: "Por que existe a noite? Neste Laboratório a criança gira a Terra em 3D e vê o lado virado para o Sol ficar claro, observa a sombra de um cabo de vassoura mudar de tamanho de manhã, ao meio-dia e à tarde, acompanha as formas da Lua e descobre quais bichos saem à noite. Também organiza o tempo: manhã, tarde, noite e os dias da semana. Tudo tem voz.",
@@ -345,7 +345,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "ontem-hoje-e-amanha", nome: "Ontem, Hoje e Amanhã", materia: "Português", ano: "4º ano", idade: [9, 10],
-    titulo: "Jogo de verbos e tempos verbais online grátis · passado, presente e futuro (4º ano)",
+    titulo: "Jogo de verbos online grátis: passado, presente e futuro",
     descricao: "Jogo grátis de verbos para o 4º ano: a frase anda num trem 3D e o verbo muda de tempo, infinitivo e grupos -AR, -ER e -IR, concordância e o truque do -AM e -ÃO. BNCC EF04LP06.",
     apostila: "ontem-hoje-e-amanha", trilha: "/trilhas/portugues/4-ano#tema-2",
     intro: "O verbo é o coração da frase. Neste Laboratório cada palavra da frase viaja num vagão do trem em 3D, e a criança vê o verbo mudar de tempo (brinco, brinquei, vou brincar) e de pessoa (a menina acorda, as meninas acordam). Ela treina o infinitivo, os grupos -AR, -ER e -IR, a concordância e a diferença entre cantaram e cantarão, e caça verbos numa mesa 3D.",
@@ -359,7 +359,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "sabia-sabia-sabia", nome: "Sabia, Sábia, Sabiá", materia: "Português", ano: "4º ano", idade: [9, 10],
-    titulo: "Jogo de acentuação e sílaba tônica online grátis · oxítona, paroxítona e proparoxítona",
+    titulo: "Jogo de acentuação e sílaba tônica online grátis: 4º ano",
     descricao: "Jogo grátis de acentuação para o 4º ano: separe as sílabas no trem 3D, ache a sílaba tônica, classifique oxítona, paroxítona e proparoxítona e use agudo, circunflexo e til. BNCC EF04LP04.",
     apostila: "sabia-sabia-sabia", trilha: "/trilhas/portugues/4-ano#tema-3",
     intro: "Sabia, sábia e sabiá têm as mesmas letras, mas são três palavras: quem decide é a sílaba forte. Neste Laboratório cada sílaba vira um vagão do trem em 3D e a sílaba tônica ganha uma estrela. A criança classifica as palavras em oxítonas, paroxítonas e proparoxítonas, escolhe entre acento agudo, circunflexo e til e descobre que o acento pode mudar o sentido (avó e avô, e e é).",
@@ -373,7 +373,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "ler-nas-entrelinhas", nome: "Ler nas Entrelinhas", materia: "Português", ano: "4º ano", idade: [9, 10],
-    titulo: "Jogo de interpretação de texto e inferência online grátis · ler nas entrelinhas (4º ano)",
+    titulo: "Jogo de interpretação de texto online grátis: 4º ano",
     descricao: "Jogo grátis de interpretação para o 4º ano: junte pistas numa mesa de detetive em 3D para descobrir o que o texto não diz, entenda sentimentos e intenções, palavras pelo contexto e preveja o que vem depois. BNCC EF35LP04 e EF35LP05.",
     apostila: "ler-nas-entrelinhas", trilha: "/trilhas/portugues/4-ano#tema-4",
     intro: "Nem tudo o que acontece numa história está escrito. Neste Laboratório a criança lê textos curtos e coloca as pistas numa mesa de detetive em 3D: guarda-chuva pingando, tênis encharcados… estava chovendo! Ela descobre sentimentos e intenções dos personagens, o sentido de palavras pelo contexto, prevê o que vem depois e conhece as partes de um livro com capítulos.",
@@ -387,7 +387,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "quem-come-quem", nome: "Quem Come Quem?", materia: "Ciências", ano: "4º ano", idade: [9, 10],
-    titulo: "Jogo de cadeia alimentar online grátis · produtores, consumidores e decompositores (4º ano)",
+    titulo: "Jogo de cadeia alimentar online grátis para o 4º ano",
     descricao: "Jogo grátis de cadeia alimentar para o 4º ano: siga a energia do Sol em 3D, classifique produtores, consumidores e decompositores, acerte as setas e veja o que acontece quando um elo some. BNCC EF04CI04 e EF04CI06.",
     apostila: "quem-come-quem", trilha: "/trilhas/ciencias/4-ano#tema-1",
     intro: "A energia dos alimentos começa no Sol e entra nos seres vivos pelas plantas. Neste Laboratório a criança monta cadeias alimentares de ambientes brasileiros numa cena 3D, separa produtores, consumidores e decompositores, aprende para onde aponta a seta, descobre o papel dos fungos e bactérias na reciclagem da matéria e prevê o que acontece quando um elo da cadeia desaparece.",
@@ -401,7 +401,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "pequenos-invisiveis", nome: "Pequenos Invisíveis", materia: "Ciências", ano: "4º ano", idade: [9, 10],
-    titulo: "Jogo de microrganismos online grátis · fermentação, doenças e vacinas (4º ano)",
+    titulo: "Jogo sobre microrganismos online grátis para o 4º ano",
     descricao: "Jogo grátis de microrganismos para o 4º ano: experimento da bexiga com fermento em 3D, pão, iogurte e queijo, decomposição, como as doenças passam e como se proteger com higiene e vacinas. BNCC EF04CI07 e EF04CI08.",
     apostila: "pequenos-invisiveis", trilha: "/trilhas/ciencias/4-ano#tema-2",
     intro: "Existem seres vivos tão pequenos que só aparecem no microscópio. Neste Laboratório a criança faz em 3D o experimento da bexiga que enche com fermento, descobre como bactérias e fungos ajudam a fazer pão, iogurte e queijo e a reciclar restos, e aprende como algumas doenças passam e como se proteger lavando as mãos, cuidando da água e dos alimentos e tomando vacinas.",
@@ -415,7 +415,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "mistura-e-transforma", nome: "Mistura e Transforma", materia: "Ciências", ano: "4º ano", idade: [9, 10],
-    titulo: "Jogo de misturas e transformações online grátis · reversível ou irreversível (4º ano)",
+    titulo: "Jogo de misturas e transformações online grátis: 4º ano",
     descricao: "Jogo grátis de misturas para o 4º ano: homogênea e heterogênea, catação, filtração, decantação, evaporação e ímã, mudanças de estado e transformações reversíveis e irreversíveis numa bancada 3D. BNCC EF04CI01 a EF04CI03.",
     apostila: "mistura-e-transforma", trilha: "/trilhas/ciencias/4-ano#tema-3",
     intro: "Neste Laboratório a criança vira cientista numa bancada 3D: classifica misturas em homogêneas e heterogêneas, escolhe o jeito certo de separar cada uma (catação, peneira, filtração, decantação, evaporação e ímã), descobre o que dissolve na água, acompanha o gelo virar água e vapor e separa as transformações que voltam das que não voltam, como o bolo assado e o prego enferrujado.",
@@ -429,7 +429,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "rumo-ao-norte", nome: "Rumo ao Norte", materia: "Ciências", ano: "4º ano", idade: [9, 10],
-    titulo: "Jogo de pontos cardeais online grátis · sombra, gnômon e bússola (4º ano)",
+    titulo: "Jogo de pontos cardeais online grátis para o 4º ano",
     descricao: "Jogo grátis de pontos cardeais para o 4º ano: acompanhe o Sol e a sombra de um gnômon num quintal 3D, ache o norte, compare com a bússola e entenda rotação, translação e fases da Lua. BNCC EF04CI09 a EF04CI11.",
     apostila: "rumo-ao-norte", trilha: "/trilhas/ciencias/4-ano#tema-4",
     intro: "O Sol nasce do lado leste e se põe do lado oeste, e a sombra de uma vareta em pé gira ao longo do dia. Neste Laboratório a criança acompanha essa sombra num quintal 3D, usa o gnômon para achar os pontos cardeais e compara com a bússola. Depois entende o dia e a noite pela rotação da Terra, o ano pela translação e o mês pelas fases da Lua.",
@@ -443,7 +443,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "nascer-e-crescer", nome: "Nascer e Crescer", materia: "Ciências", ano: "3º ano", idade: [8, 9],
-    titulo: "Jogo de ciclo de vida dos animais online grátis · ovíparos, vivíparos e metamorfose (3º ano)",
+    titulo: "Jogo do ciclo de vida dos animais online grátis: 3º ano",
     descricao: "Jogo grátis de ciclo de vida para o 3º ano: nascer, crescer, reproduzir e morrer em 3D, ovíparos e vivíparos, metamorfose da borboleta e do sapo e o ciclo do mosquito da dengue. BNCC EF03CI04 e EF03CI05.",
     apostila: "nascer-e-crescer", trilha: "/trilhas/ciencias/3-ano#tema-1",
     intro: "Todo animal nasce, cresce, se reproduz e morre. Neste Laboratório a criança acompanha em 3D as fases da vida de vários animais, separa ovíparos de vivíparos, segue a metamorfose da borboleta (ovo, lagarta, pupa, adulto) e do sapo (ovo, girino, sapo) e descobre por que a água parada ajuda o mosquito da dengue a completar seu ciclo.",
@@ -457,7 +457,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "ouvir-o-mundo", nome: "Ouvir o Mundo", materia: "Ciências", ano: "3º ano", idade: [8, 9],
-    titulo: "Jogo do som online grátis · vibração, grave e agudo, forte e fraco (3º ano)",
+    titulo: "Jogo sobre o som online grátis para o 3º ano",
     descricao: "Jogo grátis sobre o som para o 3º ano: experimentos com régua, telefone de lata e xilofone de copos em 3D, grave e agudo, forte e fraco, como ouvimos e como cuidar da audição. BNCC EF03CI01 e EF03CI03.",
     apostila: "ouvir-o-mundo", trilha: "/trilhas/ciencias/3-ano#tema-2",
     intro: "Todo som nasce de uma vibração. Neste Laboratório a criança faz em 3D o experimento da régua na mesa, o telefone de lata e o xilofone de copos, descobre que o som viaja pelo ar, pela água e pelos sólidos, aprende a diferença entre grave e agudo e entre forte e fraco, acompanha o som até o cérebro e aprende a cuidar dos ouvidos.",
@@ -471,7 +471,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "terra-agua-e-ar", nome: "Terra, Água e Ar", materia: "Ciências", ano: "3º ano", idade: [8, 9],
-    titulo: "Jogo sobre o solo online grátis · arenoso, argiloso e humoso, erosão (3º ano)",
+    titulo: "Jogo sobre tipos de solo online grátis para o 3º ano",
     descricao: "Jogo grátis sobre o solo para o 3º ano: do que o solo é feito, solos arenoso, argiloso e humoso, por onde a água passa, o ar no solo, erosão e a vida no solo, com experimentos em 3D. BNCC EF03CI09 e EF03CI10.",
     apostila: "terra-agua-e-ar", trilha: "/trilhas/ciencias/3-ano#tema-3",
     intro: "O solo é uma mistura de rocha em pedacinhos, restos de seres vivos, água, ar e muita vida. Neste Laboratório a criança examina amostras de solo numa bancada 3D, compara solos arenoso, argiloso e humoso, testa por qual deles a água passa mais rápido, vê bolhas de ar saindo da terra, entende a erosão e descobre como as plantas protegem o solo.",
@@ -485,7 +485,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "maquina-viva", nome: "Máquina Viva", materia: "Ciências", ano: "5º ano", idade: [10, 11],
-    titulo: "Jogo do corpo humano online grátis · digestão, respiração e circulação (5º ano)",
+    titulo: "Jogo do corpo humano online grátis para o 5º ano",
     descricao: "Jogo grátis do corpo humano para o 5º ano: siga em 3D a viagem do alimento, do ar e do sangue, veja como os sistemas trabalham juntos e monte um prato equilibrado. BNCC EF05CI06, EF05CI07 e EF05CI08.",
     apostila: "maquina-viva", trilha: "/trilhas/ciencias/5-ano#tema-1",
     intro: "O corpo funciona como uma equipe. Neste Laboratório a criança acompanha numa cena 3D a viagem do alimento da boca ao intestino, o caminho do ar até os alvéolos e o sangue bombeado pelo coração, vê como os rins limpam o sangue e entende por que o coração acelera quando corremos. No fim, aprende a montar um prato equilibrado.",
@@ -499,7 +499,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "viagem-da-gota", nome: "Viagem da Gota", materia: "Ciências", ano: "5º ano", idade: [10, 11],
-    titulo: "Jogo do ciclo da água online grátis · evaporação, condensação e chuva (5º ano)",
+    titulo: "Jogo do ciclo da água online grátis para o 5º ano",
     descricao: "Jogo grátis do ciclo da água para o 5º ano: acompanhe em 3D uma gota que evapora, condensa e chove, faça a chuva na tigela, veja como florestas protegem rios e aprenda a usar a água com consciência. BNCC EF05CI02 a EF05CI04.",
     apostila: "viagem-da-gota", trilha: "/trilhas/ciencias/5-ano#tema-2",
     intro: "Uma gota de água nunca para de viajar. Neste Laboratório a criança segue em 3D a evaporação, a condensação que forma as nuvens e a chuva, faz o experimento da chuva na tigela, descobre que a água doce fácil de usar é pouquinha, entende como as florestas e a mata ciliar protegem os rios e aprende a economizar água em casa e na escola.",
@@ -513,7 +513,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "vizinhos-do-sol", nome: "Vizinhos do Sol", materia: "Ciências", ano: "5º ano", idade: [10, 11],
-    titulo: "Jogo do sistema solar online grátis · planetas, Lua e constelações (5º ano)",
+    titulo: "Jogo do sistema solar online grátis para o 5º ano",
     descricao: "Jogo grátis do sistema solar para o 5º ano: o Sol e os oito planetas em 3D, fases da Lua, constelações como o Cruzeiro do Sul e as Três Marias, e instrumentos como lunetas e telescópios. BNCC EF05CI10 a EF05CI13.",
     apostila: "vizinhos-do-sol", trilha: "/trilhas/ciencias/5-ano#tema-3",
     intro: "O Sol é uma estrela, e ao redor dele giram oito planetas. Neste Laboratório a criança organiza os planetas em 3D, separa rochosos e gigantes gasosos, acompanha as fases da Lua num céu 3D, descobre por que as estrelas parecem andar à noite, encontra o Cruzeiro do Sul e as Três Marias e conhece lunetas e telescópios.",
@@ -527,7 +527,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "liga-acende", nome: "Liga, Acende!", materia: "Ciências", ano: "5º ano", idade: [10, 11],
-    titulo: "Jogo de circuito elétrico online grátis · condutores e isolantes (5º ano)",
+    titulo: "Jogo de circuito elétrico online grátis para o 5º ano",
     descricao: "Jogo grátis de eletricidade para o 5º ano: monte em 3D um circuito com pilhas e lâmpada, teste condutores e isolantes de eletricidade e de calor, ímãs e regras de segurança. BNCC EF05CI01.",
     apostila: "liga-acende", trilha: "/trilhas/ciencias/5-ano#tema-4",
     intro: "Energia é o que faz as coisas acontecerem, e ela se transforma. Neste Laboratório a criança monta numa bancada 3D um circuito simples com duas pilhas AA e uma lampadinha, testa quais materiais conduzem eletricidade, compara colheres de metal e de madeira na água quente, vê o que o ímã atrai e aprende as regras de segurança com a eletricidade.",
@@ -541,7 +541,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "lixo-tem-jeito", nome: "Lixo Tem Jeito", materia: "Ciências", ano: "5º ano", idade: [10, 11],
-    titulo: "Jogo de coleta seletiva e reciclagem online grátis · os erres (5º ano)",
+    titulo: "Jogo de reciclagem e coleta seletiva online grátis",
     descricao: "Jogo grátis de sustentabilidade para o 5º ano: de onde vêm as coisas, lixão, aterro e reciclagem, reduzir, reutilizar e reciclar, cores da coleta seletiva, compostagem e descarte de pilhas, óleo e remédios. BNCC EF05CI05.",
     apostila: "lixo-tem-jeito", trilha: "/trilhas/ciencias/5-ano#tema-5",
     intro: "Tudo o que usamos vem da natureza, e tudo o que jogamos fora vai para algum lugar. Neste Laboratório a criança acompanha em 3D a viagem do lixo, compara lixão, aterro sanitário e reciclagem, pratica os erres (reduzir, reutilizar, reciclar), separa resíduos nas cores da coleta seletiva e aprende onde descartar pilhas, óleo de cozinha e remédios.",
@@ -555,7 +555,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "quem-mora-aqui", nome: "Quem Mora Aqui?", materia: "Ciências", ano: "2º ano", idade: [7, 8],
-    titulo: "Jogo de seres vivos e ambientes online grátis · vivo ou não vivo (2º ano)",
+    titulo: "Jogo de seres vivos e ambientes online grátis: 2º ano",
     descricao: "Jogo grátis de seres vivos para o 2º ano: safári no quintal em 3D, vivo ou não vivo, do que todo ser vivo precisa, ambientes do Brasil e como os seres vivos dependem uns dos outros. BNCC EF02CI04 e EF02CI05.",
     apostila: "quem-mora-aqui", trilha: "/trilhas/ciencias/2-ano#tema-1",
     intro: "Neste Laboratório a criança faz um safári no quintal em 3D, separa os seres vivos dos elementos não vivos, descobre do que todo ser vivo precisa (água, alimento, ar, abrigo e luz para as plantas), conhece ambientes como a mata, o mar, o mangue e a caatinga e percebe que os seres vivos dependem uns dos outros.",
@@ -569,7 +569,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "da-semente-a-flor", nome: "Da Semente à Flor", materia: "Ciências", ano: "2º ano", idade: [7, 8],
-    titulo: "Jogo das partes da planta online grátis · raiz, caule, folha, flor e fruto (2º ano)",
+    titulo: "Jogo das partes da planta online grátis para o 2º ano",
     descricao: "Jogo grátis das partes da planta para o 2º ano: raiz, caule, folha, flor, fruto e semente em 3D, germinação do feijão no algodão, água e luz para as plantas e as partes das plantas que comemos. BNCC EF02CI05 e EF02CI06.",
     apostila: "da-semente-a-flor", trilha: "/trilhas/ciencias/2-ano#tema-2",
     intro: "Neste Laboratório a criança conhece o pé de feijão em 3D, parte por parte: a raiz que segura e absorve água, o caule que sustenta, a folha que fabrica o alimento com a luz, a flor que vira fruto e a semente que vira nova planta. Faz o experimento do feijão no algodão, compara plantas na luz e no escuro e descobre que comemos raízes, caules, folhas, flores, frutos e sementes.",
@@ -583,7 +583,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "brincando-com-a-sombra", nome: "Brincando com a Sombra", materia: "Ciências", ano: "2º ano", idade: [7, 8],
-    titulo: "Jogo de luz e sombra online grátis · sombra ao longo do dia (2º ano)",
+    titulo: "Jogo de luz e sombra online grátis para o 2º ano",
     descricao: "Jogo grátis de luz e sombra para o 2º ano: fontes de luz, transparente, translúcido e opaco, a sombra de um cabo de vassoura num quintal 3D ao longo do dia, o Sol que aquece e os cuidados com o Sol. BNCC EF02CI07 e EF02CI08.",
     apostila: "brincando-com-a-sombra", trilha: "/trilhas/ciencias/2-ano#tema-3",
     intro: "Neste Laboratório a criança acende a lanterna, separa fontes de luz naturais e artificiais, testa quais materiais deixam a luz passar e acompanha num quintal 3D a sombra de um cabo de vassoura de manhã, ao meio-dia e à tarde. Depois compara camisetas claras e escuras ao Sol e aprende a se proteger do Sol forte.",
@@ -597,7 +597,7 @@ export const VIVAS_SEO: VivaSeo[] = [
   },
   {
     slug: "pelo-pena-ou-escama", nome: "Pelo, Pena ou Escama", materia: "Ciências", ano: "2º ano", idade: [7, 8],
-    titulo: "Jogo de classificação dos animais online grátis · mamíferos, aves, peixes (2º ano)",
+    titulo: "Jogo de classificação dos animais online grátis: 2º ano",
     descricao: "Jogo grátis de classificação dos animais para o 2º ano: pelo, pena, escama, casco e pele lisa, mamíferos, aves, peixes, répteis e anfíbios, as pegadinhas da baleia, do morcego e do pinguim, insetos e aranhas. BNCC EF02CI04.",
     apostila: "pelo-pena-ou-escama", trilha: "/trilhas/ciencias/2-ano#tema-4",
     intro: "Neste Laboratório a criança passeia por um zoológico em 3D e classifica os animais pelo que cobre o corpo, pelo jeito de se mover, pelo que comem e pelo jeito de nascer. Conhece mamíferos, aves, peixes, répteis e anfíbios, desvenda as pegadinhas da baleia, do morcego e do pinguim, conta as pernas de insetos e aranhas e separa animais domésticos de silvestres.",

@@ -6,7 +6,7 @@ const artigo: Artigo = {
   tema: "trocas",
   emoji: "🪞",
   pergunta: "Meu filho confunde b e d. É normal?",
-  titulo: "Meu filho confunde b e d (e p e q) ou escreve espelhado: é normal? Como ajudar",
+  titulo: "Meu filho confunde b e d ou escreve espelhado: é normal?",
   descricao: "Por que a criança confunde b e d, p e q, e escreve letras e números espelhados, até quando é normal, como isso é diferente de trocar T por D e truques simples para ajudar em casa.",
   resposta: "Na maioria das vezes, é normal. Confundir b e d, p e q, ou escrever letras e números espelhados é comum enquanto a criança aprende a ler e costuma diminuir até por volta dos 8 anos. Acontece porque o cérebro trata imagens espelhadas como iguais; a leitura ensina a separar. Truques com o corpo, uma letra de cada vez e muita leitura ajudam.",
   explicacao: [

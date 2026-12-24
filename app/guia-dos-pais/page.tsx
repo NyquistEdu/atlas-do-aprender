@@ -5,7 +5,7 @@ import { AUTORA, AUTORA_DESC, TEMAS_GUIA } from "@/lib/guia/tipos";
 import { jsonLd, url } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Guia dos Pais: dúvidas sobre alfabetização, leitura, matemática e estudo em casa",
+  title: "Guia dos Pais: alfabetização, leitura e estudo em casa",
   description: "Respostas de uma professora às dúvidas mais comuns das famílias: alfabetização, fluência leitora, troca de letras, o que a criança aprende em cada ano, rotina de estudos e férias. Com testes gratuitos, atividades para fazer em casa e referências.",
   alternates: { canonical: "/guia-dos-pais" },
 };

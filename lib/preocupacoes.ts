@@ -91,7 +91,7 @@ export const PREOCUPACOES: Preocupacao[] = [
   {
     slug: "nao-junta-silabas",
     frase: "Meu filho não junta as sílabas",
-    titulo: "Meu filho não consegue juntar as sílabas: como ajudar a começar a ler",
+    titulo: "Meu filho não consegue juntar as sílabas: como ajudar",
     descricao: "A criança conhece as letras mas não consegue juntar e ler: o papel da consciência fonológica, como identificar e atividades para fazer em casa, com teste e materiais gratuitos.",
     emoji: "🧩",
     resposta: "Quando a criança conhece as letras mas não junta as sílabas, geralmente ainda falta consciência fonológica: perceber que as palavras são feitas de pedaços e de sons. Brincadeiras só com a voz (palmas nas sílabas, rimas, o som do começo) e o ensino do som de cada letra, e não só do nome, preparam a leitura.",
@@ -120,7 +120,7 @@ export const PREOCUPACOES: Preocupacao[] = [
   {
     slug: "le-mas-nao-entende",
     frase: "Meu filho lê, mas não entende",
-    titulo: "Meu filho lê, mas não entende o que leu: como trabalhar a compreensão",
+    titulo: "Meu filho lê, mas não entende o que leu: como ajudar",
     descricao: "A criança lê em voz alta, mas não sabe contar o que leu: por que acontece, como identificar e estratégias de compreensão leitora para usar em casa.",
     emoji: "🤔",
     resposta: "Ler em voz alta não garante entender. Às vezes a leitura ainda consome toda a atenção; outras vezes falta vocabulário ou o hábito de pensar sobre o texto. Conversar antes, durante e depois da leitura e trabalhar as palavras novas ajudam muito.",
@@ -149,7 +149,7 @@ export const PREOCUPACOES: Preocupacao[] = [
   {
     slug: "nao-sabe-as-letras",
     frase: "Meu filho ainda não sabe as letras",
-    titulo: "Meu filho ainda não conhece as letras: como ensinar o alfabeto em casa",
+    titulo: "Meu filho não conhece as letras: como ensinar o alfabeto",
     descricao: "Como ensinar as letras e o som de cada uma em casa, com brincadeiras de 15 minutos, teste de consciência fonológica e materiais para imprimir.",
     emoji: "🔤",
     resposta: "Comece pelas letras do nome da criança e ensine o som junto com a letra (M faz /mmm/). Poucas letras por semana, com repetição e brincadeiras, funcionam melhor do que decorar o alfabeto em ordem.",
@@ -208,7 +208,7 @@ export const PREOCUPACOES: Preocupacao[] = [
   {
     slug: "escrever-o-nome",
     frase: "Meu filho não sabe escrever o próprio nome",
-    titulo: "Como ensinar a criança a escrever o próprio nome: atividades para fazer em casa",
+    titulo: "Como ensinar a criança a escrever o próprio nome em casa",
     descricao: "Atividades simples para a criança aprender a escrever o próprio nome sem copiar: letras do nome, ordem, traçado e jogos com crachá. Com teste gratuito e apostila para imprimir.",
     emoji: "✍️",
     resposta: "Aprender a escrever o nome sem copiar passa por três passos: conhecer as letras do nome, colocá-las na ordem certa e traçar cada uma. Crachá com o nome, letras móveis e traçado na areia antes do lápis ajudam em cada etapa.",

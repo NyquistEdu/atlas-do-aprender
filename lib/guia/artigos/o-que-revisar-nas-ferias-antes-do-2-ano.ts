@@ -6,7 +6,7 @@ const artigo: Artigo = {
   tema: "ferias",
   emoji: "🔤",
   pergunta: "O que revisar nas férias antes do 2º ano?",
-  titulo: "O que revisar nas férias antes do 2º ano: leitura, escrita e números",
+  titulo: "O que revisar nas férias antes do 2º ano: leitura e números",
   descricao: "As habilidades do 1º ano que mais pesam no 2º, um teste rápido para fazer em casa e uma rotina de 15 minutos por dia para revisar nas férias, sem adiantar conteúdo.",
   resposta: "Antes do 2º ano, revise o que sustenta a alfabetização e os primeiros cálculos: os sons das letras, a leitura de sílabas e palavras simples, a escrita do próprio nome e de palavras do dia a dia, a contagem até 100 e somas e subtrações pequenas com objetos. Quinze minutos por dia, com leitura em voz alta e brincadeiras, bastam. Pela BNCC, a alfabetização se completa até o fim do 2º ano: o objetivo das férias é firmar a base, e não adiantar conteúdo.",
   explicacao: [
