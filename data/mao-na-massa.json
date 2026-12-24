@@ -553,46 +553,50 @@
  {
   "slug": "mao-robotica-de-papelao",
   "n": "Mão robótica de papelão",
-  "sub": "Recorte o contorno da sua mão e faça os dedos dobrarem puxando fios, como tendões.",
+  "sub": "Monte uma mão de papelão e faça cada dedo dobrar ao puxar seu barbante.",
   "est": "inv",
   "a": "cie",
   "y": "3",
   "idade": "7 a 11 anos",
   "tm": "1 hora",
   "nivel": 2,
-  "adulto": "Recorta o papelão (passo 1)",
+  "adulto": "Recorta o papelão e os canudos",
   "sujeira": "Pouca",
   "ideia": "Tendões e articulações",
   "mat": [
-   "1 pedaço de papelão de uns 25 × 25 cm",
-   "Lápis e régua",
-   "Tesoura",
-   "3 canudos cortados em pedacinhos de 2 cm",
-   "5 barbantes de 40 cm",
-   "Fita adesiva"
+   "1 pedaço de papelão firme e fácil de vincar, de cerca de 25 × 25 cm",
+   "Lápis, régua e tesoura para o adulto",
+   "3 canudos e fita adesiva",
+   "5 pedaços de barbante fino, de cerca de 40 cm cada",
+   "Objetos leves para testar, como bolinha de papel e copo vazio"
   ],
   "comprar": "",
-  "palpite": "Se você puxar o barbante do dedo indicador, só ele vai dobrar ou todos juntos?",
+  "palpite": "Se você puxar apenas o fio do indicador, quais dedos vão dobrar?",
   "st": [
-   "Contorne a sua mão aberta no papelão, com o pulso comprido, e recorte.",
-   "Em cada dedo, marque com a régua as linhas onde o seu dedo dobra. Vinque essas linhas dobrando o papelão para a frente.",
-   "Cole pedacinhos de canudo com fita em cada parte do dedo, entre as dobras, e alguns no pulso, todos em fila.",
-   "Passe um barbante por cada fileira de canudos e prenda a ponta dele na ponta do dedo com fita.",
-   "Puxe os barbantes no pulso, um de cada vez e depois juntos, e veja os dedos dobrarem."
+   "Abra a mão no papelão e contorne os cinco dedos. Prolongue o pulso alguns centímetros. Peça a um adulto para recortar o molde.",
+   "Marque duas linhas nos quatro dedos longos e uma no polegar. Dobre de leve cada linha para o lado que vai receber os canudos e abra a mão de novo.",
+   "Peça ao adulto para cortar pedaços de canudo de 1 a 2 cm. Cole um em cada parte de cada dedo e um no pulso para cada fio. Deixe as dobras livres e alinhe cada fileira.",
+   "Use um barbante por dedo. Passe o fio pelos canudos, do pulso até a ponta. Prenda uma ponta do fio com fita na ponta do dedo e deixe a outra livre no pulso.",
+   "Segure a palma de papelão e puxe de leve um fio por vez. Solte o fio e abra o dedo com a outra mão se precisar. Depois, puxe dois fios juntos e observe."
   ],
   "ad": [
-   1
+   1,
+   3
   ],
-  "como": "Na sua mão, os músculos ficam no braço e puxam os dedos por cordões chamados tendões. O barbante faz o papel do tendão e os canudos guiam o caminho. As dobras são as articulações. Muitas mãos robóticas funcionam assim.",
-  "turbine": "Tente pegar um copo de plástico com a mão robótica. O que você precisa mudar para ela segurar firme? Que tal colar fita dupla face nas pontas dos dedos?",
-  "seg": "O papelão grosso é difícil de cortar: o adulto recorta. Use tesoura sem ponta para os pedacinhos de canudo.",
-  "dica": "Vinque bem as dobras antes de colar os canudos. Dedo duro não quer dobrar!",
-  "foto": "mão de papelão recortada com pedacinhos de canudo colados nos dedos e barbantes saindo pelo pulso, dois dedos dobrados enquanto uma criança puxa os fios",
+  "como": "Quando você puxa um barbante, ele faz força na ponta do dedo e o papelão dobra nos vincos. O fio representa um tendão. Na mão de verdade, tendões transmitem a força dos músculos, e os dedos se dobram nas articulações.",
+  "turbine": "Tente segurar uma bolinha de papel ou um copo vazio. Antes de mudar o projeto, registre o que aconteceu. Ajuste uma dobra ou o alinhamento de um canudo e repita o mesmo teste.",
+  "seg": "O adulto recorta o papelão e os canudos. Faça os testes sobre uma mesa e use apenas objetos leves.",
+  "dica": "Se o fio travar, confira se a fita cobriu a boca de algum canudo. Se o dedo estiver duro, reforce o vinco com cuidado.",
+  "foto": "mão recortada de papelão com pedaços de canudo sobre os dedos e barbantes que saem pelo pulso",
   "temas": [
    "cie5-1",
    "cie1-1"
   ],
-  "seo": "Como fazer uma mão robótica de papelão com canudos e barbante"
+  "seo": "Como fazer uma mão robótica de papelão com canudos e barbante",
+  "fotoAlt": "Mão recortada de papelão com pedaços de canudo sobre os dedos e barbantes que saem pelo pulso",
+  "guiaPdf": "/mao-na-massa/mao-robotica-de-papelao.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seoDesc": "Monte uma mão robótica de papelão com canudos e barbante. Veja como funcionam tendões e articulações e baixe o guia ilustrado gratuito."
  },
  {
   "slug": "hovercraft-de-cd",
