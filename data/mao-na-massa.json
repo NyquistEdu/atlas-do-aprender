@@ -2388,43 +2388,48 @@
  {
   "slug": "ciclo-da-agua-no-saco",
   "n": "Ciclo da água no saco",
-  "sub": "Prenda um saquinho na janela e veja nuvem e chuva acontecerem lá dentro.",
+  "sub": "Monte um modelo do ciclo da água na janela e acompanhe onde as gotinhas aparecem.",
   "est": "lab",
   "a": "cie",
   "y": "5",
   "idade": "8 a 11 anos",
   "tm": "2 dias",
   "nivel": 1,
-  "adulto": "Por perto",
+  "adulto": "Prende o saquinho na janela",
   "sujeira": "Pouca",
   "ideia": "Evaporação e condensação",
   "mat": [
-   "Saco plástico com fecho (tipo zip)",
-   "Água com 2 gotas de corante azul",
-   "Fita adesiva",
-   "Canetinha permanente",
-   "Janela que pegue sol"
+   "1 saquinho transparente com fecho tipo zip",
+   "Meio copo de água e 1 ou 2 gotas de corante azul (opcional)",
+   "Canetinha permanente e fita adesiva",
+   "Uma janela que receba sol, com o vidro seco",
+   "Lápis para preencher a ficha de observação"
   ],
   "comprar": "",
-  "palpite": "A água está toda embaixo. Depois de algumas horas no sol, vai aparecer água no alto do saco?",
+  "palpite": "A água começa no fundo. Onde você acha que vai encontrar gotinhas depois de algumas horas?",
   "st": [
-   "Desenhe no saco um sol, uma nuvem lá em cima e ondas de mar embaixo.",
-   "Coloque meio copo de água azul e feche bem o saco.",
-   "Cole o saco na janela com fita, com a água embaixo.",
-   "Olhe depois de 2 horas, de manhã e de tarde.",
-   "Desenhe o que viu: gotinhas no alto, água escorrendo pelas paredes."
+   "Com o saco vazio e deitado sobre a mesa, desenhe um sol e uma nuvem na parte de cima. Faça ondas perto do fundo.",
+   "Despeje meio copo de água. Se quiser, misture 1 ou 2 gotas de corante azul antes. Feche bem e marque a altura inicial da água com a canetinha.",
+   "Peça a um adulto para prender os cantos de cima do saquinho ao vidro, do lado de dentro da janela fechada. Deixe o saco na vertical e a água no fundo.",
+   "Olhe logo após montar, cerca de duas horas depois e no dia seguinte. Veja onde aparecem gotinhas e se alguma delas escorre. Em dias nublados, pode demorar mais.",
+   "Anote as mudanças e desenhe o saquinho. Mostre onde ficou a água no fundo e onde apareceram gotinhas. Se alguma escorreu, use uma seta para indicar o caminho."
   ],
-  "ad": [],
-  "como": "O sol esquenta a água e um pouco dela vira vapor, invisível: é a evaporação. No alto, o vapor encontra o plástico mais fresco e vira gotinha de novo: é a condensação. Quando as gotas ficam pesadas, escorrem: é a chuva.",
-  "turbine": "Cole um segundo saco numa janela sem sol. O ciclo acontece igual? Mais rápido ou mais devagar?",
-  "seg": "Saco plástico não é brinquedo para crianças pequenas: risco de sufocação. Depois, recolha o saco.",
-  "dica": "Feche bem o fecho e passe uma fita por cima. Vazamento na janela não é chuva de verdade!",
-  "foto": "saco plástico transparente colado em janela ensolarada com sol e nuvem desenhados, água azul no fundo e gotas no alto",
+  "ad": [
+   3
+  ],
+  "como": "Parte da água líquida evapora e se torna vapor invisível. Quando o vapor esfria junto ao plástico, pode voltar ao estado líquido e formar gotinhas: é a condensação. Quando gotinhas se juntam e escorrem, elas representam a precipitação neste modelo.",
+  "turbine": "Prepare outro saquinho igual com a mesma quantidade de água e deixe-o em um lugar iluminado sem sol direto. Compare os dois nos mesmos horários. Onde apareceram gotinhas primeiro?",
+  "seg": "O adulto escolhe a janela e prende o saquinho em uma altura fácil de observar. Mantenha o plástico longe de crianças pequenas e recolha o saco ao terminar.",
+  "dica": "Observe sem abrir nem apertar o saquinho. Se ainda não vir gotinhas, espere até a próxima observação.",
+  "foto": "saquinho transparente preso à janela com desenhos de sol e nuvem, água azul no fundo e gotinhas por dentro",
   "temas": [
    "cie5-2"
   ],
   "seo": "Ciclo da água no saco plástico: experimento na janela",
-  "seoDesc": "Experimento do ciclo da água no saquinho com zíper colado na janela: evaporação, condensação e chuva em miniatura. Passo a passo com materiais simples."
+  "seoDesc": "Monte um modelo do ciclo da água no saquinho com zíper. Observe a evaporação, a condensação e as gotinhas que representam a chuva. Guia ilustrado gratuito.",
+  "fotoAlt": "Saquinho transparente preso à janela com desenhos de sol e nuvem, água azul no fundo e gotinhas por dentro",
+  "guiaPdf": "/mao-na-massa/ciclo-da-agua-no-saco.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado"
  },
  {
   "slug": "filtro-de-agua",
