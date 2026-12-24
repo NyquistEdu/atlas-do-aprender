@@ -469,44 +469,44 @@
  {
   "slug": "guindaste-de-manivela",
   "n": "Guindaste de manivela",
-  "sub": "Construa um guindaste que levanta cargas de verdade quando você gira a manivela.",
+  "sub": "Monte um guindaste de papelão e conte quantas voltas da manivela levantam a cesta.",
   "est": "inv",
   "a": "cie",
   "y": "3",
   "idade": "7 a 11 anos",
   "tm": "1 hora",
   "nivel": 2,
-  "adulto": "Faz os furos (passos 2 e 4)",
+  "adulto": "Corta o papelão e confere a base",
   "sujeira": "Pouca",
-  "ideia": "Manivela e roldana",
+  "ideia": "Manivela, eixo e guia do barbante",
   "mat": [
-   "1 caixa de leite vazia (a torre)",
-   "1 tira de papelão firme de 4 × 30 cm (o braço)",
-   "1 lápis (a manivela)",
-   "1 metro de barbante",
-   "2 clipes de papel",
-   "1 copinho de iogurte com alça de barbante (a cesta)",
-   "Fita crepe e massinha"
+   "Caixa de leite limpa e seca, papelão firme e fita resistente",
+   "Um saquinho fechado com areia para dar peso à base",
+   "Lápis sem ponta e dois pedaços de canudo largo ou tubos de papel",
+   "Barbante, clipe de papel e um copinho leve",
+   "Régua e tesoura para o adulto cortar o papelão"
   ],
   "comprar": "",
-  "palpite": "Quantas voltas na manivela você vai precisar dar para levantar a cesta do chão até o alto?",
+  "palpite": "Quantas voltas na manivela vão levantar a cesta vazia 10 cm?",
   "st": [
-   "Coloque massinha ou areia no fundo da caixa de leite para ela ficar firme em pé.",
-   "Faça dois furos atravessando a caixa, de um lado ao outro, a 5 cm do fundo, e passe o lápis. Ele precisa girar.",
-   "Prenda o braço de papelão no alto da caixa com fita, inclinado para cima e para fora.",
-   "Abra um clipe e prenda na ponta do braço como um ganchinho, para o barbante passar por ele.",
-   "Amarre o barbante no lápis com fita, passe pelo clipe da ponta do braço e amarre a cesta. Gire o lápis e levante a carga."
+   "Ponha o saquinho de areia no fundo da caixa, feche a abertura com fita e prenda a caixa em uma base larga de papelão. Teste se a torre fica firme.",
+   "Fixe dois tubos curtos alinhados na frente da caixa, com um vão entre eles. Passe o lápis e confira se gira livre. Prenda uma lingueta firme de papelão em uma ponta para girá-lo.",
+   "O adulto corta e dobra uma tira de papelão para reforçar o braço. Prenda a tira no alto da caixa, apontando para cima e para fora. Fixe um clipe fechado na ponta e deixe uma abertura livre para o barbante.",
+   "Prenda uma ponta do barbante com fita no meio do lápis, no vão entre os tubos. Passe a outra pela abertura do clipe e amarre à alça do copinho. O fio fica do lado de fora da torre.",
+   "Com a cesta vazia, gire e conte quantas voltas levantam o copinho 10 cm. Gire ao contrário para descê-lo. Se a torre continuar firme, repita com uma bolinha de papel na cesta."
   ],
   "ad": [
-   2,
-   4
+   3
   ],
-  "como": "Quando você gira o lápis, o barbante se enrola nele e puxa a cesta para cima. O clipe na ponta do braço funciona como roldana: muda a direção da força. A manivela deixa o trabalho mais fácil para as suas mãos.",
-  "turbine": "Enrole fita no lápis para ele ficar mais grosso. A cesta sobe mais rápido ou mais devagar? Ficou mais fácil ou mais difícil de girar? Qual o peso máximo que o guindaste aguenta?",
-  "seg": "O adulto fura a caixa com a ponta da tesoura ou com um prego. Não fique com o rosto embaixo da carga.",
-  "dica": "Se o lápis escorregar sem enrolar o barbante, prenda a ponta do barbante nele com um pedaço de fita.",
-  "foto": "guindaste de brinquedo feito com caixa de leite, braço de papelão, lápis como manivela e barbante levantando um copinho com tampinhas dentro",
-  "temas": []
+  "como": "A manivela faz o lápis girar. O lápis enrola o barbante e puxa a cesta. O clipe fica fixo na ponta do braço e guia o fio na mudança de direção.",
+  "turbine": "Com ajuda do adulto, ponha algumas voltas de fita no centro do lápis para engrossar a parte que enrola o barbante. Use a cesta vazia e compare quantas voltas levantam a mesma altura de 10 cm.",
+  "seg": "O adulto corta o papelão. Teste sobre uma mesa firme e use apenas a cesta vazia ou uma bolinha de papel. Pare e reforce a base se a torre inclinar.",
+  "dica": "Se o barbante escorregar, pressione a fita no lápis antes de girar. Os tubos devem ficar presos à caixa, com espaço para o lápis girar dentro deles.",
+  "foto": "guindaste de caixa de leite com eixo de lápis, manivela de papelão e copinho suspenso por barbante",
+  "temas": [],
+  "fotoAlt": "Guindaste de papelão com uma caixa de leite como torre, eixo de lápis com manivela azul e copinho suspenso por barbante",
+  "guiaPdf": "/mao-na-massa/guindaste-de-manivela.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado"
  },
  {
   "slug": "braco-sanfona-que-estica",
