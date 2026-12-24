@@ -3291,40 +3291,45 @@
  {
   "slug": "pesquisa-e-grafico-da-familia",
   "n": "Pesquisa e gráfico da família",
-  "sub": "Faça uma pergunta, entreviste todo mundo e mostre a resposta num gráfico.",
+  "sub": "Entreviste sua família, conte os votos e compare as respostas em um gráfico de colunas.",
   "est": "num",
   "a": "mat",
   "y": "3",
   "idade": "7 a 11 anos",
   "tm": "40 minutos",
   "nivel": 1,
-  "adulto": "Responde a pesquisa",
+  "adulto": "Ajuda a convidar quem vai responder",
   "sujeira": "Pouca",
   "ideia": "Organizar dados",
   "mat": [
-   "Papel quadriculado ou folha com régua",
-   "Lápis de cor",
-   "Prancheta (pode ser um caderno)",
-   "Celular para ligar para parentes, se quiser"
+   "Guia impresso ou papel quadriculado",
+   "Lápis, borracha e régua",
+   "Lápis de cor para pintar as colunas",
+   "Caderno para apoiar a folha, se precisar"
   ],
   "comprar": "",
-  "palpite": "Qual resposta você acha que vai ganhar? Escreva antes de começar.",
+  "palpite": "Qual opção você acha que vai receber mais votos? Anote seu palpite antes de perguntar.",
   "st": [
-   "Escolha uma pergunta com poucas respostas, por exemplo: qual sua fruta favorita?",
-   "Monte uma lista de 4 ou 5 opções e uma linha de outros.",
-   "Entreviste pelo menos 8 pessoas e marque um risquinho para cada resposta.",
-   "Conte os risquinhos e passe para uma tabela.",
-   "Desenhe um gráfico de barras com um quadradinho por voto e escreva duas conclusões."
+   "Pense em uma pergunta que possa ser respondida com uma só escolha. Por exemplo: qual destas frutas você prefere?",
+   "Escolha quatro opções e uma linha para “Outra”. Se a pergunta for sobre frutas, use maçã, banana, uva e pera. Anote qual resposta você acha que terá mais votos.",
+   "Faça a mesma pergunta e apresente as mesmas opções a cada pessoa. Marque um risquinho na opção escolhida. Cada pessoa vota uma vez. No modelo do guia cabem até 10 votos no total.",
+   "Conte os risquinhos de cada opção e anote o número na tabela. Some os votos e confira se o total é igual ao número de pessoas que responderam.",
+   "Escreva as mesmas opções da tabela embaixo do gráfico. A partir do zero, pinte um quadradinho para cada voto, sempre de baixo para cima. Escreva duas conclusões."
   ],
   "ad": [],
-  "como": "Pesquisa é um jeito de responder perguntas com informação de verdade. A tabela organiza os números, e o gráfico mostra a resposta de longe: a barra mais alta ganhou.",
-  "turbine": "Faça a mesma pergunta para crianças e para adultos em gráficos separados. As respostas mudam? Por quê?",
-  "seg": "Combine com a família antes de ligar para parentes ou vizinhos.",
-  "dica": "Pergunta boa tem poucas respostas. Pergunta aberta vira lista sem fim!",
-  "foto": "gráfico de barras colorido desenhado em papel quadriculado com frutas desenhadas embaixo de cada barra, prancheta com risquinhos de contagem",
+  "como": "A tabela organiza os votos. No gráfico, todas as colunas começam no zero, e cada quadradinho vale um voto. A coluna mais alta mostra a opção mais votada. Se duas tiverem a mesma altura, elas receberam a mesma quantidade de votos.",
+  "turbine": "Se a família topar, pesquise a mesma pergunta com dois grupos que tenham o mesmo número de pessoas. Faça um gráfico para cada grupo e compare as opções mais votadas.",
+  "seg": "Combine com um adulto como convidar as pessoas. Se quiser ligar para alguém, faça isso com ajuda. Na tabela, registre apenas as escolhas.",
+  "dica": "Uma opção com zero votos aparece no eixo, sem quadradinhos pintados. Se duas opções liderarem, escreva que houve empate.",
+  "foto": "cartões com desenhos de frutas, um caderno com risquinhos de contagem e um lápis sobre a mesa",
   "temas": [
    "mat3-4"
-  ]
+  ],
+  "fotoAlt": "Cartões com desenhos de frutas, um caderno com risquinhos de contagem e um lápis sobre a mesa",
+  "guiaPdf": "/mao-na-massa/pesquisa-e-grafico-da-familia.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seo": "Pesquisa e gráfico da família: atividade com tabela e votos",
+  "seoDesc": "Faça uma pesquisa em família, organize os votos em uma tabela e monte um gráfico de colunas. Guia gratuito com exemplo e ficha para imprimir."
  },
  {
   "slug": "caixa-de-ovos-da-tabuada",
