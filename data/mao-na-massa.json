@@ -50,46 +50,50 @@
  {
   "slug": "robo-que-acena",
   "n": "Robô que acena",
-  "sub": "Monte um robô de caixa que dá tchau quando você mexe uma alavanca.",
+  "sub": "Monte um robô de caixa e mova uma alavanca de papelão para fazê-lo dar tchau.",
   "est": "inv",
   "a": "cie",
   "y": "1",
   "idade": "6 a 10 anos",
   "tm": "30 minutos",
   "nivel": 1,
-  "adulto": "Faz os furos (passos 3 e 4)",
+  "adulto": "Corta o papelão e faz os furos",
   "sujeira": "Pouca",
   "ideia": "Alavanca e eixo",
   "mat": [
-   "1 caixa de creme dental ou de cereal pequena",
-   "1 tira de papelão de 3 × 15 cm (braço)",
-   "1 tira de papelão de 2 × 20 cm (alavanca)",
-   "2 colchetes latonados (tipo bailarina)",
-   "2 tampinhas de garrafa (olhos)",
-   "Cola, canetinhas, régua e lápis",
-   "1 bolinha de massinha (para furar em cima)"
+   "1 caixinha comprida, como a de creme dental",
+   "Papelão para o braço (3 × 15 cm) e a alavanca (2 × 20 cm)",
+   "2 colchetes de papelaria (tipo bailarina)",
+   "Canetinhas, régua, lápis e tesoura para o adulto",
+   "Massinha para apoiar os furos e, se quiser, tampinhas e cola para decorar"
   ],
   "comprar": "Talvez precise comprar: colchete latonado (papelaria).",
   "palpite": "Se você puxar a alavanca para baixo, a mão do robô vai subir ou descer?",
   "st": [
-   "Decore a caixa como um robô: rosto, botões e tampinhas coladas como olhos. Deixe a tampa da caixa abrível.",
-   "Na tira do braço, desenhe uma mão numa ponta. Com a régua, marque um ponto a 4 cm da outra ponta: esse é o ombro.",
-   "Fure o ponto do ombro no braço e um ponto na lateral de cima da caixa, com a ponta do lápis sobre a massinha. Prenda o braço com um colchete, com a mão apontando para fora e a ponta curta sobre o peito do robô. Abra as perninhas por dentro da caixa.",
-   "Fure a ponta curta do braço e uma ponta da alavanca. Una as duas com o segundo colchete, sem prender na caixa. A alavanca fica pendurada na frente do robô.",
-   "Segure a ponta de baixo da alavanca e suba e desça devagar. O robô dá tchau! Confira seu palpite."
+   "Desenhe olhos e boca perto do alto da caixa. Deixe a tampa aberta para alcançar o lado de dentro. Se quiser, cole tampinhas no lugar dos olhos.",
+   "Peça ao adulto para cortar as duas tiras. Desenhe uma mão em uma ponta da tira do braço. Meça 4 cm a partir da outra ponta e marque o furo do ombro.",
+   "O adulto fura a marca no braço e a frente da caixa, perto da borda direita e abaixo do rosto. Passe o primeiro colchete pelos dois furos e abra as pernas por dentro da caixa. Deixe a mão para fora.",
+   "O adulto fura a ponta curta do braço e uma ponta da tira comprida. Una as duas com o segundo colchete, sem perfurar a caixa. A alavanca fica na frente e sua ponta de baixo fica livre.",
+   "Segure a caixa com uma mão. Com a outra, puxe a alavanca para baixo e depois empurre para cima, devagar. Deixe a tira acompanhar o giro do braço. Compare com seu palpite."
   ],
   "ad": [
+   2,
    3,
    4
   ],
-  "como": "O colchete do ombro é um eixo: o braço gira em volta dele como uma gangorra. Quando a ponta curta desce um pouquinho, a mão do outro lado sobe bastante, porque o lado comprido anda mais.",
-  "turbine": "Faça um novo furo de ombro a 2 cm da ponta. O tchau ficou maior ou menor? Depois tente fazer os dois braços acenarem com uma alavanca só.",
-  "seg": "Só o adulto fura, sempre sobre a massinha, nunca segurando o papelão na mão. Colchetes são pequenos e pontudos: longe de crianças menores de 3 anos.",
-  "dica": "Se o braço ficar duro, afrouxe um pouquinho as perninhas do colchete. Eixo bom gira solto!",
-  "foto": "robô de caixa de creme dental com braço de papelão levantado acenando, mão de criança segurando uma tira de papelão embaixo, mesa de madeira",
+  "como": "O colchete do ombro é o eixo do braço. Ao puxar a alavanca, a ponta curta desce e a mão do outro lado sobe, como numa gangorra. No mesmo giro do braço, a mão percorre um caminho maior porque fica mais longe do eixo.",
+  "turbine": "Faça uma marca perto do ombro e outra perto da mão do robô. Mova a alavanca uma vez e compare o caminho das marcas. Qual se deslocou mais?",
+  "seg": "O adulto corta as tiras e faz os furos. Apoie cada peça sobre massinha ao furar. Guarde os colchetes e demais peças pequenas longe de crianças menores.",
+  "dica": "Se o braço travar, peça ao adulto para afrouxar um pouco o colchete do ombro, de modo que o papelão possa girar.",
+  "foto": "robô feito de caixinha com um braço de papelão preso por colchetes e uma alavanca pendurada na frente",
   "temas": [
    "mat3-3"
-  ]
+  ],
+  "fotoAlt": "Robô feito de caixinha com um braço de papelão preso por colchetes e uma alavanca pendurada na frente",
+  "guiaPdf": "/mao-na-massa/robo-que-acena.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seo": "Robô que acena de papelão: como fazer com caixa e alavanca",
+  "seoDesc": "Monte um robô de caixa que acena usando papelão e colchetes. Explore como uma alavanca e um eixo movimentam o braço com este guia ilustrado gratuito."
  },
  {
   "slug": "foguete-de-canudo",
