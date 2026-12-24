@@ -18,6 +18,26 @@ export const PROGRAMA: Record<string, Programa> = {
     { titulo: "Nível B · A centena (folhas 11 a 20)", itens: ["Placas, barras e cubinhos", "Centenas, dezenas e unidades", "O zero guarda o lugar", "Extenso e algarismos", "Quanto vale cada algarismo?", "Compor e decompor", "Pulos grandes"] },
     { titulo: "Nível C · Comparar e trocar (folhas 21 a 30)", itens: ["Maior, menor ou igual", "Vizinhos: antecessor e sucessor", "Ordem crescente e decrescente", "Na reta numérica", "Trocas e dinheiro", "O maior e o menor, charadas e desafio final"] },
   ] },
+  "treino-dez-vira-um": { blocos: [
+    { titulo: "Nível A · Somar com troca (folhas 1 a 10)", itens: ["Dez viram um e arrumando o número", "Material dourado sem troca e com troca", "Somar sem troca", "O vai um e mais vai um", "Vai ou não vai?", "Completar a dezena"] },
+    { titulo: "Nível B · Subtrair com troca (folhas 11 a 20)", itens: ["Um vira dez", "Tirar sem troca e com troca", "Troca ou não troca?", "Zero em cima", "Mais ou menos?", "Somar e tirar com centenas e trocas grandes"] },
+    { titulo: "Nível C · Usar as contas (folhas 21 a 30)", itens: ["Problemas de juntar e de tirar", "Quanto a mais? Quanto falta?", "Conferir com a conta inversa", "Detetive de erros", "Mais ou menos que 100? e números escondidos", "Problemas com centenas, invente problemas e desafio final"] },
+  ] },
+  "treino-no-cofrinho": { blocos: [
+    { titulo: "Nível A · Conhecer e contar (folhas 1 a 10)", itens: ["Quanto vale a nota? E a moeda?", "Qual vale mais? Em ordem", "Contar dinheiro e arrumar e contar", "De 2 em 2, de 5 em 5, de 10 em 10", "Quem tem mais?", "Os bichos das notas"] },
+    { titulo: "Nível B · Trocar e centavos (folhas 11 a 20)", itens: ["Trocas e dois jeitos", "Com poucas notas", "Contar centavos e moedas que valem 1 real", "Quanto falta para 1 real?", "Ler preços", "Notas e moedas juntas e comparar quantias"] },
+    { titulo: "Nível C · Comprar e troco (folhas 21 a 30)", itens: ["Quanto custa tudo? Dá ou não dá?", "Calcular o troco e contar para frente", "Conferir o troco", "Problemas de compra", "Cofrinho e preciso ou quero?", "Orçamento de festa e desafio final"] },
+  ] },
+  "treino-que-horas-sao": { blocos: [
+    { titulo: "Nível A · Calendário (folhas 1 a 10)", itens: ["Dias da semana e ontem, hoje, amanhã", "Os meses em ordem e o número do mês", "Lendo o calendário", "Uma semana depois", "Escrevendo datas", "Quantos dias faltam?"] },
+    { titulo: "Nível B · Relógio (folhas 11 a 20)", itens: ["Hora exata e meia hora", "Em ponto ou e meia?", "Desenhe a hora exata e a meia hora", "Digital: manhã, tarde e noite", "Escreva no digital", "Ponteiros e digital"] },
+    { titulo: "Nível C · Duração e problemas (folhas 21 a 30)", itens: ["Quanto tempo durou? Durações com meia hora", "Que horas termina? Que horas começou?", "Que unidade usar?", "Rotina de Rui", "Problemas do calendário e do relógio", "Detetive de erros e desafio final"] },
+  ] },
+  "treino-formas-que-rolam": { blocos: [
+    { titulo: "Nível A · Reconhecer (folhas 1 a 10)", itens: ["Plana ou espacial?", "Nomes das figuras", "Objetos e figuras e qual combina?", "Qual é diferente? Conte as figuras", "Caça às formas em casa", "Plano × espacial"] },
+    { titulo: "Nível B · Partes e propriedades (folhas 11 a 20)", itens: ["Faces do cubo e do bloco", "A pirâmide", "Corpos redondos", "Rola ou não rola? Empilha bem?", "Carimbos e quem carimbou?", "Verdadeiro ou falso"] },
+    { titulo: "Nível C · Comparar e montar (folhas 21 a 30)", itens: ["Quem sou eu?", "Parecidos e diferentes", "Planificação do cubo e contando faces", "Por que tem essa forma?", "Detetive de erros, robô de formas e classifique", "Construa e conte e desafio final"] },
+  ] },
   "treino-tabuada-sem-decoreba": { blocos: [
     { titulo: "Nível A · Entender (folhas 1 a 10)", itens: ["Grupos iguais e da soma para a multiplicação", "Linhas e colunas", "A ordem não muda", "Dobro e triplo", "Tabuadas do 2, do 10 e do 5", "Contar pulando"] },
     { titulo: "Nível B · As tabuadas (folhas 11 a 20)", itens: ["Tabuada do 4: dobro do dobro", "Tabuada do 3: dobro e mais um", "De 3 em 3 e de 4 em 4", "Complete a tabela", "O número escondido", "Vezes 1, vezes 0 e tudo misturado"] },
@@ -224,6 +244,22 @@ export const PROGRAMA: Record<string, Programa> = {
   "cem-dez-e-um": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · Contar agrupando de 10 em 10", "Parte 2 · Dezenas e unidades (material dourado e quadro)", "Parte 3 · A centena e os números até 999", "Parte 4 · Cada algarismo no seu lugar e o zero", "Parte 5 · Compor e decompor de vários jeitos (trocas e dinheiro)", "Parte 6 · Maior, menor e em ordem (antecessor, sucessor e reta numérica)", "Parte 7 · Números no dia a dia"] },
     { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: As tampinhas da turma", "Material dourado e fichas para recortar e jogo Nunca 10", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "dez-vira-um": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Contas sem troca", "Parte 2 · 10 unidades viram 1 dezena (material dourado)", "Parte 3 · O vai um na conta armada", "Parte 4 · 1 dezena vira 10 unidades", "Parte 5 · Subtração com troca", "Parte 6 · Trocas com a centena", "Parte 7 · Pensar, calcular e conferir"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A feira de figurinhas", "Material dourado de papel e jogo Do zero ao cem", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "no-cofrinho": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · O dinheiro do Brasil: notas e moedas", "Parte 2 · Contar dinheiro começando pela nota maior", "Parte 3 · Trocas que valem o mesmo", "Parte 4 · 1 real tem 100 centavos", "Parte 5 · Dá para comprar?", "Parte 6 · O troco", "Parte 7 · Guardar e escolher"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: O cofrinho de Téo", "Dinheiro de brincadeira para recortar e jogo Lojinha", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "que-horas-sao": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Dia, semana, mês e ano", "Parte 2 · Lendo o calendário e escrevendo datas", "Parte 3 · O relógio de ponteiros: hora exata", "Parte 4 · Meia hora: o ponteiro grande no 6", "Parte 5 · O relógio digital", "Parte 6 · Quanto tempo dura?", "Parte 7 · Manhã, tarde e noite: a rotina"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: O relógio da vovó", "Relógio de papel para montar e jogo Corrida das Horas", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "formas-que-rolam": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Formas ao nosso redor: planas e espaciais", "Parte 2 · Cubo e bloco retangular: faces, arestas e vértices", "Parte 3 · A pirâmide", "Parte 4 · Esfera, cilindro e cone", "Parte 5 · Rola ou não rola? Empilha?", "Parte 6 · As marcas das faces (carimbos)", "Parte 7 · Montar e desmontar: a planificação"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: A cidade de sucata", "Cubo de papel para montar e jogo Saco Misterioso", "Mão na massa, certificado e gabarito"] },
   ] },
   "tabuada-sem-decoreba": { blocos: [
     { titulo: "Partes da apostila", itens: ["Parte 1 · Grupos iguais: da soma de parcelas iguais à multiplicação", "Parte 2 · Linhas e colunas (a ordem não muda o resultado)", "Parte 3 · O sinal ×, dobro, triplo, vezes 1 e vezes 0", "Parte 4 · Tabuadas do 2, do 5 e do 10 pelos padrões", "Parte 5 · Tabuadas do 3 e do 4: o dobro e mais um, o dobro do dobro", "Parte 6 · Estratégias: quebrar em partes, conta vizinha e trocar a ordem", "Parte 7 · Multiplicação no dia a dia"] },
