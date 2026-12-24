@@ -7,6 +7,7 @@ import { Desafio, JogoTexto, Ouvir, Resumo, falar, type ItemResumo, type Pegadin
 import { CapaGen, MundoGen, OficinaPassos, type MissaoPassos, type Situ } from "@/components/viva/Generico";
 import type { CasoVitrine, ChaoVitrine, ItemVitrine } from "@/components/viva/Vitrine3D";
 
+export const Mesa3D = dynamic(() => import("@/components/viva/Mesa3D"), { ssr: false, loading: () => <div className="viva-3d carregando" style={{ height: 380 }}>carregando a cena 3D…</div> });
 export const Vitrine3D = dynamic(() => import("@/components/viva/Vitrine3D"), { ssr: false, loading: () => <div className="viva-3d carregando" style={{ height: 380 }}>carregando a cena 3D…</div> });
 
 export type RodadaToque = { pedido: string; itens: ItemVitrine[]; certos: number[]; explica: string };
@@ -90,7 +91,7 @@ export function montarRodada(pedido: string, sim: ItemVitrine[], nao: ItemVitrin
 
 /** [figura, pergunta, certa, erradas, explicação] */
 export type PerguntaAlfa = [string, string, string, string[], string];
-export type JogoAlfa = { id: string; titulo: string; sub: string; icone: string; hab: string; banco: PerguntaAlfa[] };
+export type JogoAlfa = { id: string; titulo: string; sub: string; icone: string; hab: string; banco: PerguntaAlfa[] | (() => PerguntaAlfa) };
 
 export function rodadaDe([fig, p, certa, erradas, explica]: PerguntaAlfa): RodadaTexto {
   const op = [certa, ...erradas].sort(() => Math.random() - 0.5);
@@ -101,7 +102,7 @@ export function rodadaDe([fig, p, certa, erradas, explica]: PerguntaAlfa): Rodad
 }
 
 export function TreinoAlfa({ jogos, sub }: { jogos: JogoAlfa[]; sub?: string }) {
-  const gens = useMemo(() => jogos.map((j) => () => rodadaDe(j.banco[Math.floor(Math.random() * j.banco.length)])), [jogos]);
+  const gens = useMemo(() => jogos.map((j) => () => rodadaDe(typeof j.banco === "function" ? j.banco() : j.banco[Math.floor(Math.random() * j.banco.length)])), [jogos]);
   return (
     <div className="viva-tela">
       <header className="viva-th">

@@ -45,4 +45,10 @@ export const VIVAS = [
   { slug: "da-semente-a-flor", titulo: "Da Semente à Flor", tema: "Ciências · 2º ano · Fase 2", desc: "Partes da planta", e: "🌱", livre: true },
   { slug: "brincando-com-a-sombra", titulo: "Brincando com a Sombra", tema: "Ciências · 2º ano · Fase 3", desc: "Luz e sombra", e: "🔦", livre: true },
   { slug: "pelo-pena-ou-escama", titulo: "Pelo, Pena ou Escama", tema: "Ciências · 2º ano · Fase 4", desc: "Classificação dos animais", e: "🐾", livre: true },
+  { slug: "cem-dez-e-um", titulo: "Cem, Dez e Um", tema: "Matemática · 2º ano · Fase 1", desc: "Unidades, dezenas e centenas", e: "💯", livre: true },
+  { slug: "dez-vira-um", titulo: "Dez Vira Um", tema: "Matemática · 2º ano · Fase 2", desc: "Adição e subtração com troca", e: "🏦", livre: true },
+  { slug: "no-cofrinho", titulo: "No Cofrinho", tema: "Matemática · 2º ano · Fase 3", desc: "Dinheiro, trocas e troco", e: "🐷", livre: true },
+  { slug: "que-horas-sao", titulo: "Que Horas São?", tema: "Matemática · 2º ano · Fase 4", desc: "Relógio, calendário e duração", e: "⏰", livre: true },
+  { slug: "formas-que-rolam", titulo: "Formas que Rolam", tema: "Matemática · 2º ano · Fase 5", desc: "Figuras espaciais", e: "🛝", livre: true },
+  { slug: "tabuada-sem-decoreba", titulo: "Tabuada sem Decoreba", tema: "Matemática · 3º ano · Fase 1", desc: "Multiplicação e tabuada", e: "🥬", livre: true },
 ];

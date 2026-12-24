@@ -685,6 +685,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Contar uma coleção grande fica fácil quando a gente agrupa de 10 em 10. A criança descobre a dezena com palitos amarrados, a centena com o material dourado e entende que o mesmo algarismo vale 3, 30 ou 300 conforme o lugar onde está. Aprende o papel do zero, monta e desmonta números de vários jeitos (inclusive com dinheiro), faz trocas sem mudar o número e compara e ordena números até 999.",
     dentro: ["7 partes com explicação e exercícios: agrupar de 10 em 10, dezenas, centenas, valor posicional e o zero, compor e decompor, comparar e números no dia a dia", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura As tampinhas da turma", "Material dourado e fichas sobrepostas para recortar e o jogo Nunca 10", "Mão na massa, certificado e gabarito"],
     amostras: ["Contar agrupando de 10 em 10", "A centena e os números até 999", "Cada algarismo no seu lugar", "Jogo: Nunca 10"],
+    viva: "/vivas/cem-dez-e-um",
   },
   {
     slug: "dez-vira-um",
@@ -696,6 +697,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Quando as unidades passam de 9, dez delas viram uma dezena; quando falta unidade para tirar, uma dezena vira dez unidades. A criança entende essas trocas com o material dourado antes de fazer a conta armada, aprende o vai um na adição e a troca na subtração, estende as contas até as centenas, confere o resultado com a operação inversa e resolve problemas de juntar, tirar e comparar.",
     dentro: ["7 partes com explicação e exercícios: contas sem troca, 10 unidades viram 1 dezena, o vai um, 1 dezena vira 10 unidades, subtração com troca, centenas e problemas", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura A feira de figurinhas", "Material dourado de papel e o jogo Do zero ao cem", "Mão na massa, certificado e gabarito"],
     amostras: ["10 unidades viram 1 dezena", "O vai um", "Subtraindo com troca", "Jogo: Do zero ao cem"],
+    viva: "/vivas/dez-vira-um",
   },
   {
     slug: "no-cofrinho",
@@ -707,6 +709,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança conhece as notas e as moedas do real e aprende a contar dinheiro começando pela nota maior. Descobre que valores diferentes formam a mesma quantia, que 1 real tem 100 centavos e como se leem os preços. Decide se o dinheiro dá para comprar, quanto falta, calcula e confere o troco e conversa sobre preciso ou quero, guardando no cofrinho para alcançar uma meta.",
     dentro: ["7 partes com explicação e exercícios: o real, contar dinheiro, trocas, centavos, dá para comprar?, o troco e guardar e escolher", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura O cofrinho de Téo", "Dinheiro de brincadeira e etiquetas para recortar e o jogo Lojinha", "Mão na massa, certificado e gabarito"],
     amostras: ["O dinheiro do Brasil", "Valores que valem o mesmo", "Quanto volta?", "Jogo: Lojinha"],
+    viva: "/vivas/no-cofrinho",
   },
   {
     slug: "que-horas-sao",
@@ -718,6 +721,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança organiza o tempo: diz os dias da semana e os meses em ordem, entende ontem, hoje e amanhã, acha o dia da semana de uma data no calendário, escreve datas e conta quantos dias faltam. No relógio de ponteiros, lê horas exatas e meias horas; no digital, entende as horas depois do meio-dia. Por fim, calcula quanto tempo dura uma atividade e organiza a própria rotina.",
     dentro: ["7 partes com explicação e exercícios: dia, semana, mês e ano, o calendário, hora exata, meia hora, relógio digital, duração e rotina", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura O relógio da vovó", "Relógio de papel para montar e o jogo Corrida das Horas", "Mão na massa, certificado e gabarito"],
     amostras: ["Lendo o calendário", "O relógio de ponteiros", "Meia hora: o ponteiro grande no 6", "Jogo: Corrida das Horas"],
+    viva: "/vivas/que-horas-sao",
   },
   {
     slug: "formas-que-rolam",
@@ -729,6 +733,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança aprende a olhar os objetos pela forma. Separa figuras planas e espaciais, conhece o cubo, o bloco retangular, a pirâmide, a esfera, o cilindro e o cone e liga cada um a objetos da casa. Conta faces e vértices, testa numa rampa quais figuras rolam e quais empilham, carimba as faces e descobre as figuras planas escondidas nelas e, no fim, monta um cubo a partir da planificação.",
     dentro: ["7 partes com explicação e exercícios: formas ao nosso redor, cubo e bloco, pirâmide, esfera, cilindro e cone, rola ou não rola, carimbos das faces e montar e desmontar", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura A cidade de sucata", "Cubo de papel para montar e o jogo Saco Misterioso", "Mão na massa, certificado e gabarito"],
     amostras: ["Formas ao nosso redor", "Rola ou não rola?", "As marcas das faces", "Jogo: Saco Misterioso"],
+    viva: "/vivas/formas-que-rolam",
   },
   {
     slug: "era-uma-vez",
@@ -785,6 +790,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Antes de decorar, a criança entende o que é multiplicar: juntar grupos iguais. Ela troca a soma de parcelas iguais pela multiplicação, vê a conta em linhas e colunas (caixa de ovos e malha quadriculada), descobre que a ordem não muda o resultado e aprende os segredos das tabuadas do 2, 5 e 10 e o caminho para as do 3 e do 4 (o dobro e mais um, o dobro do dobro). Por fim, usa o que já sabe para chegar numa conta esquecida e resolve problemas do dia a dia.",
     dentro: ["7 partes com explicação e exercícios: grupos iguais, linhas e colunas, o sinal ×, tabuadas do 2, 5 e 10, tabuadas do 3 e 4, estratégias e dia a dia", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura A horta em fileiras", "Malha quadriculada, cartas da tabuada, tabela da multiplicação para completar e o jogo Captura de retângulos", "Mão na massa, certificado e gabarito"],
     amostras: ["Grupos iguais: da soma à multiplicação", "Linhas e colunas", "Tabuadas do 2, do 5 e do 10", "Jogo: Captura de retângulos"],
+    viva: "/vivas/tabuada-sem-decoreba",
   },
   {
     slug: "divide-ai",
