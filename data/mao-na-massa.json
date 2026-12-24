@@ -3321,11 +3321,11 @@
   "turbine": "Se a família topar, pesquise a mesma pergunta com dois grupos que tenham o mesmo número de pessoas. Faça um gráfico para cada grupo e compare as opções mais votadas.",
   "seg": "Combine com um adulto como convidar as pessoas. Se quiser ligar para alguém, faça isso com ajuda. Na tabela, registre apenas as escolhas.",
   "dica": "Uma opção com zero votos aparece no eixo, sem quadradinhos pintados. Se duas opções liderarem, escreva que houve empate.",
-  "foto": "gráfico de colunas coloridas sobre papel quadriculado com desenhos de frutas e lápis ao lado",
+  "foto": "cartões com desenhos de frutas, um caderno com risquinhos de contagem e um lápis sobre a mesa",
   "temas": [
    "mat3-4"
   ],
-  "fotoAlt": "Gráfico de colunas coloridas sobre papel quadriculado com desenhos de frutas e lápis ao lado",
+  "fotoAlt": "Cartões com desenhos de frutas, um caderno com risquinhos de contagem e um lápis sobre a mesa",
   "guiaPdf": "/mao-na-massa/pesquisa-e-grafico-da-familia.pdf",
   "guiaPdfRotulo": "Baixar o guia ilustrado",
   "seo": "Pesquisa e gráfico da família: atividade com tabela e votos",
