@@ -168,6 +168,26 @@ export const PROGRAMA: Record<string, Programa> = {
     { titulo: "Nível B · Conjugar e escolher (folhas 11 a 20)", itens: ["Conjugar no presente, no passado e no futuro", "Brinquei ou brincava?", "Quando o vovô era menino (imperfeito)", "Irregulares: ser, estar, ter, ir", "Irregulares: fazer, ver, dizer, trazer", "Cantaram ou cantarão?", "-AM ou -ÃO?"] },
     { titulo: "Nível C · Usar no texto (folhas 21 a 30)", itens: ["Passar para o passado e para o futuro", "O verbo fora do tempo", "Completar a história", "O que eu fiz ontem", "Como era antigamente", "Planos para as férias", "Troque o “disse”", "Desafio final: diário de três dias"] },
   ] },
+  "treino-quem-mora-aqui": { blocos: [
+    { titulo: "Nível A · Vivo ou não vivo (folhas 1 a 10)", itens: ["Vivo ou não vivo?", "O que todo ser vivo faz", "Por que é vivo?", "Do que precisam?", "A planta e a luz", "Cuidando de um bicho"] },
+    { titulo: "Nível B · Ambientes (folhas 11 a 20)", itens: ["Terra ou água?", "O que é ambiente?", "Corpo e ambiente", "Ambientes do Brasil", "Mandacaru e Caatinga", "Abrigos e bichos do quintal"] },
+    { titulo: "Nível C · Relações e cuidado (folhas 21 a 30)", itens: ["Quem come quem?", "Uns ajudam os outros", "Se um sumir…", "Protege ou prejudica?", "Animal silvestre e planta no escuro", "Detetive de erros e desafio final"] },
+  ] },
+  "treino-da-semente-a-flor": { blocos: [
+    { titulo: "Nível A · Partes da planta (folhas 1 a 10)", itens: ["Nomes das partes", "Para que serve?", "Desenhe e nomeie", "Raiz ou caule?", "A receita da folha", "O caminho da água"] },
+    { titulo: "Nível B · Flor, fruto e necessidades (folhas 11 a 20)", itens: ["Da flor à semente", "É fruto?", "Sementes viajantes", "O que falta?", "Germinação", "Diário do feijão"] },
+    { titulo: "Nível C · Plantas e nós (folhas 21 a 30)", itens: ["Que parte eu como?", "Salada das seis partes", "Com ou sem luz", "Flor colorida", "Cuidando de um vaso", "Minha horta e desafio final"] },
+  ] },
+  "treino-brincando-com-a-sombra": { blocos: [
+    { titulo: "Nível A · Luz (folhas 1 a 10)", itens: ["Natural ou artificial?", "Tem luz própria? A Lua brilha?", "Deixa a luz passar?", "Teste da lanterna", "Para que serve?", "No escuro"] },
+    { titulo: "Nível B · Sombras (folhas 11 a 20)", itens: ["Como nasce a sombra", "Grande ou pequena?", "Teste da sombra", "Sombra e horário", "Sombra no giz e lado da sombra", "Sombras de mão e o ratinho gigante"] },
+    { titulo: "Nível C · O Sol (folhas 21 a 30)", itens: ["Esquenta mais ou menos?", "Preto ou branco? Gelo no Sol e na sombra", "Cuidados com o Sol", "Mochila da praia", "Detetive de erros", "Meu teatro de sombras e desafio final"] },
+  ] },
+  "treino-pelo-pena-ou-escama": { blocos: [
+    { titulo: "Nível A · Características (folhas 1 a 10)", itens: ["O que cobre o corpo?", "Como se move? O corpo ajuda", "Herbívoro, carnívoro ou onívoro?", "Dentes e bicos", "Ovo ou barriga?", "Ficha do meu bicho"] },
+    { titulo: "Nível B · Grupos (folhas 11 a 20)", itens: ["Em que grupo?", "Quem sou eu?", "Pegadinhas", "A vida do sapo e a borboleta", "Inseto ou aranha?", "Tabela dos grupos"] },
+    { titulo: "Nível C · Usar o que aprendeu (folhas 21 a 30)", itens: ["Doméstico ou silvestre?", "Cuidar de um bicho", "Animal silvestre não é pet", "Adivinhas do Brasil e compare dois bichos", "Detetive de erros e animal inventado", "Ameaçados e desafio final"] },
+  ] },
   "treino-olhar-o-ceu": { blocos: [
     { titulo: "Nível A · O céu, o Sol e o dia (folhas 1 a 10)", itens: ["De dia ou de noite?", "Luz própria ou reflete?", "Verdadeiro ou falso sobre o Sol", "Leste ou oeste?", "Sombra comprida ou curta", "Rotação e translação", "Onde é dia, onde é noite", "Explicar com as próprias palavras"] },
     { titulo: "Nível B · A Lua (folhas 11 a 20)", itens: ["A luz da Lua", "Qual é a fase?", "A roda das fases", "O calendário da Lua", "Crescente ou minguante?", "Onde está a Lua?", "O diário da Bia", "Desenhar as fases"] },
@@ -452,6 +472,22 @@ export const PROGRAMA: Record<string, Programa> = {
   "medir-o-mundo": { blocos: [
     { titulo: "O que a criança trabalha", itens: ["Comprimento: metro, centímetro e quilômetro", "Massa: quilograma e grama", "Capacidade: litro e mililitro", "Conversões, partindo do dinheiro: 1 real = 100 centavos, 1 metro = 100 centímetros", "O quadro das trocas"] },
     { titulo: "Para praticar", itens: ["5 treinos diários em que a ajuda vai diminuindo", "Jogo da memória das medidas", "Mão na massa na cozinha", "Gabarito"] },
+  ] },
+  "quem-mora-aqui": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Vivo ou não vivo?", "Parte 2 · Do que os seres vivos precisam", "Parte 3 · Cada um no seu ambiente", "Parte 4 · Ambientes do Brasil", "Parte 5 · Safári no quintal", "Parte 6 · Uns precisam dos outros", "Parte 7 · Cuidar dos ambientes"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: O safári de Nina", "Fichas para recortar e jogo Quem Mora Onde?", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "da-semente-a-flor": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · As partes da planta", "Parte 2 · Raiz e caule", "Parte 3 · A folha, a cozinha da planta", "Parte 4 · Flor, fruto e semente", "Parte 5 · Do que a planta precisa", "Parte 6 · Da semente à planta (germinação)", "Parte 7 · Plantas que comemos"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: O pé de feijão da Lia", "Cartas para recortar e jogo Que Parte Eu Como?", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "brincando-com-a-sombra": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · Fontes de luz", "Parte 2 · Deixa a luz passar? (transparente, translúcido e opaco)", "Parte 3 · Como nasce a sombra", "Parte 4 · Sombra grande, sombra pequena", "Parte 5 · A sombra ao longo do dia", "Parte 6 · O Sol aquece", "Parte 7 · Cuidados com o Sol"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: O teatro de sombras", "Bonecos de sombra e jogo Adivinhe a Sombra", "Mão na massa, certificado e gabarito"] },
+  ] },
+  "pelo-pena-ou-escama": { blocos: [
+    { titulo: "Partes da apostila", itens: ["Parte 1 · O que cobre o corpo", "Parte 2 · Como se movem", "Parte 3 · O que comem", "Parte 4 · Ovo ou barriga da mãe?", "Parte 5 · Os grandes grupos", "Parte 6 · Bichinhos sem esqueleto", "Parte 7 · Domésticos e silvestres"] },
+    { titulo: "Para praticar", itens: ["Erros comuns, exercícios guiados e pense antes de responder", "Treino diário de 5 dias", "Leitura: Um dia no zoológico", "Cartas e jogo Trunfo dos Bichos", "Mão na massa, certificado e gabarito"] },
   ] },
   "ouvir-o-mundo": { blocos: [
     { titulo: "Partes da apostila", itens: ["Antes de começar · Como um cientista investiga", "Parte 1 · Todo som é uma vibração", "Parte 2 · O som viaja: pelo ar, pela água e pelos sólidos", "Parte 3 · Grave e agudo: tamanho, esticado e grossura", "Parte 4 · Forte e fraco: a força da vibração e a distância", "Parte 5 · Como a gente ouve", "Parte 6 · Cuidar dos ouvidos", "Instrumentos musicais e ideias erradas sobre o som"] },
