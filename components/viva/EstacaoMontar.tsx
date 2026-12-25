@@ -8,7 +8,7 @@ export type RodadaMontar<E> = { pedido: string; inicio: E; certo: (e: E) => bool
 export type BotaoMontar<E> = { rot: string; f: (e: E) => E; pode?: (e: E) => boolean };
 
 export default function EstacaoMontar<E>({ titulo, sub, icone, aoVivo, nova, botoes, cena, mostra, colunas = 3 }: {
-  titulo: string; sub: string; icone: string; aoVivo: string; nova: (i: number) => RodadaMontar<E>; botoes: BotaoMontar<E>[];
+  titulo: string; sub: string; icone: string; aoVivo: string; nova: (i: number) => RodadaMontar<E>; botoes: BotaoMontar<E>[] | ((e: E) => BotaoMontar<E>[]);
   cena: (e: E) => ReactNode; mostra: (e: E) => string; colunas?: number;
 }) {
   const v = useViva();
@@ -38,7 +38,7 @@ export default function EstacaoMontar<E>({ titulo, sub, icone, aoVivo, nova, bot
           <p className="viva-missao">{icone} {r.pedido} <Ouvir texto={r.pedido} /></p>
           <p className="viva-sub" style={{ margin: "0 0 6px" }} aria-live="polite">Na mesa: <b>{mostra(e)}</b></p>
           <div className="ol-teclas" role="group" aria-label="Montar a resposta" style={{ gridTemplateColumns: `repeat(${colunas},1fr)` }}>
-            {botoes.map((b) => <button key={b.rot} type="button" style={{ fontSize: "1.05rem", padding: "10px 4px" }} disabled={!!msg?.ok || (b.pode && !b.pode(e))} onClick={() => mexer(b.f)}>{b.rot}</button>)}
+            {(typeof botoes === "function" ? botoes(e) : botoes).map((b) => <button key={b.rot} type="button" style={{ fontSize: "1.05rem", padding: "10px 4px" }} disabled={!!msg?.ok || (b.pode && !b.pode(e))} onClick={() => mexer(b.f)}>{b.rot}</button>)}
           </div>
           {msg?.ok
             ? <button type="button" className="viva-btn grande" onClick={seguir}>Próxima →</button>

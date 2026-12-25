@@ -763,6 +763,62 @@ export const VIVAS_SEO: VivaSeo[] = [
       ["O que é a origem?", "É o ponto (0, 0), onde os dois eixos se encontram e de onde começamos a contar."],
     ],
   },
+  {
+    slug: "alem-do-ba-be-bi", nome: "Além do Ba-Be-Bi", materia: "Português", ano: "2º ano", idade: [7, 8],
+    titulo: "Jogo de sílabas complexas online grátis para o 2º ano",
+    descricao: "Jogo grátis de sílabas complexas para o 2º ano: BR, PL, NH, LH, CH, M antes de P e B, RR e SS. A criança monta palavras num trem 3D. Com voz. BNCC EF02LP04.",
+    apostila: "alem-do-ba-be-bi", trilha: "/trilhas/portugues/2-ano#tema-1",
+    intro: "Depois do ba-be-bi vêm as sílabas que dão trabalho. Neste Laboratório a criança bate palmas, separa as palavras em vagões de um trem 3D, descobre encontros como PRA e CLE, usa NH, LH e CH e monta palavras a partir de pistas, escolhendo entre sílabas parecidas.",
+    aprende: ["Separar e contar sílabas", "Ler e escrever encontros com R e com L", "Usar NH, LH e CH", "Escrever sílabas que terminam em consoante", "Usar M antes de P e B", "Escolher entre R e RR, S e SS"],
+    bncc: [["EF02LP04", "Ler e escrever palavras com diferentes tipos de sílaba, percebendo que existe vogal em todas elas."], ["EF02LP02", "Separar palavras em sílabas e trocar ou retirar sílabas para criar novas palavras."]],
+    faq: [
+      ["O que são sílabas complexas?", "São as que fogem do par consoante e vogal: têm duas consoantes juntas (PRA), duas letras com um som só (NHA) ou terminam em consoante (POR)."],
+      ["Por que a criança escreve “pato” em vez de “prato”?", "É um erro esperado nesta fase: ela ainda não percebe o R no meio da sílaba. Falar devagar e comparar PATO e PRATO ajuda a ouvir a diferença."],
+      ["Quando se usa M antes de consoante?", "Antes de P e B: campo, tambor. Antes das outras consoantes, usa-se N: dente, canto."],
+    ],
+  },
+  {
+    slug: "ler-bonito", nome: "Ler Bonito", materia: "Português", ano: "2º ano", idade: [7, 8],
+    titulo: "Jogo de fluência leitora online grátis para o 2º ano",
+    descricao: "Jogo grátis de leitura para o 2º ano: ler em blocos, com entonação, dar voz aos personagens e entender o texto, com blocos em 3D e voz. BNCC EF12LP01.",
+    apostila: "ler-bonito", trilha: "/trilhas/portugues/2-ano#tema-2",
+    intro: "Ler bem não é correr: é ler como quem conta uma história. Neste Laboratório a criança junta palavras em blocos 3D, vê a voz subir na pergunta e descer no ponto final, escolhe a voz de cada personagem e responde quem, o quê, onde e quando.",
+    aprende: ["Ler em blocos de sentido", "Mudar a voz conforme a pontuação", "Dar voz aos personagens", "Achar quem, onde e quando no texto", "Descobrir o sentido de palavras novas"],
+    bncc: [["EF12LP01", "Ler palavras novas com precisão na decodificação e reconhecer de imediato as palavras de uso frequente."], ["EF15LP03", "Localizar informações explícitas em textos."]],
+    faq: [
+      ["Como ajudar a criança a ler com mais fluência?", "Use a leitura repetida: o adulto lê, vocês leem juntos e a criança lê sozinha o mesmo texto curto. Poucos minutos por dia bastam para começar."],
+      ["Ler rápido é ler bem?", "Não. Ler bem é ler com ritmo, com a voz certa e entendendo. A velocidade vem com a prática."],
+      ["O que é ler em blocos?", "É ler juntas as palavras que têm sentido juntas: O menino / jogou bola / na praça."],
+    ],
+  },
+  {
+    slug: "era-uma-vez", nome: "Era Uma Vez", materia: "Português", ano: "2º ano", idade: [7, 8],
+    titulo: "Jogo de contos de fadas online grátis para o 2º ano",
+    descricao: "Jogo grátis de contos de fadas para o 2º ano: herói, vilão e ajudante, começo, meio e fim, e cenas em 3D para pôr em ordem e recontar. BNCC EF15LP19 e EF02LP28.",
+    apostila: "era-uma-vez", trilha: "/trilhas/portugues/2-ano#tema-3",
+    intro: "Quem é o vilão? Qual é o problema? Como termina? Neste Laboratório a criança entra em contos tradicionais, descobre os papéis dos personagens, separa começo, meio e fim, põe as cenas em ordem e reconta a história com as próprias palavras.",
+    aprende: ["Reconhecer um conto de fadas", "Identificar herói, vilão e ajudante", "Separar começo, meio e fim", "Dizer onde e quando a história acontece", "Pôr cenas em ordem e recontar", "Comparar versões do mesmo conto"],
+    bncc: [["EF02LP28", "Reconhecer o conflito de uma narrativa de ficção e sua resolução, e as palavras que caracterizam personagens e ambientes."], ["EF15LP19", "Recontar oralmente, com ou sem apoio de imagens, textos literários lidos pelo professor."]],
+    faq: [
+      ["Como trabalhar contos de fadas no 2º ano?", "Leia em voz alta, converse sobre quem são os personagens e qual é o problema e peça que a criança reconte. Só depois proponha escrever."],
+      ["O que é reconto?", "É contar de novo uma história com as próprias palavras, mantendo a ordem dos acontecimentos."],
+      ["Como ensinar começo, meio e fim?", "Faça uma pergunta para cada parte: quem são e onde estão? Qual é o problema? Como ele foi resolvido?"],
+    ],
+  },
+  {
+    slug: "recado-dado", nome: "Recado Dado", materia: "Português", ano: "2º ano", idade: [7, 8],
+    titulo: "Jogo de bilhete, lista e convite online grátis: 2º ano",
+    descricao: "Jogo grátis de escrita para o 2º ano: monte lista, bilhete, convite, aviso e cartão numa folha 3D e descubra o que não pode faltar em cada um. BNCC EF02LP13.",
+    apostila: "recado-dado", trilha: "/trilhas/portugues/2-ano#tema-4",
+    intro: "A gente escreve para alguém e para alguma coisa. Neste Laboratório a criança monta cinco textos do dia a dia numa folha 3D, parte por parte, descobre o que falta em cada um, escolhe entre o jeito formal e o informal e revisa antes de entregar.",
+    aprende: ["Escolher o texto certo para cada situação", "Montar listas, bilhetes, convites, avisos e cartões", "Descobrir a informação que falta", "Usar o jeito formal ou informal", "Revisar maiúsculas e pontos"],
+    bncc: [["EF02LP13", "Planejar e produzir bilhetes e cartas, em meio impresso e/ou digital, dentre outros gêneros do campo da vida cotidiana, considerando a situação comunicativa e o tema/assunto/finalidade do texto."], ["EF02LP16", "Identificar e reproduzir a formatação própria de bilhetes, recados, avisos, cartas e outros gêneros."]],
+    faq: [
+      ["Quais são as partes de um bilhete?", "Para quem é, o recado, a despedida e a assinatura. Se for importante, ponha também a data ou a hora."],
+      ["O que não pode faltar em um convite?", "O quê, quando (dia e hora), onde e quem convida."],
+      ["Qual é a diferença entre bilhete e aviso?", "O bilhete é para uma pessoa e pode ser informal. O aviso é para muita gente e fica em um lugar visível."],
+    ],
+  },
 ];
 
 export const seoDe = (slug: string) => VIVAS_SEO.find((x) => x.slug === slug)!;

@@ -56,4 +56,8 @@ export const VIVAS = [
   { slug: "quanto-cabe", titulo: "Quanto Cabe?", tema: "Matemática · 5º ano · Fase 3", desc: "Volume e capacidade", e: "📦", livre: true },
   { slug: "qual-a-chance", titulo: "Qual a Chance?", tema: "Matemática · 5º ano · Fase 4", desc: "Probabilidade", e: "🎪", livre: true },
   { slug: "pistas-no-mapa", titulo: "Pistas no Mapa", tema: "Matemática · 5º ano · Fase 5", desc: "Plano cartesiano e lógica", e: "🗺️", livre: true },
+  { slug: "alem-do-ba-be-bi", titulo: "Além do Ba-Be-Bi", tema: "Português · 2º ano · Fase 1", desc: "Sílabas complexas", e: "🏭", livre: true },
+  { slug: "ler-bonito", titulo: "Ler Bonito", tema: "Português · 2º ano · Fase 2", desc: "Leitura com ritmo e voz", e: "🎭", livre: true },
+  { slug: "era-uma-vez", titulo: "Era Uma Vez", tema: "Português · 2º ano · Fase 3", desc: "Contos de fadas e reconto", e: "🧚", livre: true },
+  { slug: "recado-dado", titulo: "Recado Dado", tema: "Português · 2º ano · Fase 4", desc: "Bilhete, lista e convite", e: "📮", livre: true },
 ];

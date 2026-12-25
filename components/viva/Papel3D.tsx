@@ -9,7 +9,12 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { criarPalco } from "./palco3d";
 
-export type GeneroP = "noticia" | "carta" | "receita";
+export type GeneroP = "noticia" | "carta" | "receita" | "lista" | "bilhete" | "convite" | "aviso" | "cartao";
+/** Textos curtos do 2º ano: letra grande, fundo próprio e partes "titulo", "texto", "item", "fim" (despedida) e "nome" (assinatura). */
+const CURTOS: Partial<Record<GeneroP, { fundo: string; faixa: string; tinta: string }>> = {
+  lista: { fundo: "#fffdf3", faixa: "#4fb37a", tinta: "#1d2433" }, bilhete: { fundo: "#fff3a8", faixa: "#f2c23d", tinta: "#24408f" }, convite: { fundo: "#ffeaf2", faixa: "#f28fb3", tinta: "#8f2456" },
+  aviso: { fundo: "#ffffff", faixa: "#e2574c", tinta: "#1d2433" }, cartao: { fundo: "#eaf3ff", faixa: "#5b8def", tinta: "#24408f" },
+};
 export type ParteP = { id: string; nome: string; txt: string };
 export type FolhaP = { genero: GeneroP; partes: ParteP[]; feitas: number; destaque?: boolean };
 export type CasoPapel = { folha: FolhaP; legenda?: string };
@@ -36,6 +41,10 @@ function desenhar(c: HTMLCanvasElement, f: FolhaP) {
     g.fillStyle = "#fffdf6"; g.fillRect(0, 0, W, H);
     g.strokeStyle = "#c9dcf2"; g.lineWidth = 2; for (let y = 150; y < H - 40; y += 56) { g.beginPath(); g.moveTo(40, y); g.lineTo(W - 40, y); g.stroke(); }
     g.strokeStyle = "#f2a3a3"; g.lineWidth = 3; g.beginPath(); g.moveTo(110, 40); g.lineTo(110, H - 30); g.stroke();
+  } else if (CURTOS[genero]) {
+    const k = CURTOS[genero]!; g.fillStyle = k.fundo; g.fillRect(0, 0, W, H); g.fillStyle = k.faixa; g.fillRect(0, 0, W, 40); g.fillRect(0, H - 24, W, 24);
+    if (genero === "aviso") { g.strokeStyle = k.faixa; g.lineWidth = 22; g.strokeRect(11, 11, W - 22, H - 22); }
+    if (genero === "convite") ["#f2b33d", "#5b8def", "#4fb37a", "#b07fe0"].forEach((c, i) => { g.fillStyle = c; for (let j = 0; j < 3; j++) { g.beginPath(); g.arc(90 + ((i * 4 + j * 5) % 13) * 56, H - 60 - ((i + j * 2) % 4) * 26, 11, 0, Math.PI * 2); g.fill(); } });
   } else {
     g.fillStyle = "#fffaf0"; g.fillRect(0, 0, W, H);
     g.fillStyle = "#4fb37a"; g.fillRect(0, 0, W, 26);
@@ -52,7 +61,7 @@ function desenhar(c: HTMLCanvasElement, f: FolhaP) {
   const marca = (y0: number, h: number) => { g.fillStyle = "rgba(246, 211, 91, .55)"; g.fillRect(margem - 14, y0 - 8, larg + 28, h + 10); };
   const vazio = (y0: number, h: number, rot: string) => {
     g.save(); g.setLineDash([14, 10]); g.strokeStyle = "#b9b2a0"; g.lineWidth = 4; g.strokeRect(margem - 6, y0, larg + 12, h);
-    g.restore(); g.fillStyle = "#b9b2a0"; g.font = `700 30px ${sans}`; g.textAlign = "center"; g.fillText(`? ${rot}`, W / 2, y0 + h / 2 + 10); g.textAlign = "left";
+    g.restore(); g.fillStyle = CURTOS[genero] ? "#8d8672" : "#b9b2a0"; g.font = `700 ${CURTOS[genero] ? 46 : 30}px ${sans}`; g.textAlign = "center"; g.fillText(`? ${rot}`, W / 2, y0 + h / 2 + 10); g.textAlign = "left";
   };
   partes.forEach((p, i) => {
     const pronta = i < feitas, ultima = f.destaque && i === feitas - 1;
@@ -70,6 +79,10 @@ function desenhar(c: HTMLCanvasElement, f: FolhaP) {
       else if (p.id === "mensagem") { altVazio = 280; antes = 12; }
       else if (p.id === "despedida") { altVazio = 60; antes = 40; }
       else { alinhar = "right"; altVazio = 60; antes = 10; }
+    } else if (CURTOS[genero]) {
+      const mm = genero === "bilhete" || genero === "cartao"; fonte = mm ? `700 90px ${mao}` : `700 60px ${sans}`; lh = mm ? 96 : 76; cor = CURTOS[genero]!.tinta; antes = genero === "lista" ? 18 : 44; altVazio = p.id === "texto" ? 200 : 110;
+      if (p.id === "titulo") { fonte = `900 80px ${sans}`; lh = 90; alinhar = "center"; antes = 60; altVazio = 110; }
+      if (p.id === "nome") { alinhar = "right"; antes = 24; }
     } else {
       if (p.id === "rtitulo") { fonte = `800 56px ${serif}`; lh = 62; cor = "#2f7a4f"; altVazio = 80; antes = 30; }
       else if (p.id === "rendimento") { fonte = `600 28px ${sans}`; cor = "#56607a"; altVazio = 50; }
@@ -84,7 +97,7 @@ function desenhar(c: HTMLCanvasElement, f: FolhaP) {
     if (ultima) marca(y, h);
     if (cabec) { g.fillStyle = "#2f7a4f"; g.font = `800 34px ${sans}`; g.fillText(p.id === "ingredientes" ? "Ingredientes" : "Modo de preparo", margem, y + 34); y += 54; g.font = fonte; }
     g.fillStyle = cor; g.textAlign = alinhar;
-    linhas.forEach((l, k) => g.fillText(l, alinhar === "right" ? W - 70 : margem, y + (k + 0.8) * lh));
+    linhas.forEach((l, k) => g.fillText(l, alinhar === "right" ? W - 70 : alinhar === "center" ? W / 2 : margem, y + (k + 0.8) * lh));
     g.textAlign = "left";
     y += linhas.length * lh;
     if (genero === "noticia" && p.id === "fina") {
@@ -126,7 +139,7 @@ export default function Papel3D({ folha, casos, onCaso, altura = 420 }: { folha:
     const clipe = new THREE.Mesh(new RoundedBoxGeometry(1.3, 0.38, 0.22, 3, 0.07), mat(0xc0c7d4, 0.25)); clipe.position.set(0, 5.05, 0.12); clipe.castShadow = true; pr.add(clipe);
 
     // objetos de cada gênero
-    const grupos: Record<GeneroP, THREE.Group> = { noticia: new THREE.Group(), carta: new THREE.Group(), receita: new THREE.Group() };
+    const grupos: Record<GeneroP, THREE.Group> = { noticia: new THREE.Group(), carta: new THREE.Group(), receita: new THREE.Group(), lista: new THREE.Group(), bilhete: new THREE.Group(), convite: new THREE.Group(), aviso: new THREE.Group(), cartao: new THREE.Group() };
     Object.values(grupos).forEach((gr) => { gr.position.set(3.4, 0, 0.6); gr.scale.setScalar(0.01); cena.add(gr); });
     { // jornais dobrados e um microfone
       const gr = grupos.noticia;
@@ -158,6 +171,20 @@ export default function Papel3D({ folha, casos, onCaso, altura = 420 }: { folha:
       const ovo = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 14), mat(0xfaf3e6, 0.5)); ovo.scale.y = 1.3; ovo.position.set(-1.0, 0.28, 1.0); ovo.castShadow = true; gr.add(ovo);
       const lar = new THREE.Mesh(new THREE.SphereGeometry(0.32, 22, 16), mat(0xf28c28, 0.55)); lar.position.set(0.9, 0.32, 1.15); lar.castShadow = true; gr.add(lar);
       const fol = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), mat(0x4fb37a)); fol.scale.set(1.5, 0.4, 0.8); fol.position.set(0.95, 0.66, 1.15); gr.add(fol);
+    }
+
+    { // lápis grande para os textos curtos, com um objeto de cada gênero
+      const lapis = (gr: THREE.Group) => { const l = new THREE.Group(); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 1.8, 6), mat(0xf2b33d, 0.5)); c.castShadow = true; l.add(c); const pt = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.28, 6), mat(0xead2ac)); pt.position.y = 1.04; l.add(pt); const bo = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.105, 0.2, 12), mat(0xf28fb3)); bo.position.y = -0.95; l.add(bo); l.rotation.set(0, 0.5, Math.PI / 2); l.position.set(0, 0.12, 1.2); gr.add(l); };
+      (["lista", "bilhete", "convite", "aviso", "cartao"] as const).forEach((k) => lapis(grupos[k]));
+      const cesta = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.65, 0.8, 20, 1, true), new THREE.MeshStandardMaterial({ color: 0xc8935a, roughness: 0.9, side: THREE.DoubleSide })); cesta.position.y = 0.4; cesta.castShadow = true; grupos.lista.add(cesta);
+      ([[0xe2574c, -0.3, 0.2], [0x4fb37a, 0.3, 0.1], [0xf28c28, 0, -0.3]] as const).forEach(([c, x, z]) => { const f = new THREE.Mesh(new THREE.SphereGeometry(0.34, 20, 14), mat(c, 0.5)); f.position.set(x, 0.8, z); f.castShadow = true; grupos.lista.add(f); });
+      for (let i = 0; i < 6; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.05, 1.3), mat([0xfff3a8, 0xffd98a][i % 2], 0.9)); f.position.set(0, 0.03 + i * 0.05, 0); f.rotation.y = i * 0.07; f.castShadow = true; grupos.bilhete.add(f); }
+      [0xe2574c, 0x5b8def, 0xf2c23d].forEach((c, i) => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.45, 24, 18), mat(c, 0.25)); b.scale.y = 1.2; b.position.set((i - 1) * 0.75, 2.1 + (i % 2) * 0.5, 0); b.castShadow = true; grupos.convite.add(b); const f = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.6 + (i % 2) * 0.5, 6), mat(0xffffff)); f.position.set((i - 1) * 0.75, 0.8 + (i % 2) * 0.25, 0); grupos.convite.add(f); });
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.4, 28), mat(0xf28c28, 0.5)); cone.position.y = 0.75; cone.castShadow = true; grupos.aviso.add(cone);
+      const fx = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.37, 0.26, 28), mat(0xffffff, 0.5)); fx.position.y = 0.75; grupos.aviso.add(fx);
+      const bs = new THREE.Mesh(new RoundedBoxGeometry(1.3, 0.12, 1.3, 2, 0.05), mat(0xf28c28, 0.5)); bs.position.y = 0.06; grupos.aviso.add(bs);
+      const vaso = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.3, 0.7, 24), mat(0x5b8def, 0.4)); vaso.position.y = 0.35; vaso.castShadow = true; grupos.cartao.add(vaso);
+      [0xf28fb3, 0xf2c23d, 0xb07fe0].forEach((c, i) => { const h = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.1, 8), mat(0x4fb37a)); h.position.set((i - 1) * 0.22, 1.1, 0); h.rotation.z = -(i - 1) * 0.35; grupos.cartao.add(h); for (let k = 0; k < 6; k++) { const pe = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 8), mat(c)); pe.position.set((i - 1) * 0.42 + Math.cos(k * 1.047) * 0.17, 1.7 + Math.sin(k * 1.047) * 0.17, 0); grupos.cartao.add(pe); } const mi = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8), mat(0xfff3b0)); mi.position.set((i - 1) * 0.42, 1.7, 0.06); grupos.cartao.add(mi); });
     }
 
     let atual: GeneroP | null = null, pulo = -9, t = 0;

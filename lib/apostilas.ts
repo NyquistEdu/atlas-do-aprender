@@ -426,6 +426,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Depois do ba-be-bi vêm as sílabas que dão trabalho. A criança aprende a ler e escrever palavras com encontros (prato, dragão, flor, planta), com NH, LH e CH (galinha, folha, chave), com consoante no fim da sílaba (porta, calça, lesma) e as primeiras regras de ortografia: M antes de P e B, R ou RR, S ou SS, QU e GU. Tudo com palmas, trava-línguas, ditados de pares e uma fábrica de palavras.",
     dentro: ["7 partes com explicação e exercícios: sílabas simples e complexas, encontros com R e com L, NH, LH e CH, consoante no fim, primeiras regras e brincar com sílabas", "Para o adulto: o que a criança aprende e um ditado inicial de 8 palavras", "Erros que são pistas, exercícios guiados, ditados e 5 treinos diários", "Leitura Bráulio, o dragão que espirrava, 40 fichas de sílabas e 4 jogos", "Mão na massa (caça-palavras, mural das famílias, ditado maluco), certificado e gabarito"],
     amostras: ["Encontros com R", "NH, LH e CH", "Consoante no fim e M antes de P e B", "Fichas de sílabas"],
+    viva: "/vivas/alem-do-ba-be-bi",
   },
   {
     slug: "ler-bonito",
@@ -437,6 +438,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Ler bem não é ler rápido: é ler como quem conta uma história. A criança aprende a ler em blocos, a mudar a voz conforme a pontuação, a dar voz aos personagens e a responder quem, onde, quando e o que aconteceu. Com o método da leitura repetida (o adulto lê, leem juntos, a criança lê sozinha), textos originais com contagem de palavras e um gráfico para acompanhar a leitura por minuto.",
     dentro: ["7 partes com explicação e exercícios: ler bem, ler em blocos, pontuação e voz, personagens, ler e entender, palavras novas e leitura repetida", "Para o adulto: o que a criança aprende, observação de 1 minuto e a referência do CAEd para o 2º ano", "Gráfico da leitura cronometrada, erros que são pistas, exercícios guiados e 5 treinos diários", "Leitura A sopa de pedra, cartões de voz, régua de leitura e 4 jogos", "Mão na massa (teatro com gibi, gravar a leitura), certificado e gabarito"],
     amostras: ["Ler em blocos", "A pontuação manda na voz", "A voz dos personagens", "Minha leitura cronometrada"],
+    viva: "/vivas/ler-bonito",
   },
   {
     slug: "nomear-e-descrever",
@@ -750,6 +752,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança mergulha nos contos de fadas: reconhece o jeito de começar e terminar e a magia, identifica herói, vilão e ajudante, separa começo, meio e fim, descobre onde e quando a história acontece, ordena cenas com palavras de ligação, compara versões do mesmo conto, inventa novos finais e reconta histórias falando e escrevendo. Os contos clássicos foram recontados com palavras próprias.",
     dentro: ["7 partes com explicação e exercícios: o conto de fadas, personagens, começo, meio e fim, lugar e tempo, recontar em ordem, versões e reconto escrito", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura A sopa de pedra", "Cenas para ordenar, dado das histórias e o jogo Dado das Histórias", "Mão na massa, certificado e gabarito"],
     amostras: ["Herói, vilão e ajudante", "Começo, meio e fim", "Recontar em ordem", "Jogo: Dado das Histórias"],
+    viva: "/vivas/era-uma-vez",
   },
   {
     slug: "recado-dado",
@@ -761,6 +764,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança descobre que escrevemos para alguém e para alguma coisa. Aprende as partes e o jeito de cada texto do dia a dia: a lista para lembrar, o bilhete para avisar ou pedir, o convite com o quê, quando e onde, o aviso para muita gente e o cartão para agradecer ou felicitar, com envelope. Usa o jeito formal ou informal conforme o leitor e revisa maiúsculas e pontos antes de entregar.",
     dentro: ["7 partes com explicação e exercícios: para quem e para quê, lista, bilhete, convite, aviso, cartão e envelope e planejar, escrever e revisar", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura A caixa de correio", "Modelos de bilhete, convite, lista e cartão para recortar e o jogo Correio da Família", "Mão na massa, certificado e gabarito"],
     amostras: ["A lista", "O bilhete", "O convite", "Jogo: Correio da Família"],
+    viva: "/vivas/recado-dado",
   },
   {
     slug: "pausa-e-ponto",
