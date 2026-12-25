@@ -15,7 +15,7 @@ import { criarPalco, plaquinha } from "./palco3d";
 export type CasaM = { x: number; y: number; c: string; meia?: boolean };
 export type CenaMalha = {
   w: number; h: number; casas: CasaM[]; cerca?: boolean; eixo?: { tipo: "v" | "h"; pos: number };
-  pino?: { x: number; y: number; dir: 0 | 1 | 2 | 3 }; trilha?: [number, number][]; cortes?: number[]; rotulo?: string; legenda?: string; semGrade?: boolean;
+  pino?: { x: number; y: number; dir: 0 | 1 | 2 | 3 }; trilha?: [number, number][]; cortes?: number[]; rotulo?: string; legenda?: string; semGrade?: boolean; /** sem a queda das peças, para quando a criança pinta aos poucos */ rapido?: boolean;
 };
 
 const COR: Record<string, number> = { vermelho: 0xe2574c, azul: 0x3a6fd8, amarelo: 0xf2b33d, verde: 0x3fa860, roxo: 0x8a63c9, laranja: 0xe8873a, rosa: 0xe58fb3, cinza: 0xa9b0bf };
@@ -73,7 +73,8 @@ export default function Malha3D({ cena, chave, casos, onCaso, altura = 380 }: {
         } else geo = new THREE.BoxGeometry(L * 0.92, 0.16, L * 0.92);
         const m = new THREE.Mesh(geo, mat(COR[k.c] ?? 0xa9b0bf, 0.45)); m.castShadow = true; m.receiveShadow = true;
         const alvo = new THREE.Vector3(cx(k.x), k.meia ? 0.12 : 0.2, cz(k.y));
-        m.position.copy(alvo).add(new THREE.Vector3(0, 3, 0)); m.visible = false; conteudo.add(m);
+        m.position.copy(alvo); conteudo.add(m); if (c.rapido) return;
+        m.position.y += 3; m.visible = false;
         vivas.push({ obj: m, alvo, nascer: t + Math.min(i * 0.012, 1.4) });
       });
       if (c.cerca) {
@@ -123,7 +124,8 @@ export default function Malha3D({ cena, chave, casos, onCaso, altura = 380 }: {
         g.position.copy(alvo).add(new THREE.Vector3(0, 2.5, 0)); g.visible = false; conteudo.add(g);
         vivas.push({ obj: g, alvo, nascer: t + 0.2 });
       }
-      if (c.rotulo) { const pl = plaquinha(c.rotulo, { largura: Math.max(320, c.rotulo.length * 26), escala: 1.2 }); pl.position.set(0, 1.3, z0 - 0.9); conteudo.add(pl); }
+      if (c.rotulo) { const pl = plaquinha(c.rotulo, { largura: Math.max(320, c.rotulo.length * 26), escala: 1.2 }); pl.position.set(0, c.h >= 10 ? 0.6 : 1.3, z0 - (c.h >= 10 ? 0.6 : 0.9)); conteudo.add(pl); }
+      const e = c.h >= 10 ? 0.88 : 1; conteudo.scale.set(e, e, e); conteudo.position.z = c.h >= 10 ? 0.35 : 0;
     };
     api.current = { montar };
 

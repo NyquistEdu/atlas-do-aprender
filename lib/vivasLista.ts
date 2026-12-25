@@ -51,4 +51,9 @@ export const VIVAS = [
   { slug: "que-horas-sao", titulo: "Que Horas São?", tema: "Matemática · 2º ano · Fase 4", desc: "Relógio, calendário e duração", e: "⏰", livre: true },
   { slug: "formas-que-rolam", titulo: "Formas que Rolam", tema: "Matemática · 2º ano · Fase 5", desc: "Figuras espaciais", e: "🛝", livre: true },
   { slug: "tabuada-sem-decoreba", titulo: "Tabuada sem Decoreba", tema: "Matemática · 3º ano · Fase 1", desc: "Multiplicação e tabuada", e: "🥬", livre: true },
+  { slug: "tres-jeitos-de-dizer-metade", titulo: "Três Jeitos de Dizer Metade", tema: "Matemática · 5º ano · Fase 1", desc: "Fração, decimal e porcentagem", e: "🎨", livre: true },
+  { slug: "mais-ou-menos-mil", titulo: "Mais ou Menos Mil", tema: "Matemática · 5º ano · Fase 2", desc: "Números grandes e estimativa", e: "🏟️", livre: true },
+  { slug: "quanto-cabe", titulo: "Quanto Cabe?", tema: "Matemática · 5º ano · Fase 3", desc: "Volume e capacidade", e: "📦", livre: true },
+  { slug: "qual-a-chance", titulo: "Qual a Chance?", tema: "Matemática · 5º ano · Fase 4", desc: "Probabilidade", e: "🎪", livre: true },
+  { slug: "pistas-no-mapa", titulo: "Pistas no Mapa", tema: "Matemática · 5º ano · Fase 5", desc: "Plano cartesiano e lógica", e: "🗺️", livre: true },
 ];

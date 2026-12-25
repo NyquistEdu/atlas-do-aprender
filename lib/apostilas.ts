@@ -529,6 +529,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "1/2, 0,5 e 50% são o mesmo pedaço escrito de três jeitos. A criança retoma as frações (de uma quantidade e como divisão), descobre que décimos e centésimos são frações com vírgula, como os centavos, aprende a comparar e ordenar decimais e a passar de fração para decimal. Depois conhece a porcentagem como “de cada 100”, calcula 10%, 25%, 50% e 75% de cabeça e usa tudo isso para descobrir qual desconto vale mais a pena.",
     dentro: ["7 partes com explicação e exercícios: frações, décimos e centésimos, comparar decimais, fração para decimal, porcentagem, calcular porcentagens e dia a dia", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura O sábado das promoções", "Grades de 100 para pintar, cartas para recortar e o jogo Trinca dos iguais", "Mão na massa, certificado e gabarito"],
     amostras: ["Décimos e centésimos", "O que é porcentagem", "Calcular porcentagens de cabeça", "Jogo: Trinca dos iguais"],
+    viva: "/vivas/tres-jeitos-de-dizer-metade",
   },
   {
     slug: "mais-ou-menos-mil",
@@ -540,6 +541,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Dez centenas formam um milhar, e o mesmo jeito de agrupar continua até as centenas de milhar. A criança aprende a classe dos milhares e o quadro de ordens, lê e escreve números até 999.999, descobre quanto vale cada algarismo, decompõe, compara e ordena. Depois aprende a arredondar para a dezena, a centena e o milhar e a estimar o resultado de contas, para saber se a conta exata faz sentido.",
     dentro: ["7 partes com explicação e exercícios: os milhares, até as centenas de milhar, valor do algarismo, comparar, arredondar, estimar e números grandes no dia a dia", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura A rifa da escola", "Quadro de ordens e fichas de algarismos para recortar e o jogo O maior ganha", "Mão na massa, certificado e gabarito"],
     amostras: ["Até as centenas de milhar", "Cada algarismo no seu lugar", "Arredondar para o mais perto", "Jogo: O maior ganha"],
+    viva: "/vivas/mais-ou-menos-mil",
   },
   {
     slug: "quanto-cabe",
@@ -551,6 +553,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Volume é o espaço que um objeto ocupa; capacidade é quanto cabe dentro dele. A criança mede volumes contando cubinhos, inclusive os escondidos nas pilhas, calcula o volume de caixas por camadas (comprimento × largura × altura), conhece o litro e o mililitro, converte e compara capacidades e descobre a ligação entre as duas ideias: 1 cm³ cabe 1 mL e um cubo de 10 cm de lado cabe 1 litro.",
     dentro: ["7 partes com explicação e exercícios: volume, contar cubinhos, caixas e camadas, litro e mililitro, converter, volume e capacidade juntos e dia a dia", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura O aquário do Téo", "Molde do cubo para recortar e o jogo Corrida das garrafas", "Mão na massa, certificado e gabarito"],
     amostras: ["Contar o que não se vê", "Caixas: camada por camada", "Litro e mililitro", "Jogo: Corrida das garrafas"],
+    viva: "/vivas/quanto-cabe",
   },
   {
     slug: "qual-a-chance",
@@ -562,6 +565,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Vai chover amanhã? Vai sair 6 no dado? A criança classifica acontecimentos em certos, possíveis e impossíveis, compara chances com potes de bolinhas e roletas, lista todos os resultados possíveis com tabelas, percebe quando os resultados têm a mesma chance e decide se um jogo é justo. Depois escreve a probabilidade como fração e faz experimentos com moedas e dados para comparar a previsão com o que aconteceu.",
     dentro: ["7 partes com explicação e exercícios: certo, possível e impossível, mais e menos provável, resultados possíveis, jogo justo, chance em fração, experimentos e dia a dia", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura O sorteio da excursão", "Roletas para recortar e o jogo Corrida dos cavalos", "Mão na massa, certificado e gabarito"],
     amostras: ["Certo, possível ou impossível", "Todos os resultados possíveis", "A chance como fração", "Jogo: Corrida dos cavalos"],
+    viva: "/vivas/qual-a-chance",
   },
   {
     slug: "pistas-no-mapa",
@@ -573,6 +577,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Primeiro anda, depois sobe. A criança localiza coisas em malhas com letras e números, conhece o plano cartesiano (eixos, origem e pares ordenados), marca e lê pontos, liga pontos para formar figuras, descreve caminhos e giros e amplia ou reduz figuras na malha sem deformá-las. Na segunda parte, resolve problemas de lógica com tabelas de pistas, descobre padrões e aprende a testar com organização e a pensar de trás para a frente.",
     dentro: ["7 partes com explicação e exercícios: malhas, o plano cartesiano, marcar pontos e desenhar, caminhos, ampliar e reduzir, quem é quem e padrões", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura O mapa do sótão", "Malhas para desenhar e o jogo Caça ao tesouro", "Mão na massa, certificado e gabarito"],
     amostras: ["Eixos, origem e pares", "Andar no plano", "Quem é quem?", "Jogo: Caça ao tesouro"],
+    viva: "/vivas/pistas-no-mapa",
   },
   {
     slug: "contas-grandes-sem-medo",

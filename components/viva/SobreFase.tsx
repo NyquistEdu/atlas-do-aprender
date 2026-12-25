@@ -8,8 +8,8 @@ import { caminhoGerador } from "@/lib/geradores/catalogo";
 const GERADOR: Record<string, [string, string]> = {
   ...Object.fromEntries(["ouvir-as-letras", "escrever-o-nome", "ler-o-que-eu-sei"].map((x) => [x, ["caligrafia", "Criar folhas de caligrafia com o nome da criança"]])),
   ...Object.fromEntries(["brincar-com-as-palavras", "sabia-sabia-sabia", "nomear-e-descrever"].map((x) => [x, ["caca-palavras", "Criar um caça-palavras para imprimir"]])),
-  ...Object.fromEntries(["contar-ate-cem", "juntar-e-tirar", "divide-ai", "contas-grandes", "centavos-e-virgulas", "cem-dez-e-um", "dez-vira-um", "tabuada-sem-decoreba"].map((x) => [x, ["atividades-de-matematica", "Criar atividades de Matemática para imprimir"]])),
-  ...Object.fromEntries(["pedaco-por-pedaco", "metade-e-dois-quartos"].map((x) => [x, ["atividades-de-fracoes", "Criar atividades de frações para imprimir"]])),
+  ...Object.fromEntries(["contar-ate-cem", "juntar-e-tirar", "divide-ai", "contas-grandes", "centavos-e-virgulas", "cem-dez-e-um", "dez-vira-um", "tabuada-sem-decoreba", "mais-ou-menos-mil"].map((x) => [x, ["atividades-de-matematica", "Criar atividades de Matemática para imprimir"]])),
+  ...Object.fromEntries(["pedaco-por-pedaco", "metade-e-dois-quartos", "tres-jeitos-de-dizer-metade"].map((x) => [x, ["atividades-de-fracoes", "Criar atividades de frações para imprimir"]])),
 };
 
 /** Bloco fixo (renderizado no servidor) embaixo de cada Laboratório: o que a criança aprende, BNCC e perguntas frequentes. */
