@@ -5024,42 +5024,46 @@
  {
   "slug": "dicionario-ilustrado-da-familia",
   "n": "Dicionário ilustrado da família",
-  "sub": "Monte um dicionário com as palavras difíceis que a família encontrar, em ordem alfabética.",
+  "sub": "Descubra o significado de palavras novas e monte um dicionário com frases e desenhos.",
   "est": "pal",
   "a": "por",
   "y": "3",
   "idade": "8 a 10 anos",
   "tm": "Várias sessões",
   "nivel": 2,
-  "adulto": "Ajuda a pesquisar",
+  "adulto": "Ajuda a consultar o dicionário",
   "sujeira": "Pouca",
   "ideia": "Ordem alfabética e significado",
   "mat": [
-   "1 caderno",
-   "Canetinhas e lápis de cor",
-   "Fita ou clipes para separar as letras",
-   "Dicionário de verdade para consultar"
+   "Caderno ou cópias da folha de verbete deste guia",
+   "Lápis, borracha e lápis de cor",
+   "Marcadores de papel para separar as letras, se quiser",
+   "Um dicionário para consultar, impresso ou digital"
   ],
   "comprar": "",
-  "palpite": "No dicionário, CAVALO vem antes ou depois de CASA?",
+  "palpite": "Qual aparece primeiro no dicionário: CASA ou CAVALO? Qual letra ajuda a decidir?",
   "st": [
-   "Divida o caderno em partes, uma para cada letra do alfabeto.",
-   "Sempre que aparecer uma palavra difícil (num livro, na TV, numa conversa), anote num papel.",
-   "Procurem o significado no dicionário de verdade.",
-   "Escreva a palavra na letra certa do caderno, com o significado em palavras suas e uma frase de exemplo.",
-   "Faça um desenho para cada palavra."
+   "Anote três palavras que você encontrou num livro ou numa conversa. Guarde a frase em que cada palavra apareceu, se conseguir.",
+   "Procure cada palavra no dicionário. Se houver mais de um significado, escolha o que combina com a frase. Peça ajuda a um adulto se precisar.",
+   "Compare as palavras letra por letra, da esquerda para a direita. Se a primeira for igual, compare a segunda e continue até achar a primeira diferença.",
+   "Escreva a palavra no alto, explique o significado do seu jeito e crie uma frase em que ela faça sentido. Cada pequena entrada do dicionário é um verbete.",
+   "Desenhe algo que ajude a entender a palavra. Junte os verbetes na ordem que você montou e acrescente novos quando descobrir outras palavras."
   ],
   "ad": [],
-  "como": "Um dicionário organiza as palavras em ordem alfabética, olhando a primeira letra, depois a segunda e assim por diante. Explicar uma palavra com as próprias palavras mostra que a criança realmente entendeu.",
-  "turbine": "Quando tiver 20 palavras, faça um quiz para a família: leia a definição e veja quem adivinha a palavra.",
+  "como": "O dicionário organiza os verbetes em ordem alfabética. Em CASA e CAVALO, as duas primeiras letras são iguais. Na terceira, S vem antes de V. Por isso, CASA fica antes de CAVALO.",
+  "turbine": "Escolha um verbete e leia apenas o significado para alguém da família. A pessoa pode pedir uma pista ou olhar o desenho antes de tentar adivinhar a palavra.",
   "seg": "Sem cuidados especiais.",
-  "dica": "Empatou na primeira letra? Olhe a segunda! CA-S-A vem antes de CA-V-ALO.",
-  "foto": "caderno aberto com página da letra C, palavras escritas com significado e desenhos coloridos, dicionário ao lado",
+  "dica": "Se uma palavra terminar antes e todas as letras até ali forem iguais, a mais curta vem primeiro: MAR antes de MARÉ.",
+  "foto": "caderno aberto com os títulos CASA e CAVALO e desenhos de uma casa e um cavalo",
   "temas": [
    "por3-1",
    "por3-5"
   ],
-  "seo": "Dicionário ilustrado: como fazer em ordem alfabética"
+  "seo": "Dicionário ilustrado: como fazer em ordem alfabética",
+  "fotoAlt": "Caderno aberto com os títulos casa e cavalo e desenhos de uma casa e um cavalo",
+  "guiaPdf": "/mao-na-massa/dicionario-ilustrado-da-familia.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seoDesc": "Monte um dicionário ilustrado em família. Guia gratuito com cinco etapas, exemplo e ficha de verbete para preencher."
  },
  {
   "slug": "historia-em-quadrinhos-de-4-quadros",
