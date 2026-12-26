@@ -236,7 +236,7 @@ export default function Editor({ id }: { id: IdGerador }) {
   }
   const [linkManual, setLinkManual] = useState("");
   const campos = perfil.campos(valores);
-  const principais = campos.slice(0, Math.min(6, campos.length));
+  const principais = campos.slice(0, Math.min(perfil.principais?.(valores) ?? 6, campos.length));
   const extras = campos.slice(principais.length);
   const recomenda = atividade && (id === "matematica" ? recomendacoesMatematica(atividade.valores.conteudo) : id === "palavras" ? linksPalavras(atividade.valores.tema) : null);
   const controles = (itens: Campo[]) => itens.map((campo) => <Controle key={campo.id} campo={campo} valor={valores[campo.id] ?? ""} trocar={(v) => trocar(campo.id, v)} />);

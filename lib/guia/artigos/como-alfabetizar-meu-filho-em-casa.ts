@@ -46,6 +46,6 @@ const artigo: Artigo = {
   referencias: [REF.pna, REF.nrp, REF.ehri, REF.bncc],
   atualizado: "2026-11-30",
   publicado: "2026-11-30",
-  relacionados: ["/habilidades/nao-sabe-as-letras", "/habilidades/nao-junta-silabas", "/duvidas/como-saber-se-meu-filho-esta-alfabetizado", "/habilidades/escrever-o-nome", "/duvidas/o-que-a-crianca-aprende-no-1-ano"],
+  relacionados: ["/habilidades/nao-sabe-as-letras", "/habilidades/nao-junta-silabas", "/duvidas/como-saber-se-meu-filho-esta-alfabetizado", "/habilidades/escrever-o-nome", "/geradores/nome-pontilhado", "/duvidas/o-que-a-crianca-aprende-no-1-ano"],
 };
 export default artigo;

@@ -41,6 +41,7 @@ const artigo: Artigo = { ...{
   },
   "relacionados": [
     "/geradores/caligrafia",
+    "/geradores/nome-pontilhado",
     "/duvidas/como-alfabetizar-meu-filho-em-casa",
     "/vivas/ouvir-as-letras"
   ],

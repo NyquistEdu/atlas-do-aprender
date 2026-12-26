@@ -5,6 +5,9 @@ import { montarBingo, type Bingo } from "../lib/geradores/bingo";
 import { gerarCaligrafia, exemplos, type Caligrafia } from "../lib/geradores/caligrafia";
 import { perfis, validarConfiguracao, valoresPublicos } from "../lib/geradores/configuracoes";
 import { compararFracoes, desenhoFracao, figuras, questoesFracoes, simplificar, temasFracoes, type ConfigFracoes, type Figura, type TemaFracao } from "../lib/geradores/fracoes";
+import { entradasCruzadinha, montarCruzadinha, temasCruzadinha, type ConfigCruzadinha } from "../lib/geradores/cruzadinha";
+import { gerarNome, type ConfigNome } from "../lib/geradores/nome";
+import { contasTabuada, gerarTabuada, materiaisTabuada, type ConfigTabuada } from "../lib/geradores/tabuada";
 import { conteudos, estilos, questoesMatematica, type Conteudo, type Matematica } from "../lib/geradores/matematica";
 import type { Comando } from "../lib/geradores/nucleo";
 import { bancos, montarPalavras, niveis, vetores, type ConfigPalavras } from "../lib/geradores/palavras";
@@ -122,7 +125,7 @@ test("caligrafia: acentos, cedilha, ligações, paginação e papel", () => {
     const letras = [...palavra];
     const pontos = partesDaPalavra(palavra);
     for (let i = 1; i < letras.length; i++) {
-let distancia = Infinity;
+      let distancia = Infinity;
       for (const [x, y] of pontos[i - 1]) for (const [u, v] of pontos[i]) distancia = Math.min(distancia, Math.hypot(x - u, y - v));
       assert.ok(distancia < .6, palavra + ": " + letras[i - 1] + letras[i] + " não se ligam (" + distancia.toFixed(2) + ")");
     }
@@ -144,6 +147,78 @@ test("bingo e caça-palavras: as opções da tela sempre geram uma atividade", (
     }
   }
   assert.ok(perfis.palavras.criar({ ...perfis.palavras.padrao, dimensao: 6 }, "a").doc.paginas.length > 0);
+});
+
+test("cruzadinha: cruzamentos coerentes, sem palavras coladas e todas as palavras presentes", () => {
+  const base = perfis.cruzadinha.padrao as unknown as ConfigCruzadinha;
+  const conferir = (c: ConfigCruzadinha, seed: string, esperado: number) => {
+    const m = montarCruzadinha(c, seed);
+    assert.equal(m.palavras.length, esperado, c.tema);
+    assert.deepEqual(m, montarCruzadinha(c, seed));
+    const casas = new Map<string, string>();
+    for (const p of m.palavras) [...p.palavra].forEach((l, i) => {
+      const [x, y] = p.vertical ? [p.x, p.y + i] : [p.x + i, p.y];
+      assert.ok(x >= 0 && y >= 0 && x < m.colunas && y < m.linhas && m.colunas <= 20 && m.linhas <= 20);
+      assert.equal(casas.get(x + "," + y) ?? l, l);
+      casas.set(x + "," + y, l);
+    });
+    // Toda sequência de duas letras ou mais na grade precisa ser uma das palavras.
+    const achadas: string[] = [];
+    for (const [x, y] of [...casas.keys()].map((k) => k.split(",").map(Number))) for (const [dx, dy] of [[1, 0], [0, 1]]) {
+      if (casas.has((x - dx) + "," + (y - dy))) continue;
+      let s = "";
+      for (let i = 0; casas.has((x + i * dx) + "," + (y + i * dy)); i++) s += casas.get((x + i * dx) + "," + (y + i * dy));
+      if (s.length > 1) achadas.push(s);
+    }
+    assert.deepEqual(achadas.sort(), m.palavras.map((p) => p.palavra).sort());
+    return m;
+  };
+  for (const tema of Object.keys(temasCruzadinha)) {
+    for (const e of entradasCruzadinha({ ...base, tema })) assert.ok(!e.dica.toUpperCase().split(/[^\p{L}]+/u).includes(e.palavra), "a dica entrega: " + e.palavra);
+    for (const quantidade of [3, 8, 12]) for (const seed of seeds.slice(0, 4)) assert.equal(conferir({ ...base, tema, quantidade, acentos: quantidade !== 8 }, seed, quantidade).separadas, 0);
+  }
+  assert.equal(conferir({ ...base, tema: "manual", palavras: "zzz\ngato, cachorro\npapagaio | Ave, que fala" }, "a", 4).separadas, 1);
+  assert.throws(() => montarCruzadinha({ ...base, tema: "manual", palavras: "gato" }, "a"), /duas palavras/);
+});
+
+test("tabuada: contas certas, sem repetição e verso espelhado", () => {
+  const base = { ...perfis.tabuada.padrao, tabelas: [2, 7, 10] } as unknown as ConfigTabuada;
+  for (const seed of seeds) for (const operacao of ["multiplicacao", "divisao", "ambas"] as const) for (const lacuna of ["resultado", "fator", "misto"] as const) {
+    const contas = contasTabuada({ ...base, operacao, lacuna }, 30, seed);
+    assert.equal(new Set(contas.map((c) => c.termos.join() + c.sinal)).size, 30);
+    for (const { termos, sinal, esconde } of contas) {
+      const [a, b, d] = termos.map(Number);
+      assert.equal(sinal === "×" ? a * b : a / b, d);
+      if (lacuna === "resultado") assert.equal(esconde, 2);
+    }
+  }
+  for (const material of Object.keys(materiaisTabuada)) for (const operacao of ["multiplicacao", "ambas"] as const)
+    assert.ok(gerarTabuada({ ...base, material: material as ConfigTabuada["material"], operacao }, "a").paginas.length > 0);
+  const [frente, verso] = gerarTabuada({ ...base, material: "cartoes" }, "a").paginas;
+  const textos = (p: typeof frente, tamanho: number) => p.comandos.flatMap((c) => c.tipo === "texto" && c.tamanho === tamanho ? [c] : []);
+  const respostas = textos(verso, 11);
+  for (const conta of textos(frente, 9)) {
+    const [a, b] = conta.texto.split(" × ").map(Number);
+    const atras = respostas.find((v) => Math.abs(v.x - (210 - conta.x)) < .01 && Math.abs(v.y - conta.y) < .01);
+    assert.equal(Number(atras?.texto), a * b);
+  }
+  assert.throws(() => gerarTabuada({ ...base, tabelas: [] }, "a"), /pelo menos uma/);
+});
+
+test("nome pontilhado: turma, nomes compridos e nada fora da folha", () => {
+  const base = perfis.nome.padrao as unknown as ConfigNome;
+  const nomes = ["Ana", "Maria Eduarda dos Santos Oliveira", "João Conceição", "Ana-Júlia d'Ávila", "Ícaro", "Maximiliano Bartholomeu"];
+  for (const letra of ["bastao", "bastaoNatural", "cursiva"] as const) for (const formato of ["a4", "carta"] as const) for (const tamanho of [10, 24]) {
+    const doc = gerarNome({ ...base, nomes: nomes.join("\n"), letra, formato, tamanho, turma: "1º ano B" }, "a");
+    assert.equal(doc.paginas.length, nomes.length + 1 + 1);
+    for (const pg of doc.paginas) for (const c of pg.comandos) if (c.tipo === "curva") for (const s of c.segmentos)
+      s.p.forEach((v, i) => assert.ok(i % 2 ? v > 25 && v < doc.h - 17 : v >= 11 && v <= doc.w - 11, letra + " sai da folha"));
+  }
+  assert.equal(gerarNome({ ...base, nomes: Array.from({ length: 30 }, (_, i) => "Nome" + "abcdefghijklmnopqrstuvwxyzáéíó"[i]).join("\n") }, "a").paginas.length, 30 + 4 + 5);
+  assert.throws(() => gerarNome({ ...base, nomes: " " }, "a"), /pelo menos um nome/);
+  assert.throws(() => gerarNome({ ...base, nomes: "Ana 2" }, "a"), /letras/);
+  assert.equal(valoresPublicos("nome", { ...perfis.nome.padrao }), null);
+  assert.equal(valoresPublicos("cruzadinha", { tema: "manual", palavras: "Dado pessoal" }), null);
 });
 
 test("atribuição comercial só aceita geradores conhecidos e conserva a campanha", () => {

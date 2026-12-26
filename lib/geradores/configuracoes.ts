@@ -1,17 +1,20 @@
 import { gerarBingo, modalidades, operacaoServe, resultadosPossiveis, type Bingo, type Jogo } from "./bingo";
 import { entradasEscrita, exemplos, familias, fontes, gerarCaligrafia, inicial, modosEscrita, pautas, type Caligrafia } from "./caligrafia";
 import type { IdGerador } from "./catalogo";
+import { ajudas, gerarCruzadinha, temasCruzadinha, type ConfigCruzadinha } from "./cruzadinha";
 import { figuras, gerarFracoes, temasFracoes, type ConfigFracoes } from "./fracoes";
 import { conteudos, estilos, gerarMatematica, tipos, type Matematica } from "./matematica";
+import { gerarNome, letrasNome, materiaisNome, type ConfigNome } from "./nome";
 import type { Documento } from "./nucleo";
 import { bancos, gerarPalavras, type ConfigPalavras } from "./palavras";
+import { gerarTabuada, gruposTabuada, lacunas, materiaisTabuada, operacoesTabuada, tabelasDoGrupo, type ConfigTabuada } from "./tabuada";
 
 export type Valor = string | number | boolean;
 export type Valores = Record<string, Valor>;
 type Opcao = [Valor, string];
 export type Campo = { id: string; nome: string; tipo: "select" | "number" | "text" | "textarea" | "checkbox" | "color"; opcoes?: Opcao[]; min?: number; max?: number; limite?: number; ajuda?: string; privado?: boolean };
 export type Resultado = { doc: Documento; jogo?: Jogo };
-type Perfil = { padrao: Valores; campos: (v: Valores) => Campo[]; criar: (v: Valores, seed: string) => Resultado; ajustar?: (v: Valores, campo: string) => void };
+type Perfil = { padrao: Valores; campos: (v: Valores) => Campo[]; criar: (v: Valores, seed: string) => Resultado; ajustar?: (v: Valores, campo: string) => void; /** Quantos campos ficam à vista, fora de "Mais opções" (o padrão é 6). */ principais?: (v: Valores) => number };
 const escolha = (id: string, nome: string, opcoes: Opcao[]): Campo => ({ id, nome, tipo: "select", opcoes });
 const medidas = (id: string, nome: string, min: number, max: number): Campo => ({ id, nome, tipo: "number", min, max });
 const caixa = (id: string, nome: string): Campo => ({ id, nome, tipo: "checkbox" });
@@ -26,6 +29,7 @@ const gabarito = caixa("gabarito", "Incluir gabarito em páginas separadas");
 const comentar = caixa("comentar", "Incluir resolução comentada");
 const nome = caixa("campoNome", "Mostrar campo para nome");
 const data = caixa("data", "Mostrar campo para data");
+const tabelas = Array.from({ length: 10 }, (_, i) => i + 1);
 const papel = { titulo: "", nome: "", campoNome: true, data: true, formato: "a4", paisagem: false, economico: false };
 
 const direcoes = [
@@ -116,6 +120,34 @@ export const perfis: Record<IdGerador, Perfil> = {
     },
     criar: (v, seed) => gerarBingo(v as unknown as Bingo, seed),
   },
+  nome: {
+    padrao: { ...papel, campoNome: false, data: false, nomes: "Clara", material: "completo", letra: "bastao", tamanho: 16, brincar: true, turma: "", cor: "#315a75" },
+    campos: (v) => [{ ...linha("nomes", "Nome da criança", 1200, "Para a turma toda, escreva um nome por linha (até 30). Os nomes ficam no seu navegador."), tipo: "textarea" as const },
+      escolha("material", "O que imprimir", lista(materiaisNome)), escolha("letra", "Tipo de letra", lista(letrasNome)),
+      ...(v.material === "completo" || v.material === "folha" ? [medidas("tamanho", "Altura da letra em milímetros", 10, 24), caixa("brincar", "Incluir a brincadeira das letras que faltam")] : []),
+      ...(v.material !== "folha" ? [linha("turma", "Turma (opcional)", 24, "Vai nos crachás e nas etiquetas. Exemplo: 1º ano B.")] : []),
+      { id: "cor", nome: "Cor", tipo: "color" }, ...impressao],
+    criar: (v, seed) => ({ doc: gerarNome(v as unknown as ConfigNome, seed) }),
+  },
+  tabuada: {
+    padrao: { ...papel, material: "contas", grupo: "2a5", operacao: "multiplicacao", quantidade: 40, lacuna: "resultado", vazios: 60, ordem: true, gabarito: true, ...Object.fromEntries(tabelas.map((n) => ["t" + n, n >= 2 && n <= 5])) },
+    campos: (v) => [escolha("material", "O que imprimir", lista(materiaisTabuada)),
+      ...(v.material !== "quadro" ? [escolha("grupo", "Tabuadas", ["1a10", "2a5", "6a9", ...tabelas.map(String), "escolher"].map((g): Opcao => [g, gruposTabuada[g]])),
+        ...(v.grupo === "escolher" ? tabelas.map((n) => caixa("t" + n, "Tabuada do " + n)) : []), escolha("operacao", "Operação", lista(operacoesTabuada))] : [medidas("vazios", "Espaços vazios (%)", 10, 100)]),
+      ...(v.material === "contas" ? [medidas("quantidade", "Quantidade de contas", 10, 120), escolha("lacuna", "O que a criança completa", lista(lacunas))] : []),
+      ...(v.material === "completar" ? [caixa("ordem", "Manter as contas em ordem")] : []),
+      ...(v.material !== "consulta" && v.material !== "cartoes" ? [gabarito, nome, data] : []), ...impressao],
+    principais: (v) => v.grupo === "escolher" && v.material !== "quadro" ? 15 : 5,
+    criar: (v, seed) => ({ doc: gerarTabuada({ ...v, tabelas: v.grupo === "escolher" ? tabelas.filter((n) => v["t" + n]) : tabelasDoGrupo(String(v.grupo)) } as unknown as ConfigTabuada, seed) }),
+  },
+  cruzadinha: {
+    padrao: { ...papel, tema: "Animais", palavras: "", quantidade: 8, ajuda: "lista", acentos: true, minuscula: false, gabarito: true },
+    campos: (v) => [escolha("tema", "Tema", [["manual", "Minhas palavras e dicas"], ...Object.keys(temasCruzadinha).map((t): Opcao => [t, t])]),
+      ...(v.tema === "manual" ? [{ ...linha("palavras", "Palavras e dicas", 1200, "Uma por linha, com a dica depois da barra. Exemplo: gato | Mia e tem bigodes."), tipo: "textarea" as const }] : [medidas("quantidade", "Quantidade de palavras", 3, 12)]),
+      escolha("ajuda", "Ajuda para a criança", lista(ajudas)), linha("titulo", "Título personalizado", 70), gabarito,
+      caixa("acentos", "Manter acentos e cedilha"), caixa("minuscula", "Usar letras minúsculas"), nome, data, ...impressao],
+    criar: (v, seed) => ({ doc: gerarCruzadinha(v as unknown as ConfigCruzadinha, seed) }),
+  },
 };
 
 export function valoresPublicos(id: IdGerador, v: Valores) {
@@ -124,7 +156,9 @@ export function valoresPublicos(id: IdGerador, v: Valores) {
   delete permitidos.nome;
   delete permitidos.texto;
   delete permitidos.palavras;
-  if ((id === "palavras" && v.tema === "manual") || (id === "caligrafia" && v.entrada === "texto")) return null;
+  delete permitidos.turma;
+  if (id === "nome") return null;
+  if (((id === "palavras" || id === "cruzadinha") && v.tema === "manual") || (id === "caligrafia" && v.entrada === "texto")) return null;
   return permitidos;
 }
 
@@ -139,7 +173,7 @@ export function validarConfiguracao(id: IdGerador, entrada: unknown, publico = f
   if (publico) {
     const limpos = valoresPublicos(id, valores);
     if (!limpos) return { ...perfil.padrao };
-    Object.assign(valores, { titulo: "", nome: "", texto: "", palavras: "" });
+    Object.assign(valores, { titulo: "", nome: "", texto: "", palavras: "", turma: "" });
   }
   for (const campo of perfil.campos(valores)) {
     if (campo.opcoes && !campo.opcoes.some(([op]) => op === valores[campo.id])) valores[campo.id] = perfil.padrao[campo.id];

@@ -1,6 +1,6 @@
 # Central de Geradores
 
-A Central está em `/geradores` e cada ferramenta tem rota pública própria. A interface está em `app/geradores` e `components/geradores`. O catálogo, os cinco motores, as regras de entrada e os renderizadores ficam em `lib/geradores`.
+A Central está em `/geradores` e cada ferramenta tem rota pública própria. A interface está em `app/geradores` e `components/geradores`. O catálogo, os motores, as regras de entrada e os renderizadores ficam em `lib/geradores`.
 
 ## Reprodução e privacidade
 
@@ -18,7 +18,7 @@ Para caligrafia escolar, [Playwrite Brasil](https://github.com/google/fonts/tree
 
 ## Estatísticas
 
-Os cinco geradores reutilizam `contar`. O painel exibe ações, aberturas, sessões de aba, origem, assuntos, anos, taxa de downloads por ação de geração e cliques em outros recursos. Uma sessão de aba é um indicador de uso distinto durante aquela sessão, sem identificador persistente individual. A taxa pode passar de 100% quando há vários downloads de uma mesma geração ou download de exemplos.
+Os geradores reutilizam `contar`. O painel exibe ações, aberturas, sessões de aba, origem, assuntos, anos, taxa de downloads por ação de geração e cliques em outros recursos. Uma sessão de aba é um indicador de uso distinto durante aquela sessão, sem identificador persistente individual. A taxa pode passar de 100% quando há vários downloads de uma mesma geração ou download de exemplos.
 
 A atribuição comercial existe quando a página de uma apostila recebeu o identificador público do gerador e o webhook da Kiwify devolveu o parâmetro de origem de um pedido aprovado. Links já configurados com `src` conservam seu valor. A origem comercial anterior mantém seus parâmetros de campanha. Cliques em produtos físicos são medidos como cliques, pois o Atlas não recebe confirmação de venda das lojas externas. Veja [rastreamento do checkout Kiwify](https://ajuda.kiwify.com.br/pt-br/article/como-passar-parametros-de-rastreamento-na-url-do-checkout-src-utm-tags-entre-outros-1spiptc/).
 
@@ -34,3 +34,5 @@ Ao aprovar o lançamento, aplique `supabase/acessos.sql` no Supabase depois de `
 ## Ilustrações
 
 As cinco ilustrações em `public/geradores` foram criadas no gerador de imagens integrado e salvas como WebP para uso no site. O prompt comum pediu arte editorial em 3:2, estética cinematográfica 3D, argila fosca, sombras suaves, fundo de estúdio e personagens originais. As cenas foram raposa com blocos aritméticos, lebre escrevendo em papel, lagartixa com lupa diante de letras, pinguim com bolinhas de bingo e panda-vermelho dividindo uma melancia em quartos.
+
+As capas de nome pontilhado, tabuada e cruzadinha são montagens com as próprias folhas geradas. Elas ficam em `public/geradores/{nome,tabuada,cruzadinha}.webp`, em 1050 × 700; para trocar, basta substituir o arquivo.

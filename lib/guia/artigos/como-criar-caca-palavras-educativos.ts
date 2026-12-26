@@ -41,6 +41,7 @@ const artigo: Artigo = { ...{
   },
   "relacionados": [
     "/geradores/caca-palavras",
+    "/geradores/cruzadinha",
     "/vivas/brincar-com-as-palavras",
     "/tematicas"
   ],

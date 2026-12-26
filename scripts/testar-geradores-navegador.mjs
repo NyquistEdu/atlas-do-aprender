@@ -15,7 +15,7 @@ const usuarioDeTeste = { id: "7f16a808-f0a8-45f8-bd08-32f787f65134", aud: "authe
 const chrome = process.env.CHROME_EXECUTABLE ?? ["C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"].find(existsSync);
 const browser = await chromium.launch({ executablePath: chrome, args: ["--no-proxy-server", "--disable-dev-shm-usage"] });
 const erros = [];
-const nomes = ["atividades-de-matematica", "caligrafia", "caca-palavras", "bingo-matematico", "atividades-de-fracoes"];
+const nomes = ["atividades-de-matematica", "caligrafia", "caca-palavras", "bingo-matematico", "atividades-de-fracoes", "nome-pontilhado", "tabuada", "cruzadinha"];
 try {
   for (const mobile of [false, true]) {
     const contexto = await browser.newContext({ ...(mobile ? devices["iPhone 13"] : { viewport: { width: 1440, height: 1050 } }), baseURL, locale: "pt-BR", permissions: ["clipboard-read", "clipboard-write"], acceptDownloads: true });
@@ -105,7 +105,7 @@ try {
           const manual = page.getByRole("textbox", { name: "Link para compartilhar" });
           const compartilhado = await manual.count() ? await manual.inputValue() : await page.evaluate(() => navigator.clipboard.readText());
           assert.ok(compartilhado.includes(rota));
-          if (slug === "caligrafia") assert.ok(!compartilhado.includes("#"));
+          if (slug === "caligrafia" || slug === "nome-pontilhado") assert.ok(!compartilhado.includes("#"));
           else {
             assert.ok(compartilhado.includes("#atividade="));
             const paginaCompartilhada = await contexto.newPage();
@@ -118,7 +118,7 @@ try {
           await page.getByRole("button", { name: "Gerar outra versão" }).click();
           await page.waitForFunction((seed) => document.querySelector("code")?.textContent !== seed, seedAnterior);
         }
-      } else assert.equal(await page.locator("#ferramentas + div > a").count(), 5);
+      } else assert.equal(await page.locator("#ferramentas + div > a").count(), nomes.length);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), rota + " excede a largura da tela");
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({ path: resolve(destino, (slug || "central") + (mobile ? "-mobile.png" : "-desktop.png")), fullPage: true, animations: "disabled" });
