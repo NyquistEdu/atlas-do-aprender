@@ -5366,41 +5366,48 @@
  {
   "slug": "jornal-da-familia",
   "n": "Jornal da família",
-  "sub": "Escolha as notícias do mês e monte a primeira página do jornal da sua casa.",
+  "sub": "Escolha notícias da família, escreva as manchetes e monte a primeira página do seu jornal.",
   "est": "pal",
   "a": "por",
   "y": "4",
   "idade": "8 a 11 anos",
   "tm": "Mensal",
   "nivel": 2,
-  "adulto": "Revisa junto",
+  "adulto": "Revisa as notícias com a criança",
   "sujeira": "Pouca",
   "ideia": "Gênero notícia",
   "mat": [
-   "Folha grande (A3 ou cartolina)",
-   "Fotos ou desenhos",
-   "Cola, régua e canetinhas",
-   "Um jornal de verdade para olhar como é"
+   "Guia impresso, folha grande ou cartolina",
+   "Lápis, borracha, régua e canetinhas",
+   "Desenhos ou cópias de fotos que a família autorize",
+   "Cola ou fita para montar a página",
+   "Um jornal impresso ou digital para observar, se tiver"
   ],
   "comprar": "",
-  "palpite": "Qual foi a notícia mais importante da sua casa neste mês?",
+  "palpite": "Qual acontecimento da sua família você escolheria para a manchete?",
   "st": [
-   "Olhe um jornal de verdade e repare: nome, data, manchete, foto e texto.",
-   "Escolha 3 notícias do mês da família.",
-   "Para cada uma, responda: o quê, quem, quando, onde e como.",
-   "Escreva uma manchete curta e um texto de 3 a 5 frases para cada notícia.",
-   "Revise com um adulto, passe a limpo e monte a página com fotos ou desenhos."
+   "Olhe um jornal ou o exemplo deste guia. Encontre o nome, a data, a manchete, a imagem e a legenda. Veja qual notícia recebeu mais espaço.",
+   "Converse com quem participou. Escolha uma notícia principal e, se quiser, até duas notas curtas. Pode ser algo simples que aconteceu em casa ou com a família.",
+   "Anote o que aconteceu, quem participou, quando, onde e como. Confirme os detalhes com alguém que estava lá. Escolha os mais importantes para contar primeiro.",
+   "Crie uma manchete curta que diga o que aconteceu. Escreva a notícia principal em três a cinco frases e as notas em uma ou duas frases cada.",
+   "Leia com um adulto e confira se os fatos estão certos. Coloque nome e data no topo, dê mais espaço à notícia principal e inclua um desenho ou uma foto autorizada com legenda."
   ],
-  "ad": [],
-  "como": "A notícia conta um fato real respondendo o quê, quem, quando, onde e como. A manchete é curta e chama atenção. Revisar o texto antes de publicar é parte do trabalho do jornalista.",
-  "turbine": "Acrescente uma seção nova: previsão do tempo da semana, entrevista com um avô ou avó ou uma tirinha.",
-  "seg": "Combine antes com a família o que pode ir para o jornal e o que é segredo de casa.",
-  "dica": "Manchete boa cabe em uma linha. Corte as palavras que não fazem falta!",
-  "foto": "página de jornal artesanal em cartolina com nome do jornal, manchetes escritas à mão, fotos da família coladas e colunas desenhadas",
+  "ad": [
+   5
+  ],
+  "como": "A notícia informa sobre um fato. A manchete destaca o assunto. O primeiro trecho já conta o mais importante, e as frases seguintes trazem detalhes. A legenda ajuda a entender o que aparece na imagem.",
+  "turbine": "Faça uma segunda edição no próximo mês. Você pode incluir uma entrevista ou uma tirinha em uma seção separada das notícias.",
+  "seg": "Combine com as pessoas envolvidas o que pode ser contado ou mostrado. Use desenhos se preferir. Compartilhe o jornal só com quem a família combinar.",
+  "dica": "Leia a manchete sozinha. Dá para entender o que aconteceu? Troque palavras vagas por palavras mais precisas.",
+  "foto": "primeira página artesanal do Jornal da Família com um desenho de manjericão em vaso e linhas para as notícias",
   "temas": [
    "por4-1"
   ],
-  "seo": "Jornal da família: atividade de notícia para crianças"
+  "seo": "Jornal da família: atividade de notícia para crianças",
+  "fotoAlt": "Primeira página artesanal do jornal da família com um desenho de manjericão em vaso e linhas para as notícias",
+  "guiaPdf": "/mao-na-massa/jornal-da-familia.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seoDesc": "Monte a primeira página do Jornal da Família. Guia gratuito com cinco etapas, notícia de exemplo e modelo para preencher."
  },
  {
   "slug": "receita-escrita-pela-crianca",
