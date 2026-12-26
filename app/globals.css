@@ -910,6 +910,9 @@ nav.tabs .mais-lista a[aria-current="page"]{background:var(--sun);color:#1d2433}
 .flu-tab{width:100%;border-collapse:collapse;font-size:.88rem}
 .flu-tab th,.flu-tab td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
 @media (max-width:560px){.flu-grade{grid-template-columns:repeat(3,1fr)}.flu-grade.longas{grid-template-columns:repeat(2,1fr)}.flu-grade .flu-w{font-size:1.2rem}.flu-texto p{font-size:1.2rem}}
+@media (max-width:680px){.flu-grade.medias{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:450px){.flu-grade.medias{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:345px){.flu-grade .flu-w{font-size:1.1rem}.flu-grade.longas .flu-w{font-size:1.02rem}}
 @media print{.flu-rodape,.flu-res+section .row{display:none}.flu-tela{padding-bottom:16px}}
 
 /* Montar planejamento (administradora) */

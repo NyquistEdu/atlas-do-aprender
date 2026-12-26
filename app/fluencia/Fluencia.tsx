@@ -303,7 +303,7 @@ export default function Fluencia() {
             ))}
           </div>
         ) : (
-          <div className={`flu-grade${P.id === "pseudo" ? " ps" : ""}${nivel.id === "3" ? " longas" : ""}`}>
+          <div className={`flu-grade${P.id === "pseudo" ? " ps" : ""}${nivel.id === "3" ? " longas" : nivel.id === "2" ? " medias" : ""}`}>
             {itens(P.id).map((w, i) => <button key={i} type="button" className={marca(i)} onClick={() => tocar(i)}>{w}</button>)}
           </div>
         )}
