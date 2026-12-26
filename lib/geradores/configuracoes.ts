@@ -2,11 +2,14 @@ import { gerarBingo, modalidades, operacaoServe, resultadosPossiveis, type Bingo
 import { entradasEscrita, exemplos, familias, fontes, gerarCaligrafia, inicial, modosEscrita, pautas, type Caligrafia } from "./caligrafia";
 import type { IdGerador } from "./catalogo";
 import { ajudas, gerarCruzadinha, temasCruzadinha, type ConfigCruzadinha } from "./cruzadinha";
+import { gerarDinheiro, materiaisDinheiro, niveisDinheiro, type ConfigDinheiro } from "./dinheiro";
 import { figuras, gerarFracoes, temasFracoes, type ConfigFracoes } from "./fracoes";
 import { conteudos, estilos, gerarMatematica, tipos, type Matematica } from "./matematica";
 import { gerarNome, letrasNome, materiaisNome, type ConfigNome } from "./nome";
 import type { Documento } from "./nucleo";
 import { bancos, gerarPalavras, type ConfigPalavras } from "./palavras";
+import { gerarRelogio, materiaisRelogio, mostradores, precisoes, type ConfigRelogio } from "./relogio";
+import { familiasSilabas, gerarSilabas, gruposSilabas, materiaisSilabas, type ConfigSilabas } from "./silabas";
 import { gerarTabuada, gruposTabuada, lacunas, materiaisTabuada, operacoesTabuada, tabelasDoGrupo, type ConfigTabuada } from "./tabuada";
 
 export type Valor = string | number | boolean;
@@ -148,6 +151,35 @@ export const perfis: Record<IdGerador, Perfil> = {
       caixa("acentos", "Manter acentos e cedilha"), caixa("minuscula", "Usar letras minúsculas"), nome, data, ...impressao],
     criar: (v, seed) => ({ doc: gerarCruzadinha(v as unknown as ConfigCruzadinha, seed) }),
   },
+  silabas: {
+    padrao: { ...papel, material: "completar", grupo: "primeiras", familia: "B", banco: "simples", palavras: "", quantidade: 9, minuscula: false, gabarito: true },
+    campos: (v) => {
+      const familias = v.material === "fichas" || v.material === "quadro";
+      return [escolha("material", "O que imprimir", lista(materiaisSilabas)),
+        ...(familias ? [escolha("grupo", "Famílias de sílabas", lista(gruposSilabas)), ...(v.grupo === "uma" ? [escolha("familia", "Família", Object.entries(familiasSilabas).map(([k, s]) => [k, k + ": " + s.join(", ")]))] : [])]
+          : [escolha("banco", "Palavras", [["simples", "Sílabas simples, como BOLA"], ["complexas", "Sílabas complexas, como PRATO"], ["todas", "Misturadas"], ["manual", "Minhas palavras"]]),
+            ...(v.banco === "manual" ? [{ ...linha("palavras", "Palavras separadas em sílabas", 1200, "Uma por linha, com hífen entre as sílabas e a dica depois da barra. Exemplo: bo-la | Serve para chutar."), tipo: "textarea" as const }] : [medidas("quantidade", "Quantidade de palavras", 4, 30)])]),
+        caixa("minuscula", "Usar letras minúsculas"), ...(familias ? [] : [gabarito, nome, data]), ...impressao];
+    },
+    criar: (v, seed) => ({ doc: gerarSilabas(v as unknown as ConfigSilabas, seed) }),
+  },
+  relogio: {
+    padrao: { ...papel, material: "ler", precisao: "30", mostrador: "todos", minutos: false, tarde: false, extenso: false, quantidade: 12, gabarito: true },
+    campos: (v) => [escolha("material", "O que imprimir", lista(materiaisRelogio)),
+      // Os minutos exatos primeiro: chaves numéricas em objeto saem fora de ordem.
+      ...(v.material === "montar" ? [] : [escolha("precisao", "Horas para treinar", (["60", "30", "15", "5", "1"] as const).map((k): Opcao => [k, precisoes[k]])),
+        medidas("quantidade", "Quantidade", 3, 36), escolha("mostrador", "Números no relógio", lista(mostradores)), caixa("minutos", "Mostrar os minutos em volta do relógio"),
+        caixa("tarde", "Usar também as horas da tarde e da noite, como 15:00"),
+        ...(["ler", "desenhar", "misto"].includes(String(v.material)) ? [caixa("extenso", "Escrever a hora também por extenso")] : []), gabarito, nome, data]), ...impressao],
+    criar: (v, seed) => ({ doc: gerarRelogio(v as unknown as ConfigRelogio, seed) }),
+  },
+  dinheiro: {
+    padrao: { ...papel, material: "contar", nivel: "facil", quantidade: 8, gabarito: true },
+    campos: (v) => [escolha("material", "O que imprimir", lista(materiaisDinheiro)), escolha("nivel", "Valores", lista(niveisDinheiro)),
+      ...(v.material === "recortar" ? [] : [medidas("quantidade", "Quantidade de questões", 3, v.material === "mercado" ? 8 : 20), gabarito, nome, data]), ...impressao],
+    ajustar: (v) => { if (v.material === "mercado") v.quantidade = Math.min(8, Number(v.quantidade)); },
+    criar: (v, seed) => ({ doc: gerarDinheiro(v as unknown as ConfigDinheiro, seed) }),
+  },
 };
 
 export function valoresPublicos(id: IdGerador, v: Valores) {
@@ -158,7 +190,7 @@ export function valoresPublicos(id: IdGerador, v: Valores) {
   delete permitidos.palavras;
   delete permitidos.turma;
   if (id === "nome") return null;
-  if (((id === "palavras" || id === "cruzadinha") && v.tema === "manual") || (id === "caligrafia" && v.entrada === "texto")) return null;
+  if (((id === "palavras" || id === "cruzadinha") && v.tema === "manual") || (id === "silabas" && v.banco === "manual") || (id === "caligrafia" && v.entrada === "texto")) return null;
   return permitidos;
 }
 

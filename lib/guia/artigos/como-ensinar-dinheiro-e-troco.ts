@@ -25,7 +25,7 @@ const artigo: Artigo = {
   referencias: [REF.bncc, REF.dinheiroBrasileiro],
   publicado: "2026-12-15",
   atualizado: "2026-12-15",
-  relacionados: ["/laboratorios/mercadinho-virtual", "/duvidas/como-ensinar-adicao-e-subtracao", "/mao-na-massa/mercadinho-em-casa"],
+  relacionados: ["/geradores/dinheiro-e-troco", "/laboratorios/mercadinho-virtual", "/duvidas/como-ensinar-adicao-e-subtracao", "/mao-na-massa/mercadinho-em-casa"],
 };
 
 export default artigo;

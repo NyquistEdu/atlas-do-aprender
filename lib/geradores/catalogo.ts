@@ -1,7 +1,7 @@
 import { CENTRAL_GERADORES } from "./nucleo";
 
 export const TITULO_GERADORES = "Geradores de Atividades Educativas Gratuitas para Imprimir";
-export const DESCRICAO_GERADORES = "Crie atividades personalizadas de Matemática, tabuada, caligrafia, nome pontilhado, cruzadinha e outros jogos em poucos segundos.";
+export const DESCRICAO_GERADORES = "Crie atividades personalizadas de Matemática, tabuada, caligrafia, sílabas, horas, dinheiro, cruzadinha e muito mais em poucos segundos.";
 export const BNCC_GERADORES = "https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf";
 export const AVISO_CONTA_GERADORES = "Para baixar ou imprimir o PDF, entre com seu e-mail. A conta é gratuita, igual à das apostilas.";
 export const PRIVACIDADE_GERADORES = "Nos geradores, somamos ações como geração, download, impressão e cliques em materiais. Os totais podem incluir a opção de conteúdo, o ano escolar e a origem da visita. Nomes, palavras, frases, respostas e PDFs são processados no navegador e ficam fora dessa contagem.";
@@ -71,6 +71,30 @@ export const geradores = [
     exemplo: "Escolha Palavras com CH, LH e NH e resolva em dupla: uma criança lê a dica e a outra escreve. Depois, troquem.",
     habilidades: [["EF02LP03", "Ler e escrever palavras com correspondências regulares entre letras e sons"], ["EF35LP13", "Memorizar a grafia de palavras de uso frequente com relações irregulares entre letras e sons"]],
     artigo: "como-criar-caca-palavras-educativos", links: [["viva", "/vivas/brincar-com-as-palavras", "Fase Viva Brincar com as Palavras"], ["trilha", "/tematicas", "Apostilas temáticas"]] },
+  { id: "silabas", slug: "atividades-de-silabas", nome: "Atividades de Sílabas", titulo: "Gerador de Atividades de Sílabas para Imprimir e Recortar",
+    descricao: "Imprima fichas de sílabas para recortar, quadro de famílias silábicas e folhas para completar, formar e separar palavras.",
+    publico: "1º ao 3º ano", cor: "#8a3a1d", fundo: "#ffeadf", categoria: "Alfabetização",
+    objetivo: "Perceber os pedaços sonoros da palavra, ler sílabas e juntá-las para formar palavras com sentido.",
+    aplicacao: "Fale a palavra devagar e bata uma palma para cada sílaba antes de mostrar a escrita. Com as fichas, deixe a criança mover e trocar os pedaços.",
+    exemplo: "Recorte as primeiras famílias e monte BOLA. Troque só a primeira ficha e leia de novo: MOLA. Pergunte o que mudou no som e na escrita.",
+    habilidades: [["EF01LP06", "Segmentar oralmente palavras em sílabas"], ["EF02LP02", "Segmentar palavras em sílabas e trocar sílabas para criar novas palavras"], ["EF02LP04", "Ler e escrever palavras com diferentes tipos de sílaba"], ["EF03LP05", "Identificar o número de sílabas das palavras"]],
+    artigo: "como-alfabetizar-meu-filho-em-casa", links: [["viva", "/vivas/brincar-com-as-palavras", "Fase Viva Brincar com as Palavras"], ["apostila", "/apostilas/brincar-com-as-palavras", "Apostila Brincar com as Palavras"]] },
+  { id: "relogio", slug: "relogio-e-horas", nome: "Relógio e Horas", titulo: "Gerador de Atividades de Relógio e Horas para Imprimir",
+    descricao: "Crie folhas com relógio de ponteiros para ler as horas, desenhar os ponteiros e calcular o tempo. Tem também relógio para montar.",
+    publico: "2º ao 4º ano", cor: "#3d4a94", fundo: "#e9ecfd", categoria: "Matemática",
+    objetivo: "Ler o ponteiro das horas e o dos minutos, relacionar o relógio de ponteiros ao digital e medir a passagem do tempo.",
+    aplicacao: "Comece pelas horas inteiras e avance para a meia hora só quando a criança estiver segura. Monte o relógio de papel e deixe que ela mova os ponteiros enquanto fala.",
+    exemplo: "Escolha horas inteiras e meia hora e peça que a criança explique por que, às 3 e meia, o ponteiro pequeno está entre o 3 e o 4.",
+    habilidades: [["EF02MA19", "Medir a duração de um intervalo e registrar o início e o fim"], ["EF03MA22", "Ler e registrar medidas e intervalos de tempo em relógios analógicos e digitais"], ["EF03MA23", "Ler horas e reconhecer a relação entre hora e minutos"], ["EF04MA22", "Ler e registrar medidas de tempo em horas, minutos e segundos"]],
+    artigo: "como-ensinar-as-horas", links: [["laboratorio", "/laboratorios/relogio-interativo", "Laboratório Relógio Interativo"], ["viva", "/vivas/que-horas-sao", "Fase Viva Que Horas São?"], ["apostila", "/apostilas/que-horas-sao", "Apostila Que Horas São?"]] },
+  { id: "dinheiro", slug: "dinheiro-e-troco", nome: "Dinheiro e Troco", titulo: "Gerador de Atividades de Dinheiro e Troco para Imprimir",
+    descricao: "Imprima dinheirinho para recortar e atividades de contar cédulas e moedas, pagar o valor certo e calcular o troco em reais.",
+    publico: "1º ao 5º ano", cor: "#23623a", fundo: "#e6f6e3", categoria: "Matemática",
+    objetivo: "Reconhecer cédulas e moedas, formar o mesmo valor de jeitos diferentes e calcular o troco em situações de compra.",
+    aplicacao: "Recorte o dinheirinho e brinque de mercado antes da folha. Para o troco, ensine a completar: do preço até o valor que foi pago.",
+    exemplo: "Escolha Separar o dinheiro certo para pagar e pergunte: dá para pagar com menos cédulas? E com mais?",
+    habilidades: [["EF01MA19", "Reconhecer e relacionar valores de moedas e cédulas"], ["EF02MA20", "Estabelecer a equivalência entre moedas e cédulas em situações do cotidiano"], ["EF03MA24", "Resolver problemas de comparação e equivalência de valores em compra, venda e troca"], ["EF04MA25", "Resolver problemas de compra e venda, com troco e desconto"]],
+    artigo: "como-ensinar-dinheiro-e-troco", links: [["laboratorio", "/laboratorios/mercadinho-virtual", "Laboratório Mercadinho Virtual"], ["trilha", "/mao-na-massa/mercadinho-em-casa", "Mercadinho em casa, na mão na massa"]] },
 ] as const;
 export type Gerador = typeof geradores[number];
 export type IdGerador = Gerador["id"];

@@ -24,7 +24,7 @@ const artigo: Artigo = {
   referencias: [REF.bncc],
   publicado: "2026-12-15",
   atualizado: "2026-12-15",
-  relacionados: ["/laboratorios/relogio-interativo", "/duvidas/o-que-a-crianca-aprende-no-2-ano", "/duvidas/o-que-a-crianca-aprende-no-3-ano"],
+  relacionados: ["/geradores/relogio-e-horas", "/laboratorios/relogio-interativo", "/duvidas/o-que-a-crianca-aprende-no-2-ano", "/duvidas/o-que-a-crianca-aprende-no-3-ano"],
 };
 
 export default artigo;

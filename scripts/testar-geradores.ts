@@ -6,6 +6,9 @@ import { gerarCaligrafia, exemplos, type Caligrafia } from "../lib/geradores/cal
 import { perfis, validarConfiguracao, valoresPublicos } from "../lib/geradores/configuracoes";
 import { compararFracoes, desenhoFracao, figuras, questoesFracoes, simplificar, temasFracoes, type ConfigFracoes, type Figura, type TemaFracao } from "../lib/geradores/fracoes";
 import { entradasCruzadinha, montarCruzadinha, temasCruzadinha, type ConfigCruzadinha } from "../lib/geradores/cruzadinha";
+import { gerarDinheiro, montarMercado, niveisDinheiro, questoesPecas, questoesTroco, materiaisDinheiro, type ConfigDinheiro, type NivelDinheiro } from "../lib/geradores/dinheiro";
+import { angulos, duracao, gerarRelogio, horaPorExtenso, horasSorteadas, materiaisRelogio, precisoes, type ConfigRelogio } from "../lib/geradores/relogio";
+import { bancosSilabas, familiasSilabas, gerarSilabas, gruposSilabas, materiaisSilabas, questoesSilabas, type ConfigSilabas } from "../lib/geradores/silabas";
 import { gerarNome, type ConfigNome } from "../lib/geradores/nome";
 import { contasTabuada, gerarTabuada, materiaisTabuada, type ConfigTabuada } from "../lib/geradores/tabuada";
 import { conteudos, estilos, questoesMatematica, type Conteudo, type Matematica } from "../lib/geradores/matematica";
@@ -219,6 +222,84 @@ test("nome pontilhado: turma, nomes compridos e nada fora da folha", () => {
   assert.throws(() => gerarNome({ ...base, nomes: "Ana 2" }, "a"), /letras/);
   assert.equal(valoresPublicos("nome", { ...perfis.nome.padrao }), null);
   assert.equal(valoresPublicos("cruzadinha", { tema: "manual", palavras: "Dado pessoal" }), null);
+});
+
+/** Todo elemento desenhado precisa ficar dentro da folha e acima do rodapé. */
+function dentroDaFolha(doc: ReturnType<typeof gerarRelogio>, nome: string) {
+  assert.ok(doc.paginas.length > 0);
+  for (const pg of doc.paginas) for (const c of pg.comandos) {
+    const pontos = c.tipo === "caixa" ? [[c.x, c.y], [c.x + c.w, c.y + c.h]] : c.tipo === "circulo" ? [[c.x - c.r, c.y - c.r], [c.x + c.r, c.y + c.r]] : c.tipo === "linha" ? [c.de, c.ate] : c.tipo === "texto" ? [[c.x, c.y]] : [];
+    for (const [x, y] of pontos) assert.ok(x >= 14 && x <= doc.w - 14 && y >= 12 && (y <= doc.h - 16 || c.tipo === "texto"), nome + ": elemento fora da folha em " + pg.titulo);
+  }
+}
+
+test("sílabas: bancos bem escritos, alternativas e folhas inteiras", () => {
+  const base = perfis.silabas.padrao as unknown as ConfigSilabas;
+  for (const banco of ["simples", "complexas", "todas"] as const) for (const seed of seeds) for (const q of questoesSilabas({ ...base, banco, material: "formar", quantidade: 12 }, seed)) {
+    assert.ok(q.dica && !q.dica.toLowerCase().split(/[^\p{L}]+/u).includes(q.silabas.join("")), "a dica entrega: " + q.silabas.join(""));
+    assert.equal(new Set(q.opcoes).size, 3);
+    assert.ok(q.opcoes.includes(q.silabas[q.falta]));
+    assert.deepEqual([...q.mistura].sort(), [...q.silabas].sort());
+    assert.notDeepEqual(q.mistura, q.silabas);
+  }
+  for (const item of [...bancosSilabas.simples, ...bancosSilabas.complexas]) for (const s of item.split("|")[0].split("-")) assert.match(s, /[aeiouáéíóúâêôãõ]/, item);
+  for (const material of Object.keys(materiaisSilabas) as ConfigSilabas["material"][]) for (const formato of ["a4", "carta"] as const) {
+    for (const grupo of Object.keys(gruposSilabas) as ConfigSilabas["grupo"][]) dentroDaFolha(gerarSilabas({ ...base, material, grupo, familia: "LH", formato, banco: "todas", quantidade: 30 }, "a"), material);
+  }
+  assert.ok(Object.values(familiasSilabas).every((f) => f.length >= 3));
+  dentroDaFolha(gerarSilabas({ ...base, banco: "manual", palavras: "bo-la | Serve para chutar, brincar\nca-fé, pa-pa" }, "a"), "manual");
+  assert.throws(() => gerarSilabas({ ...base, banco: "manual", palavras: "bola 1" }, "a"), /hífen/);
+  assert.equal(valoresPublicos("silabas", { banco: "manual", palavras: "Dado pessoal" }), null);
+});
+
+test("relógio: ponteiros, precisão, hora por extenso e folhas inteiras", () => {
+  assert.deepEqual(angulos(3 * 60), { hora: 90, minuto: 0 });
+  assert.deepEqual(angulos(15 * 60 + 30), { hora: 105, minuto: 180 });
+  assert.equal(horaPorExtenso(3 * 60 + 30), "três e meia");
+  assert.equal(horaPorExtenso(60), "uma hora");
+  assert.equal(horaPorExtenso(21 * 60 + 1), "vinte e uma e um");
+  assert.equal(horaPorExtenso(22 * 60 + 45), "vinte e duas e quarenta e cinco");
+  assert.equal(horaPorExtenso(12 * 60), "doze horas");
+  assert.equal(duracao(61), "1 hora e 1 minuto");
+  assert.equal(duracao(150), "2 horas e 30 minutos");
+  const base = perfis.relogio.padrao as unknown as ConfigRelogio;
+  for (const precisao of Object.keys(precisoes) as ConfigRelogio["precisao"][]) for (const tarde of [false, true]) {
+    for (const seed of seeds) {
+      const horas = horasSorteadas({ precisao, tarde }, 36, seed);
+      assert.equal(horas.length, 36);
+      horas.forEach((m, i) => assert.ok(m % Number(precisao) === 0 && m >= 60 && m < (tarde ? 1440 : 780) && m !== horas[i - 1]));
+    }
+    for (const material of Object.keys(materiaisRelogio) as ConfigRelogio["material"][]) for (const formato of ["a4", "carta"] as const) for (const quantidade of [3, 36])
+      dentroDaFolha(gerarRelogio({ ...base, material, precisao, tarde, formato, quantidade, minutos: tarde, extenso: tarde }, "a"), material);
+  }
+});
+
+test("dinheiro: somas, trocos e perguntas exatas em centavos", () => {
+  const base = perfis.dinheiro.padrao as unknown as ConfigDinheiro;
+  const soma = (l: number[]) => l.reduce((a, b) => a + b, 0);
+  const centavos = (s: string) => Number(s.replace(/\D/g, ""));
+  for (const nivel of Object.keys(niveisDinheiro) as NivelDinheiro[]) {
+    const teto = { facil: 2000, medio: 5000, dificil: 20000 }[nivel];
+    for (const seed of seeds) {
+      for (const material of ["contar", "pagar"] as const) for (const q of questoesPecas({ ...base, material, nivel, quantidade: 12 }, seed)) {
+        assert.equal(soma(q.certas), q.total);
+        assert.ok(q.total > 0 && q.total <= teto && (nivel !== "facil" || q.total % 100 === 0));
+        const resto = [...q.todas];
+        for (const v of q.certas) { assert.ok(resto.includes(v)); resto.splice(resto.indexOf(v), 1); }
+        assert.equal(resto.length > 0, material === "pagar");
+      }
+      for (const q of questoesTroco({ ...base, nivel, quantidade: 20 }, seed)) assert.ok(q.troco > 0 && q.troco === q.pago - q.valor, q.nome);
+      const { itens, perguntas } = montarMercado({ ...base, nivel, quantidade: 8 }, seed);
+      assert.equal(new Set(itens.map((i) => i.nome)).size, 8);
+      for (const p of perguntas) {
+        const [a, op, b] = p.conta.split(/ ([+−]) /);
+        assert.equal(centavos(p.resposta), op === "+" ? centavos(a) + centavos(b) : centavos(a) - centavos(b));
+        assert.ok(centavos(p.resposta) > 0);
+      }
+    }
+    for (const material of Object.keys(materiaisDinheiro) as ConfigDinheiro["material"][]) for (const formato of ["a4", "carta"] as const)
+      dentroDaFolha(gerarDinheiro({ ...base, material, nivel, formato, quantidade: 20 }, "a"), material);
+  }
 });
 
 test("atribuição comercial só aceita geradores conhecidos e conserva a campanha", () => {

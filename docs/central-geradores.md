@@ -35,4 +35,4 @@ Ao aprovar o lançamento, aplique `supabase/acessos.sql` no Supabase depois de `
 
 As cinco ilustrações em `public/geradores` foram criadas no gerador de imagens integrado e salvas como WebP para uso no site. O prompt comum pediu arte editorial em 3:2, estética cinematográfica 3D, argila fosca, sombras suaves, fundo de estúdio e personagens originais. As cenas foram raposa com blocos aritméticos, lebre escrevendo em papel, lagartixa com lupa diante de letras, pinguim com bolinhas de bingo e panda-vermelho dividindo uma melancia em quartos.
 
-As capas de nome pontilhado, tabuada e cruzadinha são montagens com as próprias folhas geradas. Elas ficam em `public/geradores/{nome,tabuada,cruzadinha}.webp`, em 1050 × 700; para trocar, basta substituir o arquivo.
+As capas de nome pontilhado, tabuada, cruzadinha, sílabas, relógio e dinheiro são montagens com as próprias folhas geradas. Elas ficam em `public/geradores/{nome,tabuada,cruzadinha,silabas,relogio,dinheiro}.webp`, em 1050 × 700; para trocar, basta substituir o arquivo.

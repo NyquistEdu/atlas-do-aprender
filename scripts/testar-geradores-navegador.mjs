@@ -15,7 +15,7 @@ const usuarioDeTeste = { id: "7f16a808-f0a8-45f8-bd08-32f787f65134", aud: "authe
 const chrome = process.env.CHROME_EXECUTABLE ?? ["C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"].find(existsSync);
 const browser = await chromium.launch({ executablePath: chrome, args: ["--no-proxy-server", "--disable-dev-shm-usage"] });
 const erros = [];
-const nomes = ["atividades-de-matematica", "caligrafia", "caca-palavras", "bingo-matematico", "atividades-de-fracoes", "nome-pontilhado", "tabuada", "cruzadinha"];
+const nomes = ["atividades-de-matematica", "caligrafia", "caca-palavras", "bingo-matematico", "atividades-de-fracoes", "nome-pontilhado", "tabuada", "cruzadinha", "atividades-de-silabas", "relogio-e-horas", "dinheiro-e-troco"];
 try {
   for (const mobile of [false, true]) {
     const contexto = await browser.newContext({ ...(mobile ? devices["iPhone 13"] : { viewport: { width: 1440, height: 1050 } }), baseURL, locale: "pt-BR", permissions: ["clipboard-read", "clipboard-write"], acceptDownloads: true });
