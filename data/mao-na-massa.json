@@ -4152,42 +4152,45 @@
  {
   "slug": "grafico-de-setores-do-dia",
   "n": "Gráfico de setores do seu dia",
-  "sub": "Divida as 24 horas do dia num gráfico de pizza e descubra onde vai o seu tempo.",
+  "sub": "Transforme as 24 horas do seu dia em um gráfico de setores e compare o tempo de cada atividade.",
   "est": "num",
   "a": "mat",
   "y": "5",
   "idade": "9 a 11 anos",
   "tm": "40 minutos",
   "nivel": 2,
-  "adulto": "Por perto",
+  "adulto": "Ajuda a lembrar dos horários",
   "sujeira": "Pouca",
   "ideia": "Frações, porcentagem e gráfico",
   "mat": [
-   "Folha com um círculo grande (contorne um prato)",
-   "Régua e lápis",
-   "Transferidor, se tiver",
-   "Lápis de cor"
+   "Guia impresso ou folha para desenhar o gráfico",
+   "Lápis, régua e lápis de cor",
+   "Prato para contornar e transferidor, se for desenhar o círculo"
   ],
   "comprar": "",
-  "palpite": "Você passa mais tempo dormindo ou acordado na escola e estudando?",
+  "palpite": "Que atividade você acha que vai ocupar o maior setor do seu dia?",
   "st": [
-   "Anote quantas horas por dia você gasta em cada coisa: dormir, escola e estudo, comer, brincar, telas, outras.",
-   "Confira se a soma dá 24 horas.",
-   "Divida o círculo em 24 fatias iguais (cada uma é 1 hora, ou 15 graus).",
-   "Pinte as fatias de cada atividade com uma cor.",
-   "Escreva a fração de cada uma: dormir 9/24. Qual fatia é a maior?"
+   "Escolha um dia e até cinco categorias, como dormir, estudar, cuidar de si, brincar e outras. Para cada bloco de uma hora, anote a atividade que ocupou a maior parte dele. Em caso de empate, escolha uma.",
+   "Some as horas de todas as categorias. Confira se nenhuma hora foi contada duas vezes ou ficou de fora. Use “Outras” para as que não entraram nas categorias anteriores.",
+   "Use o círculo do guia, que tem 24 partes iguais. Se for desenhar o seu, marque o centro e use o transferidor para traçar 24 partes de 15 graus, pois 360 ÷ 24 = 15.",
+   "Escolha uma cor por categoria. Comece no topo e siga no sentido horário. Pinte uma parte por hora, sem pular nenhuma. Ao trocar de cor, comece na primeira parte ainda em branco.",
+   "Faça a legenda e escreva as horas de cada categoria sobre 24. Por exemplo, se dormir ocupou 8 horas, escreva 8/24. Compare os setores: qual ocupa mais espaço?"
   ],
   "ad": [],
-  "como": "O gráfico de setores mostra as partes de um todo: o círculo inteiro é o dia inteiro. Cada fatia é uma fração das 24 horas, e dá para ver de uma vez para onde vai o tempo.",
-  "turbine": "Faça o gráfico de um dia de semana e de um dia de fim de semana. O que muda? Transforme as frações em porcentagem.",
+  "como": "O círculo inteiro representa 24 horas. Cada parte igual vale 1 hora. As partes da mesma cor formam um setor. Quanto maior o número de horas de uma categoria, maior o setor que a representa.",
+  "turbine": "Repita com um dia de fim de semana. Qual setor mudou mais? Se quiser usar porcentagens, divida as horas por 24 e multiplique por 100. Por exemplo, 6/24 do dia equivale a 25%.",
   "seg": "Sem cuidados especiais.",
-  "dica": "Dobre o círculo em 4 e depois cada quarto em 6. Dá 24 fatias sem transferidor!",
-  "foto": "gráfico de pizza desenhado à mão dividido em fatias coloridas com legendas de atividades do dia",
+  "dica": "Uma categoria sem horas pode aparecer na legenda com 0/24, mas não recebe nenhuma parte colorida.",
+  "foto": "caderno, lápis de cor e cartões ilustrados de atividades da rotina, prontos para montar um gráfico",
   "temas": [
    "mat5-1",
    "mat2-4"
   ],
-  "seo": "Gráfico de setores do seu dia: atividade das 24 horas"
+  "seo": "Gráfico de setores do seu dia: atividade das 24 horas",
+  "fotoAlt": "Caderno, lápis de cor e cartões ilustrados de atividades da rotina, prontos para montar um gráfico",
+  "guiaPdf": "/mao-na-massa/grafico-de-setores-do-dia.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seoDesc": "Transforme as 24 horas do dia em um gráfico de setores. Guia gratuito com exemplo, tabela de horas e círculo de 24 partes para pintar."
  },
  {
   "slug": "estimar-graos-no-pote",
