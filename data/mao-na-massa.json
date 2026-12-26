@@ -311,40 +311,46 @@
  {
   "slug": "labirinto-de-bolinha",
   "n": "Labirinto de bolinha",
-  "sub": "Construa um labirinto numa tampa de caixa e guie a bolinha só inclinando.",
+  "sub": "Monte um labirinto numa tampa de caixa e leve a bolinha até a chegada inclinando a pista.",
   "est": "inv",
   "a": "cie",
   "y": "2",
   "idade": "6 a 10 anos",
   "tm": "45 minutos",
   "nivel": 1,
-  "adulto": "Faz os buracos-armadilha",
+  "adulto": "Ajuda a cortar as tiras, se precisar",
   "sujeira": "Pouca",
   "ideia": "Gravidade e inclinação",
   "mat": [
-   "1 tampa de caixa de sapato",
-   "Canudos ou tiras de papelão de 1 cm de altura (as paredes)",
-   "Cola branca ou fita",
-   "1 bolinha de gude ou de papel alumínio bem amassado",
-   "Canetinha"
+   "1 tampa de caixa de sapato com bordas",
+   "3 canudos ou tiras de papelão para fazer as paredes",
+   "Fita adesiva ou cola branca",
+   "1 bolinha firme de papel-alumínio, bem amassada",
+   "Lápis, canetinha e régua"
   ],
   "comprar": "",
-  "palpite": "O que faz a bolinha andar, se ninguém empurra?",
+  "palpite": "Se você levantar o lado esquerdo da tampa, para que lado a bolinha tende a rolar?",
   "st": [
-   "Desenhe o caminho do labirinto na tampa, com começo, chegada e alguns becos sem saída.",
-   "Cole os canudos ou as tiras de papelão em cima das linhas, formando as paredes.",
-   "Se quiser, peça ao adulto para fazer 2 ou 3 buracos no caminho: são as armadilhas.",
-   "Espere a cola secar bem.",
-   "Coloque a bolinha no começo e incline a tampa devagar até chegar à chegada. Cronometre."
+   "Escolha um ponto de partida e outro de chegada. Desenhe com lápis um caminho em zigue-zague ligando os dois. Use o exemplo da última página para se inspirar.",
+   "Posicione três canudos ou tiras sem colar. Alterne as aberturas: uma à direita, uma à esquerda e outra à direita. Se precisar cortar as tiras, peça ajuda a um adulto.",
+   "Passe a bolinha devagar pelo caminho, com a tampa apoiada na mesa. Deixe espaço entre as paredes e nas curvas. Se ela ficar presa, afaste uma parede antes de colar.",
+   "Prenda as paredes com fita ou cola e mantenha livres as aberturas por onde a bolinha deve passar. Se usar cola, espere secar antes de inclinar a tampa.",
+   "Segure a tampa com as duas mãos e incline um pouco de cada vez. Tente levar a bolinha da partida até a chegada. Se ela travar, observe onde e teste um ajuste."
   ],
-  "ad": [],
-  "como": "A gravidade puxa tudo para baixo. Quando você inclina a tampa, um lado fica mais baixo, e a bolinha rola para lá. Inclinar pouco faz rolar devagar, inclinar muito faz rolar rápido.",
-  "turbine": "Faça um labirinto mais difícil para alguém da família resolver. Ou crie uma regra: chegar sem encostar em nenhuma parede.",
-  "seg": "Bolinha de gude é pequena: longe de crianças menores de 3 anos. Para os pequenos, use bolinha de papel alumínio grande.",
-  "dica": "Caminho largo no começo, estreito no fim. Assim o desafio cresce aos poucos!",
-  "foto": "tampa de caixa de sapato com labirinto de canudos coloridos colados e uma bolinha de gude no caminho, mãos de criança inclinando a tampa",
+  "ad": [
+   2
+  ],
+  "como": "A gravidade puxa a bolinha para baixo. Quando a tampa fica inclinada, a bolinha tende a rolar para a parte mais baixa. Uma inclinação pequena ajuda a controlar a bolinha nas curvas.",
+  "turbine": "Mude a posição de uma parede ou marque um círculo que vale voltar à partida. Combine uma regra e compare o novo percurso com o primeiro.",
+  "seg": "Faça o teste sobre uma mesa e mantenha a bolinha longe de crianças pequenas. Peça ajuda a um adulto se precisar cortar o papelão.",
+  "dica": "Nas curvas, volte a deixar a tampa quase plana antes de inclinar para o próximo lado.",
+  "foto": "labirinto feito em tampa de caixa, com três paredes de canudos coloridos e uma bolinha de papel-alumínio",
   "temas": [],
-  "seo": "Labirinto de bolinha na caixa de sapato: como fazer"
+  "seo": "Labirinto de bolinha na caixa de sapato: como fazer",
+  "fotoAlt": "Labirinto feito em tampa de caixa, com três paredes de canudos coloridos e uma bolinha de papel-alumínio",
+  "guiaPdf": "/mao-na-massa/labirinto-de-bolinha.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seoDesc": "Monte um labirinto de bolinha com tampa de caixa e canudos. Guia ilustrado gratuito com exemplo de percurso e ficha de testes."
  },
  {
   "slug": "ponte-de-papel",
