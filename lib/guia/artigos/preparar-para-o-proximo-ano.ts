@@ -47,6 +47,6 @@ const artigo: Artigo = {
   referencias: [REF.dunlosky, REF.bncc],
   atualizado: "2026-12-11",
   publicado: "2026-11-30",
-  relacionados: ["/duvidas/atividades-educativas-para-as-ferias", "/duvidas/o-que-revisar-nas-ferias-antes-do-2-ano", "/duvidas/o-que-revisar-nas-ferias-antes-do-3-ano", "/duvidas/o-que-revisar-nas-ferias-antes-do-4-ano", "/duvidas/o-que-revisar-nas-ferias-antes-do-5-ano", "/duvidas/o-que-a-crianca-aprende-no-1-ano", "/duvidas/o-que-a-crianca-aprende-no-2-ano", "/duvidas/o-que-a-crianca-aprende-no-3-ano", "/duvidas/o-que-a-crianca-aprende-no-4-ano", "/duvidas/o-que-a-crianca-aprende-no-5-ano"],
+  relacionados: ["/geradores/rotina-e-calendario", "/duvidas/atividades-educativas-para-as-ferias", "/duvidas/o-que-revisar-nas-ferias-antes-do-2-ano", "/duvidas/o-que-revisar-nas-ferias-antes-do-3-ano", "/duvidas/o-que-revisar-nas-ferias-antes-do-4-ano", "/duvidas/o-que-revisar-nas-ferias-antes-do-5-ano", "/duvidas/o-que-a-crianca-aprende-no-1-ano", "/duvidas/o-que-a-crianca-aprende-no-2-ano", "/duvidas/o-que-a-crianca-aprende-no-3-ano", "/duvidas/o-que-a-crianca-aprende-no-4-ano", "/duvidas/o-que-a-crianca-aprende-no-5-ano"],
 };
 export default artigo;

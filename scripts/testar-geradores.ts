@@ -6,6 +6,11 @@ import { gerarCaligrafia, exemplos, type Caligrafia } from "../lib/geradores/cal
 import { perfis, validarConfiguracao, valoresPublicos } from "../lib/geradores/configuracoes";
 import { compararFracoes, desenhoFracao, figuras, questoesFracoes, simplificar, temasFracoes, type ConfigFracoes, type Figura, type TemaFracao } from "../lib/geradores/fracoes";
 import { entradasCruzadinha, montarCruzadinha, temasCruzadinha, type ConfigCruzadinha } from "../lib/geradores/cruzadinha";
+import { gerarDezenas, limitesDezenas, materiaisDezenas, numerosDezenas, questoesDezenas, type ConfigDezenas } from "../lib/geradores/dezenas";
+import { gerarMemoria, montarMemoria, temasMemoria, type ConfigMemoria } from "../lib/geradores/memoria";
+import { datasDoAno, desenhoDaTarefa, diaDaSemana, diasNoMes, gerarRotina, linhasRotina, materiaisRotina, pascoa, type ConfigRotina } from "../lib/geradores/rotina";
+import { gerarSudoku, montarSudoku, simbolosSudoku, solucoes, tamanhosSudoku, type ConfigSudoku } from "../lib/geradores/sudoku";
+import { sorteio } from "../lib/geradores/nucleo";
 import { gerarDinheiro, montarMercado, niveisDinheiro, questoesPecas, questoesTroco, materiaisDinheiro, type ConfigDinheiro, type NivelDinheiro } from "../lib/geradores/dinheiro";
 import { angulos, duracao, gerarRelogio, horaPorExtenso, horasSorteadas, materiaisRelogio, precisoes, type ConfigRelogio } from "../lib/geradores/relogio";
 import { bancosSilabas, familiasSilabas, gerarSilabas, gruposSilabas, materiaisSilabas, questoesSilabas, type ConfigSilabas } from "../lib/geradores/silabas";
@@ -300,6 +305,81 @@ test("dinheiro: somas, trocos e perguntas exatas em centavos", () => {
     for (const material of Object.keys(materiaisDinheiro) as ConfigDinheiro["material"][]) for (const formato of ["a4", "carta"] as const)
       dentroDaFolha(gerarDinheiro({ ...base, material, nivel, formato, quantidade: 20 }, "a"), material);
   }
+});
+
+test("dezenas: composição, decomposição e trocas exatas", () => {
+  const base = perfis.dezenas.padrao as unknown as ConfigDezenas;
+  const vale = (t: string) => t.split(/, | e | \+ /).reduce((s, p) => { const [n, o = ""] = p.split(" "); return s + Number(n) * (o.startsWith("centena") ? 100 : o.startsWith("dezena") ? 10 : 1); }, 0);
+  for (const ate of Object.keys(limitesDezenas) as ConfigDezenas["ate"][]) {
+    for (const seed of seeds) {
+      const n = numerosDezenas(Number(ate), 8, seed);
+      assert.equal(new Set(n).size, 8);
+      assert.ok(n.every((x) => x >= 11 && x <= Number(ate)));
+      for (const material of ["decompor", "compor", "trocar"] as const) for (const q of questoesDezenas({ ...base, ate, material, quantidade: 12 }, seed)) {
+        const [a, b] = q.resposta.split(" = ");
+        assert.equal(vale(a), vale(b), q.resposta);
+        assert.ok(q.linhas.join().includes("__"));
+        if (material === "trocar") assert.equal(vale(q.linhas[0]), vale(b), q.linhas[0]);
+      }
+    }
+    for (const material of Object.keys(materiaisDezenas) as ConfigDezenas["material"][]) for (const formato of ["a4", "carta"] as const)
+      dentroDaFolha(gerarDezenas({ ...base, material, ate, formato, quantidade: 30 }, "a"), material + " " + ate);
+  }
+});
+
+test("sudoku: grade válida, solução única e resposta certa", () => {
+  const base = perfis.sudoku.padrao as unknown as ConfigSudoku;
+  for (const n of [4, 6, 9]) for (const nivel of niveisTeste) for (const seed of seeds.slice(0, n === 9 ? 8 : 32)) {
+    const { grade, resposta } = montarSudoku(n, nivel, sorteio(seed));
+    assert.equal(solucoes(resposta, n), 1);
+    assert.ok(resposta.every((v) => v >= 1 && v <= n));
+    assert.equal(solucoes(grade, n), 1);
+    assert.ok(grade.every((v, i) => !v || v === resposta[i]) && grade.includes(0));
+  }
+  assert.equal(solucoes(Array(16).fill(0), 4), 2);
+  for (const tamanho of Object.keys(tamanhosSudoku) as ConfigSudoku["tamanho"][]) for (const simbolos of Object.keys(simbolosSudoku) as ConfigSudoku["simbolos"][]) for (const porFolha of [1, 2, 4]) for (const formato of ["a4", "carta"] as const) {
+    if (tamanho === "9" && simbolos === "figuras") continue;
+    dentroDaFolha(gerarSudoku({ ...base, tamanho, simbolos, porFolha, formato, quantidade: 5, nivel: "dificil" }, "a"), tamanho + simbolos);
+  }
+  const v = { ...perfis.sudoku.padrao, tamanho: "9", simbolos: "figuras" }; perfis.sudoku.ajustar!(v, "tamanho");
+  assert.equal(v.simbolos, "numeros");
+});
+
+test("memória: cada carta tem um par só e o verso casa", () => {
+  const base = perfis.memoria.padrao as unknown as ConfigMemoria;
+  for (const tema of Object.keys(temasMemoria) as ConfigMemoria["tema"][]) for (const quantidade of [4, 16]) for (const seed of seeds.slice(0, 8)) {
+    const c = { ...base, tema, quantidade, palavras: "2 + 3 | 5\nsol | lua\ncapital de Sergipe | Aracaju" };
+    const { pares, cartas } = montarMemoria(c, seed);
+    assert.equal(pares.length, tema === "manual" ? 3 : quantidade);
+    assert.equal(new Set(cartas).size, cartas.length, tema);
+    assert.deepEqual([...cartas].sort(), pares.flat().sort());
+    for (const [a, b] of pares) {
+      const [x, op, y] = a.split(" ");
+      if (["adicao", "subtracao", "tabuada"].includes(tema)) assert.equal(op === "+" ? +x + +y : op === "−" ? +x - +y : +x * +y, Number(b));
+      if (tema === "silabas") assert.equal(b.replace(/-/g, ""), a);
+    }
+    dentroDaFolha(gerarMemoria({ ...c, verso: true, formato: quantidade === 4 ? "carta" : "a4" }, seed), tema);
+  }
+  assert.throws(() => montarMemoria({ ...base, tema: "manual", palavras: "2 + 3 | 5\n4 + 1 | 5\nsol | lua" }, "a"), /mais de um par/);
+  assert.equal(valoresPublicos("memoria", { tema: "manual", palavras: "Dado pessoal" }), null);
+});
+
+test("rotina: calendário certo, feriados e textos privados", () => {
+  for (const [ano, m, d] of [[2024, 3, 31], [2025, 4, 20], [2026, 4, 5], [2027, 3, 28], [2028, 4, 16], [2030, 4, 21]]) assert.deepEqual(pascoa(ano), [m, d]);
+  assert.equal(diasNoMes(2028, 2), 29); assert.equal(diasNoMes(2027, 2), 28);
+  assert.equal(diaDaSemana(2027, 1, 1), 5); // sexta-feira
+  const achar = (nome: string) => { const d = datasDoAno(2027).find((x) => x.nome === nome)!; return [d.mes, d.dia]; };
+  assert.deepEqual(achar("Carnaval"), [2, 9]); assert.deepEqual(achar("Corpus Christi"), [5, 27]);
+  assert.deepEqual(achar("Dia das Mães"), [5, 9]); assert.deepEqual(achar("Dia dos Pais"), [8, 8]);
+  assert.equal(datasDoAno(2027).filter((d) => d.feriado).length, 10);
+  assert.equal(desenhoDaTarefa("Arrumar a mochila"), "Ir para a escola");
+  assert.equal(desenhoDaTarefa("Regar as plantas"), undefined);
+  const base = perfis.rotina.padrao as unknown as ConfigRotina;
+  for (const material of Object.keys(materiaisRotina) as ConfigRotina["material"][]) for (const linhas of Object.keys(linhasRotina) as ConfigRotina["linhas"][]) for (const formato of ["a4", "carta"] as const) for (const ano of [2026, 2027, 2028])
+    dentroDaFolha(gerarRotina({ ...base, material, linhas, formato, ano, mes: 0, fimDeSemana: linhas === "horas" }), material);
+  assert.equal(gerarRotina({ ...base, material: "mes", mes: 0 }).paginas.length, 12);
+  assert.equal(valoresPublicos("rotina", { ...perfis.rotina.padrao, material: "tarefas", tarefas: "Dado pessoal" }), null);
+  assert.equal(validarConfiguracao("rotina", { ...perfis.rotina.padrao, tarefas: "Dado pessoal", nome: "Nome" }, true).tarefas, perfis.rotina.padrao.tarefas);
 });
 
 test("atribuição comercial só aceita geradores conhecidos e conserva a campanha", () => {

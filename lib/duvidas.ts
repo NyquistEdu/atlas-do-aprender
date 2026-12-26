@@ -252,7 +252,7 @@ const gerais: Duvida[] = [
       { h: "Quando a tarefa vira briga", p: ["Pare, respire e volte mais tarde. Se a lição é sempre difícil demais, converse com a professora: ela precisa saber onde a criança está."] },
     ],
     atualizado: ATUALIZADO,
-    relacionados: ["/duvidas/quanto-tempo-estudar-em-casa", "/diagnostico"],
+    relacionados: ["/geradores/rotina-e-calendario", "/duvidas/quanto-tempo-estudar-em-casa", "/diagnostico"],
   },
   {
     slug: "o-que-e-a-bncc",
@@ -285,7 +285,7 @@ const gerais: Duvida[] = [
       { h: "Como aproveitar", p: ["Jogue junto e converse depois: qual foi a jogada decisiva? O que você faria diferente? Comece por jogos curtos e aumente a dificuldade aos poucos. Muitos jogos têm versões caseiras, feitas com papel."] },
     ],
     atualizado: ATUALIZADO,
-    relacionados: ["/jogos", "/mao-na-massa", "/duvidas/atividades-educativas-para-as-ferias"],
+    relacionados: ["/geradores/jogo-da-memoria", "/geradores/sudoku-infantil", "/jogos", "/mao-na-massa", "/duvidas/atividades-educativas-para-as-ferias"],
   },
 ];
 

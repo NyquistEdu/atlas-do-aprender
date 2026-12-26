@@ -46,6 +46,6 @@ const artigo: Artigo = {
   referencias: [REF.jordan, REF.siegler, REF.iesMat],
   atualizado: "2026-11-30",
   publicado: "2026-11-30",
-  relacionados: ["/duvidas/como-ensinar-adicao-e-subtracao", "/duvidas/dificuldade-em-matematica", "/duvidas/jogos-de-tabuleiro-para-aprender", "/duvidas/o-que-a-crianca-aprende-no-1-ano"],
+  relacionados: ["/geradores/dezenas-e-unidades", "/duvidas/como-ensinar-adicao-e-subtracao", "/duvidas/dificuldade-em-matematica", "/duvidas/jogos-de-tabuleiro-para-aprender", "/duvidas/o-que-a-crianca-aprende-no-1-ano"],
 };
 export default artigo;

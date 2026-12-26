@@ -2,14 +2,18 @@ import { gerarBingo, modalidades, operacaoServe, resultadosPossiveis, type Bingo
 import { entradasEscrita, exemplos, familias, fontes, gerarCaligrafia, inicial, modosEscrita, pautas, type Caligrafia } from "./caligrafia";
 import type { IdGerador } from "./catalogo";
 import { ajudas, gerarCruzadinha, temasCruzadinha, type ConfigCruzadinha } from "./cruzadinha";
+import { gerarDezenas, limitesDezenas, materiaisDezenas, type ConfigDezenas } from "./dezenas";
 import { gerarDinheiro, materiaisDinheiro, niveisDinheiro, type ConfigDinheiro } from "./dinheiro";
 import { figuras, gerarFracoes, temasFracoes, type ConfigFracoes } from "./fracoes";
 import { conteudos, estilos, gerarMatematica, tipos, type Matematica } from "./matematica";
+import { gerarMemoria, temasMemoria, type ConfigMemoria } from "./memoria";
 import { gerarNome, letrasNome, materiaisNome, type ConfigNome } from "./nome";
 import type { Documento } from "./nucleo";
 import { bancos, gerarPalavras, type ConfigPalavras } from "./palavras";
 import { gerarRelogio, materiaisRelogio, mostradores, precisoes, type ConfigRelogio } from "./relogio";
+import { gerarRotina, linhasRotina, materiaisRotina, meses, TAREFAS_PADRAO, type ConfigRotina } from "./rotina";
 import { familiasSilabas, gerarSilabas, gruposSilabas, materiaisSilabas, type ConfigSilabas } from "./silabas";
+import { gerarSudoku, simbolosSudoku, tamanhosSudoku, type ConfigSudoku } from "./sudoku";
 import { gerarTabuada, gruposTabuada, lacunas, materiaisTabuada, operacoesTabuada, tabelasDoGrupo, type ConfigTabuada } from "./tabuada";
 
 export type Valor = string | number | boolean;
@@ -180,6 +184,40 @@ export const perfis: Record<IdGerador, Perfil> = {
     ajustar: (v) => { if (v.material === "mercado") v.quantidade = Math.min(8, Number(v.quantidade)); },
     criar: (v, seed) => ({ doc: gerarDinheiro(v as unknown as ConfigDinheiro, seed) }),
   },
+  dezenas: {
+    padrao: { ...papel, material: "contar", ate: "99", quantidade: 8, gabarito: true },
+    campos: (v) => [escolha("material", "O que imprimir", lista(materiaisDezenas)), escolha("ate", "Números", lista(limitesDezenas)),
+      ...(v.material === "recortar" ? [] : [medidas("quantidade", "Quantidade de questões", 3, 30), gabarito, nome, data]), ...impressao],
+    criar: (v, seed) => ({ doc: gerarDezenas(v as unknown as ConfigDezenas, seed) }),
+  },
+  sudoku: {
+    padrao: { ...papel, tamanho: "4", simbolos: "numeros", nivel: "facil", quantidade: 4, porFolha: 4, gabarito: true },
+    campos: (v) => [escolha("tamanho", "Tamanho", lista(tamanhosSudoku)), escolha("simbolos", "Preencher com", lista(simbolosSudoku).filter(([s]) => s !== "figuras" || v.tamanho !== "9")), dificuldade,
+      medidas("quantidade", "Quantidade de jogos", 1, 24), escolha("porFolha", "Jogos por folha", numeros(v.simbolos === "figuras" ? [1, 2] : [1, 2, 4])), gabarito, nome, data, ...impressao],
+    ajustar: (v) => {
+      if (v.tamanho === "9" && v.simbolos === "figuras") v.simbolos = "numeros";
+      if (v.simbolos === "figuras" && Number(v.porFolha) > 2) v.porFolha = 2;
+    },
+    criar: (v, seed) => ({ doc: gerarSudoku(v as unknown as ConfigSudoku, seed) }),
+  },
+  memoria: {
+    padrao: { ...papel, campoNome: false, data: false, tema: "quantidade", palavras: "", quantidade: 6, verso: false, regras: true },
+    campos: (v) => [escolha("tema", "Tema dos pares", lista(temasMemoria)),
+      ...(v.tema === "manual" ? [{ ...linha("palavras", "Seus pares", 1200, "Um par por linha, com uma barra no meio. Exemplo: 2 + 3 | 5."), tipo: "textarea" as const }] : [medidas("quantidade", "Quantidade de pares", 4, 16)]),
+      linha("titulo", "Título personalizado", 60), caixa("verso", "Incluir o verso das cartas, para imprimir em frente e verso"), caixa("regras", "Incluir as regras e a lista de pares"), ...impressao],
+    criar: (v, seed) => ({ doc: gerarMemoria(v as unknown as ConfigMemoria, seed) }),
+  },
+  rotina: {
+    padrao: { ...papel, campoNome: false, data: false, material: "semana", linhas: "periodos", fimDeSemana: true, tarefas: TAREFAS_PADRAO, mes: 1, ano: 2027, datas: true },
+    campos: (v) => [escolha("material", "O que imprimir", lista(materiaisRotina)),
+      ...(v.material === "semana" ? [escolha("linhas", "Divisão do dia", lista(linhasRotina))] : []),
+      ...(v.material === "tarefas" ? [{ ...linha("tarefas", "Tarefas", 700, "Uma por linha, até 12. O texto fica no seu navegador."), tipo: "textarea" as const }] : []),
+      ...(v.material === "semana" || v.material === "tarefas" ? [caixa("fimDeSemana", "Incluir sábado e domingo")] : []),
+      ...(v.material === "mes" ? [escolha("mes", "Mês", [[0, "Todos os meses do ano"], ...meses.map((m, i): Opcao => [i + 1, m])])] : []),
+      ...(v.material === "mes" || v.material === "ano" ? [escolha("ano", "Ano", numeros([2026, 2027, 2028, 2029, 2030])), caixa("datas", "Mostrar feriados nacionais e datas comemorativas")] : []),
+      ...(v.material === "ano" ? [] : [linha("nome", "Nome da criança (opcional)", 32, "Vai no título da folha e fica no seu navegador.")]), ...impressao],
+    criar: (v) => ({ doc: gerarRotina(v as unknown as ConfigRotina) }),
+  },
 };
 
 export function valoresPublicos(id: IdGerador, v: Valores) {
@@ -189,8 +227,9 @@ export function valoresPublicos(id: IdGerador, v: Valores) {
   delete permitidos.texto;
   delete permitidos.palavras;
   delete permitidos.turma;
+  delete permitidos.tarefas;
   if (id === "nome") return null;
-  if (((id === "palavras" || id === "cruzadinha") && v.tema === "manual") || (id === "silabas" && v.banco === "manual") || (id === "caligrafia" && v.entrada === "texto")) return null;
+  if (((id === "palavras" || id === "cruzadinha" || id === "memoria") && v.tema === "manual") || (id === "rotina" && v.material === "tarefas" && v.tarefas !== undefined && v.tarefas !== TAREFAS_PADRAO) || (id === "silabas" && v.banco === "manual") || (id === "caligrafia" && v.entrada === "texto")) return null;
   return permitidos;
 }
 
@@ -205,7 +244,7 @@ export function validarConfiguracao(id: IdGerador, entrada: unknown, publico = f
   if (publico) {
     const limpos = valoresPublicos(id, valores);
     if (!limpos) return { ...perfil.padrao };
-    Object.assign(valores, { titulo: "", nome: "", texto: "", palavras: "", turma: "" });
+    Object.assign(valores, { titulo: "", nome: "", texto: "", palavras: "", turma: "", ...(id === "rotina" ? { tarefas: TAREFAS_PADRAO } : {}) });
   }
   for (const campo of perfil.campos(valores)) {
     if (campo.opcoes && !campo.opcoes.some(([op]) => op === valores[campo.id])) valores[campo.id] = perfil.padrao[campo.id];
