@@ -875,6 +875,62 @@ export const VIVAS_SEO: VivaSeo[] = [
       ["Todo poema precisa rimar?", "Não. Há poemas em versos livres, sem rima, que têm ritmo e imagens."],
     ],
   },
+  {
+    slug: "eu-acho-que-porque", nome: "Eu Acho Que… Porque…", materia: "Português", ano: "5º ano", idade: [10, 11],
+    titulo: "Jogo de texto de opinião online grátis para o 5º ano",
+    descricao: "Jogo grátis de texto de opinião para o 5º ano: fato e opinião, tese, argumentos fortes e fracos, conectivos e debate com respeito, em 3D. BNCC EF35LP15.",
+    apostila: "eu-acho-que-porque", trilha: "/trilhas/portugues/5-ano#tema-1",
+    intro: "Dizer “eu acho” é fácil; convencer exige razões. Neste Laboratório a criança separa fato de opinião, monta a mesa dos argumentos em 3D, descobre por que “porque sim” não convence, liga ideias com conectivos e responde ao outro lado com respeito.",
+    aprende: ["Separar fato de opinião", "Sustentar uma opinião com argumentos", "Reconhecer argumentos fracos", "Usar porque, além disso, mas e portanto", "Discordar com respeito"],
+    bncc: [["EF35LP15", "Opinar e defender um ponto de vista sobre tema polêmico da escola ou da comunidade, usando argumentos."], ["EF05LP20", "Analisar a validade e a força de argumentos sobre produtos de mídia para o público infantil."]],
+    faq: [
+      ["Qual é a diferença entre fato e opinião?", "Fato dá para conferir: o recreio dura 20 minutos. Opinião é o que alguém pensa: o recreio é curto demais."],
+      ["O que é tese?", "É a opinião principal que o texto defende. Os argumentos são as razões que a sustentam."],
+      ["Como ajudar a criança a argumentar melhor?", "Peça sempre um porquê e um exemplo. Depois proponha trocar de lado: defender a opinião contrária por um minuto."],
+    ],
+  },
+  {
+    slug: "texto-passado-a-limpo", nome: "Texto Passado a Limpo", materia: "Português", ano: "5º ano", idade: [10, 11],
+    titulo: "Jogo de concordância e revisão de texto online grátis",
+    descricao: "Jogo grátis de concordância verbal e nominal para o 5º ano: revise frases em 3D, troque repetições, use mas e mais, mal e mau. BNCC EF35LP07 e EF05LP06.",
+    apostila: "texto-passado-a-limpo", trilha: "/trilhas/portugues/5-ano#tema-2",
+    intro: "Todo texto bom passou por rascunho. Neste Laboratório a criança revisa frases em blocos 3D, faz o verbo combinar com o sujeito, troca repetições por pronomes e sinônimos, corta frases longas e aprende a revisar em etapas.",
+    aprende: ["Fazer o verbo concordar com o sujeito", "Fazer artigo e adjetivo concordarem com o nome", "Evitar repetições", "Escolher entre mas e mais, mal e mau", "Revisar em etapas"],
+    bncc: [["EF35LP07", "Usar, na escrita, conhecimentos de ortografia, regras de concordância e pontuação."], ["EF05LP06", "Flexionar os verbos em concordância com o sujeito, na escrita e na oralidade."]],
+    faq: [
+      ["Como explicar concordância verbal?", "Ensine a perguntar ao verbo: quem? Em “o livro das meninas sumiu”, quem sumiu foi o livro, um só."],
+      ["Qual é a diferença entre mas e mais?", "MAS quer dizer porém. MAIS é o contrário de menos."],
+      ["Como a criança pode revisar o próprio texto?", "Com uma leitura para cada coisa: sentido, organização, frases e, por último, palavras."],
+    ],
+  },
+  {
+    slug: "cronica-de-todo-dia", nome: "Crônica de Todo Dia", materia: "Português", ano: "5º ano", idade: [10, 11],
+    titulo: "Jogo de crônica online grátis para o 5º ano: humor e tom",
+    descricao: "Jogo grátis sobre crônica para o 5º ano: narrador, tom, exagero, ironia e surpresa, com crônicas inéditas em 3D para ler e montar. BNCC EF35LP26.",
+    apostila: "cronica-de-todo-dia", trilha: "/trilhas/portugues/5-ano#tema-3",
+    intro: "Uma meia sumida pode virar literatura. Neste Laboratório a criança lê crônicas inéditas, descobre quem conta, reconhece o humor, a poesia e a crítica, visita personagens do Sítio do Picapau Amarelo e monta crônicas com um bom final.",
+    aprende: ["Reconhecer uma crônica", "Identificar o narrador em 1ª ou 3ª pessoa", "Perceber o tom do texto", "Entender exagero, ironia e surpresa", "Planejar a própria crônica"],
+    bncc: [["EF35LP26", "Ler e compreender narrativas, observando enredo, tempo, espaço, personagens e narrador."], ["EF35LP21", "Ler com autonomia textos literários de diferentes gêneros e começar a definir preferências."]],
+    faq: [
+      ["O que é uma crônica?", "Um texto curto sobre um fato comum do dia a dia, contado com o olhar pessoal de quem escreve."],
+      ["Qual é a diferença entre crônica e notícia?", "A notícia informa um fato. A crônica mostra um jeito próprio de ver esse fato, com humor, poesia ou crítica."],
+      ["Como a criança pode escrever uma crônica?", "Observe uma cena comum, escolha o tom e pense no final: uma surpresa ou uma ideia que fique na cabeça."],
+    ],
+  },
+  {
+    slug: "do-tema-a-plateia", nome: "Do Tema à Plateia", materia: "Português", ano: "5º ano", idade: [10, 11],
+    titulo: "Jogo de pesquisa e apresentação oral grátis: 5º ano",
+    descricao: "Jogo grátis para o 5º ano: fazer boas perguntas, checar fontes, resumir sem copiar e montar o roteiro de uma apresentação, em 3D. BNCC EF05LP24 e EF35LP20.",
+    apostila: "do-tema-a-plateia", trilha: "/trilhas/portugues/5-ano#tema-4",
+    intro: "Copiar não é pesquisar. Neste Laboratório a criança afina o tema até virar pergunta, aprende a confiar (ou não) em uma fonte, escolhe palavras-chave, resume com as próprias palavras, monta o roteiro e descobre como falar para uma plateia.",
+    aprende: ["Transformar um tema em pergunta", "Avaliar se a fonte é confiável", "Resumir sem copiar", "Usar aspas e citar a fonte", "Montar roteiro e cartaz", "Apresentar e ser boa plateia"],
+    bncc: [["EF05LP24", "Planejar e produzir texto sobre tema de interesse, organizando resultados de pesquisa em fontes de informação."], ["EF35LP20", "Apresentar trabalhos ou pesquisas, com apoio de imagens e tabelas, seguindo um roteiro e o tempo de fala."]],
+    faq: [
+      ["Como ensinar a criança a pesquisar sem copiar?", "Use o truque do livro fechado: ela lê um trecho, fecha e escreve o que lembra. Depois abre e confere."],
+      ["Como saber se uma fonte é confiável?", "Três perguntas: quem escreveu, quando escreveu e se outras fontes dizem a mesma coisa."],
+      ["Como preparar uma apresentação de 3 minutos?", "Abertura que chama a atenção, duas ou três ideias, uma conclusão e as fontes. E muito ensaio em voz alta."],
+    ],
+  },
 ];
 
 export const seoDe = (slug: string) => VIVAS_SEO.find((x) => x.slug === slug)!;

@@ -488,6 +488,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Dizer “eu acho” é fácil; convencer alguém exige razões. A criança aprende a separar fato de opinião, a sustentar a opinião com argumentos (exemplos, dados, consequências, comparações) e a reconhecer os argumentos fracos, como “porque sim” e “todo mundo faz”. Usa conectivos para ligar as ideias, responde ao outro lado com respeito, desconfia de propagandas que exageram e termina escrevendo um texto de opinião completo e uma carta de leitor.",
     dentro: ["7 partes com explicação e exercícios: fato e opinião, tese e argumento, argumentos fortes e fracos, conectivos, contra-argumento, partes do texto e debate", "Texto de opinião comentado parágrafo por parágrafo e carta de leitor", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura Celular no jantar?, cartas de temas e conectivos e o jogo Defenda se puder!", "Mão na massa, certificado e gabarito"],
     amostras: ["A opinião precisa de razões", "Argumentos fortes e fracos", "As partes do texto de opinião", "Jogo: Defenda se puder!"],
+    viva: "/vivas/eu-acho-que-porque",
   },
   {
     slug: "texto-passado-a-limpo",
@@ -499,6 +500,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Todo texto bom passou por rascunho e revisão. A criança entende para que serve revisar, faz o verbo concordar com o sujeito e as palavras do grupo concordarem com o substantivo, troca repetições por pronomes e sinônimos, divide frases longas, pontua diálogos, organiza parágrafos e confere palavras que confundem, como mas e mais, mal e mau. No fim, revisa em etapas com uma lista de checagem, sozinha e em dupla.",
     dentro: ["7 partes com explicação e exercícios: revisar, concordância verbal, concordância nominal, pronomes e sinônimos, pontuação e parágrafos, palavras que confundem e lista de checagem", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura O jornal da turma e um texto para revisar e passar a limpo", "Lista de checagem e cartas para recortar e o jogo Detetive do texto", "Mão na massa, certificado e gabarito"],
     amostras: ["O verbo combina com quem faz", "Sem repetir: pronomes e sinônimos", "A lista de checagem", "Jogo: Detetive do texto"],
+    viva: "/vivas/texto-passado-a-limpo",
   },
   {
     slug: "cronica-de-todo-dia",
@@ -510,6 +512,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A crônica transforma um fato comum em assunto para rir, se emocionar ou pensar. A criança reconhece a crônica, o narrador e o tom (humor, poesia, crítica), percebe como o exagero, a surpresa e a ironia criam humor, conhece cronistas como Rubem Braga, Fernando Sabino e Rachel de Queiroz, visita o Sítio do Picapau Amarelo de Monteiro Lobato, compara Emília com personagens de hoje e escreve as próprias crônicas. As crônicas da apostila foram escritas para ela.",
     dentro: ["7 partes com explicação e exercícios: a crônica, narrador e tom, humor e crítica, os cronistas, Monteiro Lobato, Emília e as personagens de hoje e como nasce uma crônica", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura O guarda-chuva esquecido e outras crônicas escritas para a apostila", "Cartas de fatos e de jeitos de contar e o jogo Roda do cronista", "Mão na massa, certificado e gabarito"],
     amostras: ["O que é crônica", "Rir e pensar", "O Sítio do Picapau Amarelo", "Jogo: Roda do cronista"],
+    viva: "/vivas/cronica-de-todo-dia",
   },
   {
     slug: "do-tema-a-plateia",
@@ -521,6 +524,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Uma pesquisa de verdade, do começo ao fim. A criança transforma um tema grande em perguntas, aprende onde procurar e como reconhecer fontes confiáveis, lê marcando palavras-chave, faz fichas de leitura, resume com as próprias palavras (sem copiar) e usa aspas quando cita. Depois organiza um roteiro com abertura, desenvolvimento e conclusão, faz um cartaz de apoio, ensaia e apresenta por 3 minutos para a família, aprendendo também a ser uma boa plateia.",
     dentro: ["7 partes com explicação e exercícios: do tema à pergunta, fontes confiáveis, palavras-chave e fichas, resumir sem copiar, roteiro e cartaz, falar em público e ouvir e perguntar", "Erros comuns, exercícios guiados e 5 treinos diários", "Texto informativo sobre o mandacaru e leitura A apresentação da Bia", "Fichas de leitura e cartas de tema para recortar e o jogo Especialista em 1 minuto", "Mão na massa, certificado e gabarito"],
     amostras: ["Do tema à pergunta", "Resumir sem copiar", "Falar em público", "Jogo: Especialista em 1 minuto"],
+    viva: "/vivas/do-tema-a-plateia",
   },
   {
     slug: "tres-jeitos-de-dizer-metade",

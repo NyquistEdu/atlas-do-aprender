@@ -64,4 +64,8 @@ export const VIVAS = [
   { slug: "pausa-e-ponto", titulo: "Pausa e Ponto", tema: "Português · 3º ano · Fase 2", desc: "Pontuação e parágrafo", e: "🔧", livre: true },
   { slug: "moral-da-historia", titulo: "Moral da História", tema: "Português · 3º ano · Fase 3", desc: "Fábulas e moral", e: "🦊", livre: true },
   { slug: "versos-de-bolso", titulo: "Versos de Bolso", tema: "Português · 3º ano · Fase 4", desc: "Rima, ritmo e poesia", e: "🖋️", livre: true },
+  { slug: "eu-acho-que-porque", titulo: "Eu Acho Que… Porque…", tema: "Português · 5º ano · Fase 1", desc: "Texto de opinião", e: "📰", livre: true },
+  { slug: "texto-passado-a-limpo", titulo: "Texto Passado a Limpo", tema: "Português · 5º ano · Fase 2", desc: "Concordância e revisão", e: "🗞️", livre: true },
+  { slug: "cronica-de-todo-dia", titulo: "Crônica de Todo Dia", tema: "Português · 5º ano · Fase 3", desc: "Crônica e humor", e: "☕", livre: true },
+  { slug: "do-tema-a-plateia", titulo: "Do Tema à Plateia", tema: "Português · 5º ano · Fase 4", desc: "Pesquisa e apresentação", e: "🎤", livre: true },
 ];
