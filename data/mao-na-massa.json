@@ -3958,41 +3958,46 @@
  {
   "slug": "planta-baixa-do-quarto",
   "n": "Planta baixa do quarto",
-  "sub": "Meça o quarto e desenhe a planta em escala no papel quadriculado.",
+  "sub": "Meça um quarto e desenhe como ele fica visto de cima, usando a mesma escala para tudo.",
   "est": "num",
   "a": "mat",
   "y": "4",
   "idade": "9 a 11 anos",
   "tm": "1 hora",
   "nivel": 2,
-  "adulto": "Ajuda a medir",
+  "adulto": "Ajuda a medir o quarto",
   "sujeira": "Pouca",
   "ideia": "Escala, área e perímetro",
   "mat": [
    "Trena ou fita métrica",
-   "Papel quadriculado",
-   "Lápis, borracha e régua",
-   "Lápis de cor"
+   "Grade do guia ou papel quadriculado",
+   "Lápis, borracha, régua e lápis de cor"
   ],
   "comprar": "",
-  "palpite": "Quantos metros quadrados você acha que tem o seu quarto?",
+  "palpite": "Qual lado do quarto você acha que é mais comprido? Compare seu palpite com a medição.",
   "st": [
-   "Meça o comprimento e a largura do quarto e anote em metros.",
-   "Combine a escala: 1 quadradinho = 50 cm (ou 1 metro).",
-   "Desenhe o contorno do quarto no papel quadriculado.",
-   "Meça e desenhe a cama, o armário e a porta no lugar certo.",
-   "Calcule a área (comprimento × largura) e o perímetro (soma dos lados)."
+   "Escolha um quarto retangular. Com ajuda de um adulto, meça o comprimento e a largura de parede a parede, pelo lado de dentro. Anote as medidas.",
+   "Use um quadradinho para representar 50 cm, ou 1 m se precisar de mais espaço na folha. Na escala de 50 cm, 1 m ocupa dois quadradinhos. Mantenha a mesma escala.",
+   "Converta as medidas em quadradinhos e desenhe as paredes vistas de cima. Use parte de um quadradinho se precisar. No exemplo, 4 m por 3 m viram 8 por 6 quadradinhos.",
+   "Meça a largura da porta, o espaço dos móveis no chão e a distância até as paredes. Marque a abertura da porta e desenhe os móveis sem mudar a escala. Faça uma legenda.",
+   "Para achar a área do quarto retangular, multiplique o comprimento pela largura, em metros. Para achar o perímetro, some os quatro lados. Anote a área em m² e o perímetro em m."
   ],
-  "ad": [],
-  "como": "Planta baixa é o desenho de um lugar visto de cima, em escala: tudo diminuído na mesma proporção. Com ela, arquitetos calculam a área de cada cômodo e planejam onde cabem os móveis.",
-  "turbine": "Planeje uma nova arrumação do quarto: recorte os móveis em escala e teste posições na planta antes de mudar de verdade.",
-  "seg": "Não suba em móveis para medir. Peça ajuda para segurar a trena.",
-  "dica": "Meça sempre de parede a parede, rente ao chão. Rodapé engana!",
-  "foto": "planta baixa de quarto desenhada em papel quadriculado com cama e armário coloridos, trena e régua ao lado",
+  "ad": [
+   1
+  ],
+  "como": "A planta baixa mostra um lugar como se você olhasse de cima. A escala liga as medidas do desenho às medidas reais. A área mostra o espaço dentro do contorno. O perímetro mede a volta inteira.",
+  "turbine": "Desenhe os móveis em papel separado, na mesma escala. Recorte com ajuda e teste outra arrumação no desenho. A porta continua abrindo? Ainda sobra espaço para passar?",
+  "seg": "Peça ajuda para usar a trena. Faça as medidas a partir do chão e deixe os móveis no lugar enquanto mede.",
+  "dica": "Se arredondar alguma medida para desenhar, escreva “aproximado” ao lado dela.",
+  "foto": "maquete de um quarto vista de cima, com cama, armário e mesa, ao lado de papel quadriculado",
   "temas": [
    "mat4-4"
   ],
-  "seo": "Planta baixa do quarto em escala: atividade para crianças"
+  "seo": "Planta baixa do quarto em escala: atividade para crianças",
+  "fotoAlt": "Maquete de um quarto vista de cima, com cama, armário e mesa, ao lado de papel quadriculado",
+  "guiaPdf": "/mao-na-massa/planta-baixa-do-quarto.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seoDesc": "Desenhe a planta baixa do quarto em escala. Guia gratuito com cinco etapas, exemplo de área e perímetro e grade para preencher."
  },
  {
   "slug": "area-do-canteiro",
