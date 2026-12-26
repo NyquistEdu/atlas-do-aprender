@@ -1521,44 +1521,49 @@
  {
   "slug": "teatro-de-sombras",
   "n": "Teatro de sombras",
-  "sub": "Faça personagens de papel, acenda uma lanterna e descubra como a sombra muda de tamanho.",
+  "sub": "Monte um teatro com papel e lanterna. Descubra quando a sombra cresce e conte uma história.",
   "est": "lab",
   "a": "cie",
   "y": "2",
   "idade": "6 a 10 anos",
   "tm": "45 minutos",
   "nivel": 1,
-  "adulto": "Segura a lanterna",
+  "adulto": "Ajuda com o recorte e a lanterna",
   "sujeira": "Pouca",
   "ideia": "Luz e sombra",
   "mat": [
-   "Cartolina preta ou papel escuro",
-   "Palitos de churrasco sem ponta",
-   "Tesoura e fita",
-   "1 lanterna",
-   "Um lençol branco ou parede clara"
+   "Cartolina escura e lápis para desenhar",
+   "Canudos ou tiras firmes de papelão para segurar os personagens",
+   "Fita adesiva e tesoura sem ponta",
+   "1 lanterna e uma parede clara",
+   "Papel para anotar ou desenhar o que observou"
   ],
   "comprar": "",
-  "palpite": "Se o boneco chegar mais perto da lanterna, a sombra vai ficar maior ou menor?",
+  "palpite": "Ao aproximar o personagem da lanterna, a sombra na parede fica maior ou menor?",
   "st": [
-   "Desenhe e recorte personagens na cartolina.",
-   "Prenda cada um num palito com fita.",
-   "Apague a luz e acenda a lanterna apontada para o lençol ou a parede.",
-   "Coloque o boneco entre a lanterna e a parede e veja a sombra.",
-   "Aproxime e afaste o boneco da lanterna e apresente uma história."
+   "Desenhe personagens de contorno simples na cartolina ou use os moldes da última página. Recorte e peça ajuda a um adulto se o papel estiver difícil de cortar.",
+   "Prenda cada personagem a um canudo ou a uma tira de papelão. Cole com fita no verso e deixe uma parte do cabo livre para segurar.",
+   "Diminua a luz do ambiente. Aponte a lanterna para uma parede clara e deixe a lanterna apoiada, na mesma posição durante o teste.",
+   "Segure o mesmo personagem entre a luz e a parede. Aproxime-o da lanterna e observe. Depois, aproxime-o da parede. Compare as duas sombras sem mover a lanterna.",
+   "Use dois personagens. Mostre onde a história começa, o que acontece e como termina. Experimente fazer uma sombra crescer durante a cena."
   ],
-  "ad": [],
-  "como": "A luz anda em linha reta. Quando algo opaco fica no caminho, a luz não passa e forma uma sombra. Perto da lanterna, o boneco bloqueia mais luz e a sombra fica gigante.",
-  "turbine": "Faça um personagem com papel celofane colorido no lugar dos olhos. O que aparece na sombra? E se usar duas lanternas?",
-  "seg": "Não aponte a lanterna para os olhos. Corte as pontas dos palitos.",
-  "dica": "Para fazer o vilão gigante, chegue o boneco pertinho da lanterna. Funciona sempre!",
-  "foto": "sombras de bonecos de papel recortados projetadas num lençol branco iluminado por lanterna, crianças segurando os palitos",
+  "ad": [
+   1
+  ],
+  "como": "O papel escuro bloqueia parte da luz e forma uma sombra na parede. A luz da lanterna se espalha. Com a lanterna e a parede paradas, a sombra ocupa mais espaço na parede quando o personagem chega perto da lanterna.",
+  "turbine": "Com o adulto, acenda uma segunda lanterna e posicione-a ao lado da primeira. O que acontece com as sombras quando você acende e apaga a segunda luz?",
+  "seg": "Aponte a lanterna para a parede e mantenha-a longe dos olhos. Faça o teste em uma mesa firme, com espaço para os materiais.",
+  "dica": "Mantenha o personagem de frente para a parede para comparar os tamanhos sem mudar o formato.",
+  "foto": "lanterna, personagem de coelho recortado em papel e sua sombra ampliada em uma parede clara",
   "temas": [
    "cie2-3",
    "por2-3"
   ],
-  "seo": "Teatro de sombras com lençol e lanterna: como fazer",
-  "seoDesc": "Como fazer teatro de sombras em casa com lençol ou parede, lanterna e bonecos de cartolina no palito. Passo a passo e por que a sombra muda de tamanho."
+  "seo": "Teatro de sombras com papel e lanterna: como fazer",
+  "seoDesc": "Monte um teatro de sombras com cartolina e lanterna. Guia gratuito com cinco etapas, teste do tamanho da sombra e moldes para recortar.",
+  "fotoAlt": "Lanterna, personagem de coelho recortado em papel e sua sombra ampliada em uma parede clara",
+  "guiaPdf": "/mao-na-massa/teatro-de-sombras.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado"
  },
  {
   "slug": "visita-ao-zoologico-com-ficha",
