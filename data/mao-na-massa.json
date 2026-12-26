@@ -2209,46 +2209,49 @@
  {
   "slug": "balao-que-enche-com-fermento",
   "n": "Balão que enche com fermento",
-  "sub": "Alimente seres vivos invisíveis e veja eles encherem um balão sozinhos.",
+  "sub": "Compare duas garrafas e observe o gás que o fermento biológico libera sem ninguém soprar.",
   "est": "lab",
   "a": "cie",
   "y": "4",
   "idade": "8 a 11 anos",
   "tm": "1 hora",
   "nivel": 2,
-  "adulto": "Prende o balão (passo 3)",
+  "adulto": "Prepara a água morna e encaixa os balões",
   "sujeira": "Pouca",
   "ideia": "Fermento é ser vivo",
   "mat": [
-   "Garrafa PET pequena",
-   "1 colher de sopa de fermento biológico seco",
-   "2 colheres de sopa de açúcar",
-   "1 copo de água morna",
-   "Funil",
-   "1 balão de festa"
+   "2 garrafas PET pequenas iguais, sem tampa, e 2 balões iguais",
+   "150 mL de água morna por garrafa",
+   "2 colheres de chá de açúcar por garrafa",
+   "1 colher de chá de fermento biológico seco, só para a garrafa A",
+   "Funil, colher, fita ou etiquetas e relógio"
   ],
   "comprar": "",
-  "palpite": "Sem ninguém assoprar, o balão vai encher? Quanto tempo vai demorar?",
+  "palpite": "Qual balão deve mudar mais: o da garrafa com fermento ou o da garrafa sem fermento?",
   "st": [
-   "Com o funil, coloque na garrafa o fermento e o açúcar.",
-   "Acrescente a água morna, tampe com a mão e chacoalhe devagar.",
-   "Estique a boca do balão e prenda bem no gargalo da garrafa.",
-   "Deixe num lugar quentinho.",
-   "A cada 15 minutos, olhe e desenhe o tamanho do balão."
+   "Marque uma garrafa com A e a outra com B. Com ajuda de um adulto, ponha 150 mL de água morna e duas colheres de chá de açúcar em cada garrafa. Misture devagar.",
+   "Use o funil para colocar uma colher de chá de fermento biológico seco na garrafa A e misture levemente. A garrafa B fica só com água e açúcar.",
+   "Peça ao adulto para encaixar um balão vazio em cada gargalo, sem soprar. Deixe as garrafas lado a lado para que fiquem à mesma temperatura.",
+   "Confira os balões e anote o que vê no início e depois de 15, 30 e 45 minutos. Procure bolhas, espuma ou mudanças no tamanho dos balões.",
+   "Compare o balão A com o B no último registro. Qual mudou mais? Use o que você viu para explicar o que a presença do fermento fez de diferente."
   ],
   "ad": [
+   1,
    3
   ],
-  "como": "O fermento biológico é feito de seres vivos minúsculos, as leveduras. Quando comem o açúcar, elas soltam um gás. O gás enche a garrafa e depois o balão. É esse mesmo gás que deixa o pão fofinho.",
-  "turbine": "Faça duas garrafas: uma com água morna e outra com água gelada. Qual balão enche primeiro? Por quê?",
-  "seg": "Água morna, nunca quente. Balão murcho ou estourado é risco de sufocação para crianças menores de 8 anos: o adulto prende e recolhe os pedaços.",
-  "dica": "Água quente demais mata as leveduras. Teste no pulso: morna como água de banho.",
-  "foto": "garrafa pet com líquido bege espumante e balão colorido meio cheio preso no gargalo, sobre balcão de cozinha",
+  "como": "O fermento biológico tem leveduras, que são fungos microscópicos. Ao fermentar o açúcar, elas liberam gás carbônico. Parte desse gás entra no balão e pode inflá-lo. No pão, bolhas desse gás ajudam a massa a crescer.",
+  "turbine": "Se os balões ficarem iguais, confira o encaixe e se o fermento está dentro da validade. Para investigar outra coisa, repita com fermento nas duas garrafas e compare água morna com água fria.",
+  "seg": "Use água morna, nunca quente. Balões vazios ou estourados podem causar sufocação em menores de 8 anos. O adulto encaixa os balões e recolhe e descarta imediatamente os pedaços.",
+  "dica": "Procure “fermento biológico seco” no rótulo. Use balões iguais e deixe as duas garrafas no mesmo lugar.",
+  "foto": "duas garrafas PET com balões verdes presos nos gargalos, um parcialmente inflado e o outro murcho",
   "temas": [
    "cie4-2"
   ],
   "seo": "Balão que enche com fermento e açúcar: experimento",
-  "seoDesc": "Experimento do balão que enche sozinho com fermento biológico, açúcar e água morna numa garrafa PET. Passo a passo e a explicação: a levedura solta gás."
+  "seoDesc": "Compare duas garrafas e veja como o fermento biológico libera gás que pode encher um balão. Guia gratuito com ficha de observação.",
+  "fotoAlt": "Duas garrafas pet com balões verdes presos nos gargalos, um parcialmente inflado e o outro murcho",
+  "guiaPdf": "/mao-na-massa/balao-que-enche-com-fermento.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado"
  },
  {
   "slug": "composteira-em-garrafa",
