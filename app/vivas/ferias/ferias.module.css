@@ -1,0 +1,37 @@
+.anos{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 18px}
+.anos button{flex:1 1 110px;min-height:60px;padding:8px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.anos button small{display:block;font-weight:500;font-size:.8rem}
+.anos button[aria-pressed="true"]{background:#f7d65a;color:#1d2433;box-shadow:0 4px 0 var(--ink)}
+.roteiro[hidden]{display:none}
+.topo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-bottom:14px}
+.topo h2{margin:0;flex:1 1 320px}
+.topo p{margin:0}
+.semanas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
+.semana,.extra{border:2px solid var(--ink);border-radius:18px;background:var(--card);padding:16px 18px}
+.extra{margin-top:16px}
+.semana h3,.extra h3{margin:0 0 10px}
+.semana ul,.extra ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.item{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:start;border-left:5px solid var(--sc);padding:4px 0 4px 12px}
+.caixa{width:26px;height:26px;margin:4px 0 0;accent-color:#2f8f5b;cursor:pointer}
+.emoji{font-size:1.6rem;line-height:1.2}
+.texto{display:grid;gap:2px;min-width:0}
+.texto small{font-size:.82rem;opacity:.8}
+.texto a{font-weight:800}
+.texto .pdf{font-weight:600;font-size:.9rem}
+.rodape{display:none}
+@media print{
+  .topo{margin-bottom:6px}
+  .semanas{grid-template-columns:1fr 1fr;gap:8px}
+  .semana,.extra{break-inside:avoid;padding:7px 10px;border-width:1px;border-radius:10px}
+  .extra{margin-top:8px}
+  .extra ul{grid-template-columns:1fr 1fr 1fr}
+  .semana h3,.extra h3{margin:0 0 4px;font-size:.95rem}
+  .semana ul,.extra ul{gap:5px}
+  .item{gap:7px;padding:1px 0 1px 8px}
+  .caixa{width:15px;height:15px;margin-top:2px}
+  .emoji{font-size:1.1rem}
+  .texto{font-size:.76rem;line-height:1.3;gap:0}
+  .texto small{font-size:.68rem}
+  .texto .pdf{display:none}
+  .rodape{display:block;margin:8px 0 0;font-size:.8rem;font-weight:700}
+}

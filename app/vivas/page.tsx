@@ -28,7 +28,7 @@ export default function Page() {
         <p className="viva-kick" style={{ color: "var(--por)" }}>● Laboratórios</p>
         <h1 className="hero-t">Jogos educativos <span className="marca-amarela">online grátis</span>, do 1º ao 5º ano</h1>
         <p className="lead">Nos Laboratórios do Atlas, cada tema de Matemática, Português e Ciências vira 7 telas para mexer, jogar e resolver. A criança prevê pela conta antes de ver a cena confirmar. No celular, no computador ou na TV, sem instalar nada. A capa e a oficina são abertas; do treino em diante, basta entrar na conta grátis do Atlas.</p>
-        <p><Link className="btn ghost small" href="/laboratorios">Conhecer a Central de Laboratórios</Link> <Link className="btn ghost small" href="/geradores">Criar atividades para imprimir</Link> <Link className="btn ghost small" href="/jogos">Ver jogos de tabuleiro e cartas</Link></p>
+        <p><Link className="btn small" href="/vivas/ferias">🏖️ Roteiro de férias grátis</Link> <Link className="btn ghost small" href="/laboratorios">Conhecer a Central de Laboratórios</Link> <Link className="btn ghost small" href="/geradores">Criar atividades para imprimir</Link> <Link className="btn ghost small" href="/jogos">Ver jogos de tabuleiro e cartas</Link></p>
       </div>
       <Lista />
       <section className="card">
