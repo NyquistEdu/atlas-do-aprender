@@ -5,19 +5,11 @@ export type Bingo = Papel & { operacao: Modalidade; ano: number; nivel: Dificuld
 export type Chamada = { texto: string; resposta: number; termos: number[] };
 export type Jogo = { cartelas: (number | null)[][]; chamadas: Chamada[]; grade: number };
 
-export function montarBingo(c: Bingo, seed: string): Jogo {
-  const r = sorteio("bingo:1:" + seed);
-  inteiro(c.ano, 1, 5, "Ano");
-  inteiro(c.quantidade, 1, 60, "Quantidade de cartelas");
-  const grade = inteiro(c.grade, 3, 5, "Tamanho da cartela");
-  inteiro(c.porFolha, 1, 4, "Cartelas por folha");
-  const minimo = inteiro(c.min, 0, 200, "Menor resultado");
-  const maximo = inteiro(c.max, minimo, 200, "Maior resultado");
-  const tabuada = inteiro(c.tabela, 2, 12, "Tabuada");
-  if (!modalidades[c.operacao]) throw new Error("Escolha uma operação válida.");
-  if ((["multiplicacao", "tabuada"].includes(c.operacao) && c.ano < 2) || (c.operacao === "divisao" && c.ano < 3) || (c.operacao === "combinadas" && c.ano < 4)) {
-    throw new Error("Escolha uma operação adequada ao ano ou selecione um ano mais avançado.");
-  }
+/** Operações que fazem sentido em cada ano. */
+export const operacaoServe = (operacao: Modalidade, ano: number) => ano >= ({ adicao: 1, subtracao: 1, numeros: 1, multiplicacao: 2, tabuada: 2, divisao: 3, combinadas: 4 })[operacao];
+
+/** Contas possíveis, agrupadas pelo resultado. */
+function contasPorResultado(c: Pick<Bingo, "operacao" | "ano" | "nivel">, minimo: number, maximo: number, tabuada: number) {
   const normal = c.nivel === "facil" ? [0, 10, 20, 50, 100, 100][c.ano] : c.nivel === "medio" ? [0, 20, 50, 100, 150, 200][c.ano] : [0, 30, 80, 150, 200, 200][c.ano];
   const fator = c.nivel === "facil" ? 6 : c.nivel === "medio" ? 10 : 12;
   const candidatos = new Map<number, Chamada[]>();
@@ -41,6 +33,25 @@ export function montarBingo(c: Bingo, seed: string): Jogo {
       }
     }
   }
+  return candidatos;
+}
+/** Todos os resultados que a operação dá nesse ano e nível, em ordem: usado para sugerir o intervalo. */
+export const resultadosPossiveis = (c: Pick<Bingo, "operacao" | "ano" | "nivel" | "tabela">) => [...contasPorResultado(c, 0, 200, c.tabela).keys()].sort((a, b) => a - b);
+
+export function montarBingo(c: Bingo, seed: string): Jogo {
+  const r = sorteio("bingo:1:" + seed);
+  inteiro(c.ano, 1, 5, "Ano");
+  inteiro(c.quantidade, 1, 60, "Quantidade de cartelas");
+  const grade = inteiro(c.grade, 3, 5, "Tamanho da cartela");
+  inteiro(c.porFolha, 1, 4, "Cartelas por folha");
+  const minimo = inteiro(c.min, 0, 200, "Menor resultado");
+  const maximo = inteiro(c.max, minimo, 200, "Maior resultado");
+  const tabuada = inteiro(c.tabela, 2, 12, "Tabuada");
+  if (!modalidades[c.operacao]) throw new Error("Escolha uma operação válida.");
+  if (!operacaoServe(c.operacao, c.ano)) {
+    throw new Error("Escolha uma operação adequada ao ano ou selecione um ano mais avançado.");
+  }
+  const candidatos = contasPorResultado(c, minimo, maximo, tabuada);
   const vagas = grade ** 2 - (c.livre && grade % 2 === 1 ? 1 : 0);
   const numeros = r.misturar([...candidatos.keys()]);
   let combinacoes = 1;

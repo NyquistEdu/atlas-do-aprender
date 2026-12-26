@@ -78,7 +78,17 @@ export function questoesFracoes(c: ConfigFracoes, seed: string): Questao[] {
     throw new Error("Escolha um conteúdo disponível para o ano. Adição e subtração são um desafio opcional no 5º ano.");
   }
   const r = sorteio("fracoes:1:" + seed);
+  const usadas = new Set<string>();
+  // Sorteia de novo quando a fração já saiu; só repete se as opções acabarem.
   return Array.from({ length: c.quantidade }, () => {
+    for (let tentativa = 0; ; tentativa++) {
+      const { q, chave, igual } = criar();
+      if ((usadas.has(chave) || igual) && tentativa < 60) continue;
+      usadas.add(chave);
+      return q;
+    }
+  });
+  function criar() {
     const d = c.ano <= 4 ? r.escolher(c.nivel === "facil" ? [2, 4, 5] : [2, 3, 4, 5, 10]) : r.inteiro(2, c.nivel === "facil" ? 5 : 10);
     const n = c.tema === "unitarias" || (c.ano === 4 && c.tema === "reta") ? 1 : c.tema === "impropria" ? d + r.inteiro(1, d - 1) : r.inteiro(1, d - 1);
     const f: Fracao = [n, d];
@@ -119,8 +129,8 @@ export function questoesFracoes(c: ConfigFracoes, seed: string): Questao[] {
         if (comparar) desenhoFracao(cs, x + largura / 2, y, largura / 2 - 5, outra, tipo, eco, true);
       };
     }
-    return q;
-  });
+    return { q, chave: pergunta + "|" + ler(f), igual: c.tema === "comparar" && ler(f) === ler(outra) };
+  }
 }
 export function gerarFracoes(c: ConfigFracoes, seed: string) {
   return folhasDeQuestoes(c, "/geradores/atividades-de-fracoes", "Atividades de Frações", "FRAÇÕES", c.ano, questoesFracoes(c, seed), c.gabarito, c.comentar);

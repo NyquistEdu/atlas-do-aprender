@@ -9,7 +9,7 @@ import { conteudos, estilos, questoesMatematica, type Conteudo, type Matematica 
 import type { Comando } from "../lib/geradores/nucleo";
 import { bancos, montarPalavras, niveis, vetores, type ConfigPalavras } from "../lib/geradores/palavras";
 import { montarPdf } from "../lib/geradores/pdf";
-import { percursoPalavra } from "../lib/geradores/tracados";
+import { partesDaPalavra, percursoPalavra } from "../lib/geradores/tracados";
 
 const seeds = Array.from({ length: 32 }, (_, i) => "teste-" + i);
 const niveisTeste = ["facil", "medio", "dificil"] as const;
@@ -117,10 +117,33 @@ test("caligrafia: acentos, cedilha, ligações, paginação e papel", () => {
       assert.ok(doc.paginas.some((pg) => pg.comandos.some((c) => c.tipo === "curva" && c.traco)));
     }
   }
-  const ligacao = percursoPalavra("ana", true, 1, 0, 0, 1);
-  assert.deepEqual(ligacao.filter((item) => item.op === "m").map((m) => m.p), [[0, 0], [7, 0], [14, 0]]);
+  // Cursiva: de uma letra para a seguinte, a caneta não sai do papel.
+  for (const palavra of ["ana", "bola", "vovó", "feijão", "Mariana", "João", "Hugo", "queijo", "Kátia"]) {
+    const letras = [...palavra];
+    const pontos = partesDaPalavra(palavra);
+    for (let i = 1; i < letras.length; i++) {
+let distancia = Infinity;
+      for (const [x, y] of pontos[i - 1]) for (const [u, v] of pontos[i]) distancia = Math.min(distancia, Math.hypot(x - u, y - v));
+      assert.ok(distancia < .6, palavra + ": " + letras[i - 1] + letras[i] + " não se ligam (" + distancia.toFixed(2) + ")");
+    }
+  }
+  const semLinhasPelaMetade = gerarCaligrafia({ ...base, entrada: "texto", texto: "Uma frase comprida que ocupa mais de uma linha da folha.", modo: "modeloPontos", linhas: 7 }, "a");
+  assert.ok(semLinhasPelaMetade.paginas.length === 1);
   for (const desc of ["g", "j", "p", "q", "y", "ç"]) assert.ok(percursoPalavra(desc, true, 1, 0, 0, 1).some((s) => s.p.some((v, i) => i % 2 === 1 && v > 0)));
   assert.throws(() => gerarCaligrafia({ ...base, entrada: "texto", texto: "😀" }, "a"), /caractere/);
+});
+
+test("bingo e caça-palavras: as opções da tela sempre geram uma atividade", () => {
+  const { padrao, campos, ajustar, criar } = perfis.bingo;
+  for (let ano = 1; ano <= 5; ano++) for (const nivel of niveisTeste) for (const grade of [3, 4, 5]) {
+    const base = { ...padrao, grade };
+    for (const [campo, valor] of [["ano", ano], ["nivel", nivel]] as const) { Object.assign(base, { [campo]: valor }); ajustar!(base, campo); }
+    for (const [operacao] of campos(base).find((c) => c.id === "operacao")!.opcoes!) {
+      const v = { ...base, operacao }; ajustar!(v, "operacao");
+      assert.ok(criar(v, "a").doc.paginas.length > 0);
+    }
+  }
+  assert.ok(perfis.palavras.criar({ ...perfis.palavras.padrao, dimensao: 6 }, "a").doc.paginas.length > 0);
 });
 
 test("atribuição comercial só aceita geradores conhecidos e conserva a campanha", () => {

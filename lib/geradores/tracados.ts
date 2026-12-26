@@ -1,68 +1,56 @@
+import fonteCursiva from "./cursiva.json";
 import type { Segmento } from "./nucleo";
 
+/**
+ * Cursiva: Playwrite Brasil (TypeTogether, licença SIL OFL 1.1), o modelo da cursiva escolar brasileira.
+ * cursiva.json guarda o caminho da caneta de cada letra e as regras de ligação; sai de ferramentas/caligrafia/extrair-cursiva.py.
+ */
+type Cursiva = { viz: string; tracos: string[]; seqs: number[][][]; letras: Record<string, [string, string, number[][]]> };
+const cursiva = fonteCursiva as unknown as Cursiva;
+/** Unidades da fonte por unidade da folha (a maiúscula mede 10). */
+const U = 113.1;
+/** Linhas da pauta, medidas na própria letra: topo das altas, topo das minúsculas, base e fim das que descem. */
+export const alturasPauta = { cursiva: [-10, -4.7, 0, 5.7], forma: [-10, -6, 0, 4] } as const;
+
+function partesCursiva(palavra: string) {
+  const letras = [...palavra];
+  return letras.map((char, i) => {
+    const regra = cursiva.letras[char];
+    if (!regra) throw new Error("O caractere “" + char + "” não está disponível na letra cursiva. Use letras, números ou pontuação simples.");
+    const classe = (tabela: string, vizinho = " ") => tabela.charCodeAt(Math.max(0, cursiva.viz.indexOf(vizinho))) - 65;
+    return cursiva.seqs[regra[2][classe(regra[0], letras[i - 1])][classe(regra[1], letras[i + 1])]];
+  });
+}
+/** Só há espaço extra entre letras que não se ligam: maiúsculas seguidas e números. */
+const soltas = (a: string, b = "") => /[\p{Lu}\d]/u.test(a) && /[\p{Lu}\d]/u.test(b);
+const larguraCursiva = (palavra: string, espaco: number) => partesCursiva(palavra).reduce((soma, seq, i) =>
+  soma + seq.reduce((t, g) => t + g[3], 0) / U + (soltas(palavra[i], palavra[i + 1]) ? (espaco - 1) * .8 : 0), 0);
+function letrasCursivas(palavra: string, espaco: number, x: number, y: number, escala: number): Segmento[][] {
+  const k = escala / U;
+  return partesCursiva(palavra).map((seq, i) => {
+    const saida: Segmento[] = [];
+    for (const [traco, dx, dy, avanco] of seq) {
+      for (const [, mx, my, passos] of cursiva.tracos[traco].matchAll(/M(-?\d+) (-?\d+)l([^M]*)/g)) {
+        let px = x + (Number(mx) + dx) * k, py = y + (Number(my) - dy) * k;
+        saida.push({ op: "m", p: [px, py] });
+        const n = passos.trim().split(/\s+/).map(Number);
+        for (let j = 0; j + 1 < n.length; j += 2) { px += n[j] * k; py += n[j + 1] * k; saida.push({ op: "l", p: [px, py] }); }
+      }
+      x += avanco * k;
+    }
+    if (soltas(palavra[i], palavra[i + 1])) x += (espaco - 1) * .8 * escala;
+    return saida;
+  });
+}
+/** Pontos ao longo do traço de cada letra da palavra em cursiva (usado nos testes para conferir as ligações). */
+export const partesDaPalavra = (palavra: string) => letrasCursivas(palavra, 1, 0, 0, 1).map((l) => l.flatMap((s, i) => {
+  if (s.op !== "l") return s.op === "m" ? [s.p] : [];
+  const [x, y] = l[i - 1].p as [number, number];
+  return Array.from({ length: 12 }, (_, k): [number, number] => [x + (s.p[0] - x) * (k + 1) / 12, y + (s.p[1] - y) * (k + 1) / 12]);
+}));
 type Letra = [largura: number, percurso: string];
 // Coordenadas no eixo Y da folha: 0 é a base, -6 é a altura-x,
 // -10 é o topo das ascendentes e 4 é o limite das descendentes.
-// Nas minúsculas cursivas a primeira trajetória começa em (0,0)
-// e termina em (largura,0), para emendar no início da próxima letra.
-const cursiva: Record<string, Letra> = {
-  a:[7,"M0 0 C2 -1 2 -6 5 -6 C7 -6 6 -1 3.5 0 C0 1 2 -6 5 -6 L6 -6 C5 -2 4 1 7 0"],
-  b:[6,"M0 0 C2 -2 6 -9 4.5 -10 C3 -12 1 -3 2 0 C3 2 6 -2 5 -5 C5 -2 5 -1 6 0"],
-  c:[6,"M0 0 C2 -2 2 -6 5 -6 C6 -6 6 -4 5 -4 C5 -6 3 -6 2 -3 C1 0 3 1 6 0"],
-  d:[7,"M0 0 C2 -2 2 -6 5 -6 C8 -6 5 0 3 0 C0 0 2 -6 6 -6 L7 -10 C6 -6 3.5 2 7 0"],
-  e:[6,"M0 0 C2 -2 6 -3 5 -5 C4 -8 1 -3 2 -1 C2 1 4 1 6 0"],
-  f:[6,"M0 0 C2 -2 6 -9 4.5 -10 C3 -11 2 -4 2 -1 C2 1 0 5 1 4 C4 4 4 -1 6 0"],
-  g:[7,"M0 0 C2 -2 2 -6 5 -6 C8 -6 5 0 3 0 C0 0 2 -6 6 -6 C5 -3 5 4 2 4 C0 4 1 2 3 1 C5 0 6 0 7 0"],
-  h:[7,"M0 0 C3 -3 7 -9 5 -10 C3 -11 2 -4 1 0 C2 -2 3 -6 5 -6 C8 -6 4 1 7 0"],
-  i:[4,"M0 0 C1 -1 2 -4 3 -6 C2 -3 1 0 2.5 0 C3 0 3.5 0 4 0 M3.6 -8 L3.7 -8"],
-  j:[5,"M0 0 C1 -2 2 -4 3 -6 C3 -2 3 3 1 4 C-1 5 -1 2 1 1 C2 0 4 0 5 0 M3.8 -8 L3.9 -8"],
-  k:[7,"M0 0 C3 -4 7 -10 5 -10 C3 -10 2 -5 1 0 C3 -6 6 -7 6 -5 C6 -4 4 -3 3 -3 C5 -3 4 1 7 0"],
-  l:[5,"M0 0 C3 -3 7 -9 5 -10 C3 -11 1 -5 1 -2 C1 1 3 1 5 0"],
-  m:[10,"M0 0 C2 -2 2 -5 3 -6 L2 0 C3 -3 4 -6 5 -6 C7 -6 5 -2 5 0 C6 -2 7 -6 9 -6 C10 -6 7 1 10 0"],
-  n:[7,"M0 0 C2 -2 2 -5 3 -6 L2 0 C3 -3 4 -6 6 -6 C8 -6 4 1 7 0"],
-  o:[7,"M0 0 C2 -2 2 -6 5 -6 C8 -6 6 0 3 0 C0 0 2 -6 5 -6 C7 -6 6 -3 5 -3 C5 -1 6 0 7 0"],
-  p:[7,"M0 0 C1 -2 2 -5 3 -6 L1 4 C2 0 3 -6 5 -6 C9 -6 5 1 3 0 C4 -1 6 0 7 0"],
-  q:[7,"M0 0 C2 -2 2 -6 5 -6 C8 -6 5 0 3 0 C0 0 2 -6 6 -6 C5 -1 4 4 5 4 C6 4 5 1 7 0"],
-  r:[6,"M0 0 C1 -1 2 -4 2.5 -6 C2 -7 2 -5 3 -5 L5.5 -5 C3 -2 3 1 6 0"],
-  s:[6,"M0 0 C1 -1 3 -4 4 -6 C3 -4 7 -2 4 0 C3 1 1 0 2 -1 C3 -1 4 0 6 0"],
-  t:[5,"M0 0 C2 -1 3 -6 4 -8 C3 -4 2 -1 2 0 C3 1 4 0 5 0 M1.7 -5 L5.2 -5"],
-  u:[7,"M0 0 C2 -2 2 -4 3 -6 C2 -3 0 0 3 0 C4 0 5 -3 6 -6 C5 -2 4 1 7 0"],
-  v:[7,"M0 0 C2 -1 2 -5 3 -6 C2 -2 2 0 3 0 C5 -1 7 -5 6 -6 C5 -5 5 0 7 0"],
-  w:[10,"M0 0 C2 -1 2 -4 3 -6 C2 -3 1 0 3 0 C5 0 6 -4 6.5 -6 C5 -2 5 0 6.5 0 C8 0 9 -4 9 -6 C8 -4 8 0 10 0"],
-  x:[7,"M0 0 C1 -1 2 -6 3 -6 C5 -6 3 0 6 0 L7 0 M6 -6 C5 -3 3 -2 1 0"],
-  y:[7,"M0 0 C2 -2 2 -5 3 -6 C2 -3 1 0 3 0 C5 -1 6 -4 6.5 -6 C5 -1 5 4 2 4 C0 4 1 2 3 1 C4 0 6 0 7 0"],
-  z:[7,"M0 0 C1 -3 2 -6 4 -6 C6 -6 6 -5 4 -4 L2 -2 C3 -3 6 -2 5 0 C4 3 0 6 1 3 C2 1 5 0 7 0"],
-};
-
-const maiuscula: Record<string, Letra> = {
-  A:[9,"M0 0 C2 -1 4 -6 7 -10 C5 -6 5 -4 5 -1 C5 2 8 0 9 0 M2 -4 C4 -4 6 -4 7 -5"],
-  B:[9,"M0 0 C2 -2 4 -8 4 -10 C0 -9 3 -11 6 -10 C10 -10 9 -6 4 -5 C10 -6 9 0 5 0 C3 0 2 -1 4 -2"],
-  C:[9,"M8 -8 C9 -12 3 -11 1 -6 C-1 -1 2 2 6 0 C7 -.5 8 -1 9 0"],
-  D:[9,"M0 0 C3 -3 4 -8 4 -10 C0 -10 9 -13 9 -7 C9 -2 5 2 1 0"],
-  E:[9,"M8 -8 C9 -12 3 -11 3 -8 C3 -7 4 -6 5 -6 C2 -6 -1 -3 1 -1 C3 2 7 0 9 0"],
-  F:[9,"M0 -8 C1 -12 5 -8 9 -10 M6 -10 C4 -7 4 -2 2 0 C1 2 -1 1 0 -1 M2 -5 C4 -5 5 -5 7 -6"],
-  G:[9,"M8 -8 C9 -12 3 -11 1 -6 C-2 2 5 2 7 -3 C9 -7 4 -7 4 -4 C4 -2 6 -3 7 -3 C7 -1 8 0 9 0"],
-  H:[10,"M0 -8 C1 -12 4 -11 4 -8 C3 -5 2 -2 1 0 M9 -10 C7 -8 7 -5 6 -2 C6 0 7 1 10 0 M2.5 -5 C4 -5 6 -5 7.5 -6"],
-  I:[7,"M0 -8 C2 -12 4 -8 7 -10 M5 -9 C4 -6 4 -3 2 -1 C0 1 0 2 4 0"],
-  J:[8,"M1 -8 C2 -12 5 -8 8 -10 M6 -9 C5 -6 6 1 2 3 C0 4 -1 1 1 0"],
-  K:[9,"M0 -8 C2 -12 5 -11 4 -7 L1 0 M9 -10 C7 -10 6 -7 4 -5 C7 -6 5 1 9 0"],
-  L:[8,"M0 0 C3 -1 8 -10 5 -10 C2 -11 2 -4 2 -2 C2 1 5 1 8 0"],
-  M:[12,"M0 0 C2 -3 3 -9 5 -10 L4 0 C5 -3 6 -9 8 -10 L7 0 C9 -5 10 -10 12 -10 C11 -6 9 1 12 0"],
-  N:[10,"M0 0 C2 -2 3 -8 4 -10 C5 -8 5 0 7 0 C8 -1 8 -9 10 -10"],
-  O:[9,"M7 -10 C3 -12 0 -7 0 -3 C0 3 7 1 8 -4 C10 -10 5 -12 4 -7 C3 -3 6 0 9 0"],
-  P:[9,"M0 0 C3 -3 4 -8 4 -10 C1 -9 3 -11 6 -11 C11 -11 9 -5 5 -5"],
-  Q:[10,"M7 -10 C3 -12 0 -7 0 -3 C0 3 7 1 8 -4 C10 -10 5 -12 4 -7 M4 -2 C5 -3 6 -1 7 0 C8 1 9 0 10 0"],
-  R:[9,"M0 0 C2 -3 4 -8 4 -10 C0 -10 9 -13 9 -8 C9 -5 5 -4 4 -5 C6 -5 5 1 9 0"],
-  S:[9,"M9 -8 C10 -11 6 -12 4 -9 C1 -6 7 -6 7 -3 C7 0 3 1 1 0 C-2 -2 2 -4 3 -2"],
-  T:[9,"M0 -8 C2 -12 6 -8 9 -10 M6 -9 C5 -6 5 -3 3 -1 C2 1 3 1 6 0"],
-  U:[10,"M0 -8 C1 -12 5 -11 4 -8 C3 -5 1 0 4 0 C7 0 8 -6 9 -10 C8 -6 6 1 10 0"],
-  V:[9,"M0 -8 C1 -12 4 -11 4 -8 C3 -5 3 0 4 0 C6 -2 8 -6 9 -10"],
-  W:[12,"M0 -8 C1 -12 4 -11 4 -8 C3 -5 2 0 4 0 C6 0 7 -6 8 -10 C7 -6 6 0 8 0 C10 0 11 -6 12 -10"],
-  X:[9,"M0 -8 C1 -12 4 -11 4 -7 C4 -3 5 1 9 0 M9 -10 C8 -7 5 -5 4 -4 C2 -2 2 -1 0 0"],
-  Y:[10,"M0 -8 C1 -12 4 -11 3 -7 C2 -4 2 -2 4 -2 C7 -2 8 -7 9 -10 C8 -6 7 2 3 3 C0 4 0 1 3 0 C5 -1 8 0 10 0"],
-  Z:[9,"M0 -8 C2 -12 6 -9 9 -10 C7 -7 4 -5 2 -2 C0 1 5 1 9 0"],
-};
-
 const forma: Record<string, Letra> = {
   A:[8,"M0 0 L3.5 -10 L7 0 M1.5 -4 L5.5 -4"], B:[8,"M0 0 L0 -10 L3 -10 C8 -10 8 -5 3 -5 L0 -5 M3 -5 C9 -5 8 0 3 0 L0 0"],
   C:[8,"M7 -8 C4 -12 0 -10 0 -5 C0 0 4 2 7 -2"], D:[8,"M0 0 L0 -10 L2.5 -10 C9 -10 9 0 2.5 0 L0 0"],
@@ -112,35 +100,29 @@ function segmentos(caminho: string, x: number, y: number, escala: number): Segme
     return m[1] === "C" ? { op: "c", p: valores as [number, number, number, number, number, number] } : { op: m[1] === "M" ? "m" : "l", p: valores as [number, number] };
   });
 }
-function dados(char: string, ligada: boolean) {
+function dados(char: string) {
   const [base, ...marcas] = [...char.normalize("NFD")];
-  const letra = (ligada ? cursiva[base] ?? maiuscula[base] : forma[base]) ?? sinais[base];
+  const letra = forma[base] ?? sinais[base];
   if (!letra || marcas.some((mark) => !acentos[mark])) throw new Error("O caractere “" + char + "” não está disponível neste modelo. Use letras, números ou pontuação simples.");
   return { base, marcas, letra };
 }
-function podeEmendar(char: string, proxima: string, ligada: boolean) {
-  return ligada && /\p{Ll}/u.test(proxima) && (/\p{Ll}/u.test(char) || "ACEGHKLMOQRUXYZ".includes(char.normalize("NFD")[0]));
-}
 
 export function larguraPalavra(palavra: string, ligada: boolean, espaco: number) {
-  return Array.from(palavra).reduce((soma, char, i) => {
-    const [largura] = dados(char, ligada).letra;
-    return soma + largura + (podeEmendar(char, palavra[i + 1] ?? "", ligada) ? 0 : espaco);
-  }, 0);
+  if (ligada) return larguraCursiva(palavra, espaco);
+  return Array.from(palavra).reduce((soma, char) => soma + dados(char).letra[0] + espaco, 0);
 }
 export function percursoPalavra(palavra: string, ligada: boolean, espaco: number, x: number, y: number, escala: number): Segmento[] {
+  if (ligada) return letrasCursivas(palavra, espaco, x, y, escala).flat();
   const saida: Segmento[] = [];
-  [...palavra].forEach((char, i, chars) => {
-    const { base, marcas, letra: [largura, caminho] } = dados(char, ligada);
-    const forma = segmentos(caminho, x, y, escala);
+  for (const char of palavra) {
+    const { base, marcas, letra: [largura, caminho] } = dados(char);
     // Acentos, pingos e barras são gestos separados do corpo da letra.
-    saida.push(...forma);
+    saida.push(...segmentos(caminho, x, y, escala));
     for (const marca of marcas) {
       const yy = marca === "\u0327" ? 0 : base === base.toUpperCase() ? -10 : -6;
       saida.push(...segmentos(acentos[marca], x + largura * escala / 2, y + yy * escala, escala));
     }
-    const emenda = podeEmendar(char, chars[i + 1] ?? "", ligada);
-    x += (largura + (emenda ? 0 : espaco)) * escala;
-  });
+    x += (largura + espaco) * escala;
+  }
   return saida;
 }

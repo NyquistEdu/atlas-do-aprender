@@ -127,7 +127,7 @@ export function gerarPalavras(c: ConfigPalavras, seed: string) {
   function folha(gabarito: boolean) {
     const pg = f.pagina(gabarito ? "Gabarito" : "Atividade", gabarito ? "As linhas mostram o início e o fim de cada palavra." :
       "Encontre as palavras na grade. " + (c.acentos ? "A grade mantém os acentos e a cedilha." : "A grade usa letras sem sinais: Ã vira A e Ç vira C.") + " Espaços e hífens são retirados.", !gabarito);
-    const tam = Math.min(10, (f.w - 36) / n, (f.limite - pg.y - (gabarito || c.listar ? 30 : 6)) / n);
+    const tam = Math.min(10, (f.w - 36) / n, (f.limite - pg.y - (gabarito || c.listar ? Math.max(30, 12 + Math.ceil(palavras.length / 3) * 6) : 6)) / n);
     const x = (f.w - tam * n) / 2, y = pg.y - 3;
     pg.comandos.push({ tipo: "caixa", x, y, w: tam * n, h: tam * n, fundo: "#ffffff", cor: tinta });
     for (let i = 1; i < n; i++) {
@@ -141,7 +141,7 @@ export function gerarPalavras(c: ConfigPalavras, seed: string) {
     letras.forEach((letra, i) => escrever(pg.comandos, x + (i % n + .5) * tam, y + (Math.floor(i / n) + .66) * tam, mostrar(letra), tam * .48, { peso: "bold", alinhar: "center" }));
     if (gabarito || c.listar) {
       const colunas = 3;
-      palavras.forEach((p, i) => escrever(pg.comandos, f.m + i % colunas * (f.w - 2 * f.m) / colunas, y + n * tam + 8 + Math.floor(i / colunas) * 4, p, 3.4));
+      palavras.forEach((p, i) => escrever(pg.comandos, f.m + i % colunas * (f.w - 2 * f.m) / colunas, y + n * tam + 9 + Math.floor(i / colunas) * 6, p, 4.6));
     }
   }
   folha(false);

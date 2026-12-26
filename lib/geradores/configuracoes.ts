@@ -1,4 +1,4 @@
-import { gerarBingo, modalidades, type Bingo, type Jogo } from "./bingo";
+import { gerarBingo, modalidades, operacaoServe, resultadosPossiveis, type Bingo, type Jogo } from "./bingo";
 import { entradasEscrita, exemplos, familias, fontes, gerarCaligrafia, inicial, modosEscrita, pautas, type Caligrafia } from "./caligrafia";
 import type { IdGerador } from "./catalogo";
 import { figuras, gerarFracoes, temasFracoes, type ConfigFracoes } from "./fracoes";
@@ -64,14 +64,14 @@ export const perfis: Record<IdGerador, Perfil> = {
     criar: (v, seed) => ({ doc: gerarFracoes(v as unknown as ConfigFracoes, seed) }),
   },
   caligrafia: {
-    padrao: { ...papel, entrada: "exemplos", texto: "", exemplo: 7, letra: "A", familia: "B", fonte: "cursivaNatural", modo: "misto", pauta: "tracejada", tamanho: 12, linhas: 7, repeticoes: 1, espaco: 2, cor: "#315a75", instrucoes: true },
+    padrao: { ...papel, entrada: "exemplos", texto: "", exemplo: 7, letra: "A", familia: "B", fonte: "cursivaNatural", modo: "misto", pauta: "tracejada", tamanho: 12, linhas: 7, repeticoes: 1, espaco: 2, cor: "#315a75", instrucoes: true, completar: true },
     campos: (v) => [escolha("entrada", "O que praticar", lista(entradasEscrita)),
       ...(v.entrada === "texto" ? [{ ...linha("texto", "Texto para a atividade", 240, "Use uma linha por frase ou palavra. O texto fica no seu navegador."), tipo: "textarea" as const }] : []),
       ...(v.entrada === "exemplos" ? [escolha("exemplo", "Exemplo", [[-1, "Sortear um exemplo a cada versão"], ...exemplos.map((t, i): Opcao => [i, t])])] : []),
       ...(v.entrada === "inicial" ? [escolha("letra", "Letra inicial", Object.keys(inicial).map((l) => [l, l]))] : []),
       ...(v.entrada === "silabas" ? [escolha("familia", "Família silábica", lista(familias))] : []),
       escolha("fonte", "Tipo de letra", lista(fontes)), escolha("modo", "Modalidade", lista(modosEscrita)), escolha("pauta", "Pauta", lista(pautas)),
-      medidas("tamanho", "Altura da letra em milímetros", 8, 24), medidas("linhas", "Quantidade mínima de linhas", 1, 40), medidas("repeticoes", "Repetições do texto", 1, 5),
+      medidas("tamanho", "Altura da letra em milímetros", 8, 24), medidas("linhas", "Quantidade mínima de linhas", 1, 40), caixa("completar", "Completar a folha com pautas para escrever"), medidas("repeticoes", "Repetições do texto", 1, 5),
       medidas("espaco", "Espaçamento entre letras não ligadas", 1, 4), { id: "cor", nome: "Cor da letra", tipo: "color" }, nome, data, caixa("instrucoes", "Mostrar instruções na folha"),
       escolha("paisagem", "Orientação", [[false, "Retrato"], [true, "Paisagem"]]), ...impressao],
     criar: (v, seed) => ({ doc: gerarCaligrafia(v as unknown as Caligrafia, seed) }),
@@ -89,19 +89,30 @@ export const perfis: Record<IdGerador, Perfil> = {
     criar: (v, seed) => {
       const selecionadas = v.manualDirecoes ? direcoes.filter(([id]) => v[id]).map(([id]) => id) : [];
       if (v.manualDirecoes && !selecionadas.length) throw new Error("Marque pelo menos uma direção para o caça-palavras.");
-      return { doc: gerarPalavras({ ...v, direcoes: selecionadas } as unknown as ConfigPalavras, seed) };
+      // Palavra comprida ou grade apertada: aumenta a grade sozinho, em vez de parar com um erro.
+      for (let dimensao = Number(v.dimensao); ; dimensao++) {
+        try { return { doc: gerarPalavras({ ...v, dimensao, direcoes: selecionadas } as unknown as ConfigPalavras, seed) }; }
+        catch (e) { if (dimensao >= 24 || !/maior palavra|montar uma grade/.test(e instanceof Error ? e.message : "")) throw e; }
+      }
     },
   },
   bingo: {
     padrao: { ...papel, campoNome: false, data: false, operacao: "adicao", ano: 3, nivel: "facil", min: 1, max: 40, tabela: 6, quantidade: 10, grade: 3, livre: false, porFolha: 2 },
-    campos: (v) => [anos(), escolha("operacao", "Operação", lista(modalidades)), dificuldade,
+    campos: (v) => [anos(), escolha("operacao", "Operação", lista(modalidades).filter(([op]) => operacaoServe(op as Bingo["operacao"], Number(v.ano)))), dificuldade,
       ...(v.operacao === "tabuada" ? [medidas("tabela", "Tabuada do número", 2, 12)] : []),
       medidas("min", "Menor resultado", 0, 200), medidas("max", "Maior resultado", 1, 200), medidas("quantidade", "Quantidade de cartelas", 1, 60),
       escolha("grade", "Formato da cartela", [3, 4, 5].map((n) => [n, n + " × " + n])),
       ...(v.grade !== 4 ? [caixa("livre", "Usar o centro como casa livre")] : []),
       escolha("porFolha", "Cartelas por folha", numeros([1, 2, 4])), ...impressao],
     ajustar: (v, campo) => {
-      if (campo === "operacao" && v.operacao === "tabuada") { v.max = 144; v.grade = 3; }
+      if (!operacaoServe(v.operacao as Bingo["operacao"], Number(v.ano))) { v.operacao = "adicao"; campo = campo && "operacao"; }
+      // Ao trocar a operação, o ano ou o nível, sugere o intervalo que cabe e uma cartela que dá para preencher.
+      if (["operacao", "ano", "nivel", "tabela"].includes(campo)) {
+        const possiveis = resultadosPossiveis(v as unknown as Bingo);
+        v.min = possiveis[0]; v.max = possiveis[possiveis.length - 1];
+        while (Number(v.grade) > 3 && possiveis.length < Number(v.grade) ** 2 + 2) v.grade = Number(v.grade) - 1;
+        if (possiveis.length < 12 && v.grade === 3) { v.livre = true; v.quantidade = Math.min(Number(v.quantidade), 6); }
+      }
     },
     criar: (v, seed) => gerarBingo(v as unknown as Bingo, seed),
   },

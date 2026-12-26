@@ -142,6 +142,7 @@ export function folhasDeQuestoes(p: Papel, href: string, titulo: string, area: s
     const alternativas = q.alternativas?.map((a, j) => String.fromCharCode(65 + j) + ") " + a).join("     ");
     const opcoes = alternativas ? quebrar(alternativas, Math.floor(largura / 2.25)) : [];
     const linhas = q.linhas ?? 1;
+    const respondeNaConta = !q.linhas && /_{4,}/.test(q.pergunta); // a resposta já tem lugar na própria conta: fica só o espaço para calcular
     const altura = texto.length * 5.5 + (q.desenho ? 25 : 0) + (q.armado ? 26 : 0) + (opcoes.length ? opcoes.length * 5 : linhas * 6.5) + 4;
     if (atual.y + altura > limite) atual = pagina("Atividade", instrucao, true);
     const comandos = atual.comandos;
@@ -157,7 +158,7 @@ export function folhasDeQuestoes(p: Papel, href: string, titulo: string, area: s
       y += 23;
     }
     if (opcoes.length) for (const trecho of opcoes) { escrever(comandos, m + 9, y + 2, trecho, 3.5); y += 5; }
-    else for (let k = 0; k < linhas; k++) {
+    else if (!respondeNaConta) for (let k = 0; k < linhas; k++) {
       riscar(comandos, [m + 9, y + 5], [q.armado ? m + 39 : w - m, y + 5]); y += 7;
     }
     atual.y += altura;
