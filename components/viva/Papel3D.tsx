@@ -9,11 +9,11 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { criarPalco } from "./palco3d";
 
-export type GeneroP = "noticia" | "carta" | "receita" | "lista" | "bilhete" | "convite" | "aviso" | "cartao";
+export type GeneroP = "noticia" | "carta" | "receita" | "lista" | "bilhete" | "convite" | "aviso" | "cartao" | "poema";
 /** Textos curtos do 2º ano: letra grande, fundo próprio e partes "titulo", "texto", "item", "fim" (despedida) e "nome" (assinatura). */
 const CURTOS: Partial<Record<GeneroP, { fundo: string; faixa: string; tinta: string }>> = {
   lista: { fundo: "#fffdf3", faixa: "#4fb37a", tinta: "#1d2433" }, bilhete: { fundo: "#fff3a8", faixa: "#f2c23d", tinta: "#24408f" }, convite: { fundo: "#ffeaf2", faixa: "#f28fb3", tinta: "#8f2456" },
-  aviso: { fundo: "#ffffff", faixa: "#e2574c", tinta: "#1d2433" }, cartao: { fundo: "#eaf3ff", faixa: "#5b8def", tinta: "#24408f" },
+  poema: { fundo: "#f6f0ff", faixa: "#b07fe0", tinta: "#3d2a63" }, aviso: { fundo: "#ffffff", faixa: "#e2574c", tinta: "#1d2433" }, cartao: { fundo: "#eaf3ff", faixa: "#5b8def", tinta: "#24408f" },
 };
 export type ParteP = { id: string; nome: string; txt: string };
 export type FolhaP = { genero: GeneroP; partes: ParteP[]; feitas: number; destaque?: boolean };
@@ -63,6 +63,9 @@ function desenhar(c: HTMLCanvasElement, f: FolhaP) {
     g.save(); g.setLineDash([14, 10]); g.strokeStyle = "#b9b2a0"; g.lineWidth = 4; g.strokeRect(margem - 6, y0, larg + 12, h);
     g.restore(); g.fillStyle = CURTOS[genero] ? "#8d8672" : "#b9b2a0"; g.font = `700 ${CURTOS[genero] ? 46 : 30}px ${sans}`; g.textAlign = "center"; g.fillText(`? ${rot}`, W / 2, y0 + h / 2 + 10); g.textAlign = "left";
   };
+  // verso nunca quebra a linha: a letra se ajusta ao verso mais comprido
+  let verso = 70;
+  if (genero === "poema") { g.font = `600 70px ${serif}`; const maior = Math.max(1, ...partes.filter((p) => p.id !== "titulo").map((p) => g.measureText(p.txt).width)); verso = Math.min(70, Math.floor((70 * (larg - 8)) / maior)); }
   partes.forEach((p, i) => {
     const pronta = i < feitas, ultima = f.destaque && i === feitas - 1;
     // tipografia de cada parte
@@ -82,6 +85,8 @@ function desenhar(c: HTMLCanvasElement, f: FolhaP) {
     } else if (CURTOS[genero]) {
       const mm = genero === "bilhete" || genero === "cartao"; fonte = mm ? `700 90px ${mao}` : `700 60px ${sans}`; lh = mm ? 96 : 76; cor = CURTOS[genero]!.tinta; antes = genero === "lista" ? 18 : 44; altVazio = p.id === "texto" ? 200 : 110;
       if (p.id === "titulo") { fonte = `900 80px ${sans}`; lh = 90; alinhar = "center"; antes = 60; altVazio = 110; }
+      if (genero === "poema" && p.id === "titulo") { fonte = `900 64px ${sans}`; lh = 74; antes = 40; }
+      if (genero === "poema" && p.id !== "titulo") { fonte = `600 ${verso}px ${serif}`; lh = Math.round(verso * 1.25); antes = p.id === "e" ? 70 : 12; altVazio = 84; }
       if (p.id === "nome") { alinhar = "right"; antes = 24; }
     } else {
       if (p.id === "rtitulo") { fonte = `800 56px ${serif}`; lh = 62; cor = "#2f7a4f"; altVazio = 80; antes = 30; }
@@ -139,7 +144,7 @@ export default function Papel3D({ folha, casos, onCaso, altura = 420 }: { folha:
     const clipe = new THREE.Mesh(new RoundedBoxGeometry(1.3, 0.38, 0.22, 3, 0.07), mat(0xc0c7d4, 0.25)); clipe.position.set(0, 5.05, 0.12); clipe.castShadow = true; pr.add(clipe);
 
     // objetos de cada gênero
-    const grupos: Record<GeneroP, THREE.Group> = { noticia: new THREE.Group(), carta: new THREE.Group(), receita: new THREE.Group(), lista: new THREE.Group(), bilhete: new THREE.Group(), convite: new THREE.Group(), aviso: new THREE.Group(), cartao: new THREE.Group() };
+    const grupos: Record<GeneroP, THREE.Group> = { noticia: new THREE.Group(), carta: new THREE.Group(), receita: new THREE.Group(), lista: new THREE.Group(), bilhete: new THREE.Group(), convite: new THREE.Group(), aviso: new THREE.Group(), cartao: new THREE.Group(), poema: new THREE.Group() };
     Object.values(grupos).forEach((gr) => { gr.position.set(3.4, 0, 0.6); gr.scale.setScalar(0.01); cena.add(gr); });
     { // jornais dobrados e um microfone
       const gr = grupos.noticia;
@@ -175,11 +180,12 @@ export default function Papel3D({ folha, casos, onCaso, altura = 420 }: { folha:
 
     { // lápis grande para os textos curtos, com um objeto de cada gênero
       const lapis = (gr: THREE.Group) => { const l = new THREE.Group(); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 1.8, 6), mat(0xf2b33d, 0.5)); c.castShadow = true; l.add(c); const pt = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.28, 6), mat(0xead2ac)); pt.position.y = 1.04; l.add(pt); const bo = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.105, 0.2, 12), mat(0xf28fb3)); bo.position.y = -0.95; l.add(bo); l.rotation.set(0, 0.5, Math.PI / 2); l.position.set(0, 0.12, 1.2); gr.add(l); };
-      (["lista", "bilhete", "convite", "aviso", "cartao"] as const).forEach((k) => lapis(grupos[k]));
+      (["lista", "bilhete", "convite", "aviso", "cartao", "poema"] as const).forEach((k) => lapis(grupos[k]));
       const cesta = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.65, 0.8, 20, 1, true), new THREE.MeshStandardMaterial({ color: 0xc8935a, roughness: 0.9, side: THREE.DoubleSide })); cesta.position.y = 0.4; cesta.castShadow = true; grupos.lista.add(cesta);
       ([[0xe2574c, -0.3, 0.2], [0x4fb37a, 0.3, 0.1], [0xf28c28, 0, -0.3]] as const).forEach(([c, x, z]) => { const f = new THREE.Mesh(new THREE.SphereGeometry(0.34, 20, 14), mat(c, 0.5)); f.position.set(x, 0.8, z); f.castShadow = true; grupos.lista.add(f); });
       for (let i = 0; i < 6; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.05, 1.3), mat([0xfff3a8, 0xffd98a][i % 2], 0.9)); f.position.set(0, 0.03 + i * 0.05, 0); f.rotation.y = i * 0.07; f.castShadow = true; grupos.bilhete.add(f); }
       [0xe2574c, 0x5b8def, 0xf2c23d].forEach((c, i) => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.45, 24, 18), mat(c, 0.25)); b.scale.y = 1.2; b.position.set((i - 1) * 0.75, 2.1 + (i % 2) * 0.5, 0); b.castShadow = true; grupos.convite.add(b); const f = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.6 + (i % 2) * 0.5, 6), mat(0xffffff)); f.position.set((i - 1) * 0.75, 0.8 + (i % 2) * 0.25, 0); grupos.convite.add(f); });
+      [0xb07fe0, 0x5b8def, 0xf28fb3].forEach((c, i) => { const l = new THREE.Mesh(new RoundedBoxGeometry(1.7 - i * 0.15, 0.28, 1.2, 2, 0.05), mat(c, 0.6)); l.position.set(0, 0.15 + i * 0.29, 0); l.rotation.y = i * 0.22 - 0.2; l.castShadow = true; grupos.poema.add(l); });
       const cone = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.4, 28), mat(0xf28c28, 0.5)); cone.position.y = 0.75; cone.castShadow = true; grupos.aviso.add(cone);
       const fx = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.37, 0.26, 28), mat(0xffffff, 0.5)); fx.position.y = 0.75; grupos.aviso.add(fx);
       const bs = new THREE.Mesh(new RoundedBoxGeometry(1.3, 0.12, 1.3, 2, 0.05), mat(0xf28c28, 0.5)); bs.position.y = 0.06; grupos.aviso.add(bs);

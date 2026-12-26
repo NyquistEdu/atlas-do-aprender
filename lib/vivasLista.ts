@@ -60,4 +60,8 @@ export const VIVAS = [
   { slug: "ler-bonito", titulo: "Ler Bonito", tema: "Português · 2º ano · Fase 2", desc: "Leitura com ritmo e voz", e: "🎭", livre: true },
   { slug: "era-uma-vez", titulo: "Era Uma Vez", tema: "Português · 2º ano · Fase 3", desc: "Contos de fadas e reconto", e: "🧚", livre: true },
   { slug: "recado-dado", titulo: "Recado Dado", tema: "Português · 2º ano · Fase 4", desc: "Bilhete, lista e convite", e: "📮", livre: true },
+  { slug: "detetive-da-ortografia", titulo: "Detetive da Ortografia", tema: "Português · 3º ano · Fase 1", desc: "R/RR, S/SS e M/N", e: "🕵️", livre: true },
+  { slug: "pausa-e-ponto", titulo: "Pausa e Ponto", tema: "Português · 3º ano · Fase 2", desc: "Pontuação e parágrafo", e: "🔧", livre: true },
+  { slug: "moral-da-historia", titulo: "Moral da História", tema: "Português · 3º ano · Fase 3", desc: "Fábulas e moral", e: "🦊", livre: true },
+  { slug: "versos-de-bolso", titulo: "Versos de Bolso", tema: "Português · 3º ano · Fase 4", desc: "Rima, ritmo e poesia", e: "🖋️", livre: true },
 ];

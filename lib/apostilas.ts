@@ -463,6 +463,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A ortografia começa no ouvido. A criança aprende a escutar se o R é forte ou fraco e se o S soa como S ou como Z, descobre que as letras dobradas (RR e SS) só moram entre duas vogais, entende por que se usa M antes de P e B e vira detetive dos próprios textos, caçando uma regra de cada vez. Com pares que mudam o sentido (caro e carro, asa e assa) e muitos exemplos do dia a dia.",
     dentro: ["7 partes com explicação e exercícios: R ou RR, um R só, S ou SS, um S só, M ou N, revisar o próprio texto e ortografia no dia a dia", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura O carrinho do Seu Rosário", "32 palavras para recortar, caderno de regras para colar e o jogo Bingo das regras", "Mão na massa, certificado e gabarito"],
     amostras: ["R ou RR? Som forte ou fraco", "S ou SS? Som de S ou de Z", "M antes de P e B", "Jogo: Bingo das regras"],
+    viva: "/vivas/detetive-da-ortografia",
   },
   {
     slug: "versos-de-bolso",
@@ -474,6 +475,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "Poesia é para ler em voz alta, muitas vezes, juntos. A criança descobre o que é verso e estrofe, aprende a ouvir a rima (de ouvido, não de olho), a sentir o ritmo batendo palmas, a brincar com aliterações e onomatopeias e a perceber as imagens: comparação, metáfora e coisas que ganham vida. Depois conhece quadrinha, acróstico, poema visual e classificado poético, declama e escreve os próprios poemas. Todos os poemas foram escritos para a apostila.",
     dentro: ["7 partes com explicação, poemas e exercícios: o poema, rima, ritmo, sons que brincam, imagem, formas de poema e declamar", "Erros comuns, exercícios guiados e 5 treinos diários com leitura em voz alta", "Leitura A caixa de palavras do Téo e Oficina do poeta (escrever e revisar um poema)", "Jogo Memória das rimas para recortar, Rimas em roda e Poema de dado", "Mão na massa (varal de poesia, sarau, poema no bolso), certificado e gabarito"],
     amostras: ["A rima: sons que voltam", "Palavras que viram desenho", "Poemas que brincam com a forma", "Jogo: Memória das rimas"],
+    viva: "/vivas/versos-de-bolso",
   },
   {
     slug: "eu-acho-que-porque",
@@ -776,6 +778,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança descobre que os sinais de pontuação mostram ao leitor como o texto deve ser lido. Aprende o ponto final com a letra maiúscula, a interrogação e a exclamação, a vírgula nas listas, nos chamamentos e depois de palavras de tempo e lugar, os dois-pontos e o travessão no diálogo e a organização do texto em parágrafos. No fim, percebe que um sinal muda o sentido e revisa a pontuação de textos inteiros.",
     dentro: ["7 partes com explicação e exercícios: os sinais, ponto final e maiúscula, interrogação e exclamação, vírgula, dois-pontos e travessão, parágrafo e revisão", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura O papagaio da feira", "Cartas de sinais para recortar e o jogo Leitura Maluca", "Mão na massa, certificado e gabarito"],
     amostras: ["Os sinais que falam", "A vírgula", "Dois-pontos e travessão", "Jogo: Leitura Maluca"],
+    viva: "/vivas/pausa-e-ponto",
   },
   {
     slug: "moral-da-historia",
@@ -787,6 +790,7 @@ export const APOSTILAS: Apostila[] = [
     resumo: "A criança conhece as fábulas: histórias curtas com animais que falam e agem como pessoas e terminam com uma moral. Identifica o jeito de cada personagem, o conflito e o desfecho, explica a moral com as próprias palavras e a liga à vida real, conhece Esopo, La Fontaine e Monteiro Lobato, compara versões, dá opinião sobre o ensinamento e escreve a própria fábula. As fábulas clássicas foram recontadas com palavras próprias.",
     dentro: ["7 partes com explicação e exercícios: a fábula, os animais e seu jeito, o conflito, a moral, Esopo, La Fontaine e Lobato, concordo ou discordo e a minha fábula", "Erros comuns, exercícios guiados e 5 treinos diários", "Leitura A capivara e o tamanduá", "Cartas de animais e de morais para recortar e o jogo Que Moral?", "Mão na massa, certificado e gabarito"],
     amostras: ["Histórias que ensinam", "Os animais e seu jeito", "O ensinamento", "Jogo: Que Moral?"],
+    viva: "/vivas/moral-da-historia",
   },
   {
     slug: "tabuada-sem-decoreba",

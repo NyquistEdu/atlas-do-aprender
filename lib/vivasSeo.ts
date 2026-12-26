@@ -819,6 +819,62 @@ export const VIVAS_SEO: VivaSeo[] = [
       ["Qual é a diferença entre bilhete e aviso?", "O bilhete é para uma pessoa e pode ser informal. O aviso é para muita gente e fica em um lugar visível."],
     ],
   },
+  {
+    slug: "detetive-da-ortografia", nome: "Detetive da Ortografia", materia: "Português", ano: "3º ano", idade: [8, 9],
+    titulo: "Jogo de R ou RR, S ou SS online grátis para o 3º ano",
+    descricao: "Jogo grátis de ortografia para o 3º ano: R ou RR, S ou SS, M ou N. A criança investiga as letras vizinhas em blocos 3D e monta palavras. BNCC EF03LP01.",
+    apostila: "detetive-da-ortografia", trilha: "/trilhas/portugues/3-ano#tema-1",
+    intro: "CARO ou CARRO? ASA ou ASSA? Neste Laboratório a criança vira detetive: escuta o som, olha as letras vizinhas em blocos 3D, descobre que RR e SS só moram entre duas vogais, usa M antes de P e B e caça erros em textos do dia a dia.",
+    aprende: ["Escolher entre R e RR pelo som e pela posição", "Escolher entre S e SS", "Usar M antes de P e B", "Perceber que uma letra muda o sentido", "Revisar o próprio texto com uma regra de cada vez"],
+    bncc: [["EF03LP01", "Ler e escrever palavras em que o som e a posição definem a letra, como R e RR, S e SS, e palavras com marcas de nasalidade, como M e N."]],
+    faq: [
+      ["Quando se usa RR?", "Só entre duas vogais e quando o som é forte: carro, terra. No começo da palavra ou depois de consoante, um R só já é forte: rato, honra."],
+      ["Quando se usa SS?", "Entre duas vogais, quando o som é de S: osso, pássaro. Um S só entre vogais tem som de Z: casa, rosa."],
+      ["Como corrigir a ortografia sem desanimar a criança?", "Escolha uma regra de cada vez e peça que ela mesma procure os erros. Pergunte que som ela ouviu antes de dizer a resposta."],
+    ],
+  },
+  {
+    slug: "pausa-e-ponto", nome: "Pausa e Ponto", materia: "Português", ano: "3º ano", idade: [8, 9],
+    titulo: "Jogo de pontuação online grátis para o 3º ano",
+    descricao: "Jogo grátis de pontuação para o 3º ano: ponto final, interrogação, exclamação, vírgula, dois-pontos, travessão e parágrafo, com frases em blocos 3D. BNCC EF03LP07.",
+    apostila: "pausa-e-ponto", trilha: "/trilhas/portugues/3-ano#tema-2",
+    intro: "Choveu. Choveu? Choveu! A palavra é a mesma e o sentido muda. Neste Laboratório a criança encaixa sinais em frases 3D, descobre como a vírgula salva a vovó, monta diálogos com dois-pontos e travessão e organiza o texto em parágrafos.",
+    aprende: ["Usar ponto final, interrogação e exclamação", "Pôr maiúscula no começo da frase e nos nomes", "Usar a vírgula em listas e chamamentos", "Pontuar diálogos", "Separar assuntos em parágrafos"],
+    bncc: [["EF03LP07", "Identificar a função do ponto final, da interrogação, da exclamação e, no diálogo, dos dois-pontos e do travessão."], ["EF35LP09", "Organizar o texto em unidades de sentido, dividindo-o em parágrafos."]],
+    faq: [
+      ["Como ensinar pontuação de um jeito divertido?", "Leiam a mesma frase com sinais diferentes. Choveu. Choveu? Choveu! A criança ouve a mudança antes de decorar qualquer regra."],
+      ["Quando usar vírgula no 3º ano?", "Comece por três casos: entre os itens de uma lista, depois de quem a gente chama e depois de palavras de tempo ou lugar no começo da frase."],
+      ["Como pontuar um diálogo?", "Dois-pontos anunciam a fala. Na linha de baixo, o travessão mostra que o personagem começou a falar."],
+    ],
+  },
+  {
+    slug: "moral-da-historia", nome: "Moral da História", materia: "Português", ano: "3º ano", idade: [8, 9],
+    titulo: "Jogo de fábulas e moral da história online grátis: 3º ano",
+    descricao: "Jogo grátis de fábulas para o 3º ano: personagens, conflito, moral e opinião, com fábulas de Esopo recontadas em cenas 3D para montar. BNCC EF35LP26 e EF35LP29.",
+    apostila: "moral-da-historia", trilha: "/trilhas/portugues/3-ano#tema-3",
+    intro: "Por que a lebre perdeu? O que a raposa disfarçou? Neste Laboratório a criança entra em fábulas de Esopo recontadas em cenas 3D, descobre o jeito de cada bicho, acha o conflito, liga a moral à vida real e aprende a dar opinião com um porquê.",
+    aprende: ["Reconhecer as marcas de uma fábula", "Descrever o jeito dos personagens", "Encontrar o conflito e o desfecho", "Explicar a moral e ligá-la à vida real", "Dar opinião com um motivo"],
+    bncc: [["EF35LP29", "Identificar, em narrativas, o cenário, o personagem central, o conflito e a resolução."], ["EF35LP26", "Ler e compreender narrativas de ficção, observando enredo, tempo, espaço, personagens e narrador."]],
+    faq: [
+      ["O que é uma fábula?", "Uma história curta, quase sempre com animais que agem como pessoas, que termina com um ensinamento: a moral."],
+      ["Qual é a diferença entre fábula e conto de fadas?", "A fábula é curta, costuma ter bichos e deixa uma moral. O conto de fadas é mais longo e tem magia, príncipes, fadas ou bruxas."],
+      ["A criança pode discordar da moral?", "Pode e deve pensar sobre ela. O importante é explicar por quê."],
+    ],
+  },
+  {
+    slug: "versos-de-bolso", nome: "Versos de Bolso", materia: "Português", ano: "3º ano", idade: [8, 9],
+    titulo: "Jogo de rimas e poesia online grátis para o 3º ano",
+    descricao: "Jogo grátis de rimas e poesia para o 3º ano: verso, estrofe, rima, ritmo, onomatopeia e metáfora, com poemas inéditos em 3D para completar. BNCC EF35LP27.",
+    apostila: "versos-de-bolso", trilha: "/trilhas/portugues/3-ano#tema-4",
+    intro: "A rima é de ouvido, não de olho. Neste Laboratório a criança lê poemas inéditos numa folha 3D, conta versos e estrofes, bate palmas no ritmo, brinca com sons, descobre comparações e metáforas e completa poemas com as palavras que rimam.",
+    aprende: ["Reconhecer verso e estrofe", "Encontrar rimas pelo som", "Sentir o ritmo batendo palmas", "Perceber aliterações e onomatopeias", "Entender comparação, metáfora e personificação"],
+    bncc: [["EF35LP27", "Ler e compreender textos em versos, explorando rimas, sons, jogos de palavras e imagens poéticas."], ["EF35LP31", "Identificar os efeitos de sentido dos recursos de ritmo, de som e das metáforas em textos em versos."]],
+    faq: [
+      ["Como ensinar rima para crianças?", "De ouvido: fale as palavras em voz alta e compare o final. Gato e pato rimam; casa e mesa, não, mesmo terminando com a mesma letra."],
+      ["Qual é a diferença entre verso e estrofe?", "Verso é cada linha do poema. Estrofe é um grupo de versos."],
+      ["Todo poema precisa rimar?", "Não. Há poemas em versos livres, sem rima, que têm ritmo e imagens."],
+    ],
+  },
 ];
 
 export const seoDe = (slug: string) => VIVAS_SEO.find((x) => x.slug === slug)!;

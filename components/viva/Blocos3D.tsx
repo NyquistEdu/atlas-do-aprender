@@ -21,7 +21,7 @@ function quebrar(g: CanvasRenderingContext2D, t: string) {
 }
 function face(b: Bloco, fundo: string) {
   const c = document.createElement("canvas"); const g = c.getContext("2d")!; g.font = FONTE;
-  const linhas = quebrar(g, b.vazio ? "?" : b.t), w = Math.max(150, ...linhas.map((l) => g.measureText(l).width + 60)), h = linhas.length * 62 + 44 + (b.e ? 120 : 0);
+  const linhas = quebrar(g, b.t), w = Math.max(150, ...linhas.map((l) => g.measureText(l).width + 60)), h = linhas.length * 62 + 44 + (b.e ? 120 : 0);
   c.width = w * 2; c.height = h * 2; g.scale(2, 2);
   g.fillStyle = b.vazio ? "#3a4560" : fundo; g.fillRect(0, 0, w, h);
   g.textAlign = "center"; g.textBaseline = "middle";
