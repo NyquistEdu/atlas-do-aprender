@@ -127,7 +127,7 @@ export const LIVROS_CAMPANHA = selecionar(CAMPANHA.materiais);
  * Para um material novo aparecer aqui, basta pôr o slug e a data em NOVOS ao publicá-lo.
  */
 export const NOVIDADES = selecionar(Object.entries(NOVOS).sort((a, b) => b[1].localeCompare(a[1])).map(([slug]) => slug)).slice(0, 4);
-export const AMOSTRA_GRATUITA = selecionar(["brincar-com-as-palavras", "separar-e-comparar", "de-que-e-feito", "textos-do-dia-a-dia"], "gratis");
+export const AMOSTRA_GRATUITA = selecionar(["brincar-com-as-palavras", "separar-e-comparar", "meu-corpo-meus-sentidos", "textos-do-dia-a-dia"], "gratis");
 export const TEMAS_ATIVOS = TEMAS.map(({ id, titulo }) => ({
   id, titulo, total: CATALOGO.filter((item) => item.temas.includes(id) && item.acesso !== "breve").length,
 })).filter(({ total }) => total > 0);
