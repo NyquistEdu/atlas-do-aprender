@@ -6,6 +6,7 @@ import { MATERIAS, SLUG, anoSlug, TRILHAS } from "@/lib/data";
 import { anoNome } from "@/lib/apostilas";
 import BotaoLoja from "@/components/BotaoLoja";
 import BaixarComLogin from "@/components/BaixarComLogin";
+import PerguntasFrequentes from "@/components/PerguntasFrequentes";
 import KitAngulos from "./KitAngulos";
 import JogoFracoes from "./JogoFracoes";
 import { url, jsonLd } from "@/lib/seo";
@@ -18,6 +19,9 @@ export function generateStaticParams() {
 
 const foto = (slug: string, i: number) => `/loja/${slug}${i ? `-${i + 1}` : ""}.webp`;
 
+/** Cabeçalho da tabela sem maiúsculas: no celular, as quatro colunas cabem na tela. */
+const CABECA = { textTransform: "none", letterSpacing: 0, fontSize: ".84rem", padding: "8px 6px" } as const;
+
 export function generateMetadata({ params }: P): Metadata {
   const p = produtoPorSlug(params.slug);
   if (!p) return {};
@@ -25,7 +29,7 @@ export function generateMetadata({ params }: P): Metadata {
     title: p.seo.titulo,
     description: p.seo.descricao,
     alternates: { canonical: `/loja/${p.slug}` },
-    openGraph: { type: "website", title: p.seo.titulo, description: p.seo.descricao, ...(p.fotos ? { images: [{ url: foto(p.slug, 0), width: 800, height: 800, alt: p.nome }] } : {}) },
+    openGraph: { type: "website", title: p.seo.titulo, description: p.seo.descricao, ...(p.fotos ? { images: [{ url: foto(p.slug, 0), width: 800, height: 800, alt: p.alts?.[0] || p.nome }] } : {}) },
   };
 }
 
@@ -36,7 +40,10 @@ export default function ProdutoPagina({ params }: P) {
   const kitAngulos = p.slug === "kit-de-angulos";
   const jogoFracoes = p.slug === "jogo-de-fracoes";
   const destinoOferta = kitAngulos ? p.shopee : jogoFracoes ? p.mercadoLivre : undefined;
-  const idadeMin = Number(p.idade.match(/\d+/)?.[0]) || undefined;
+  // "4º ano" não é 4 anos: no Brasil a criança entra no 1º ano com 6.
+  const numero = Number(p.idade.match(/\d+/)?.[0]) || undefined;
+  const idadeMin = numero && /º ano/.test(p.idade) ? numero + 5 : numero;
+  const alt = (i: number) => p.alts?.[i];
   const imagens = p.fotos ? Array.from({ length: p.fotos }, (_, i) => url(foto(p.slug, i))) : [];
   const plataformas = [p.mercadoLivre && "no Mercado Livre", p.shopee && "na Shopee"].filter(Boolean).join(" ou ");
   // Botão de compra: logo abaixo das fotos e de novo no fim da descrição.
@@ -81,6 +88,30 @@ export default function ProdutoPagina({ params }: P) {
         ],
       })} />
 
+      {p.faq && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        url: url(`/loja/${p.slug}`),
+        inLanguage: "pt-BR",
+        mainEntity: [...(p.explica ? [[p.explica.pergunta, p.explica.resposta]] : []), ...p.faq].map(([q, r]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: r } })),
+      })} />}
+      {p.faq && p.pdf && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
+        "@context": "https://schema.org",
+        "@type": "LearningResource",
+        name: `${p.nome}: caderno de uso e atividades`,
+        description: `${p.pdf.dentro} Feito para usar com as peças do produto.`,
+        url: url(`/loja/${p.slug}#caderno`),
+        image: imagens[0],
+        inLanguage: "pt-BR",
+        learningResourceType: "Caderno de atividades",
+        educationalLevel: p.idade,
+        isAccessibleForFree: true,
+        teaches: p.trabalha,
+        author: { "@type": "Person", name: "Stephanie Kamarry", url: url("/sobre-a-autora") },
+        publisher: { "@type": "Organization", name: "Atlas do Aprender", url: url("/") },
+        educationalAlignment: (p.bncc || []).map((b) => ({ "@type": "AlignmentObject", alignmentType: "teaches", educationalFramework: "BNCC", targetName: b.codigo, targetDescription: b.texto })),
+      })} />}
+
       {kitAngulos ? <KitAngulos produto={p} comprar={comprar} /> : jogoFracoes ? <JogoFracoes produto={p} comprar={comprar} /> : <>
       <p className="meta"><Link href="/loja">Loja</Link> › {p.nome}</p>
 
@@ -90,7 +121,7 @@ export default function ProdutoPagina({ params }: P) {
             <div className="loja-fotos" tabIndex={p.fotos > 1 ? 0 : undefined} aria-label={p.fotos > 1 ? `${p.fotos} fotos, role para o lado` : undefined}>
               {Array.from({ length: p.fotos }, (_, i) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={i} src={foto(p.slug, i)} alt={i ? `${p.nome}, foto ${i + 1}` : p.nome} width={800} height={800} loading={i ? "lazy" : "eager"} />
+                <img key={i} src={foto(p.slug, i)} alt={alt(i) || (i ? `${p.nome}, foto ${i + 1}` : p.nome)} width={800} height={800} loading={i ? "lazy" : "eager"} />
               ))}
             </div>
           ) : (
@@ -115,7 +146,7 @@ export default function ProdutoPagina({ params }: P) {
         <section aria-label="Mais imagens" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,220px),1fr))", gap: 12, margin: "16px 0" }}>
           {Array.from({ length: p.fotos! - 1 }, (_, i) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={i} src={foto(p.slug, i + 1)} alt={`${p.nome}, imagem ${i + 2}`} width={800} height={800} loading="lazy" style={{ width: "100%", height: "auto", borderRadius: 12, display: "block" }} />
+            <img key={i} src={foto(p.slug, i + 1)} alt={alt(i + 1) || `${p.nome}, imagem ${i + 2}`} width={800} height={800} loading="lazy" style={{ width: "100%", height: "auto", borderRadius: 12, display: "block" }} />
           ))}
         </section>
       )}
@@ -126,6 +157,23 @@ export default function ProdutoPagina({ params }: P) {
           <p>{p.pdf.dentro} São {p.pdf.paginas} páginas A4 para imprimir em tamanho real (100%).</p>
           <p><b>Você precisa {p.pdf.precisa}:</b> o caderno foi projetado para ser feito com as peças na mão. Sem elas, a maior parte das atividades não funciona.</p>
           <div className="row"><BaixarComLogin href={p.pdf.arquivo} nome={p.pdf.nome} titulo={`${p.nome}: guia e atividades`}>Baixar o caderno em PDF</BaixarComLogin></div>
+        </section>
+      )}
+
+      {p.explica && (
+        <section className="card">
+          <h2 className="ini-h" style={{ marginTop: 0 }}>{p.explica.pergunta}</h2>
+          <p>{p.explica.resposta}</p>
+          {p.explica.tabela && (
+            <div className="kit-tabela" style={{ overflowX: "auto" }} tabIndex={0} role="region" aria-label={p.explica.tabela.legenda}>
+              <table style={p.explica.tabela.colunas.length > 3 ? { fontSize: ".84rem" } : undefined}>
+                <caption style={{ textAlign: "left", fontWeight: 700, paddingBottom: 6 }}>{p.explica.tabela.legenda}</caption>
+                <thead><tr>{p.explica.tabela.colunas.map((c, i) => c ? <th key={i} scope="col" style={CABECA}>{c}</th> : <td key={i} />)}</tr></thead>
+                <tbody>{p.explica.tabela.linhas.map((l) => <tr key={l[0]}>{l.map((c, i) => i ? <td key={i}>{c}</td> : <th key={i} scope="row" style={CABECA}>{c}</th>)}</tr>)}</tbody>
+              </table>
+            </div>
+          )}
+          {p.explica.nota && <p className="note">{p.explica.nota}</p>}
         </section>
       )}
 
@@ -149,6 +197,17 @@ export default function ProdutoPagina({ params }: P) {
           ))}
         </ul>
       </section>
+
+      {p.faq && (
+        <section className="card">
+          <h2 className="ini-h" style={{ marginTop: 0 }}>Perguntas frequentes</h2>
+          <PerguntasFrequentes perguntas={p.faq} />
+          {p.veja && <>
+            <h3>Continue no Atlas</h3>
+            <ul className="dentro">{p.veja.map(([t, h]) => <li key={h}><Link href={h}>{t}</Link></li>)}</ul>
+          </>}
+        </section>
+      )}
 
       <section className="card loja-comprar-fim">
         <h3 style={{ marginTop: 0 }}>Quer levar para casa?</h3>

@@ -33,6 +33,14 @@ export type ProdutoLoja = {
   pdf?: { arquivo: string; nome: string; paginas: number; precisa: string; dentro: string };
   /** As imagens são do projeto em 3D, e não fotos da peça impressa: a página avisa. */
   imagemDoProjeto?: boolean;
+  /** Descrição de cada imagem, na ordem (acessibilidade e busca por imagem). Sem ela, usa o nome do produto. */
+  alts?: string[];
+  /** Pergunta que as famílias digitam na busca, com resposta direta e uma tabela que se entende sozinha. */
+  explica?: { pergunta: string; resposta: string; tabela?: { legenda: string; colunas: string[]; linhas: string[][] }; nota?: string };
+  /** Perguntas frequentes: aparecem na página e nos dados estruturados. */
+  faq?: [string, string][];
+  /** Outros recursos do Atlas sobre o mesmo assunto: [texto, caminho]. */
+  veja?: [string, string][];
 };
 
 /** Tem anúncio no ar? Sem link, a página mostra "Em breve" e o jogo não é recomendado nas trilhas nem no diagnóstico. */
@@ -41,6 +49,126 @@ export const aVenda = (p: ProdutoLoja) => !!(p.mercadoLivre || p.shopee);
 const ML = "?pdp_filters=seller_id%3A214831539";
 
 export const LOJA: ProdutoLoja[] = [
+  {
+    // Falta só o link: quando o anúncio estiver no ar, preencha `mercadoLivre` e `preco`. O "Em breve" some sozinho.
+    slug: "planificacoes-do-cubo",
+    seo: {
+      titulo: "As 11 planificações do cubo em 3D, para dobrar e fechar",
+      descricao: "Kit com as 11 planificações do cubo em peças que dobram. Para o 3º ao 5º ano, com caderno de atividades em PDF grátis: faces opostas, dado e gabarito.",
+    },
+    bncc: [
+      { codigo: "EF03MA14", texto: "Descrever características de algumas figuras geométricas espaciais (prismas retos, pirâmides, cilindros, cones), relacionando-as com suas planificações." },
+      { codigo: "EF04MA17", texto: "Associar prismas e pirâmides a suas planificações e analisar, nomear e comparar seus atributos, estabelecendo relações entre as representações planas e espaciais." },
+      { codigo: "EF05MA16", texto: "Associar figuras espaciais a suas planificações (prismas, pirâmides, cilindros e cones) e analisar, nomear e comparar seus atributos." },
+    ],
+    nome: "Planificações do Cubo: as 11 peças",
+    emoji: "🧊",
+    area: "mat",
+    idade: "do 3º ao 5º ano",
+    resumo: "Existem 11 maneiras de abrir um cubo, e este kit traz todas. Cada peça são seis quadrados já ligados por dobradiças: deitada, é a planificação; dobrada, vira um cubo de 3,5 cm. A criança dobra, fecha e vê onde cada face vai parar, em vez de tentar imaginar só pelo desenho.",
+    vem: ["11 planificações diferentes, cada uma com 6 paredes quadradas", "Paredes já ligadas: não precisa montar nem colar", "Caderno de uso e atividades em PDF, para baixar aqui"],
+    trabalha: ["Ligar a figura plana ao cubo fechado", "Contar 6 faces, 12 arestas e 8 vértices", "Descobrir qual face fica oposta a qual", "Dizer se seis quadrados fecham ou não um cubo", "Completar um dado aberto, com faces opostas somando 7", "Calcular quanto papel cobre um cubo"],
+    comoUsar: "Comece pela planificação em cruz. Escolha um quadrado para ser o chão, levante as paredes devagar e desça a tampa. Antes de dobrar a próxima, pergunte: qual destes quadrados vai virar a tampa? A criança dá o palpite, dobra e confere. O cubo não tem trava, então ela segura fechado com as mãos. Dobre só até a parede ficar em pé, sem forçar.",
+    aviso: "Não indicado para menores de 3 anos. Se uma dobradiça trincar ou uma parede soltar, pare de usar a peça: os pedaços podem ser pequenos.",
+    pdf: { arquivo: "/apostilas-pdf/planificacoes-do-cubo-guia-e-atividades.pdf", nome: "Planificacoes-do-Cubo-Guia-e-Atividades-Atlas-do-Aprender.pdf", paginas: 20, precisa: "das Planificações do Cubo", dentro: "Mapa das 11 planificações, passo a passo, 9 atividades, 2 treinos, o jogo Corrida dos Onze, certificado e gabarito." },
+    imagemDoProjeto: true,
+    fotos: 4,
+    alts: [
+      "Planificações do cubo em peças laranja: uma aberta em cruz, duas dobrando e dois cubos",
+      "As 11 planificações do cubo, todas diferentes, abertas sobre a mesa",
+      "A mesma planificação em três momentos: aberta, com as paredes subindo e fechada em cubo",
+      "Planificação de duas filas de três em cima do desenho em tamanho real do caderno de atividades",
+    ],
+    explica: {
+      pergunta: "Quantas planificações tem o cubo?",
+      resposta: "O cubo tem 11 planificações diferentes. Dá para juntar seis quadrados, lado com lado, de 35 jeitos, mas só 11 deles dobram e fecham um cubo. Peças que ficam iguais quando giradas ou viradas contam como uma só.",
+      tabela: {
+        legenda: "As 11 planificações do cubo, separadas pela fila mais comprida",
+        colunas: ["Família", "Como reconhecer", "Quantas são"],
+        linhas: [
+          ["Fila de quatro", "Quatro quadrados seguidos e um de cada lado da fila", "6"],
+          ["Fila de três", "Três quadrados seguidos no meio, dois de um lado e um do outro", "3"],
+          ["Escada", "Três degraus de dois quadrados", "1"],
+          ["Duas filas de três", "Duas filas de três quadrados, ligadas por um lado só", "1"],
+          ["Total", "", "11"],
+        ],
+      },
+      nota: "Duas pistas para descartar as que não fecham: fila de cinco ou seis quadrados e quatro quadrados formando um quadrado maior nunca viram cubo.",
+    },
+    faq: [
+      ["O que é planificação do cubo?", "É o cubo aberto e deitado no plano: seis quadrados iguais, ligados pelos lados. Dobrando nas linhas, eles viram as seis faces do cubo."],
+      ["Como saber se uma planificação fecha um cubo?", "Escolha um quadrado para ser o chão e imagine os outros subindo. Se cada um dos seis ocupar um lugar diferente (chão, tampa e quatro paredes), ela fecha. Se dois caírem no mesmo lugar, não fecha."],
+      ["Como descobrir as faces opostas na planificação?", "Numa fila reta de quadrados, pule um: o seguinte é o oposto. Em uma fila de quatro, o primeiro é oposto ao terceiro, e o segundo é oposto ao quarto."],
+      ["Quantas faces, arestas e vértices tem o cubo?", "O cubo tem 6 faces, 12 arestas e 8 vértices. Na planificação aberta há 5 dobras e 14 lados soltos, que se encontram dois a dois quando o cubo fecha: 5 + 7 = 12 arestas."],
+      ["Em que ano a criança estuda planificação?", "Na BNCC, as planificações aparecem no 3º ano (EF03MA14), voltam no 4º com prismas e pirâmides (EF04MA17) e no 5º com prismas, pirâmides, cilindros e cones (EF05MA16). O cubo é um prisma."],
+      ["As peças vêm montadas?", "Sim. Cada planificação é uma peça só, com as seis paredes já ligadas por dobradiças. É só dobrar."],
+    ],
+    veja: [["Apostila Formas que Rolam: figuras espaciais, 2º ano", "/apostilas/formas-que-rolam"]],
+    temas: [["mat", "2", 5]],
+  },
+  {
+    // Falta só o link: quando o anúncio estiver no ar, preencha `mercadoLivre` e `preco`. O "Em breve" some sozinho.
+    slug: "pequenos-invisiveis",
+    seo: {
+      titulo: "Modelo de bactéria, fungo e vírus em 3D para o 4º ano",
+      descricao: "Bactéria, fungo e vírus em 3D que abrem ao meio, com 14 plaquinhas para nomear as partes. Caderno de atividades de Ciências em PDF grátis, com gabarito.",
+    },
+    bncc: [
+      { codigo: "EF04CI06", texto: "Relacionar a participação de fungos e bactérias no processo de decomposição, reconhecendo a importância ambiental desse processo." },
+      { codigo: "EF04CI07", texto: "Verificar a participação de microrganismos na produção de alimentos, combustíveis, medicamentos, entre outros." },
+      { codigo: "EF04CI08", texto: "Propor, a partir do conhecimento das formas de transmissão de alguns microrganismos (vírus, bactérias e protozoários), atitudes e medidas adequadas para prevenção de doenças a eles associadas." },
+    ],
+    nome: "Pequenos Invisíveis: bactéria, fungo e vírus",
+    emoji: "🦠",
+    area: "cie",
+    idade: "a partir do 4º ano",
+    resumo: "Uma bactéria, um fungo e um vírus do tamanho da mão, que abrem ao meio para a criança espiar por dentro. São 14 plaquinhas com o nome das partes: ela lê, diz o que a parte faz e encaixa no lugar. Com os três lado a lado, fica fácil ver por que o vírus é diferente dos outros dois.",
+    vem: ["Modelo de bactéria com flagelo, com 5 plaquinhas", "Modelo de fungo (levedura com broto), com 5 plaquinhas", "Modelo de vírus com espículas, com 4 plaquinhas", "Uma base com o nome para cada modelo", "Caderno de uso e atividades em PDF, para baixar aqui"],
+    trabalha: ["Reconhecer bactéria, fungo e vírus", "Nomear as partes e dizer o que cada uma faz", "Comparar: quem tem célula, núcleo e parede", "Como os microrganismos ajudam no pão, no iogurte e na decomposição", "Como as doenças passam e como se proteger", "Fazer uma experiência com fermento, mudando uma coisa de cada vez"],
+    comoUsar: "Ponha os três fechados na mesa e pergunte o que é igual e o que é diferente. Depois abra um de cada vez. A criança lê a plaquinha em voz alta, diz o que a parte faz e só então procura o lugar. Para fechar, tire antes as plaquinhas de dentro. Lembre que as cores e o tamanho são do modelo: de verdade, um vírus é muito menor que uma bactéria.",
+    aviso: "Não indicado para menores de 3 anos. As plaquinhas têm hastes: use à mesa, com um adulto por perto.",
+    pdf: { arquivo: "/apostilas-pdf/pequenos-invisiveis-guia-e-atividades.pdf", nome: "Pequenos-Invisiveis-Guia-e-Atividades-Atlas-do-Aprender.pdf", paginas: 20, precisa: "dos modelos Pequenos Invisíveis", dentro: "Passo a passo, 9 atividades, a experiência do fermento, 2 treinos, o jogo Quem Sou Eu?, certificado e gabarito." },
+    imagemDoProjeto: true,
+    fotos: 5,
+    alts: [
+      "Modelos de bactéria, fungo e vírus abertos, com plaquinhas que dão nome às partes",
+      "Modelo de bactéria aberto, com as plaquinhas parede, citoplasma, DNA, ribossomos e flagelo",
+      "Modelo de levedura, um fungo, aberto, com núcleo, vacúolo, mitocôndria, broto e parede",
+      "Modelo de vírus aberto, com as plaquinhas envelope, capsídeo, RNA e espículas",
+      "Modelo de bactéria ao lado da página do caderno de atividades sobre as partes da bactéria",
+    ],
+    explica: {
+      pergunta: "Qual é a diferença entre bactéria, fungo e vírus?",
+      resposta: "A bactéria é um ser vivo de uma célula só, sem núcleo. O fungo tem célula com núcleo: pode ter uma só, como a levedura do pão, ou muitas, como o cogumelo. O vírus não é feito de célula: é um pacotinho de instruções que só se multiplica dentro da célula de outro ser.",
+      tabela: {
+        legenda: "Bactéria, fungo e vírus lado a lado",
+        colunas: ["", "Bactéria", "Fungo (levedura)", "Vírus"],
+        linhas: [
+          ["É feito de célula?", "Sim, uma", "Sim, uma", "Não"],
+          ["Tem núcleo?", "Não", "Sim", "Não"],
+          ["Tem parede?", "Sim, quase sempre", "Sim", "Não"],
+          ["Onde ficam as instruções?", "No DNA, solto no citoplasma", "No DNA, dentro do núcleo", "No DNA ou no RNA, dentro do capsídeo"],
+          ["Como se multiplica?", "Divide-se em duas", "Faz um broto", "Usa uma célula para fazer cópias"],
+          ["Tamanho aproximado", "2 milésimos de milímetro", "5 milésimos de milímetro", "1 décimo de milésimo de milímetro"],
+          ["Um exemplo no dia a dia", "As que fazem o iogurte", "O fermento do pão", "O da gripe"],
+        ],
+      },
+      nota: "Tamanhos arredondados de exemplos comuns: uma bactéria do intestino, a levedura do pão e um coronavírus. Há espécies maiores e menores.",
+    },
+    faq: [
+      ["Quais são as partes da bactéria?", "No modelo: a parede, que protege e dá forma; o citoplasma, a gelatina de dentro; o DNA, com as instruções; os ribossomos, que fabricam proteínas; e o flagelo, que gira e empurra. Nem toda bactéria tem flagelo."],
+      ["Quais são as partes do vírus?", "No modelo: o RNA, com as instruções; o capsídeo, a caixinha de proteína em volta; o envelope, a capa de fora com gordura; e as espículas, que grudam na célula. Alguns vírus têm DNA no lugar do RNA, e alguns não têm envelope."],
+      ["Vírus é um ser vivo?", "Os cientistas ainda discutem. O vírus tem instruções e faz cópias, mas não é feito de célula e não faz nada sozinho: precisa entrar em uma célula para se multiplicar."],
+      ["Por que lavar as mãos com sabão ajuda contra vírus?", "O sabão desmancha gordura, e alguns vírus têm uma capa de gordura, o envelope. Sem ela, eles se desmontam. O sabão também solta da pele outros vírus, bactérias e fungos, que a água leva embora."],
+      ["O 4º ano precisa decorar as partes da célula?", "Não. No 4º ano, a BNCC pede decomposição, uso dos microrganismos nos alimentos e remédios e prevenção de doenças. A célula é estudada com detalhe no 6º ano. O modelo serve para ver e comparar, não para decorar."],
+      ["As cores são de verdade?", "Não. As cores ajudam a reconhecer as partes. O tamanho também é do modelo: na vida real, cerca de 20 vírus em fila fazem o comprimento de uma bactéria."],
+    ],
+    veja: [
+      ["Jogo online grátis Pequenos Invisíveis", "/vivas/pequenos-invisiveis"],
+      ["Apostila Pequenos Invisíveis: microrganismos, 4º ano", "/apostilas/pequenos-invisiveis"],
+    ],
+    temas: [["cie", "4", 2]],
+  },
   {
     // Falta só o link: quando o anúncio estiver no ar, preencha `mercadoLivre` e `preco`. O "Em breve" some sozinho.
     slug: "kit-de-fracoes",

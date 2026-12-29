@@ -7,7 +7,7 @@ export type Assunto = "matematica" | "letras" | "corpo";
 type Item = { slug: string; assuntos: Assunto[]; cartao: ReactNode };
 
 const FILTROS = [
-  ["todos", "Todos"], ["matematica", "Matemática"], ["letras", "Letras"], ["corpo", "Corpo humano"],
+  ["todos", "Todos"], ["matematica", "Matemática"], ["letras", "Letras"], ["corpo", "Ciências"],
 ] as const;
 
 export default function CatalogoLoja({ itens }: { itens: Item[] }) {

@@ -11,7 +11,8 @@ import { canalDe, vendaAprovada } from "../lib/canais";
 import { ARTIGOS, tituloDe } from "../lib/guia";
 import { REF } from "../lib/guia/tipos";
 import { ARTIGOS_ANGULOS, KIT_ANGULOS, LAB_ANGULOS, PECAS_ANGULOS, tipoDeAngulo } from "../lib/angulos";
-import { produtoPorSlug } from "../lib/loja";
+import { LOJA, produtoPorSlug } from "../lib/loja";
+import { existsSync } from "node:fs";
 import sitemap from "../app/sitemap";
 import { ARTIGOS_FRACOES, ARQUIVO_FRACOES, JOGO_FRACOES, LAB_FRACOES, PDF_FRACOES } from "../lib/fracoes";
 import { comparar, encaixar, fatias, ocupacao, setorVolta, somar, VOLTA, type Peca } from "../lib/matematica-fracoes";
@@ -33,6 +34,19 @@ teste("catálogo: todo material no ar tem título e descrição de busca no tama
     assert.ok(m.seo!.descricao.length >= 110 && m.seo!.descricao.length <= 160, `${m.slug}: descrição com ${m.seo!.descricao.length} caracteres`);
     assert.ok(!titulos.has(m.seo!.titulo), `${m.slug}: título repetido`);
     titulos.add(m.seo!.titulo);
+  }
+});
+teste("loja: produtos com perguntas têm SEO no tamanho certo, imagens, textos alternativos e PDF que existem", () => {
+  const urls = sitemap().map(({ url }) => new URL(url).pathname);
+  for (const p of LOJA.filter((x) => x.faq)) {
+    assert.ok(p.seo.titulo.length >= 30 && p.seo.titulo.length <= 65, `${p.slug}: título com ${p.seo.titulo.length} caracteres`);
+    assert.ok(p.seo.descricao.length >= 110 && p.seo.descricao.length <= 160, `${p.slug}: descrição com ${p.seo.descricao.length} caracteres`);
+    assert.ok(p.faq!.length >= 3 && p.explica && p.explica.resposta.length >= 80, `${p.slug}: poucas respostas`);
+    for (const l of p.explica.tabela?.linhas || []) assert.equal(l.length, p.explica.tabela!.colunas.length);
+    assert.equal(p.alts?.length, p.fotos, `${p.slug}: falta texto alternativo`);
+    for (let i = 0; i < p.fotos!; i++) assert.ok(existsSync(`public/loja/${p.slug}${i ? `-${i + 1}` : ""}.webp`), `${p.slug}: falta a imagem ${i + 1}`);
+    if (p.pdf) assert.ok(existsSync(`public${p.pdf.arquivo}`), `${p.slug}: falta o PDF`);
+    for (const [, h] of p.veja || []) assert.ok(urls.includes(h), `${p.slug} → ${h}`);
   }
 });
 teste("canais: assistentes de IA", () => {

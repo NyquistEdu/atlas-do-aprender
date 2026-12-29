@@ -14,6 +14,8 @@ export const metadata: Metadata = {
 };
 
 const VITRINE: Record<string, { nome: string; descricao: string }> = {
+  "planificacoes-do-cubo": { nome: "As 11 Planificações do Cubo", descricao: "Dobre, feche e descubra as onze maneiras de abrir um cubo. Com caderno grátis." },
+  "pequenos-invisiveis": { nome: "Pequenos Invisíveis", descricao: "Abra a bactéria, o fungo e o vírus e dê nome às partes. Com caderno grátis." },
   "kit-de-fracoes": { nome: "Kit de Frações em Barras", descricao: "Compare, troque e some pedaços com 39 barras coloridas. Com caderno grátis." },
   "regua-dos-verbos": { nome: "Régua dos Verbos", descricao: "Puxe o cartão e descubra a terminação do verbo. Com caderno grátis." },
   "jogo-de-fracoes": { nome: "Jogo de Frações em 3D", descricao: "Monte inteiros e compare frações com seis círculos de encaixe." },
@@ -67,7 +69,7 @@ export default function Loja() {
   return <div className={`wrap largo ${styles.loja}`}>
     <header className={styles.abertura}>
       <h1 className="hero-t">Loja do Atlas</h1>
-      <p className="lead">Jogos educativos para explorar matemática, letras e o corpo humano em casa ou na sala de aula.</p>
+      <p className="lead">Jogos educativos para explorar matemática, letras e ciências em casa ou na sala de aula.</p>
     </header>
 
     <section aria-labelledby="loja-destaques" className={styles.secao}>
