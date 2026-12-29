@@ -25,11 +25,72 @@ export type ProdutoLoja = {
   bncc?: { codigo: string; texto: string }[];
   /** Preço em reais, ex.: "71,90". Se preenchido, entra nos dados estruturados do Google; deve bater com o anúncio. */
   preco?: string;
+  /** O que vem na embalagem. */
+  vem?: string[];
+  /** Aviso de segurança (idade, peças pequenas), mostrado junto do botão de compra. */
+  aviso?: string;
+  /** Caderno de atividades grátis que acompanha o produto; `precisa` completa "você precisa…". */
+  pdf?: { arquivo: string; nome: string; paginas: number; precisa: string; dentro: string };
+  /** As imagens são do projeto em 3D, e não fotos da peça impressa: a página avisa. */
+  imagemDoProjeto?: boolean;
 };
+
+/** Tem anúncio no ar? Sem link, a página mostra "Em breve" e o jogo não é recomendado nas trilhas nem no diagnóstico. */
+export const aVenda = (p: ProdutoLoja) => !!(p.mercadoLivre || p.shopee);
 
 const ML = "?pdp_filters=seller_id%3A214831539";
 
 export const LOJA: ProdutoLoja[] = [
+  {
+    // Falta só o link: quando o anúncio estiver no ar, preencha `mercadoLivre` e `preco`. O "Em breve" some sozinho.
+    slug: "kit-de-fracoes",
+    seo: {
+      titulo: "Kit de Frações em barras 3D para o 4º e 5º ano",
+      descricao: "39 barras coloridas, do inteiro ao décimo, para ver, pegar e comparar frações. Com caixa para guardar e caderno de atividades em PDF grátis, com gabarito.",
+    },
+    bncc: [
+      { codigo: "EF04MA09", texto: "Reconhecer as frações unitárias mais usuais (1/2, 1/3, 1/4, 1/5, 1/10 e 1/100) como unidades de medida menores que a unidade." },
+      { codigo: "EF05MA04", texto: "Identificar frações equivalentes." },
+    ],
+    nome: "Kit de Frações em Barras",
+    emoji: "🟧",
+    area: "mat",
+    idade: "a partir do 4º ano",
+    resumo: "Por que 1/8 é menor que 1/2, se 8 é maior que 2? Com as barras na mão, a criança vê a resposta. A barra vermelha é o inteiro. As outras cores são o mesmo inteiro cortado em partes iguais, com a fração escrita em cada peça: basta pôr uma embaixo da outra para comparar, trocar e somar.",
+    vem: ["39 barras em 8 cores: o inteiro, meios, terços, quartos, quintos, sextos, oitavos e décimos", "Caixa com uma fileira para cada cor", "Tampa de correr, com trava", "Caderno de uso e atividades em PDF, para baixar aqui"],
+    trabalha: ["O que o numerador e o denominador dizem", "Comparar e pôr frações em ordem", "Frações equivalentes, como 1/2 = 2/4 = 4/8", "Somar e subtrair, com pedaços iguais e diferentes", "Fração maior que o inteiro e fração de uma quantidade"],
+    comoUsar: "Ponha a barra vermelha na mesa e pergunte: quantas verdes cobrem a vermelha? Depois, cubra uma laranja com verdes, azuis, roxas e rosas: são os muitos nomes da metade. Comece sempre com as peças encostadas na mesma ponta. No caderno, vários desenhos estão em tamanho real, e a criança põe as barras em cima da folha.",
+    aviso: "Contém peças pequenas. Não indicado para menores de 3 anos.",
+    pdf: { arquivo: "/apostilas-pdf/kit-de-fracoes-guia-e-atividades.pdf", nome: "Kit-de-Fracoes-Guia-e-Atividades-Atlas-do-Aprender.pdf", paginas: 20, precisa: "do Kit de Frações", dentro: "Passo a passo, 9 atividades, 2 treinos, o jogo Feche o Inteiro, certificado e gabarito." },
+    imagemDoProjeto: true,
+    fotos: 4,
+    temas: [["mat", "4", 2], ["mat", "5", 1]],
+  },
+  {
+    // Falta só o link: quando o anúncio estiver no ar, preencha `mercadoLivre` e `preco`. O "Em breve" some sozinho.
+    slug: "regua-dos-verbos",
+    seo: {
+      titulo: "Régua dos Verbos: conjugação para o 4º ano em diante",
+      descricao: "Régua de correr que mostra a terminação do verbo ontem, hoje e amanhã, para cada pessoa. Grupos -AR, -ER, -IR e o verbo ser, com caderno de atividades em PDF grátis.",
+    },
+    bncc: [
+      { codigo: "EF04LP06", texto: "Identificar em textos e usar na escrita a concordância entre substantivo ou pronome pessoal e verbo." },
+      { codigo: "EF05LP05", texto: "Identificar a expressão de presente, passado e futuro em tempos verbais do modo indicativo." },
+    ],
+    nome: "Régua dos Verbos",
+    emoji: "🟨",
+    area: "por",
+    idade: "a partir do 4º ano",
+    resumo: "Puxe o cartão, leia a janela e descubra como o verbo termina. A criança escolhe quem faz a ação, e a régua mostra a terminação de ontem, de hoje e de amanhã. Junta com a raiz do verbo e pronto: vend + eremos, amanhã nós venderemos.",
+    vem: ["Capa com quatro janelas: quem, ontem, hoje e amanhã", "Cartão 1: verbos em -AR de um lado e em -ER do outro", "Cartão 2: verbos em -IR de um lado e o verbo ser do outro", "Caderno de uso e atividades em PDF, para baixar aqui"],
+    trabalha: ["Conjugar no passado, no presente e no futuro", "Fazer o verbo combinar com quem pratica a ação", "Separar a raiz e a terminação", "Escolher entre -AM e -ÃO: cantaram ou cantarão?", "Perceber os verbos que fogem da regra"],
+    comoUsar: "Escolha um verbo, tire o final (-AR, -ER ou -IR) e encaixe o cartão desse grupo. Puxe até a janela mostrar a pessoa e leia em voz alta a palavra montada. Com o tempo, a criança responde primeiro e puxa o cartão só para conferir. A régua serve para os verbos regulares e para o verbo ser; o caderno mostra o que fazer com os irregulares, como fazer e trazer.",
+    aviso: "Não indicada para menores de 3 anos.",
+    pdf: { arquivo: "/apostilas-pdf/regua-dos-verbos-guia-e-atividades.pdf", nome: "Regua-dos-Verbos-Guia-e-Atividades-Atlas-do-Aprender.pdf", paginas: 20, precisa: "da Régua dos Verbos", dentro: "Passo a passo, 9 atividades, 2 treinos, o jogo da trilha, certificado e gabarito." },
+    imagemDoProjeto: true,
+    fotos: 3,
+    temas: [["por", "4", 2]],
+  },
   {
     slug: "jogo-de-fracoes",
     seo: {
@@ -180,6 +241,6 @@ export const LOJA: ProdutoLoja[] = [
 ];
 
 export const jogosDoTema = (m: Materia, ano: string, tema: number) =>
-  LOJA.filter((p) => p.temas.some(([a, b, c]) => a === m && b === ano && c === tema));
+  LOJA.filter((p) => aVenda(p) && p.temas.some(([a, b, c]) => a === m && b === ano && c === tema));
 
 export const produtoPorSlug = (slug: string) => LOJA.find((p) => p.slug === slug);

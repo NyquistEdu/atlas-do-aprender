@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { LOJA, produtoPorSlug, type ProdutoLoja } from "@/lib/loja";
+import { LOJA, aVenda, produtoPorSlug, type ProdutoLoja } from "@/lib/loja";
 import { LAB_ANGULOS } from "@/lib/angulos";
 import { LAB_FRACOES } from "@/lib/fracoes";
 import CatalogoLoja, { type Assunto } from "./CatalogoLoja";
@@ -14,6 +14,8 @@ export const metadata: Metadata = {
 };
 
 const VITRINE: Record<string, { nome: string; descricao: string }> = {
+  "kit-de-fracoes": { nome: "Kit de Frações em Barras", descricao: "Compare, troque e some pedaços com 39 barras coloridas. Com caderno grátis." },
+  "regua-dos-verbos": { nome: "Régua dos Verbos", descricao: "Puxe o cartão e descubra a terminação do verbo. Com caderno grátis." },
   "jogo-de-fracoes": { nome: "Jogo de Frações em 3D", descricao: "Monte inteiros e compare frações com seis círculos de encaixe." },
   "kit-de-angulos": { nome: "Kit de Ângulos de 0° a 360°", descricao: "Encaixe peças para comparar aberturas e completar uma volta inteira." },
   "domino-matematico": { nome: "Dominó Matemático", descricao: "Some ou subtraia para encontrar a peça que encaixa." },
@@ -53,6 +55,7 @@ function FichaCurta({ produto }: { produto: ProdutoLoja }) {
       <p className={styles.descricao}>{descricao}</p>
       <div className={styles.rodapeFicha}>
         {produto.preco && <strong className={styles.preco}>R$ {produto.preco}</strong>}
+        {!aVenda(produto) && <strong>Em breve</strong>}
         <Link className={`btn small ${styles.verJogo}`} href={`/loja/${produto.slug}`} aria-label={`Ver jogo: ${nome}`}>Ver jogo</Link>
       </div>
     </div>

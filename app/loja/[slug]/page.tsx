@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { LOJA, produtoPorSlug } from "@/lib/loja";
+import { LOJA, aVenda, produtoPorSlug } from "@/lib/loja";
 import { MATERIAS, SLUG, anoSlug, TRILHAS } from "@/lib/data";
 import { anoNome } from "@/lib/apostilas";
 import BotaoLoja from "@/components/BotaoLoja";
+import BaixarComLogin from "@/components/BaixarComLogin";
 import KitAngulos from "./KitAngulos";
 import JogoFracoes from "./JogoFracoes";
 import { url, jsonLd } from "@/lib/seo";
@@ -46,7 +47,13 @@ export default function ProdutoPagina({ params }: P) {
         {p.mercadoLivre && <BotaoLoja slug={p.slug} loja="mercadolivre" href={p.mercadoLivre} rotulo={jogoFracoes ? "Comprar no Mercado Livre" : "Ver no Mercado Livre"} />}
         {p.shopee && <BotaoLoja slug={p.slug} loja="shopee" href={p.shopee} rotulo={kitAngulos ? "Comprar na Shopee" : "Ver na Shopee"} ghost={!!p.mercadoLivre} />}
       </div>
-      <p className="note">A compra é feita {plataformas}, com pagamento, frete e troca pela própria plataforma.</p>
+      {aVenda(p)
+        ? <p className="note">A compra é feita {plataformas}, com pagamento, frete e troca pela própria plataforma.</p>
+        : <>
+          <p style={{ margin: 0 }}><span className="btn small em-breve" aria-disabled="true">Em breve no Mercado Livre</span></p>
+          <p className="note">Estamos preparando o anúncio. O link de compra vai aparecer aqui.</p>
+        </>}
+      {p.aviso && <p className="note"><b>Atenção:</b> {p.aviso}</p>}
     </div>
   );
   const outros = LOJA.filter((x) => x.slug !== p.slug).sort((a, b) => Number(b.area === p.area) - Number(a.area === p.area)).slice(0, 3);
@@ -96,11 +103,34 @@ export default function ProdutoPagina({ params }: P) {
           <div className="tags"><span className="tag">{MATERIAS[p.area]}</span><span className="tag">{p.idade}</span></div>
           <h1 className="hero-t">{p.nome}</h1>
           <p className="lead">{p.resumo}</p>
+          {p.vem && <>
+            <h2 className="ini-h" style={{ margin: "6px 0 0" }}>O que vem</h2>
+            <ul className="dentro">{p.vem.map((t) => <li key={t}>{t}</li>)}</ul>
+          </>}
+          {p.imagemDoProjeto && <p className="note">Imagens do projeto em 3D. A peça é feita em impressão 3D, e o tom das cores pode variar um pouco.</p>}
         </div>
       </div>
 
+      {p.imagemDoProjeto && (p.fotos || 0) > 1 && (
+        <section aria-label="Mais imagens" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,220px),1fr))", gap: 12, margin: "16px 0" }}>
+          {Array.from({ length: p.fotos! - 1 }, (_, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={i} src={foto(p.slug, i + 1)} alt={`${p.nome}, imagem ${i + 2}`} width={800} height={800} loading="lazy" style={{ width: "100%", height: "auto", borderRadius: 12, display: "block" }} />
+          ))}
+        </section>
+      )}
+
+      {p.pdf && (
+        <section className="card" id="caderno">
+          <h3 style={{ marginTop: 0 }}>Caderno de atividades grátis, em PDF</h3>
+          <p>{p.pdf.dentro} São {p.pdf.paginas} páginas A4 para imprimir em tamanho real (100%).</p>
+          <p><b>Você precisa {p.pdf.precisa}:</b> o caderno foi projetado para ser feito com as peças na mão. Sem elas, a maior parte das atividades não funciona.</p>
+          <div className="row"><BaixarComLogin href={p.pdf.arquivo} nome={p.pdf.nome} titulo={`${p.nome}: guia e atividades`}>Baixar o caderno em PDF</BaixarComLogin></div>
+        </section>
+      )}
+
       <section className="card">
-        <h3>O que o jogo trabalha</h3>
+        <h3>{p.pdf ? "O que trabalha" : "O que o jogo trabalha"}</h3>
         <ul className="dentro">{p.trabalha.map((t) => <li key={t}>{t}</li>)}</ul>
         <h3>Como aproveitar</h3>
         <p style={{ marginTop: 0 }}>{p.comoUsar}</p>
