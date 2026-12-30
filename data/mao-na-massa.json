@@ -1068,7 +1068,7 @@
  {
   "slug": "passeio-dos-sentidos",
   "n": "Passeio dos sentidos",
-  "sub": "Explore o quintal ou a praça usando um sentido de cada vez e anote as descobertas.",
+  "sub": "Explore o quintal ou a praça e descubra o que você vê, ouve, cheira e sente ao tocar. Em casa, investigue o sabor de uma fruta.",
   "est": "lab",
   "a": "cie",
   "y": "1",
@@ -1079,30 +1079,34 @@
   "sujeira": "Pouca",
   "ideia": "Os cinco sentidos",
   "mat": [
-   "Prancheta com uma tabela de 5 colunas (vejo, ouço, cheiro, toco, provo)",
-   "Lápis",
-   "Lenço para vendar os olhos (opcional)"
+   "Folha de registro da página 3 ou papel e lápis",
+   "Uma prancheta ou um caderno para apoiar a folha",
+   "Uma fruta conhecida, lavada e preparada por um adulto, para a parte em casa"
   ],
   "comprar": "",
-  "palpite": "De olhos fechados, você vai ouvir mais ou menos sons?",
+  "palpite": "Que detalhe você acha que vai perceber primeiro: uma cor, um som ou uma textura?",
   "st": [
-   "Fiquem parados 1 minuto só olhando e anotem 3 coisas que veem.",
-   "Fechem os olhos 1 minuto e anotem os sons.",
-   "Cheirem com cuidado folhas, flores e terra e anotem os cheiros.",
-   "Toquem cascas de árvore, pedras e folhas e anotem as texturas.",
-   "Em casa, provem uma fruta de olhos fechados e descrevam o sabor."
+   "Em um ponto seguro do passeio, pare e olhe em volta. Encontre três detalhes, como a cor de uma folha, o formato de uma sombra ou algo que se move.",
+   "Fique parado em silêncio por alguns instantes. Preste atenção aos sons de perto e de longe. Tente descobrir de onde vem um deles.",
+   "Respire normalmente e veja se percebe algum cheiro. Se não perceber nenhum, anote isso. Em casa, você pode cheirar a fruta que será provada.",
+   "Com a ajuda de um adulto, toque de leve em duas superfícies seguras, como um banco liso e a casca de uma árvore. Alguma é mais áspera que a outra?",
+   "Lave as mãos. Prove um pedacinho de uma fruta que você já come e descreva o sabor. Ela parece doce ou azeda? Se preferir, pule esta etapa."
   ],
   "ad": [],
-  "como": "Visão, audição, olfato, tato e paladar são os cinco sentidos. Usar um de cada vez faz a gente perceber detalhes que normalmente passam despercebidos, porque o cérebro presta mais atenção nele.",
-  "turbine": "Faça um mapa sonoro: desenhe você no meio e cada som na direção de onde veio.",
-  "seg": "Não coloque na boca nada do quintal. O provar é só em casa, com fruta lavada. Não toque em plantas desconhecidas nem coloque a mão em buracos.",
-  "dica": "De olhos fechados, conte os sons nos dedos. Aposto que passa de 5!",
-  "foto": "criança de olhos fechados num quintal com a mão na orelha, prancheta com tabela dos sentidos no colo",
+  "como": "Os sentidos nos dão pistas diferentes sobre a mesma coisa. Numa fruta, os olhos percebem a cor, o nariz percebe o cheiro e o paladar ajuda a identificar sabores como doce e azedo.",
+  "turbine": "Desenhe um ponto para mostrar onde você estava. Depois, desenhe cada som na direção de onde ele veio.",
+  "seg": "Faça o trajeto com um adulto. Não toque em plantas desconhecidas, animais ou objetos cortantes. O que foi encontrado no passeio fica fora da boca.",
+  "dica": "Use a última página para desenhar ou escrever o que percebeu em cada etapa. Um adulto pode anotar as suas palavras.",
+  "foto": "prancheta com folha de registro e lápis num banco de parque, com uma criança e um adulto de costas perto de uma árvore",
   "temas": [
    "cie1-1",
    "cie2-1"
   ],
-  "seo": "Atividade dos cinco sentidos ao ar livre: passo a passo"
+  "seo": "Atividade dos cinco sentidos ao ar livre: passo a passo",
+  "fotoAlt": "Prancheta com folha de registro e lápis num banco de parque, com uma criança e um adulto de costas perto de uma árvore",
+  "guiaPdf": "/mao-na-massa/passeio-dos-sentidos.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seoDesc": "Explore os cinco sentidos com um passeio pelo quintal ou pela praça. Guia grátis com cinco etapas ilustradas e folha para registrar as descobertas."
  },
  {
   "slug": "pimenta-e-sabao",
