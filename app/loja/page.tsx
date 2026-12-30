@@ -14,6 +14,10 @@ export const metadata: Metadata = {
 };
 
 const VITRINE: Record<string, { nome: string; descricao: string }> = {
+  "regua-do-valor": { nome: "Régua do Valor", descricao: "Empurre as tiras, monte o número e veja quanto vale cada algarismo. Com caderno grátis." },
+  "gabarito-da-chave": { nome: "Gabarito da Chave", descricao: "Arme divisões e multiplicações com cada algarismo no lugar. Com caderno grátis." },
+  "abre-angulo": { nome: "Abre-Ângulo", descricao: "Encoste, abra e leia os ângulos do papel e da casa. Com caderno grátis." },
+  "kit-contar-ate-cem": { nome: "Kit Contar até Cem", descricao: "Encha o quadro de dez e passeie pelo quadro dos 100. Com caderno grátis." },
   "planificacoes-do-cubo": { nome: "As 11 Planificações do Cubo", descricao: "Dobre, feche e descubra as onze maneiras de abrir um cubo. Com caderno grátis." },
   "pequenos-invisiveis": { nome: "Pequenos Invisíveis", descricao: "Abra a bactéria, o fungo e o vírus e dê nome às partes. Com caderno grátis." },
   "kit-de-fracoes": { nome: "Kit de Frações em Barras", descricao: "Compare, troque e some pedaços com 39 barras coloridas. Com caderno grátis." },
