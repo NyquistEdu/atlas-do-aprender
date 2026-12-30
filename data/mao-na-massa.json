@@ -143,42 +143,47 @@
  {
   "slug": "piao-de-tampinha",
   "n": "Pião de tampinha",
-  "sub": "Faça um pião com tampinha e palito, pinte espirais e veja as cores se misturarem girando.",
+  "sub": "Faça um pião de tampinha e descubra o que muda quando o eixo fica fora do centro.",
   "est": "inv",
   "a": "cie",
   "y": "1",
   "idade": "5 a 10 anos",
   "tm": "20 minutos",
   "nivel": 1,
-  "adulto": "Fura as tampinhas (passo 1)",
+  "adulto": "Fura as tampinhas e os discos",
   "sujeira": "Pouca",
   "ideia": "Equilíbrio e rotação",
   "mat": [
-   "3 tampinhas de garrafa",
-   "3 palitos de dente sem ponta de um lado ou palitos de pirulito",
-   "Massinha",
-   "Canetinhas",
-   "Círculos de papel do tamanho da tampinha"
+   "2 tampinhas plásticas iguais",
+   "2 hastes de pirulito de papel, com pontas arredondadas",
+   "Papel, tesoura sem ponta, lápis, canetinhas e fita adesiva",
+   "2 porções pequenas e iguais de massinha",
+   "Relógio ou cronômetro, se quiser medir o tempo"
   ],
   "comprar": "",
-  "palpite": "O pião gira mais tempo com o palito bem no centro ou um pouquinho para o lado?",
+  "palpite": "Qual vai girar sem balançar tanto: o pião com a haste no centro ou o com a haste fora do centro?",
   "st": [
-   "Faça um furo bem no centro de cada tampinha.",
-   "Desenhe espirais ou faixas coloridas nos círculos de papel e cole em cima das tampinhas.",
-   "Passe o palito pelo furo, deixando 1 cm para baixo, e trave com uma bolinha de massinha.",
-   "Gire o pião com dois dedos pela ponta de cima, numa mesa lisa.",
-   "Cronometre quanto tempo cada pião gira e compare as cores enquanto gira."
+   "Marque o centro das duas tampinhas. Na segunda, faça uma nova marca um pouquinho para o lado. Peça ao adulto para furar a primeira no centro e a segunda na marca fora do centro.",
+   "Contorne as tampinhas no papel e recorte os círculos. Pinte faixas iguais nos dois e cole um círculo em cada tampinha. Peça ao adulto para abrir o papel no mesmo ponto do furo.",
+   "Passe uma haste por cada furo e deixe cerca de 1 cm para baixo. Prenda a haste à tampinha com um pouco de massinha por baixo e deixe a ponta livre. Confira se as duas hastes ficam retas.",
+   "Com a ponta de baixo na mesa, gire a haste entre o polegar e o indicador e solte. Teste os dois piões na mesma superfície, tentando usar a mesma força. Repita três vezes.",
+   "Anote qual pião balançou mais. Se usar um cronômetro, registre quanto tempo cada um girou. Olhe também as faixas: como elas parecem enquanto o pião gira?"
   ],
   "ad": [
-   1
+   1,
+   2
   ],
-  "como": "Um pião em pé sozinho cai. Girando, ele se equilibra: quanto mais rápido gira, mais firme fica. Quando gira, os nossos olhos não conseguem acompanhar cada cor e elas parecem se misturar.",
-  "turbine": "Pinte metade do círculo de azul e metade de amarelo. Que cor aparece girando? Depois coloque o palito fora do centro. O que acontece?",
-  "seg": "Tampinhas e massinha são pequenas: longe de crianças menores de 3 anos. O adulto fura com prego e martelo, sobre uma tábua.",
-  "dica": "Furo bem no centrinho! Um milímetro torto e o pião bambeia.",
-  "foto": "três piões de tampinha coloridos girando numa mesa de madeira, com espirais pintadas que parecem borradas pelo movimento",
+  "como": "A haste é o eixo do pião, a linha em torno da qual ele gira. Se o eixo fica perto do centro, o peso de uma tampinha uniforme se distribui melhor ao redor dele. Fora do centro, o pião tende a balançar mais.",
+  "turbine": "Faça outro disco com cores diferentes e teste no mesmo pião. Enquanto ele gira depressa, as faixas podem parecer borradas ou se misturar. Compare com o disco parado.",
+  "seg": "Só o adulto faz os furos, com a tampinha apoiada em uma tábua. Use hastes arredondadas e mantenha as tampinhas e a massinha longe de crianças pequenas.",
+  "dica": "Se a haste ficar frouxa, peça ajuda para firmá-la. As pontas de baixo devem ter o mesmo comprimento.",
+  "foto": "dois piões feitos de tampinhas com discos de papel colorido e hastes sobre uma mesa de madeira",
   "temas": [],
-  "seo": "Pião de tampinha de garrafa: como fazer"
+  "seo": "Pião de tampinha de garrafa: como fazer",
+  "fotoAlt": "Dois piões feitos de tampinhas com discos de papel colorido e hastes sobre uma mesa de madeira",
+  "guiaPdf": "/mao-na-massa/piao-de-tampinha.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seoDesc": "Faça dois piões de tampinha e compare o giro com o eixo no centro e fora do centro. Guia gratuito com cinco etapas e tabela de testes."
  },
  {
   "slug": "carrinho-de-tampinhas",
