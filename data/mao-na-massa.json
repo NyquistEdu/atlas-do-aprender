@@ -4450,41 +4450,45 @@
  {
   "slug": "caixa-de-rimas",
   "n": "Caixa de rimas",
-  "sub": "Procure pela casa objetos cujos nomes rimam e guarde os pares numa caixa.",
+  "sub": "Ouça os nomes de objetos, encontre os que rimam e guarde os pares numa caixa.",
   "est": "pal",
   "a": "por",
   "y": "1",
   "idade": "5 a 7 anos",
   "tm": "30 minutos",
   "nivel": 1,
-  "adulto": "Brinca junto",
+  "adulto": "Fala as palavras com a criança",
   "sujeira": "Pouca",
   "ideia": "Ouvir o som final das palavras",
   "mat": [
-   "1 caixa de sapato",
-   "Objetos pequenos da casa (meia, colher, pente, bola, sapo de brinquedo…)",
-   "Papel e canetinha para etiquetas",
-   "Fita adesiva"
+   "1 caixa de sapato ou outro recipiente",
+   "Cartões da última página ou desenhos feitos em casa",
+   "Lápis e canetinhas",
+   "Tesoura sem ponta para separar os cartões"
   ],
   "comprar": "",
-  "palpite": "Qual palavra rima com MEIA: ALEIA, BOLA ou TEIA?",
+  "palpite": "Qual palavra rima com “panela”: “janela” ou “pato”?",
   "st": [
-   "Sente com a criança e diga devagar pares que rimam: pão e mão, gato e pato.",
-   "Escolha um objeto e pergunte: o que rima com isso?",
-   "Procurem juntos pela casa outro objeto (ou figura) que rime com ele.",
-   "Guardem os pares juntinhos na caixa, com uma etiqueta escrita pelo adulto.",
-   "No fim, tire um objeto e a criança tenta lembrar qual era o par."
+   "Diga em voz alta “gato” e “pato”. Repita devagar e escute a parte que soa igual. Depois compare “gato” e “bola”: elas rimam?",
+   "Tire um cartão ou escolha um objeto conhecido. Diga o nome em voz alta. Se aparecer um desenho, combine primeiro como vocês vão chamá-lo.",
+   "Diga os nomes de duas ou três figuras e escolha a que rima. Por exemplo, “panela” combina com “janela”. Se não tiver o objeto, faça um desenho.",
+   "Coloque os pares juntos na caixa. O adulto pode escrever os nomes, mas a criança pode decidir ouvindo as palavras.",
+   "Misture os cartões e tire um por vez. Diga o nome da figura, procure o par e fale as duas palavras em voz alta para conferir o som."
   ],
   "ad": [],
-  "como": "Rimar é perceber que duas palavras terminam com o mesmo som. Quando a criança presta atenção nos sons das palavras, sem ainda pensar nas letras, ela prepara o ouvido para aprender a ler e a escrever.",
-  "turbine": "Invente uma frase maluca com os pares: o gato de sapato comeu no prato. Desenhe a frase!",
-  "seg": "Objetos pequenos longe de crianças menores de 3 anos. Nada cortante na caixa.",
-  "dica": "Fale a última parte da palavra mais devagar: sa-PATO, ga-TO. O ouvido acha a rima sozinho!",
-  "foto": "caixa de sapato aberta com pares de objetos que rimam lado a lado, como meia e teia de brinquedo, mão de criança segurando um gatinho de pelúcia e um pato de borracha",
+  "como": "Palavras que rimam têm sons iguais a partir da vogal que recebe a força da voz. Em “gato” e “pato”, a força está no A, e a parte que rima soa como “ato”. Na brincadeira, escute o som das palavras.",
+  "turbine": "Pegue um par e invente uma frase. Por exemplo: “O pato viu o gato”. Depois invente outro par e coloque as duas novas figuras na caixa.",
+  "seg": "Se for usar objetos da casa, escolha itens fáceis de manusear. Peça ajuda para recortar quando precisar.",
+  "dica": "Se estiver difícil, diga o par devagar. Use os desenhos como pistas e escute o som das palavras.",
+  "foto": "caixa com cartões ilustrados de gato, pato, panela e janela, e lápis de cor ao lado",
   "temas": [
    "por1-1"
   ],
-  "seo": "Objetos que rimam: como montar a caixa de rimas"
+  "seo": "Objetos que rimam: como montar a caixa de rimas",
+  "fotoAlt": "Caixa com cartões ilustrados de gato, pato, panela e janela, e lápis de cor ao lado",
+  "guiaPdf": "/mao-na-massa/caixa-de-rimas.pdf",
+  "guiaPdfRotulo": "Baixar o guia ilustrado",
+  "seoDesc": "Monte uma caixa de rimas com desenhos, palavras e sons. Guia ilustrado gratuito com cinco etapas e oito cartões para recortar."
  },
  {
   "slug": "parlenda-da-familia",
