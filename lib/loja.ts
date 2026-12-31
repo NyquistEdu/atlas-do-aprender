@@ -262,6 +262,7 @@ export const LOJA: ProdutoLoja[] = [
       ["Jogo online Contas Grandes", "/vivas/contas-grandes"],
     ],
     temas: [["mat", "4", 1]],
+    shopee: "https://shopee.com.br/product/1933090137/58276752827/",
   },
   {
     slug: "abre-angulo",
