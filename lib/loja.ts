@@ -51,6 +51,59 @@ const ML = "?pdp_filters=seller_id%3A214831539";
 export const LOJA: ProdutoLoja[] = [
   // Falta só o link do Mercado Livre: preencha mercadoLivre e preco, como nos outros, e a página passa a vender.
   {
+    slug: "constelacoes-do-brasil",
+    seo: {
+      titulo: "Constelações do Brasil: jogo de montar o céu do sul",
+      descricao: "Base de furos, estrelas de encaixe, elásticos e 10 cartões do céu visto do Brasil: Cruzeiro do Sul, Órion, Escorpião. Com caderno em PDF grátis.",
+    },
+    bncc: [
+      { codigo: "EF05CI10", texto: "Identificar algumas constelações no céu, com o apoio de recursos (como mapas celestes e aplicativos digitais, entre outros), e os períodos do ano em que elas são visíveis no início da noite." },
+      { codigo: "EF03CI08", texto: "Observar, identificar e registrar os períodos diários (dia e/ou noite) em que o Sol, demais estrelas, Lua e planetas estão visíveis no céu." },
+    ],
+    nome: "Constelações do Brasil: a onça que mostra o céu",
+    emoji: "🐆",
+    area: "cie",
+    idade: "do 3º ao 5º ano",
+    resumo: "A onça segura o cartão, e a criança copia a constelação furo por furo, encaixa as estrelas e liga com elástico. São dez desenhos do céu visto do Brasil, do Cruzeiro do Sul às Três Marias. Depois é só ir para o quintal: ela já sabe o que procurar.",
+    vem: ["1 base com 100 furos e gaveta com tampa para guardar as estrelas", "1 onça-pintada que segura o cartão", "10 cartões: Cruzeiro do Sul, As Apontadoras, Falsa Cruz, Triângulo Austral, Escorpião, Sagitário, Cão Maior, Órion, Touro e Leão", "16 estrelas de encaixe: 14 brancas e 2 laranja", "Elásticos para ligar as estrelas", "Caderno de uso e atividades em PDF, para baixar aqui"],
+    trabalha: ["Reconhecer constelações do céu do Brasil", "Usar o Cruzeiro do Sul para achar o sul", "Diferenciar o Cruzeiro verdadeiro da Falsa Cruz", "Saber qual constelação procurar em cada época do ano", "Copiar posições em uma grade, contando furos", "Observar o céu e anotar o que viu"],
+    comoUsar: "Encaixe a onça e um cartão nas fendas de trás. Conte os pontinhos do cartão a partir da borda, ache o mesmo furo na base e ponha a estrela. Depois compare as outras com essa primeira e ligue com os elásticos. Comece pelo Cruzeiro do Sul, que tem só cinco estrelas. Para guardar, tudo fica junto na própria base.",
+    aviso: "Não indicado para menores de 3 anos: tem peças pequenas e elásticos. Use com um adulto. Mantenha o elástico longe do rosto e nunca enrole no dedo. Se uma peça quebrar, jogue fora. Quem tem alergia a látex deve conferir o material dos elásticos.",
+    pdf: { arquivo: "/apostilas-pdf/constelacoes-do-brasil-guia-e-atividades.pdf", nome: "Constelacoes-do-Brasil-Guia-e-Atividades-Atlas-do-Aprender.pdf", paginas: 20, precisa: "do jogo Constelações do Brasil", dentro: "Passo a passo, 9 atividades, 2 treinos, calendário do céu, diário de observação, o jogo Que constelação é?, certificado e gabarito." },
+    imagemDoProjeto: true,
+    fotos: 4,
+    alts: [
+      "Onça-pintada segurando o cartão do Cruzeiro do Sul, montado na base com estrelas e elásticos",
+      "Base das Constelações do Brasil com a gaveta aberta, cheia de estrelas brancas e laranja",
+      "Jogo fechado para guardar: tampa com paisagem do sertão e o nome Constelações do Brasil",
+      "Constelações do Brasil completo, com os dez cartões em volta da base",
+    ],
+    explica: {
+      pergunta: "Quais constelações dá para ver no Brasil?",
+      resposta: "Do Brasil dá para ver o Cruzeiro do Sul, Órion com as Três Marias, Escorpião, Touro, Leão, Cão Maior, Sagitário e muitas outras. Cada uma tem a sua época: Órion fica alto nas noites de verão, o Cruzeiro do Sul no outono e o Escorpião no inverno.",
+      tabela: {
+        legenda: "Quando a constelação fica mais alta no céu, perto das 9 da noite",
+        colunas: ["Constelação", "Mês", "Olhe para o"],
+        linhas: [["Touro", "Janeiro", "Norte"], ["Órion (Três Marias)", "Janeiro e fevereiro", "Norte"], ["Cão Maior", "Fevereiro", "Sul"], ["Leão", "Abril", "Norte"], ["Cruzeiro do Sul", "Maio", "Sul"], ["Escorpião", "Julho", "Sul"], ["Sagitário", "Agosto", "Sul"]],
+      },
+      nota: "Um mês antes ou depois também dá para ver, em outro horário. Nos cartões, os desenhos foram ajustados para cair nos furos, então há pequenas diferenças para o céu.",
+    },
+    faq: [
+      ["Como achar o sul pelo Cruzeiro do Sul?", "Meça o braço comprido da cruz, do alto até o pé. Continue na mesma direção por quatro vezes e meia esse tamanho. Desse ponto, desça reto até o horizonte: ali é, aproximadamente, o sul."],
+      ["Como saber se é o Cruzeiro do Sul ou a Falsa Cruz?", "Procure as Apontadoras, duas estrelas fortes ao lado da cruz: elas só acompanham o Cruzeiro verdadeiro. A Falsa Cruz é maior, mais apagada e não tem essa dupla."],
+      ["As Três Marias são uma constelação?", "Não sozinhas. Elas são o cinto de Órion, uma constelação maior. Os nomes das três são Alnitak, Alnilam e Mintaka."],
+      ["Por que Órion aparece de cabeça para baixo?", "Porque o desenho do caçador foi inventado no hemisfério norte. Do Brasil, olhamos as mesmas estrelas virados para o outro lado, e ele aparece invertido. O cartão mostra do jeito que se vê aqui."],
+      ["A partir de que idade o jogo serve?", "Foi pensado para crianças do 3º ao 5º ano, com um adulto por perto. Não serve para menores de 3 anos, porque as estrelas e os elásticos são pequenos."],
+      ["Em que ano a escola ensina constelações?", "Na BNCC, identificar constelações e os períodos em que elas aparecem está no 5º ano (EF05CI10). Observar as estrelas e registrar já aparece no 3º ano (EF03CI08)."],
+    ],
+    veja: [
+      ["Apostila Olhar o Céu, 3º ano", "/apostilas/olhar-o-ceu"],
+      ["Jogo online Olhar o Céu", "/vivas/olhar-o-ceu"],
+    ],
+    temas: [["cie", "3", 4]],
+  },
+  // Falta só o link do Mercado Livre: preencha mercadoLivre e preco, como nos outros, e a página passa a vender.
+  {
     slug: "tabuada-de-quadradinhos",
     seo: {
       titulo: "Tabuada de Quadradinhos: aprender sem decoreba",
