@@ -1,5 +1,6 @@
 .pagina {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   padding-bottom: 3rem;
 }
@@ -99,3 +100,54 @@
   .formulario > label { flex: 1 1 9rem; }
   .mes { grid-template-columns: 4.25rem minmax(0, 1fr); }
 }
+
+.secoes, .cabecalhoSecao {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+
+.cabecalhoSecao {
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.cabecalhoSecao > h2 { margin-bottom: 0; }
+
+.pagina :global(.pn-table) th[scope="row"] {
+  color: inherit;
+  font-weight: 600;
+  white-space: normal;
+  min-width: 9rem;
+}
+
+.lancamento { margin: 1rem 0; }
+.acoes + .lancamento { border-top: 1px solid #d8d0c5; padding-top: 1rem; }
+
+.pagina label.confirmacao {
+  display: flex;
+  align-items: flex-start;
+  margin: 0 0 .75rem;
+  font-weight: 400;
+}
+
+.pagina .confirmacao input { width: auto; margin: .3rem .3rem 0 0; }
+.pagina td .acoes { flex-wrap: nowrap; min-width: 11rem; }
+.pagina td .acoes input { width: 7rem; }
+.barraFisica i { background: #e7c792; }
+
+.funil, .estrategia {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .75rem;
+}
+
+.funil { list-style: none; padding: 0; }
+.funil li, .estrategia article { padding: .8rem; border: 1px solid #d8d0c5; border-radius: .65rem; }
+.funil strong { display: block; margin-top: .25rem; font-size: 1.5rem; }
+.estrategia h3 { margin-top: 0; }
+.estrategia ul, .origens ul { margin: .5rem 0 0; padding-left: 1.2rem; }
+.estrategia small { display: block; margin-bottom: .5rem; }
+.origens { font-size: .8rem; font-weight: 400; overflow-wrap: anywhere; }
+.origens summary { cursor: pointer; }

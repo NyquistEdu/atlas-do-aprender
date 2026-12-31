@@ -38,6 +38,11 @@ export async function POST(req: Request) {
   const rotulo = rotuloAtribuicao(lerUtms((campo) => tr[campo]));
   const src = lerUtms((campo) => campo === "utm_source" ? tr.src : null).utm_source;
   const origem = origemGerador(rotulo, src);
+  const termo = lerUtms((campo) => campo === "utm_source" ? tr.utm_term : null).utm_source;
+  const moeda = (valor: unknown) => typeof valor === "string" && /^[A-Z]{3}$/.test(valor) ? valor : null;
+  const comissoes = d.Commissions;
+  const moedaTaxa = moeda(comissoes?.kiwify_fee_currency);
+  const tipo = ["producer", "coproducer", "affiliate"].includes(d.sale_type) ? d.sale_type : null;
   const diaFortaleza = (valor: unknown) => {
     if (typeof valor !== "string" || !/^\d{4}-\d{2}-\d{2}/.test(valor)) return null;
     const quando = valor.replace(" ", "T");
@@ -65,13 +70,24 @@ export async function POST(req: Request) {
     liquido: reais(d.Commissions?.my_commission),
     metodo: txt(d.payment_method, 30),
     origem,
+    dados_comerciais: {
+      tipo,
+      termo,
+      taxa: moedaTaxa === "BRL" ? reais(comissoes?.kiwify_fee) : null,
+      taxa_moeda: moedaTaxa,
+      moeda: moeda(comissoes?.currency),
+    },
     comprador: typeof d.Customer?.email === "string" && d.Customer.email.includes("@")
       ? createHmac("sha256", token).update(d.Customer.email.trim().toLowerCase()).digest("hex").slice(0, 32) : null,
     atualizado: new Date().toISOString(),
   };
   const db = admin();
   if (!db) return NextResponse.json({ erro: "Falta SUPABASE_SERVICE_ROLE_KEY na Vercel." }, { status: 503 });
-  const { error } = await db.from("vendas").upsert(linha, { onConflict: "pedido" });
+  let { error } = await db.from("vendas").upsert(linha, { onConflict: "pedido" });
+  if (error?.code === "PGRST204" && error.message.includes("dados_comerciais")) {
+    const { dados_comerciais: _dados, ...linhaOriginal } = linha;
+    ({ error } = await db.from("vendas").upsert(linhaOriginal, { onConflict: "pedido" }));
+  }
   if (error) return NextResponse.json({ erro: error.message }, { status: 500 });
   return NextResponse.json({ ok: true });
 }

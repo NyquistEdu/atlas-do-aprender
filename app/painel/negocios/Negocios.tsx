@@ -6,6 +6,7 @@ import { useAtlas } from "@/components/Providers";
 import { ADMIN_EMAIL } from "@/lib/admin";
 import { supabase } from "@/lib/supabase";
 import { DIMENSOES, faturamentoPor, gerarCsv, mesAtual, metaRealizada, moeda, rotuloMes, type DadosNegocios, type Lancamento } from "./dados";
+import PainelConsolidado, { type Vista } from "./PainelConsolidado";
 import styles from "./negocios.module.css";
 
 type Acao = "meta" | "lancar" | "remover" | "fechar" | "reabrir" | "estornos";
@@ -167,6 +168,7 @@ export default function Negocios() {
   const admin = user?.email?.toLowerCase() === ADMIN_EMAIL;
   const atual = mesAtual();
   const [mes, setMes] = useState(atual);
+  const [vista, setVista] = useState<Vista>("consolidado");
   const [dados, setDados] = useState<DadosNegocios | null>(null);
   const [erro, setErro] = useState("");
   const [sucesso, setSucesso] = useState("");
@@ -228,7 +230,7 @@ export default function Negocios() {
           <button className="btn small ghost" type="button" disabled={gravando} onClick={() => {
             setDados(null); setErro(""); setSucesso(""); setVersao((v) => v + 1);
           }}>Atualizar</button>
-          {dados && <button className="btn small" type="button" onClick={() => exportar(dados)}>Exportar CSV</button>}
+          {dados && vista === "kiwify" && <button className="btn small" type="button" onClick={() => exportar(dados)}>Exportar CSV</button>}
         </div>}
       </header>
       {carregando ? <p role="status">Verificando acesso…</p> : !admin ? (
@@ -239,6 +241,18 @@ export default function Negocios() {
           {sucesso && <p role="status">{sucesso}</p>}
           {!dados ? !erro && <p role="status">Carregando o mês…</p> : (
             <>
+              <nav aria-label="Seções de Gestão e Negócios" className={styles.secoes}>
+                {([
+                  ["consolidado", "Desempenho"],
+                  ["conversao", "Conversão e canais"],
+                  ["lancamentos", "Lançamentos"],
+                  ["kiwify", "Kiwify e fechamento"],
+                ] as [Vista, string][]).map(([id, nome]) => (
+                  <button key={id} type="button" className={`btn small${vista === id ? "" : " ghost"}`}
+                    disabled={gravando} aria-pressed={vista === id} onClick={() => setVista(id)}>{nome}</button>
+                ))}
+              </nav>
+              {vista !== "kiwify" ? <PainelConsolidado key={dados.resumo.mes} mes={dados.resumo.mes} fechado={!!dados.fechado_em} vista={vista} /> : <>
               <section className="card">
                 <h2>Meta e fechamento</h2>
                 {dados.fechado_em ? (
@@ -285,6 +299,7 @@ export default function Negocios() {
               )}
               <Relatorio dados={dados} />
               <Despesas key={dados.resumo.mes} dados={dados} gravando={gravando} salvar={salvar} />
+              </>}
             </>
           )}
         </>
