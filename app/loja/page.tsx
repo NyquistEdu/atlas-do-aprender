@@ -70,7 +70,9 @@ function FichaCurta({ produto }: { produto: ProdutoLoja }) {
 }
 
 export default function Loja() {
-  const itens = LOJA.map((produto) => ({ slug: produto.slug, assuntos: assuntos(produto), cartao: <FichaCurta produto={produto} /> }));
+  // Quem ainda só tem imagem do projeto (sem foto de verdade) vai para o fim. Ao pôr a foto, tire o imagemDoProjeto do produto e ele sobe.
+  const naOrdem = [...LOJA].sort((a, b) => Number(!!a.imagemDoProjeto) - Number(!!b.imagemDoProjeto));
+  const itens = naOrdem.map((produto) => ({ slug: produto.slug, assuntos: assuntos(produto), cartao: <FichaCurta produto={produto} /> }));
   return <div className={`wrap largo ${styles.loja}`}>
     <header className={styles.abertura}>
       <h1 className="hero-t">Loja do Atlas</h1>
