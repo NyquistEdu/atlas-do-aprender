@@ -49,7 +49,7 @@ export const aVenda = (p: ProdutoLoja) => !!(p.mercadoLivre || p.shopee);
 const ML = "?pdp_filters=seller_id%3A214831539";
 
 export const LOJA: ProdutoLoja[] = [
-  // Falta só o link do Mercado Livre: preencha mercadoLivre, confira se o preco bate com o anúncio, e a página passa a vender.
+  // À venda na Shopee: confira se o preco bate com o anúncio.
   {
     slug: "constelacoes-do-brasil",
     seo: {
@@ -102,6 +102,7 @@ export const LOJA: ProdutoLoja[] = [
       ["Jogo online Olhar o Céu", "/vivas/olhar-o-ceu"],
     ],
     temas: [["cie", "3", 4]],
+    shopee: "https://shopee.com.br/product/1933090137/58226737173/",
   },
   // Falta só o link do Mercado Livre: preencha mercadoLivre, confira se o preco bate com o anúncio, e a página passa a vender.
   {
