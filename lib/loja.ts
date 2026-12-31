@@ -516,6 +516,7 @@ export const LOJA: ProdutoLoja[] = [
     imagemDoProjeto: true,
     fotos: 4,
     temas: [["mat", "4", 2], ["mat", "5", 1]],
+    shopee: "https://shopee.com.br/product/1933090137/58226737728/",
   },
   {
     // Falta só o link: quando o anúncio estiver no ar, preencha `mercadoLivre` e `preco`. O "Em breve" some sozinho.
