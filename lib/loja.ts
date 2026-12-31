@@ -156,7 +156,7 @@ export const LOJA: ProdutoLoja[] = [
     ],
     temas: [["mat", "3", 1]],
   },
-  // Falta só o link do Mercado Livre: preencha mercadoLivre e preco, como nos outros, e a página passa a vender.
+  // À venda na Shopee. Falta preencher `preco` (igual ao do anúncio).
   {
     slug: "regua-do-valor",
     seo: {
@@ -206,6 +206,7 @@ export const LOJA: ProdutoLoja[] = [
       ["Jogo online Cem, Dez e Um", "/vivas/cem-dez-e-um"],
     ],
     temas: [["mat", "2", 1]],
+    shopee: "https://shopee.com.br/product/1933090137/58226736929/",
   },
   {
     slug: "gabarito-da-chave",
