@@ -51,6 +51,60 @@ const ML = "?pdp_filters=seller_id%3A214831539";
 export const LOJA: ProdutoLoja[] = [
   // Falta só o link do Mercado Livre: preencha mercadoLivre e preco, como nos outros, e a página passa a vender.
   {
+    slug: "tabuada-de-quadradinhos",
+    seo: {
+      titulo: "Tabuada de Quadradinhos: aprender sem decoreba",
+      descricao: "Placa 10 × 10 e uma cobrinha em L que abraça a conta: 6 × 7 vira um retângulo de 42 quadradinhos. Com caderno de atividades em PDF grátis e jogo.",
+    },
+    bncc: [
+      { codigo: "EF03MA07", texto: "Resolver e elaborar problemas de multiplicação (por 2, 3, 4, 5 e 10) com os significados de adição de parcelas iguais e elementos apresentados em disposição retangular, utilizando diferentes estratégias de cálculo e registros." },
+      { codigo: "EF03MA03", texto: "Construir e utilizar fatos básicos da adição e da multiplicação para o cálculo mental ou escrito." },
+    ],
+    nome: "Tabuada de Quadradinhos: a cobrinha que abraça a conta",
+    emoji: "🐍",
+    area: "mat",
+    idade: "3º e 4º ano",
+    resumo: "Decorar 6 × 7 = 42 sem entender é fácil de esquecer. Aqui a criança encaixa a cobrinha na placa, abraça 6 linhas e 7 colunas e vê os 42 quadradinhos. O resultado fica no cantinho, ao lado do sinal de igual. Se um dia esquecer, ela sabe como chegar lá de novo.",
+    vem: ["1 placa de 11 cm com 100 quadradinhos e os números de 1 a 10 nas bordas", "1 cobrinha em L, que encaixa nos furos da placa", "Caderno de uso e atividades em PDF, para baixar aqui"],
+    trabalha: ["Ver a multiplicação como linhas e colunas", "Trocar a soma de grupos iguais por multiplicação", "Contar de 5 em 5 pelas cores", "Descobrir que virar a conta não muda o resultado", "Partir uma conta difícil em duas fáceis", "Achar o número que falta e começar a dividir"],
+    comoUsar: "Para 6 × 7, encaixe a barriga da cobrinha embaixo da linha 6 e o pescoço à direita da coluna 7. Conte usando as cores, que trocam de 5 em 5: 25 + 10 + 5 + 2. O resultado está no cantinho, ao lado do sinal de igual. Para treinar, tape o cantinho com o dedo, responda e confira.",
+    aviso: "Não indicado para menores de 3 anos. Não dobre a cobrinha nem a placa. Se quebrar, jogue fora: pode ter ponta e pedaço pequeno.",
+    pdf: { arquivo: "/apostilas-pdf/tabuada-de-quadradinhos-guia-e-atividades.pdf", nome: "Tabuada-de-Quadradinhos-Guia-e-Atividades-Atlas-do-Aprender.pdf", paginas: 20, precisa: "da Tabuada de Quadradinhos", dentro: "Passo a passo, 9 atividades, 2 treinos, o jogo Cobra gulosa, certificado e gabarito." },
+    imagemDoProjeto: true,
+    fotos: 4,
+    alts: [
+      "Tabuada de Quadradinhos com a cobrinha laranja abraçando 6 linhas e 7 colunas, resultado 42",
+      "Placa azul da tabuada de 1 a 10 com a cobrinha guardada no 10 × 10",
+      "Cobrinha abraçando 7 linhas e 6 colunas: a conta virada também dá 42",
+      "Tabuada de Quadradinhos ao lado da página De 5 em 5 do caderno de atividades",
+    ],
+    explica: {
+      pergunta: "Como ensinar a tabuada sem decorar?",
+      resposta: "Mostre a multiplicação como um retângulo: 6 × 7 são 6 linhas com 7 quadradinhos em cada uma. Depois ensine a partir a conta em pedaços fáceis, como 6 × 5 = 30 e 6 × 2 = 12, que juntos dão 42. A criança entende primeiro, e a memória vem com o uso.",
+      tabela: {
+        legenda: "Atalhos para as tabuadas que mais travam",
+        colunas: ["Tabuada", "Atalho", "Exemplo"],
+        linhas: [["Do 4", "Dobro do dobro", "4 × 7: 14, depois 28"], ["Do 5", "Metade da do 10", "8 × 5: metade de 80, 40"], ["Do 6", "Dobro da do 3", "7 × 6: dobro de 21, 42"], ["Do 9", "A do 10 menos um grupo", "7 × 9: 70 − 7 = 63"], ["Do 7 e do 8", "Partir no 5", "7 × 8: 35 + 21 = 56"]],
+      },
+      nota: "Virar a conta corta o trabalho quase pela metade: quem sabe 3 × 8 já sabe 8 × 3.",
+    },
+    faq: [
+      ["Com que idade a criança aprende a tabuada?", "Na BNCC, o 3º ano trabalha a multiplicação por 2, 3, 4, 5 e 10 (EF03MA07). As outras tabuadas costumam ser firmadas no 4º ano."],
+      ["Meu filho não consegue decorar a tabuada. O que fazer?", "Volte ao concreto e reduza a quantidade: três contas por dia, uma fácil, uma média e uma que trava. Mostre a conta como retângulo, parta em pedaços conhecidos e só depois peça a resposta de cabeça."],
+      ["Qual tabuada ensinar primeiro?", "Comece pelas do 2, do 5 e do 10, que têm padrões fáceis de ver. Delas saem as outras: a do 4 é o dobro da do 2, e a do 9 é a do 10 menos um grupo."],
+      ["O que é multiplicação em disposição retangular?", "É organizar os objetos em linhas e colunas iguais, como ovos na caixa ou azulejos na parede. Para saber o total, multiplica-se o número de linhas pelo número de colunas."],
+      ["A resposta fica à mostra?", "Sim, ela aparece no quadradinho do canto, para a criança conferir sozinha. Para treinar, é só tapar esse cantinho com o dedo antes de responder."],
+      ["Serve para divisão?", "Serve para começar. Em 42 ÷ 6, a criança abraça 6 linhas e anda com o pescoço até o cantinho mostrar 42: são 7 colunas."],
+    ],
+    veja: [
+      ["Apostila Tabuada sem Decoreba, 3º ano", "/apostilas/tabuada-sem-decoreba"],
+      ["Jogo online Tabuada sem Decoreba", "/vivas/tabuada-sem-decoreba"],
+      ["Guia: como ensinar a tabuada", "/duvidas/como-ensinar-a-tabuada"],
+    ],
+    temas: [["mat", "3", 1]],
+  },
+  // Falta só o link do Mercado Livre: preencha mercadoLivre e preco, como nos outros, e a página passa a vender.
+  {
     slug: "regua-do-valor",
     seo: {
       titulo: "Régua do Valor: unidade, dezena e centena na mão",

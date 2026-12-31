@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 const VITRINE: Record<string, { nome: string; descricao: string }> = {
+  "tabuada-de-quadradinhos": { nome: "Tabuada de Quadradinhos", descricao: "A cobrinha abraça a conta e você vê os quadradinhos. Com caderno grátis." },
   "regua-do-valor": { nome: "Régua do Valor", descricao: "Empurre as tiras, monte o número e veja quanto vale cada algarismo. Com caderno grátis." },
   "gabarito-da-chave": { nome: "Gabarito da Chave", descricao: "Arme divisões e multiplicações com cada algarismo no lugar. Com caderno grátis." },
   "abre-angulo": { nome: "Abre-Ângulo", descricao: "Encoste, abra e leia os ângulos do papel e da casa. Com caderno grátis." },
