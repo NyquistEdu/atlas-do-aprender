@@ -67,8 +67,8 @@ export default function ProdutoPagina({ params }: P) {
 
   return (
     <div className="wrap">
-      {/* O Google só aceita Product com preço (offers); sem preço preenchido, fica só a trilha de navegação. */}
-      {p.preco && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
+      {/* Product só com preço e anúncio no ar: sem link de compra, não dizemos ao Google que está em estoque. */}
+      {p.preco && aVenda(p) && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
         "@context": "https://schema.org",
         "@type": "Product",
         name: p.nome,

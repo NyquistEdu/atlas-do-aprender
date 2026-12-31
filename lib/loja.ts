@@ -49,7 +49,7 @@ export const aVenda = (p: ProdutoLoja) => !!(p.mercadoLivre || p.shopee);
 const ML = "?pdp_filters=seller_id%3A214831539";
 
 export const LOJA: ProdutoLoja[] = [
-  // Falta só o link do Mercado Livre: preencha mercadoLivre e preco, como nos outros, e a página passa a vender.
+  // Falta só o link do Mercado Livre: preencha mercadoLivre, confira se o preco bate com o anúncio, e a página passa a vender.
   {
     slug: "constelacoes-do-brasil",
     seo: {
@@ -70,6 +70,7 @@ export const LOJA: ProdutoLoja[] = [
     comoUsar: "Encaixe a onça e um cartão nas fendas de trás. Conte os pontinhos do cartão a partir da borda, ache o mesmo furo na base e ponha a estrela. Depois compare as outras com essa primeira e ligue com os elásticos. Comece pelo Cruzeiro do Sul, que tem só cinco estrelas. Para guardar, tudo fica junto na própria base.",
     aviso: "Não indicado para menores de 3 anos: tem peças pequenas e elásticos. Use com um adulto. Mantenha o elástico longe do rosto e nunca enrole no dedo. Se uma peça quebrar, jogue fora. Quem tem alergia a látex deve conferir o material dos elásticos.",
     pdf: { arquivo: "/apostilas-pdf/constelacoes-do-brasil-guia-e-atividades.pdf", nome: "Constelacoes-do-Brasil-Guia-e-Atividades-Atlas-do-Aprender.pdf", paginas: 20, precisa: "do jogo Constelações do Brasil", dentro: "Passo a passo, 9 atividades, 2 treinos, calendário do céu, diário de observação, o jogo Que constelação é?, certificado e gabarito." },
+    preco: "75,90",
     imagemDoProjeto: true,
     fotos: 4,
     alts: [
@@ -102,7 +103,7 @@ export const LOJA: ProdutoLoja[] = [
     ],
     temas: [["cie", "3", 4]],
   },
-  // Falta só o link do Mercado Livre: preencha mercadoLivre e preco, como nos outros, e a página passa a vender.
+  // Falta só o link do Mercado Livre: preencha mercadoLivre, confira se o preco bate com o anúncio, e a página passa a vender.
   {
     slug: "tabuada-de-quadradinhos",
     seo: {
@@ -123,6 +124,7 @@ export const LOJA: ProdutoLoja[] = [
     comoUsar: "Para 6 × 7, encaixe a barriga da cobrinha embaixo da linha 6 e o pescoço à direita da coluna 7. Conte usando as cores, que trocam de 5 em 5: 25 + 10 + 5 + 2. O resultado está no cantinho, ao lado do sinal de igual. Para treinar, tape o cantinho com o dedo, responda e confira.",
     aviso: "Não indicado para menores de 3 anos. Não dobre a cobrinha nem a placa. Se quebrar, jogue fora: pode ter ponta e pedaço pequeno.",
     pdf: { arquivo: "/apostilas-pdf/tabuada-de-quadradinhos-guia-e-atividades.pdf", nome: "Tabuada-de-Quadradinhos-Guia-e-Atividades-Atlas-do-Aprender.pdf", paginas: 20, precisa: "da Tabuada de Quadradinhos", dentro: "Passo a passo, 9 atividades, 2 treinos, o jogo Cobra gulosa, certificado e gabarito." },
+    preco: "30,90",
     imagemDoProjeto: true,
     fotos: 4,
     alts: [
@@ -156,7 +158,7 @@ export const LOJA: ProdutoLoja[] = [
     ],
     temas: [["mat", "3", 1]],
   },
-  // À venda na Shopee. Falta preencher `preco` (igual ao do anúncio).
+  // À venda na Shopee. O `preco` tem que ser igual ao do anúncio.
   {
     slug: "regua-do-valor",
     seo: {
@@ -177,6 +179,7 @@ export const LOJA: ProdutoLoja[] = [
     comoUsar: "Comece com as três tiras no zero. Empurre a do C até o 3, a do D até o 4 e a do U até o 7. Peça as duas leituras: “trezentos e quarenta e sete” e “trezentos, mais quarenta, mais sete”. Depois mude uma tira só e pergunte o que mudou no número. Tira para cima, número maior.",
     aviso: "Não indicado para menores de 3 anos. Não dobre as tiras. Se uma peça trincar ou soltar um pedaço, pare de usar: os pedaços podem ser pequenos.",
     pdf: { arquivo: "/apostilas-pdf/regua-do-valor-guia-e-atividades.pdf", nome: "Regua-do-Valor-Guia-e-Atividades-Atlas-do-Aprender.pdf", paginas: 20, precisa: "da Régua do Valor", dentro: "Passo a passo, 9 atividades, 2 treinos, o jogo O maior vence, certificado e gabarito." },
+    preco: "27,90",
     imagemDoProjeto: true,
     fotos: 3,
     alts: [
@@ -228,6 +231,7 @@ export const LOJA: ProdutoLoja[] = [
     comoUsar: "Ponha a borda das janelas em cima das linhas do caderno. Escreva o dividendo nas colunas e o divisor na janela da direita, e risque a chave pelo sulco. Um algarismo por janela. A borda de baixo serve de régua para o traço da conta. Quando os números já ficarem no lugar sozinhos, use a peça só para conferir.",
     aviso: "Não indicado para menores de 3 anos. A placa é fina: não dobre. Se trincar, pare de usar, porque os pedaços podem ser pequenos.",
     pdf: { arquivo: "/apostilas-pdf/gabarito-da-chave-guia-e-atividades.pdf", nome: "Gabarito-da-Chave-Guia-e-Atividades-Atlas-do-Aprender.pdf", paginas: 20, precisa: "do Gabarito da Chave", dentro: "Passo a passo, 9 atividades, 2 treinos, páginas pautadas de 8 mm, o jogo O resto vale ponto, certificado e gabarito." },
+    preco: "17,90",
     imagemDoProjeto: true,
     fotos: 3,
     alts: [
@@ -278,6 +282,7 @@ export const LOJA: ProdutoLoja[] = [
     comoUsar: "Ponha a peça dentro do ângulo. Encoste a borda de fora do amarelo em um lado e abra o azul até a borda de fora tocar o outro. A pontinha azul mostra a medida. O meio da peça não chega até o canto, e está certo assim: o que mede são as bordas. Peça sempre um chute antes de medir.",
     aviso: "Não indicado para menores de 3 anos. Mantenha os dedos longe do meio e do espaço entre os braços ao fechar. Se trincar ou soltar um pedaço, pare de usar.",
     pdf: { arquivo: "/apostilas-pdf/abre-angulo-guia-e-atividades.pdf", nome: "Abre-Angulo-Guia-e-Atividades-Atlas-do-Aprender.pdf", paginas: 20, precisa: "do Abre-Ângulo", dentro: "Montagem, passo a passo, 9 atividades com ângulos em tamanho real, 2 treinos, o jogo No olho!, certificado e gabarito." },
+    preco: "22,90",
     imagemDoProjeto: true,
     fotos: 4,
     alts: [
@@ -330,6 +335,7 @@ export const LOJA: ProdutoLoja[] = [
     comoUsar: "Encha o quadro sempre do mesmo jeito: primeiro a fileira de cima, da esquerda para a direita, depois a de baixo. Pergunte quantas fichas há e quantas casas estão vazias. No quadro dos 100, ponha a janela em cima dos números e peça para ler o que aparece. Dez minutos por dia bastam.",
     aviso: "Não indicado para menores de 3 anos. Use à mesa, com um adulto, e conte as 20 fichas ao guardar. Se uma peça trincar ou soltar um pedaço, pare de usar.",
     pdf: { arquivo: "/apostilas-pdf/kit-contar-ate-cem-guia-e-atividades.pdf", nome: "Kit-Contar-ate-Cem-Guia-e-Atividades-Atlas-do-Aprender.pdf", paginas: 20, precisa: "do Kit Contar até Cem", dentro: "Quadro dos 100 em tamanho real, passo a passo, 9 atividades, 2 treinos, o jogo Encheu, ganhou!, certificado e gabarito." },
+    preco: "55,90",
     imagemDoProjeto: true,
     fotos: 4,
     alts: [
@@ -383,6 +389,7 @@ export const LOJA: ProdutoLoja[] = [
     comoUsar: "Comece pela planificação em cruz. Escolha um quadrado para ser o chão, levante as paredes devagar e desça a tampa. Antes de dobrar a próxima, pergunte: qual destes quadrados vai virar a tampa? A criança dá o palpite, dobra e confere. O cubo não tem trava, então ela segura fechado com as mãos. Dobre só até a parede ficar em pé, sem forçar.",
     aviso: "Não indicado para menores de 3 anos. Se uma dobradiça trincar ou uma parede soltar, pare de usar a peça: os pedaços podem ser pequenos.",
     pdf: { arquivo: "/apostilas-pdf/planificacoes-do-cubo-guia-e-atividades.pdf", nome: "Planificacoes-do-Cubo-Guia-e-Atividades-Atlas-do-Aprender.pdf", paginas: 20, precisa: "das Planificações do Cubo", dentro: "Mapa das 11 planificações, passo a passo, 9 atividades, 2 treinos, o jogo Corrida dos Onze, certificado e gabarito." },
+    preco: "66,90",
     imagemDoProjeto: true,
     fotos: 4,
     alts: [
@@ -440,6 +447,7 @@ export const LOJA: ProdutoLoja[] = [
     comoUsar: "Ponha os três fechados na mesa e pergunte o que é igual e o que é diferente. Depois abra um de cada vez. A criança lê a plaquinha em voz alta, diz o que a parte faz e só então procura o lugar. Para fechar, tire antes as plaquinhas de dentro. Lembre que as cores e o tamanho são do modelo: de verdade, um vírus é muito menor que uma bactéria.",
     aviso: "Não indicado para menores de 3 anos. As plaquinhas têm hastes: use à mesa, com um adulto por perto.",
     pdf: { arquivo: "/apostilas-pdf/pequenos-invisiveis-guia-e-atividades.pdf", nome: "Pequenos-Invisiveis-Guia-e-Atividades-Atlas-do-Aprender.pdf", paginas: 20, precisa: "dos modelos Pequenos Invisíveis", dentro: "Passo a passo, 9 atividades, a experiência do fermento, 2 treinos, o jogo Quem Sou Eu?, certificado e gabarito." },
+    preco: "154,90",
     imagemDoProjeto: true,
     fotos: 5,
     alts: [
@@ -502,6 +510,7 @@ export const LOJA: ProdutoLoja[] = [
     comoUsar: "Ponha a barra vermelha na mesa e pergunte: quantas verdes cobrem a vermelha? Depois, cubra uma laranja com verdes, azuis, roxas e rosas: são os muitos nomes da metade. Comece sempre com as peças encostadas na mesma ponta. No caderno, vários desenhos estão em tamanho real, e a criança põe as barras em cima da folha.",
     aviso: "Contém peças pequenas. Não indicado para menores de 3 anos.",
     pdf: { arquivo: "/apostilas-pdf/kit-de-fracoes-guia-e-atividades.pdf", nome: "Kit-de-Fracoes-Guia-e-Atividades-Atlas-do-Aprender.pdf", paginas: 20, precisa: "do Kit de Frações", dentro: "Passo a passo, 9 atividades, 2 treinos, o jogo Feche o Inteiro, certificado e gabarito." },
+    preco: "65,90",
     imagemDoProjeto: true,
     fotos: 4,
     temas: [["mat", "4", 2], ["mat", "5", 1]],
@@ -527,6 +536,7 @@ export const LOJA: ProdutoLoja[] = [
     comoUsar: "Escolha um verbo, tire o final (-AR, -ER ou -IR) e encaixe o cartão desse grupo. Puxe até a janela mostrar a pessoa e leia em voz alta a palavra montada. Com o tempo, a criança responde primeiro e puxa o cartão só para conferir. A régua serve para os verbos regulares e para o verbo ser; o caderno mostra o que fazer com os irregulares, como fazer e trazer.",
     aviso: "Não indicada para menores de 3 anos.",
     pdf: { arquivo: "/apostilas-pdf/regua-dos-verbos-guia-e-atividades.pdf", nome: "Regua-dos-Verbos-Guia-e-Atividades-Atlas-do-Aprender.pdf", paginas: 20, precisa: "da Régua dos Verbos", dentro: "Passo a passo, 9 atividades, 2 treinos, o jogo da trilha, certificado e gabarito." },
+    preco: "29,90",
     imagemDoProjeto: true,
     fotos: 3,
     temas: [["por", "4", 2]],
